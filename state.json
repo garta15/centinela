@@ -1485,7 +1485,6 @@
  "ultimo_nivel": 1,
  "mil_caribe": [
   1,
-  1,
   0,
   0,
   1,
@@ -1577,6 +1576,7 @@
   3,
   3,
   3,
+  0,
   0,
   0,
   0
@@ -1647,6 +1647,7 @@
    1,
    1,
    0,
+   1,
    1,
    1,
    1,
@@ -1842,7 +1843,8 @@
    53,
    54,
    54,
-   27
+   27,
+   53
   ],
   "electrica": [
    63,
@@ -1973,6 +1975,7 @@
    43,
    46,
    45,
+   36,
    36
   ],
   "ataque": [
@@ -2103,6 +2106,7 @@
    89,
    93,
    90,
+   89,
    89,
    89
   ],
@@ -2235,7 +2239,8 @@
    35,
    22,
    34,
-   23
+   23,
+   22
   ],
   "emergencia": [
    53,
@@ -2365,6 +2370,7 @@
    62,
    57,
    64,
+   57,
    57,
    57
   ],
@@ -2497,6 +2503,7 @@
    14,
    8,
    8,
+   9,
    9
   ],
   "caribe": [
@@ -2627,6 +2634,7 @@
    42,
    42,
    40,
+   39,
    39,
    39
   ],
@@ -2759,6 +2767,7 @@
    6,
    6,
    6,
+   7,
    7
   ],
   "pr": [
@@ -2890,7 +2899,8 @@
    25,
    25,
    22,
-   21
+   21,
+   22
   ]
  },
  "log_aviones": [
@@ -3037,22 +3047,6 @@
    "primera_vez_utc": "2026-11-24T17:08+00:00",
    "trazas": [
     {
-     "lat": 27.91,
-     "lon": -82.69,
-     "t": "2026-11-28T14:14+00:00",
-     "rumbo": null,
-     "nudos": 12.2,
-     "alt": "ground"
-    },
-    {
-     "lat": 27.96,
-     "lon": -82.7,
-     "t": "2026-11-28T14:19+00:00",
-     "rumbo": 346.5,
-     "nudos": 180.0,
-     "alt": 2075
-    },
-    {
      "lat": 27.9,
      "lon": -82.69,
      "t": "2026-11-28T16:30+00:00",
@@ -3140,14 +3134,6 @@
    "dist_pr_km": 1275,
    "primera_vez_utc": "2026-11-27T13:30+00:00",
    "trazas": [
-    {
-     "lat": 24.25,
-     "lon": -78.2,
-     "t": "2026-11-28T14:14+00:00",
-     "rumbo": 124.88,
-     "nudos": 321.8,
-     "alt": 19000
-    },
     {
      "lat": 23.86,
      "lon": -77.6,
@@ -4294,7 +4280,6 @@
   "6/9880": "2026-11-27T19:10+00:00"
  },
  "tfr_base": [
-  4,
   3,
   3,
   3,
@@ -4437,7 +4422,8 @@
   4,
   4,
   4,
-  4
+  4,
+  3
  ],
  "tfr_geo": {
   "6/9661": {
@@ -12121,182 +12107,6 @@
    ],
    "motivo": "Temporary flight restrictions for Special Security Reasons",
    "texto": "!FDC 6/9873 ZJX GA..AIRSPACE BRUNSWICK, GA..TEMPORARY FLIGHT RESTRICTIONS. NOVEMBER 30-DECEMBER 18, 2026 LOCAL. PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. ANY OF THE FOLLOWING ADDITIONAL ACTIONS MAY ALSO BE TAKEN AGAINST A PILOT WHO DOES NOT COMPLY WITH THE RQMNTS OR ANY SPECIAL INSTRUCTIONS OR PROC ANNOUNCED IN THIS NOTAM:\nA) THE FAA MAY TAKE ADMINISTRATIVE ACTION, INCLUDING IMPOSING CIVIL PENALTIES AND THE SUSPENSION OR REVOCATION OF AIRMEN CERTIFICATES; OR \nB) THE UNITED STATES GOVERNMENT MAY PURSUE CRIMINAL CHARGES, INCLUDING CHARGES UNDER 49 USC SECTION 46307; OR \nC) THE UNITED STATES GOVERNMENT MAY USE DEADLY FORCE AGAINST THE AIRBORNE ACFT, IF IT IS DETERMINED THAT THE ACFT POSES AN IMMINENT SECURITY THREAT. \nPURSUANT TO 14 CFR 99.7, SPECIAL SECURITY INSTRUCTIONS (SSI), ALL UNMANNED ACFT SYSTEM (UAS) FLT OPS ARE PROHIBITED: WI AN AREA DEFINED AS 0.5NM RADIUS OF 311417N0812825W (SSI357011.3) SFC-400FT AGL EFFECTIVE 2611301200 UTC (0700 LOCAL 11/",
-   "altitud": ""
-  },
-  "6/9877": {
-   "areas": [
-    {
-     "tipo": "poligono",
-     "puntos": [
-      [
-       40.78889416,
-       -73.97
-      ],
-      [
-       40.78876747,
-       -73.96809488
-      ],
-      [
-       40.78839122,
-       -73.96624767
-      ],
-      [
-       40.78777687,
-       -73.96451451
-      ],
-      [
-       40.78694309,
-       -73.96294808
-      ],
-      [
-       40.78591521,
-       -73.96159597
-      ],
-      [
-       40.78472447,
-       -73.96049929
-      ],
-      [
-       40.78340707,
-       -73.95969132
-      ],
-      [
-       40.78200304,
-       -73.95919663
-      ],
-      [
-       40.78055504,
-       -73.95903021
-      ],
-      [
-       40.77910707,
-       -73.9591971
-      ],
-      [
-       40.77770313,
-       -73.95969221
-      ],
-      [
-       40.77638586,
-       -73.96050048
-      ],
-      [
-       40.7751953,
-       -73.96159733
-      ],
-      [
-       40.77416759,
-       -73.96294943
-      ],
-      [
-       40.77333398,
-       -73.9645157
-      ],
-      [
-       40.77271976,
-       -73.96624855
-      ],
-      [
-       40.77234361,
-       -73.96809535
-      ],
-      [
-       40.77221694,
-       -73.97
-      ],
-      [
-       40.77234361,
-       -73.97190465
-      ],
-      [
-       40.77271976,
-       -73.97375145
-      ],
-      [
-       40.77333398,
-       -73.9754843
-      ],
-      [
-       40.77416759,
-       -73.97705057
-      ],
-      [
-       40.7751953,
-       -73.97840267
-      ],
-      [
-       40.77638586,
-       -73.97949952
-      ],
-      [
-       40.77770313,
-       -73.98030779
-      ],
-      [
-       40.77910707,
-       -73.9808029
-      ],
-      [
-       40.78055504,
-       -73.98096979
-      ],
-      [
-       40.78200304,
-       -73.98080337
-      ],
-      [
-       40.78340707,
-       -73.98030868
-      ],
-      [
-       40.78472447,
-       -73.97950071
-      ],
-      [
-       40.78591521,
-       -73.97840403
-      ],
-      [
-       40.78694309,
-       -73.97705192
-      ],
-      [
-       40.78777687,
-       -73.97548549
-      ],
-      [
-       40.78839122,
-       -73.97375233
-      ],
-      [
-       40.78876747,
-       -73.97190512
-      ],
-      [
-       40.78889416,
-       -73.97
-      ],
-      [
-       40.78055556,
-       -73.97
-      ],
-      [
-       40.78055556,
-       -73.97
-      ],
-      [
-       40.78371475,
-       -73.86859914
-      ],
-      [
-       40.78371475,
-       -73.86859914
-      ]
-     ]
-    }
-   ],
-   "motivo": "Temporary flight restrictions for Special Security Reasons",
-   "texto": "!FDC 6/9877 ZNY NY..AIRSPACE MANHATTAN, NY..TEMPORARY FLIGHT RESTRICTIONS. NOVEMBER 28, 2026 LOCAL. PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. ANY OF THE FOLLOWING ADDITIONAL ACTIONS MAY ALSO BE TAKEN AGAINST A PILOT WHO DOES NOT COMPLY WITH THE RQMNTS OR ANY SPECIAL INSTRUCTIONS OR PROC ANNOUNCED IN THIS NOTAM:\nA) THE FAA MAY TAKE ADMINISTRATIVE ACTION, INCLUDING IMPOSING CIVIL PENALTIES AND THE SUSPENSION OR REVOCATION OF AIRMEN CERTIFICATES; OR \nB) THE UNITED STATES GOVERNMENT MAY PURSUE CRIMINAL CHARGES, INCLUDING CHARGES UNDER 49 USC SECTION 46307; OR \nC) THE UNITED STATES GOVERNMENT MAY USE DEADLY FORCE AGAINST THE AIRBORNE ACFT, IF IT IS DETERMINED THAT THE ACFT POSES AN IMMINENT SECURITY THREAT. \nPURSUANT TO 14 CFR 99.7, SPECIAL SECURITY INSTRUCTIONS (SSI), ALL UNMANNED ACFT SYSTEM (UAS) FLT OPS ARE PROHIBITED: WI AN AREA DEFINED AS 0.5NM RADIUS OF 404650N0735812W (LGA280004.6) SFC-1000FT AGL EFFECTIVE 2611281130 UTC (0630 LOCAL 11/28/26) UNTI",
    "altitud": ""
   },
   "6/9879": {
