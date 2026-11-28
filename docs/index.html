@@ -288,7 +288,7 @@ function abrirHoja(html){const h=document.getElementById("hoja");document.getEle
 function cerrarHoja(){document.getElementById("hoja").classList.remove("abierta");}
 document.addEventListener("keydown",e=>{if(e.key==="Escape")cerrarHoja()});
 function dl(pares){return "<dl>"+pares.filter(p=>p[1]!==undefined&&p[1]!==null&&p[1]!=="").map(([k,v])=>`<dt>${esc(k)}</dt><dd>${v}</dd>`).join("")+"</dl>";}
-function enlace(u,t){return `<a href="${esc(safeUrl(u))}" target="_blank" rel="noopener">${esc(t||"Abrir fuente")} ↗</a>`;}
+function enlace(u,t){return `<a href="${esc(safeUrl(u))}" target="_blank" rel="noopener">${emo(t||"Abrir fuente")} ↗</a>`;}
 // ---------------- utilidades geográficas ----------------
 function destino(lat,lon,rumbo,km){const R=6371,d=km/R,b=rumbo*Math.PI/180,f1=lat*Math.PI/180,l1=lon*Math.PI/180;
   const f2=Math.asin(Math.sin(f1)*Math.cos(d)+Math.cos(f1)*Math.sin(d)*Math.cos(b));
@@ -449,7 +449,7 @@ const AREA_ES={electrica:"Electricidad",telecom:"Comunicaciones",ciber:"Ciber",c
 function npHTML(d){const L=d.noticias_pr||[];if(!L.length)return`<p class="det">Sin noticias por ahora.</p>`;
   const rel=L.filter(a=>a.areas.length), otras=L.filter(a=>!a.areas.length);
   const li=a=>`<li>${enlace(a.url,a.titulo)}<div class="det">${esc(a.medio)} · ${fechaPR(a.hora_utc)}${a.areas.length?" · "+a.areas.map(x=>`<span class="tag">${esc(AREA_ES[x]||x)}</span>`).join(" "):""}</div></li>`;
-  const fu=Object.entries(d.noticieros_pr||{}).map(([k,v])=>`<span class="chip2">${esc(k)} <b>${v??"✕"}</b></span>`).join("");
+  const fu=Object.entries(d.noticieros_pr||{}).map(([k,v])=>`<span class="chip2">${esc(k)} <b>${v??`<span class="dot" style="background:#E5484D;display:inline-block;margin:0"></span>`}</b></span>`).join("");
   return `<p class="det">Las noticias marcadas con un área también suman al termómetro de noticias, a electricidad y a suministros.</p>
     ${rel.length?`<div class="bloque"><h3>Seguridad y servicios</h3><ul class="lista">${rel.slice(0,15).map(li).join("")}</ul></div>`:""}
     ${otras.length?`<details class="plan"><summary>Otras ${otras.length} noticias</summary><ul class="lista">${otras.slice(0,25).map(li).join("")}</ul></details>`:""}
@@ -509,7 +509,7 @@ function pintar(d){
       <div class="det">${esc(a.tipo)}${a.desc?" · "+esc(a.desc):""} · a ${a.dist_pr_km} km de PR · ${fechaPR(a.visto_utc)}</div></li>`).join("")
       ||`<li class="det">Todavía no se ha registrado ninguno.</li>`;
   const bqs=(d.log_buques||[]).map(b=>`<li><div class="det">${fechaPR(b.fecha_utc)} · ${esc(b.fuente)}</div>
-      <a href="${esc(safeUrl(b.url))}" target="_blank" rel="noopener">${esc(b.texto)}</a></li>`).join("")||`<li class="det">Sin reportes todavía.</li>`;
+      <a href="${esc(safeUrl(b.url))}" target="_blank" rel="noopener">${emo(b.texto)}</a></li>`).join("")||`<li class="det">Sin reportes todavía.</li>`;
   const tf=(d.tfrs||[]).map(t=>`<li>${t.nuevo?'<span class="fest" style="--c:#F07A2B">Nueva</span> ':""}<a href="${esc(safeUrl(t.url))}" target="_blank" rel="noopener">${esc(t.lugar||(t.nacional?"Todo EE. UU.":t.id))}</a>
       <div class="det">${esc(t.tipo)} · ${esc(t.estado)} · creada ${esc(t.creado)} · ${esc(t.id)}</div></li>`).join("")
       ||`<li class="det">Sin restricciones relevantes.</li>`;
@@ -531,7 +531,7 @@ function pintar(d){
     itf+=`</details>`;});
   if(!itf)itf='<p class="det">Sin interrupciones reportadas ahora mismo.</p>';
   const activas=its.filter(x=>x.nivel>=2).length;
-  const nb=(d.netblocks||[]).slice(0,8).map(n=>`<li><div class="det">${fechaPR(n.hora_utc)} · NetBlocks</div><a href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener">${esc(n.texto)}</a></li>`).join("");
+  const nb=(d.netblocks||[]).slice(0,8).map(n=>`<li><div class="det">${fechaPR(n.hora_utc)} · NetBlocks</div><a href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener">${emo(n.texto)}</a></li>`).join("");
   const crOk=(d.fuentes||{})["Cloudflare Radar (cortes y anomalías)"]?.ok;
   const app=document.getElementById("app");
   if(VISTA==="mapa"){
