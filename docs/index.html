@@ -223,6 +223,14 @@ body.vmapa main{max-width:1240px}
 </main>
 <script>
 const IC={
+torre:'<path d="M12 8v13"/><path d="M8 21l4-13 4 13"/><path d="M9.3 16.5h5.4"/><circle cx="12" cy="6" r="1.5"/><path d="M8.5 3a5 5 0 0 0 0 6M15.5 3a5 5 0 0 1 0 6"/>',
+ojo:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+caja:'<path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5"/><path d="M12 12v9"/><path d="M7.8 5.2l8.5 4.6"/>',
+lista:'<rect x="4.5" y="3.5" width="15" height="17" rx="2"/><path d="M8.5 8.5l1.2 1.2 2.3-2.3M8.5 13.5l1.2 1.2 2.3-2.3"/><path d="M14 9h2.5M14 14h2.5M8.5 18h8"/>',
+banderapr:'<rect x="2.5" y="5" width="19" height="14" rx="1"/><path d="M2.5 5 11 12l-8.5 7"/><path d="M7.6 9.2h13.9M7.6 14.8h13.9"/><path d="M5.3 10.6l.5 1 1.1.1-.8.7.2 1.1-1-.5-1 .5.2-1.1-.8-.7 1.1-.1z" fill="currentColor" stroke-width=".6"/>',
+banderaus:'<rect x="2.5" y="5" width="19" height="14" rx="1"/><path d="M2.5 12h19M11 8.5h10.5M2.5 15.5h19"/><path d="M11 5v7"/><g fill="currentColor" stroke="none"><circle cx="4.7" cy="7.2" r=".75"/><circle cx="6.8" cy="7.2" r=".75"/><circle cx="8.9" cy="7.2" r=".75"/><circle cx="5.75" cy="9.8" r=".75"/><circle cx="7.85" cy="9.8" r=".75"/></g>',
+tornado:'<path d="M21 4H3"/><path d="M18.5 8h-13"/><path d="M19 12H9"/><path d="M15.5 16h-6"/><path d="M12.5 20h-2"/>',
+ciberataque:'<path d="M15.5 2.5c3.3 0 6 2.4 6 5.7 0 1.8-.8 3-1.8 3.8V14.5H14"/><circle cx="13.7" cy="8" r="1.3" fill="currentColor" stroke="none"/><circle cx="17.5" cy="8" r="1.3" fill="currentColor" stroke="none"/><path d="M16.3 14.5v-2M18.2 14.5v-2"/><rect x="2.5" y="12" width="11" height="9.5" rx="1.5"/><path d="M5 12V9.2a3 3 0 0 1 5.3-1.9"/><path d="M11.4 9.5l.3 2.5"/><path d="M8.6 14l-1 2.2 1.8 1-1 2.3"/>',
 logo:'<path d="M12 3.5V5"/><path d="M7.5 10.5a4.5 4.5 0 0 1 9 0"/><path d="M6.5 10.5h11"/><path d="M8 10.5V19h8v-8.5"/><path d="M10.5 19v-3a1.5 1.5 0 0 1 3 0v3"/><path d="M5 19h14"/><path d="M3 7.2a10 10 0 0 1 3.5-3.2" opacity=".55"/><path d="M21 7.2a10 10 0 0 0-3.5-3.2" opacity=".55"/>',
 rayo:'<path d="M13 2.5 5 13.5h6l-1 8 8-11h-6z"/>',
 globo:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a13.5 13.5 0 0 1 0 18a13.5 13.5 0 0 1 0-18z"/>',
@@ -252,6 +260,11 @@ pregunta:'<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8 1c0
 aeropuerto:'<path d="M12 3.5 21.5 20h-19z"/><path d="M12 9.5l3 6h-6z"/>',
 ok:'<circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/>'
 };
+const EMO_IC={"🇵🇷":"banderapr","🇺🇸":"banderaus","📡":"torre","⚡":"rayo","💻":"ciberataque","🚀":"mira","🛡️":"ojo","🛡":"ojo","🚨":"alerta","🛰️":"satelite","🛰":"satelite","⚓":"ancla","🚢":"caja","🌊":"tornado","🧭":"lista"};
+const EMO_DOT={"🟢":"#2FBF71","🔵":"#3B8CF6","🟡":"#E9A825","🟠":"#F07A2B","🔴":"#E5484D"};
+function emo(t){let x=esc(t);for(const[k,v] of Object.entries(EMO_IC))x=x.split(k).join(ic(v));
+  for(const[k,v] of Object.entries(EMO_DOT))x=x.split(k).join(`<span class="dot" style="background:${v};display:inline-block;margin:0 3px 0 0"></span>`);
+  return x.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{1F1E6}-\u{1F1FF}]\uFE0F?/gu,"").replace(/\uFE0F/g,"")}
 function ic(n,c){return `<svg class="${c||"i"}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]||""}</svg>`}
 const NIV=["NORMAL","VIGILANCIA","ELEVADO","ALTO","CRÍTICO"],EMO=["🟢","🔵","🟡","🟠","🔴"],
       COL=["#2FBF71","#3B8CF6","#E9A825","#F07A2B","#E5484D"];
@@ -263,10 +276,10 @@ async function cargarEstado(){
   if(!r.ok) throw new Error("No se pudo descargar el estado ("+r.status+"). Vuelve a intentar en unos minutos.");
   return r.json();
 }
-const SEC={pr:["pin","Puerto Rico"],eeuu:["bandera","Estados Unidos"],amenazas:["alerta","Amenazas a Norteamérica"],
+const SEC={pr:["banderapr","Puerto Rico"],eeuu:["banderaus","Estados Unidos"],amenazas:["alerta","Amenazas a Norteamérica"],
   militar:["ancla","Militar y naval · Caribe"],infra:["satelite","Infraestructura y espacio"]};
-const SECT={telecom:"antena",ciber:"ciber",electrica:"rayo",ataque:"mira",terror:"escudo",emergencia:"alerta",espacio:"satelite",caribe:"ancla",pr:"pin"};
-const EIC={"📡":"antena","💻":"ciber","⚡":"rayo","🚀":"mira","🛡️":"escudo","🛡":"escudo","🚨":"alerta","🚢":"puerto","🛰️":"satelite","🛰":"satelite","⚓":"ancla","🇵🇷":"pin"};
+const SECT={telecom:"torre",ciber:"ciberataque",electrica:"rayo",ataque:"mira",terror:"ojo",emergencia:"alerta",espacio:"satelite",caribe:"ancla",pr:"banderapr",suministros:"caja"};
+const EIC=EMO_IC;
 function hace(iso){const m=Math.round((Date.now()-new Date(iso))/60000);
   if(m<1)return"ahora"; if(m<60)return`hace ${m} min`; const h=Math.round(m/60); return h<24?`hace ${h} h`:`hace ${Math.round(h/24)} d`;}
 
@@ -305,7 +318,7 @@ function pintarMapa(d){
   const lt=g("tfr");
   (m.tfr||[]).forEach(t=>{const c=t.nueva?NARANJA:ROJO;
     const ab=()=>abrirHoja(`<h3 id="hojaTit">${ic("radar")} Restricción aérea ${esc(t.id)}</h3><p><span class="pill" style="background:${c};color:#000">${t.nueva?"Nueva (últimas 48 h)":"Lleva más de 48 h"}</span> ${esc(t.tipo)}</p>`+
-      dl([["Lugar",esc(t.lugar)],["Motivo",esc(t.motivo||"No indicado")],["Altitud",esc(t.altitud)],["Estado",esc(t.estado)],["Creada",esc(t.creado)]])+
+      dl([["Lugar",esc(t.lugar)],["Motivo",emo(t.motivo||"No indicado")],["Altitud",esc(t.altitud)],["Estado",esc(t.estado)],["Creada",esc(t.creado)]])+
       (t.texto?`<details><summary>Texto oficial del NOTAM</summary><pre>${esc(t.texto)}</pre></details>`:"")+`<p>${enlace(t.url,"Ver en la FAA")}</p>`);
     (t.areas||[]).forEach(a=>{let f;
       if(a.tipo==="circulo")f=L.circle(a.centro,{radius:a.radio_m,color:c,weight:2,fillOpacity:.22});
@@ -315,8 +328,8 @@ function pintarMapa(d){
   const lp=g("puertos");
   (m.puertos||[]).forEach(p=>{const c=CPUERTO(p.nivel);
     const txt={0:"Operando: sin riesgo de cierre",1:"Posible riesgo de cierre",2:"Posible riesgo de cierre por seguridad",3:"Cierre parcial o total"}[p.nivel];
-    L.marker([p.lat,p.lon],{icon:L.divIcon({className:"",html:`<div class="ico-pto" style="background:${c}"></div>`,iconSize:[16,16],iconAnchor:[8,8]})}).bindTooltip(p.nombre,{direction:"top"})
-     .on("click",()=>abrirHoja(`<h3 id="hojaTit">${ic("puerto")} ${esc(p.nombre)}</h3><p><span class="pill" style="background:${c}">${txt}</span></p><p class="det">${esc(p.rol)}</p>`+
+    L.marker([p.lat,p.lon],{icon:L.divIcon({className:"",html:`<div class="ico-pto" style="background:${c}"></div>`,iconSize:[16,16],iconAnchor:[8,8]})}).bindTooltip(emo(p.nombre),{direction:"top"})
+     .on("click",()=>abrirHoja(`<h3 id="hojaTit">${ic("puerto")} ${emo(p.nombre)}</h3><p><span class="pill" style="background:${c}">${txt}</span></p><p class="det">${esc(p.rol)}</p>`+
        ((p.reportes||[]).length?`<ul class="lista">${p.reportes.map(r=>`<li>${enlace(r.url,fuenteDe(r.titulo)[0])}<div class="det">${fechaPR(r.hora_utc)}</div></li>`).join("")}</ul>`:'<p class="det">Sin reportes de cierre en las últimas 48 h.</p>'))).addTo(lp);});
   // --- aeropuertos con problemas (triángulos) ---
   const la=g("aeropuertos");
@@ -324,7 +337,7 @@ function pintarMapa(d){
   arps.forEach(a=>{const c=CTRI(a.nivel);
     L.marker([a.lat,a.lon],{icon:L.divIcon({className:"",html:`<div class="ico-tri" style="border-bottom-color:${c}"></div>`,iconSize:[18,16],iconAnchor:[9,8]})})
      .bindTooltip(a.arpt,{direction:"top"})
-     .on("click",()=>abrirHoja(`<h3 id="hojaTit">${ic("aeropuerto")} Aeropuerto ${esc(a.arpt)}</h3><p><span class="pill" style="background:${c};color:#000">${a.nivel>=3?"Cerrado o vuelos detenidos":a.nivel>=1?"Demoras o incidente":"Sin novedades"}</span></p>`+a.problemas.map(p=>dl([["Situación",`<b>${esc(p.tipo)}</b>`],["Motivo",esc(p.motivo)],["Hasta",esc(p.fin)]])).join("")+`<p>${enlace("https://nasstatus.faa.gov/","Estado oficial FAA")}</p>`)).addTo(la);});
+     .on("click",()=>abrirHoja(`<h3 id="hojaTit">${ic("aeropuerto")} Aeropuerto ${esc(a.arpt)}</h3><p><span class="pill" style="background:${c};color:#000">${a.nivel>=3?"Cerrado o vuelos detenidos":a.nivel>=1?"Demoras o incidente":"Sin novedades"}</span></p>`+a.problemas.map(p=>dl([["Situación",`<b>${esc(p.tipo)}</b>`],["Motivo",emo(p.motivo)],["Hasta",esc(p.fin)]])).join("")+`<p>${enlace("https://nasstatus.faa.gov/","Estado oficial FAA")}</p>`)).addTo(la);});
   // --- aeronaves (últimas 6 posiciones en 3 h + dirección) ---
   const lv=g("aviones");
   (m.aviones||[]).forEach(a=>{const c=a.clase==="no identificada"?AMAR:COLPAIS(a.pais),tr=a.trazas||[];if(!tr.length)return;
@@ -409,8 +422,8 @@ function mapaBoton(d){const m=d.mapa||{};
   return `<a class="mapbtn2" href="mapa.html"><span class="fico">${ic("mapa")}</span><span class="ftx"><b>Ver el mapa</b>
     <small>${(m.aviones||[]).length} aviones · ${(m.buques||[]).length} barcos · ${(m.satelites||[]).length} satélites · ${(m.tfr||[]).length} zonas restringidas</small></span><span class="fchev"></span></a>`;}
 function riesgoHTML(d){const r=d.riesgo_familiar;if(!r)return"";
-  const filas=r.categorias.map(k=>`<li><span class="dot" style="background:${COL[k.nivel]}"></span><span>${esc(k.nombre)}</span>${est(k.nivel)}</li>`).join("");
-  const pl=r.planes.map(p=>`<details class="plan"><summary>${esc(p.titulo.replace(/^[^\p{L}]+/u,""))}${p.motivos.length?`<small>${esc(p.motivos[0])}</small>`:""}</summary><ol>${p.pasos.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></details>`).join("");
+  const filas=r.categorias.map(k=>`<li><span class="dot" style="background:${COL[k.nivel]}"></span><span>${emo(k.nombre)}</span>${est(k.nivel)}</li>`).join("");
+  const pl=r.planes.map(p=>`<details class="plan"><summary><span>${emo(p.titulo)}</span>${p.motivos.length?`<small>${esc(p.motivos[0])}</small>`:""}</summary><ol>${p.pasos.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></details>`).join("");
   return `<section class="rf2"><div class="rf-top"><div><h2>${ic("escudo")} Índice de riesgo</h2><p class="det">Comunicaciones, energía, suministros, seguridad y desastres en PR</p></div>
     <div class="rf-num" style="--c:${COL[r.color]}"><b>${r.indice}</b><span>de 100 · ${esc(r.etiqueta.toLowerCase())}</span></div></div>
     <ul class="cats">${filas}</ul><div class="planes"><div class="ptit">Qué hacer</div>${pl}</div>
@@ -427,7 +440,7 @@ function defconHTML(d){const x=d.defcon||{};if(!x.defcon)return"";
   return `<p class="det">Escala al revés: <b>5</b> es normal y <b>1</b> es lo máximo. El nivel oficial es secreto; esto es la estimación de un sitio privado con fuentes abiertas.</p>
     <ol class="escalera dc">${esc5}</ol>
     <p style="margin:12px 0 4px"><b>DEFCON ${x.defcon}</b>${x.codigo?` <span class="det">(${esc(x.codigo)})</span>`:""}${x.nuclear?` · Riesgo nuclear <b>${x.nuclear}</b>`:""}</p>
-    ${x.motivo?`<p class="det">Motivo principal (en inglés): ${esc(x.motivo)}</p>`:""}
+    ${x.motivo?`<p class="det">Motivo principal (en inglés): ${emo(x.motivo)}</p>`:""}
     ${pr.length?`<div class="bloque"><h3>Comandos más relevantes para Puerto Rico</h3><ul class="lista">${pr.map(fila2).join("")}</ul></div>`:""}
     ${resto.length?`<details class="plan"><summary>Otros ${resto.length} comandos</summary><ul class="lista">${resto.map(fila2).join("")}</ul></details>`:""}
     ${c24?`<div class="bloque"><h3>Alertas en las últimas 24 h</h3><div class="chips2">${c24}</div></div>`:""}
@@ -460,8 +473,8 @@ function pintar(d){
     const ss=sen.filter(s=>(s.seccion||"infra")===k && s.seccion!=="medidores");
     const peor=ss.reduce((a,s)=>Math.max(a,s.nivel),0);
     const filas=ss.map(s=>`<li class="sig"><span class="dot" style="background:${COL[s.nivel]}"></span>
-      <div><a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">${esc(s.titulo)}</a>
-      <div class="det">${esc(s.fuente)}${s.detalle?" · "+esc(s.detalle):""}</div></div></li>`).join("");
+      <div><a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">${emo(s.titulo)}</a>
+      <div class="det">${esc(s.fuente)}${s.detalle?" · "+emo(s.detalle):""}</div></div></li>`).join("");
     let extra="";
     if(k==="militar"){const av=d.aviones_militares||[];
       extra= av.length?`<details><summary>${av.length} aeronave(s) militar(es) con transpondedor</summary><ul class="av">${
@@ -473,9 +486,9 @@ function pintar(d){
   const tit=(d.titulares||[]).map(t=>{const [h,f]=fuenteDe(t.titulo);const ico=ic(SECT[t.seccion]||(SEC[t.seccion]||["diario"])[0]);
     return `<li class="nota"><a href="${esc(safeUrl(t.url))}" target="_blank" rel="noopener">${esc(h)}</a>
     <div class="det">${ico} ${esc(t.tema)} · ${esc(f)} · ${hace(t.hora_utc)}</div></li>`}).join("")||`<li class="det">Sin titulares recientes.</li>`;
-  const hist=(d.historial||[]).slice(0,15).map(h=>`<li class="sig"><span class="dot" style="background:${COL[h.nivel]}"></span><div>${esc(h.titulo)}<div class="det">${hace(h.hora_utc)}</div></div></li>`).join("")||`<li class="det">Sin alertas registradas.</li>`;
+  const hist=(d.historial||[]).slice(0,15).map(h=>`<li class="sig"><span class="dot" style="background:${COL[h.nivel]}"></span><div>${emo(h.titulo)}<div class="det">${hace(h.hora_utc)}</div></div></li>`).join("")||`<li class="det">Sin alertas registradas.</li>`;
   const fu=Object.entries(d.fuentes||{}).map(([k,v])=>`<li><span class="dot" style="background:${v.ok?COL[0]:COL[3]};display:inline-block;margin:0 6px 0 0"></span>${esc(k)}</li>`).join("");
-  const man=(d.consulta_manual||[]).map(m=>`<li><a href="${esc(safeUrl(m.url))}" target="_blank" rel="noopener">${esc(m.nombre)}</a></li>`).join("");
+  const man=(d.consulta_manual||[]).map(m=>`<li><a href="${esc(safeUrl(m.url))}" target="_blank" rel="noopener">${emo(m.nombre)}</a></li>`).join("");
   const med=(d.medidores||[]).map(m=>{const pct=Math.max(0,Math.min(100,m.indice)),c=COL[m.nivel];
     const arco=Math.PI*40, lleno=arco*pct/100;
     const tend=m.base==null?"aprendiendo lo normal…":(m.n24>m.base*1.5?`▲ sobre lo normal (${m.base}/día)`:m.n24<m.base*0.7?`▼ bajo lo normal (${m.base}/día)`:`≈ normal (${m.base}/día)`);
@@ -484,12 +497,12 @@ function pintar(d){
       <svg viewBox="0 0 100 58" class="gauge" aria-hidden="true"><path d="M10 50 A40 40 0 0 1 90 50" fill="none" stroke="var(--line)" stroke-width="10" stroke-linecap="round"/>
       <path d="M10 50 A40 40 0 0 1 90 50" fill="none" stroke="${c}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${lleno} ${arco}"/>
       <text x="50" y="48" text-anchor="middle" class="gnum">${pct}</text></svg>
-      <div class="mtit">${ic(EIC[m.icono]||"medidor")} ${esc(m.nombre)}</div>
+      <div class="mtit">${ic(EIC[m.icono]||"medidor")} ${emo(m.nombre)}</div>
       <div style="margin-top:4px">${est(m.nivel)}</div></summary>
-      <p class="det">${m.n3} noticias en 3 h · ${m.n24} en 24 h · ${esc(m.motivo||tend)}</p><ul class="lista">${tl}</ul></details>`}).join("");
+      <p class="det">${m.n3} noticias en 3 h · ${m.n24} en 24 h · ${emo(m.motivo||tend)}</p><ul class="lista">${tl}</ul></details>`}).join("");
   const pts=(d.puertos||[]).map(p=>{const rep=(p.reportes||[]).map(r=>{const [h,f]=fuenteDe(r.titulo);
       return `<li><a href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener">${esc(h)}</a><div class="det">${esc(f)} · ${fechaPR(r.hora_utc)}</div></li>`}).join("");
-    return `<div class="card puerto" style="border-left:6px solid ${COL[p.nivel]}"><div class="mtit">${esc(p.nombre)}</div>
+    return `<div class="card puerto" style="border-left:6px solid ${COL[p.nivel]}"><div class="mtit">${emo(p.nombre)}</div>
       <div class="det">${esc(p.rol)}</div><div style="margin-top:6px"><span class="pill" style="background:${COL[p.nivel]}">${esc(p.estado)}</span>
       <span class="det"> · ${p.revisados??0} noticias revisadas (48 h)</span></div>${rep?`<ul class="lista">${rep}</ul>`:""}</div>`}).join("");
   const avs=(d.log_aviones||[]).map(a=>`<li><b>${esc(a.callsign)}</b> <span class="det">· ${a.clase==="no identificada"?"no identificado":"militar"} · ${esc(a.pais)}</span>
@@ -501,10 +514,10 @@ function pintar(d){
       <div class="det">${esc(t.tipo)} · ${esc(t.estado)} · creada ${esc(t.creado)} · ${esc(t.id)}</div></li>`).join("")
       ||`<li class="det">Sin restricciones relevantes.</li>`;
   const ea=d.espacio_aereo||{};
-  const gsl=(ea.ground_stops||[]).map(g=>`<li>${ic("cerrar")} <b>${esc(g.arpt)}</b> ground stop <span class="det">· ${esc(g.motivo)}${g.fin?" · hasta "+esc(g.fin):""}</span></li>`).join("");
-  const cl=(ea.cierres||[]).map(c=>`<li>${ic("cerrar")} <b>${esc(c.arpt)}</b> cerrado <span class="det">· ${esc(c.motivo)}</span></li>`).join("");
+  const gsl=(ea.ground_stops||[]).map(g=>`<li>${ic("cerrar")} <b>${esc(g.arpt)}</b> ground stop <span class="det">· ${emo(g.motivo)}${g.fin?" · hasta "+esc(g.fin):""}</span></li>`).join("");
+  const cl=(ea.cierres||[]).map(c=>`<li>${ic("cerrar")} <b>${esc(c.arpt)}</b> cerrado <span class="det">· ${emo(c.motivo)}</span></li>`).join("");
   const its=(d.interrupciones||[]);
-  const GRUPO=[ic("pin")+" Afecta a Puerto Rico",ic("bandera")+" Estados Unidos · puede afectar a PR",ic("globo")+" Resto del mundo"];
+  const GRUPO=[ic("banderapr")+" Afecta a Puerto Rico",ic("banderaus")+" Estados Unidos · puede afectar a PR",ic("globo")+" Resto del mundo"];
   const diaDe=iso=>{try{const f=new Date(iso),h=new Date(),a=new Date(Date.now()-864e5),o={timeZone:"America/Puerto_Rico"};
     const k=x=>x.toLocaleDateString("es-PR",o);return k(f)===k(h)?"Hoy":k(f)===k(a)?"Ayer":f.toLocaleDateString("es-PR",{...o,weekday:"long",day:"numeric",month:"short"});}catch(e){return""}};
   const horaPR=iso=>{try{return new Date(iso).toLocaleTimeString("es-PR",{timeZone:"America/Puerto_Rico",hour:"numeric",minute:"2-digit"})}catch(e){return""}};
@@ -543,7 +556,7 @@ function pintar(d){
     <section class="hero2" style="--c:${COL[n]}"><div class="hz">Nivel de amenaza en Puerto Rico</div>
       <div class="nivel">${FR[n]}</div><div class="nnum">Nivel ${n} de 4</div><ol class="escalera" aria-label="Escala de amenaza">${esc5}</ol>
       <p class="que">${QUE[n]}</p>
-      ${n>0?`<details class="porque"><summary>¿Por qué?</summary><p>${esc(d.resumen)}</p></details>`:""}</section>
+      ${n>0?`<details class="porque"><summary>¿Por qué?</summary><p>${emo(d.resumen)}</p></details>`:""}</section>
     ${riesgoHTML(d)}
     ${mapaBoton(d)}
     ${grupo("En Puerto Rico",
