@@ -109,15 +109,48 @@ def ubicar(texto, medio=None, preferir_pr=True):
 def menciona_pr(texto):
     return bool(_RXPR.search(_n(texto))) or bool(_RXM.search(_n(texto)))
 
+_STOP = set("para como este esta pero sobre desde entre hasta tras ante bajo segun cuando donde porque sobre otro otra otros otras puerto rico with from that this have will after over into about their they what were your more than tras ellos ellas tiene tienen hace habia sera seran".split())
+def _tokens(t):
+    return {w for w in re.findall(r"[a-z0-9]{4,}", _n(t)) if w not in _STOP}
+
+def _ecos(items):
+    """Agrupa noticias parecidas de distintos noticieros. Devuelve por índice: (n_noticieros, horas_entre_primera_y_última)."""
+    toks = [_tokens(a["titulo"]) for a in items]
+    padre = list(range(len(items)))
+    def raiz(i):
+        while padre[i] != i: padre[i] = padre[padre[i]]; i = padre[i]
+        return i
+    for i in range(len(items)):
+        for j in range(i + 1, len(items)):
+            a, b = toks[i], toks[j]
+            if len(a) >= 3 and len(b) >= 3 and len(a & b) / len(a | b) >= 0.3:
+                padre[raiz(i)] = raiz(j)
+    grupos = {}
+    for i in range(len(items)): grupos.setdefault(raiz(i), []).append(i)
+    res = [None] * len(items)
+    for g in grupos.values():
+        medios = {items[i].get("medio") for i in g}
+        ts = [items[i]["t"] for i in g]
+        h = (max(ts) - min(ts)).total_seconds() / 3600
+        for i in g: res[i] = (len(medios), round(h, 1), len(g))
+    return res
+
+def _sede(medio):
+    for k, v in SEDES.items():
+        if _n(k) in _n(medio or ""): return v
+    return SEDE_DEFECTO
+
 def geo_noticias(noticias_pr, titulares, limite_pr=120):
     out = []
-    for a in noticias_pr[:limite_pr]:
+    ecos = _ecos(noticias_pr[:limite_pr])
+    for i, a in enumerate(noticias_pr[:limite_pr]):
         txt = a["titulo"] + " " + a.get("desc", "")
         lat, lon, lugar, prec = ubicar(txt, medio=a.get("medio") or "")
         lat, lon = _jit(a["titulo"], lat, lon, .05 if prec == "noticiero" else .03)
         out.append({"tipo": "pr", "lat": round(lat, 4), "lon": round(lon, 4), "lugar": lugar, "precision": prec,
                     "titulo": a["titulo"].rsplit(" - ", 1)[0][:200], "url": a.get("url", ""), "medio": a.get("medio", ""),
-                    "areas": a.get("areas", []), "hora_utc": a["t"].isoformat(timespec="minutes")})
+                    "areas": a.get("areas", []), "hora_utc": a["t"].isoformat(timespec="minutes"),
+                    "sede": list(_sede(a.get("medio"))), "eco_medios": ecos[i][0], "eco_horas": ecos[i][1], "eco_n": ecos[i][2]})
     for t in titulares:
         if not menciona_pr(t["titulo"]): continue
         lat, lon, lugar, prec = ubicar(t["titulo"].replace("Puerto Rico", ""), preferir_pr=False)

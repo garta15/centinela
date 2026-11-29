@@ -64,7 +64,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--az);outline-offset:
 .mk.pre i{left:-5px;top:-5px;width:10px;height:10px;animation:latido 1.6s ease-in-out infinite}
 .mk.grupo:not(.pre) i{animation:titilar 3.2s ease-in-out infinite;animation-delay:calc(var(--d,0)*1s)}
 .mk span{position:absolute;left:14px;top:calc(-9px + var(--dy,0px));white-space:nowrap;color:#fff;text-shadow:0 0 6px #000,0 0 2px #000;padding:1px 6px;border-radius:6px;background:rgba(7,9,12,.55);border:1px solid color-mix(in srgb,var(--c) 50%,transparent)}
-.mk.sat i{width:6px;height:6px;left:-3px;top:-3px;border-radius:1px;transform:rotate(45deg);box-shadow:0 0 6px var(--c)}
+.mk.sat svg{position:absolute;left:-9px;top:-9px;width:18px;height:18px;color:var(--c);filter:drop-shadow(0 0 3px var(--c)) drop-shadow(0 0 1px #000)}
 .mk.avion i,.mk.barco i{width:9px;height:9px;left:-4.5px;top:-4.5px;border:2px solid #fff}
 .mk.puerto i,.mk.arpt i{border-radius:2px;width:8px;height:8px;border:1.5px solid #fff}
 .mk.arpt i{border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%);border:0;width:10px;height:10px;left:-5px;top:-6px}
@@ -83,7 +83,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--az);outline-offset:
 <div class="ui arriba"><span class="chip"><span class="m">Actualizado</span><b id="hace">—</b></span><a class="chip" href="index.html">Panel</a></div>
 
 <section class="ui lista" id="lista" aria-label="Noticias en el globo"><h2>Lo más reciente <span class="cnt" id="nlista">0</span></h2><div class="items" id="items"></div>
-  <p class="lnota">Ubicación aproximada: el pueblo, estado o país que menciona la noticia. Si no menciona ninguno, se pone donde está el noticiero.</p></section>
+  <p class="lnota"><span style="color:#A9D8FF">━</span> noticia de menos de 30 min (se apaga poco a poco) · <span style="color:#FFB020">━</span> seguridad o servicios · <span style="color:#FF4D4D">━</span> la repiten 3 o más noticieros por más de 2 h</p><p class="lnota">Ubicación aproximada: el pueblo, estado o país que menciona la noticia. Si no menciona ninguno, se pone donde está el noticiero.</p></section>
 
 <div class="ui num" aria-label="Resumen"><div><b id="cNot">0</b><span>Noticias de PR</span></div><div><b id="cPre">0</b><span>Preocupantes</span></div>
   <div><b id="cAv">0</b><span>Aviones militares</span></div><div><b id="cSat">0</b><span>Satélites</span></div></div>
@@ -125,14 +125,14 @@ const G=Globe({animateIn:!reduce})(document.getElementById("globo"))
   .backgroundColor("rgba(0,0,0,0)").showAtmosphere(true).atmosphereColor("#2F7BFF").atmosphereAltitude(.2)
   .polygonCapColor(f=>f.properties.pr?"#1A2840":"#141a23").polygonSideColor(()=>"rgba(0,0,0,0)")
   .polygonStrokeColor(f=>f.properties.pr?"#4DA3FF":"#283349").polygonAltitude(f=>f.properties.pr?.007:.004)
-  .htmlLat("lat").htmlLng("lng").htmlAltitude("alt").htmlElement(elem).htmlTransitionDuration(0)
+  .htmlLat("lat").htmlLng("lng").htmlAltitude("alt").htmlElement(elem).htmlTransitionDuration(1000)
   .ringLat("lat").ringLng("lng").ringColor(r=>t=>rgba(r.c,Math.max(0,1-t)*.9)).ringMaxRadius("rr").ringPropagationSpeed("v").ringRepeatPeriod("per")
-  .arcStartLat("a").arcStartLng("b").arcEndLat("c").arcEndLng("d").arcColor("col").arcStroke(.12).arcDashLength(.35).arcDashGap(.25).arcDashInitialGap(()=>Math.random()).arcDashAnimateTime(reduce?0:2400).arcAltitudeAutoScale(.45)
-  .pathPoints("p").pathPointLat(p=>p[0]).pathPointLng(p=>p[1]).pathPointAlt(p=>p[2]).pathColor(p=>[rgba(p.c,0),rgba(p.c,p.a||.6)]).pathStroke(p=>p.w||.35).pathDashLength(.08).pathDashGap(.012).pathDashAnimateTime(reduce?0:9000);
+  .arcStartLat("a").arcStartLng("b").arcEndLat("c").arcEndLng("d").arcColor("col").arcStroke("w").arcDashLength("dl").arcDashGap("dg").arcDashInitialGap("ig").arcDashAnimateTime(a=>reduce?0:a.tm).arcAltitudeAutoScale(.4).arcsTransitionDuration(0)
+  .pathPoints("p").pathPointLat(p=>p[0]).pathPointLng(p=>p[1]).pathPointAlt(p=>p[2]).pathColor(p=>[rgba(p.c,0),rgba(p.c,p.a||.6)]).pathStroke(p=>p.w||.35).pathDashLength(1).pathDashGap(0).pathDashAnimateTime(0).pathTransitionDuration(0);
 function elem(p){const d=document.createElement("button");d.className="mk "+p.tipo+(p.pre?" pre":"");d.style.setProperty("--c",p.c);
-  d.setAttribute("aria-label",p.etq);d.title=p.etq;d.innerHTML=`<i></i>${p.txt?`<span style="--dy:${p.dy||0}px">${esc(p.txt)}</span>`:""}`;d.onclick=e=>{e.stopPropagation();clic(p)};return d}
+  d.setAttribute("aria-label",p.etq);d.title=p.etq;d.innerHTML=p.tipo==="sat"?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><rect x="2.5" y="9" width="5" height="6" rx=".8"/><rect x="16.5" y="9" width="5" height="6" rx=".8"/><path d="M7.5 12h2M14.5 12h2M12 9.5V7"/></svg>`:`<i></i>${p.txt?`<span style="--dy:${p.dy||0}px">${esc(p.txt)}</span>`:""}`;d.onclick=e=>{e.stopPropagation();clic(p)};return d}
 if(G.htmlElementVisibilityModifier)G.htmlElementVisibilityModifier((el,v)=>{el.style.opacity=v?1:0;el.style.pointerEvents=v?"auto":"none"});
-const mat=G.globeMaterial();mat.color.set("#0E131B");mat.emissive.set("#05080D");mat.shininess=6;
+window._G=G;const mat=G.globeMaterial();mat.color.set("#0E131B");mat.emissive.set("#05080D");mat.shininess=6;
 G.pointOfView({lat:22,lng:-66,altitude:2.3},0);
 const ctl=G.controls();ctl.autoRotate=!reduce;ctl.autoRotateSpeed=.25;ctl.enableDamping=true;
 G.renderer().domElement.addEventListener("pointerdown",()=>ctl.autoRotate=false);
@@ -141,7 +141,18 @@ function tam(){G.width(innerWidth).height(innerHeight)}addEventListener("resize"
 fetch("vendor/countries-50m.json").then(r=>r.json()).then(w=>{const f=topojson.feature(w,w.objects.countries).features;
   f.forEach(x=>x.properties.pr=x.properties.name==="Puerto Rico");G.polygonsData(f)});
 
-let D=null;
+let D=null,SATS=[],BASEP=[],PTS=[];
+/* satélites: posición en este momento, interpolada sobre su trayectoria calculada (minutos relativos a la última actualización) */
+function minAhora(){return D?(Date.now()-new Date(D.actualizado_utc))/60000:0}
+function posSat(s,dt){const tr=s.traza||[];if(tr.length<2)return s.lat!=null?[s.lat,s.lon]:null;const t=minAhora()+dt;
+  for(let i=1;i<tr.length;i++){const a=tr[i-1],b=tr[i];if(t>=a[2]&&t<=b[2]){const k=(t-a[2])/(b[2]-a[2]);let dl=b[1]-a[1];if(dl>180)dl-=360;if(dl<-180)dl+=360;
+    let ln=a[1]+dl*k;if(ln>180)ln-=360;if(ln<-180)ln+=360;return [a[0]+(b[0]-a[0])*k,ln]}}return null}
+function velSat(s){const tr=s.traza||[];if(tr.length<2)return null;const a=tr[0],b=tr[1],R=6371+(s.alt_km||500),r=Math.PI/180;
+  const d=Math.acos(Math.min(1,Math.sin(a[0]*r)*Math.sin(b[0]*r)+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.cos((b[1]-a[1])*r)))*R;return d/((b[2]-a[2])*60)}
+function trazasSat(){return SATS.map(o=>{const p=[];for(let k=-1.5;k<=0;k+=.25){const q=posSat(o.s,k);if(q)p.push([q[0],q[1],.06])}
+  for(let i=1;i<p.length;i++)if(Math.abs(p[i][1]-p[i-1][1])>180)return null;return p.length>1?{p,c:o.c,a:.8,w:.3}:null}).filter(Boolean)}
+setInterval(()=>{if(!SATS.length||document.hidden)return;SATS.forEach(o=>{const q=posSat(o.s,0);if(q){o.lat=q[0];o.lng=q[1]}});
+  G.htmlElementsData(PTS).pathsData(BASEP.concat(trazasSat()))},2000);
 function grupo(items){const g={};items.forEach(n=>{const k=n.precision==="noticiero"?"N:"+n.lugar:n.lugar+"|"+n.tipo;(g[k]=g[k]||{items:[],lat:0,lng:0}).items.push(n)});
   return Object.values(g).map(x=>{x.lat=x.items[0].lat;x.lng=x.items[0].lon;x.pre=x.items.some(n=>n.tipo==="mundo"||(n.areas||[]).length);x.n=x.items;return x})}
 
@@ -155,17 +166,27 @@ function pintar(){if(!D)return;const m=D.mapa||{},geo=(D.geo||[]);
       const nom=g.items[0].precision==="noticiero"||n>=3;
       pts.push({lat:g.lat,lng:g.lng,c,alt:.004,etq:`${g.items[0].lugar} · ${n} noticia${n>1?"s":""}`,tipo:"grupo",g,pre:g.pre||mundo,txt:nom?`${g.items[0].lugar}${n>1?" · "+n:""}`:""});
       rings.push({lat:g.lat,lng:g.lng,c,rr:g.pre?1.2:.5,v:g.pre?1.4:.7,per:g.pre?900+Math.random()*600:2400+Math.random()*1800});
-      const far=Math.abs(g.lat-PR.lat)+Math.abs(g.lng-PR.lng)>3;
-      if(far&&(g.pre||mundo))arcs.push({a:g.lat,b:g.lng,c:PR.lat,d:PR.lng,col:[rgba(c,.95),rgba(C.az,.9)],g});
     })}
+  if(ON.noticias||ON.alertas)geo.forEach(n=>{if(n.tipo==="pr"&&!ON.noticias||n.tipo==="mundo"&&!ON.alertas)return;
+    let a,b,c2,d2;
+    if(n.precision==="pueblo"&&n.sede){a=n.sede[0];b=n.sede[1];c2=n.lat;d2=n.lon;if(Math.abs(a-c2)+Math.abs(b-d2)<.06)return}
+    else if(n.precision==="pais"||n.precision==="estado"){a=n.lat;b=n.lon;c2=PR.lat;d2=PR.lng}else return;
+    const eco=(n.eco_medios||0)>=3&&(n.eco_horas||0)>=2, edad=(Date.now()-new Date(n.hora_utc))/60000;
+    if(!eco&&edad>30)return;
+    const col=eco?C.mundo:(n.tipo==="mundo"||(n.areas||[]).length)?C.pre:"#A9D8FF";
+    const al=eco?.85:Math.max(.15,1-edad/30*.85), tm=eco?11000:1800+edad*160;
+    const ig=(()=>{let h=0;for(const ch of n.titulo)h=(h*31+ch.charCodeAt(0))%997;return h/997})();
+    const g={items:[n]};
+    arcs.push({a,b,c:c2,d:d2,col:rgba(col,al*.22),w:.32,dl:.1,dg:1.6,ig,tm,g});
+    arcs.push({a,b,c:c2,d:d2,col:rgba(col,al),w:.08,dl:.04,dg:1.66,ig:(ig+.03)%1,tm,g});
+  });
   if(ON.aviones)(m.aviones||[]).forEach(a=>{const c=a.clase==="no identificada"?C.am:COLPAIS(a.pais),tr=a.trazas||[];if(!tr.length)return;const u=tr[tr.length-1];
     pts.push({lat:u.lat,lng:u.lon,c,alt:.02,etq:`${a.callsign||a.hex} · ${a.pais||""}`,tipo:"avion",a});
     if(tr.length>1)paths.push({p:tr.map(t=>[t.lat,t.lon,.02]),c,a:.9,w:.5})});
   if(ON.barcos)(m.buques||[]).forEach(b=>{const c=COLBUQ(b),tr=b.trazas||[];if(!tr.length)return;const u=tr[tr.length-1];
     pts.push({lat:u.lat,lng:u.lon,c,alt:.004,etq:b.nombre,tipo:"barco",b});if(tr.length>1)paths.push({p:tr.map(t=>[t.lat,t.lon,.006]),c})});
-  if(ON.satelites)(m.satelites||[]).forEach(s=>{const c=COLSAT(s);pts.push({lat:s.lat,lng:s.lon,c,alt:.09,etq:`${s.nombre} · ${s.pais}`,tipo:"sat",s});
-    const tr=(s.traza||[]).map(t=>[t[0],t[1],.09]);for(let i=1;i<tr.length;i++)if(Math.abs(tr[i][1]-tr[i-1][1])>180){paths.push({p:tr.slice(0,i),c,a:.16,w:.18});tr.splice(0,i);i=0}
-    if(tr.length>1)paths.push({p:tr,c,a:.16,w:.18})});
+  SATS=[];if(ON.satelites)(m.satelites||[]).forEach(s=>{const c=COLSAT(s),q=posSat(s,0);if(!q)return;const o={lat:q[0],lng:q[1],c,alt:.06,etq:`${s.nombre} · ${s.pais}`,tipo:"sat",s};SATS.push(o);pts.push(o)});
+  BASEP=paths;PTS=pts;
   if(ON.puertos)(m.puertos||[]).forEach(p=>{const c=p.nivel>=3?C.ro:p.nivel>=1?C.am:C.ve;pts.push({lat:p.lat,lng:p.lon,c,alt:.004,etq:limpio(p.nombre),tipo:"puerto",p})});
   if(ON.zonas)(m.tfr||[]).forEach(t=>{const ar=(t.areas||[])[0];if(!ar)return;let la,lo;
     if(ar.puntos){la=ar.puntos.reduce((s,p)=>s+p[0],0)/ar.puntos.length;lo=ar.puntos.reduce((s,p)=>s+p[1],0)/ar.puntos.length}else if(ar.centro){[la,lo]=ar.centro}else return;
@@ -173,7 +194,7 @@ function pintar(){if(!D)return;const m=D.mapa||{},geo=(D.geo||[]);
   if(ON.aeropuertos)(m.aeropuertos||[]).forEach(a=>{const c=a.nivel>=3?C.ro:a.nivel>=1?C.am:C.ve;pts.push({lat:a.lat,lng:a.lon,c,alt:.004,etq:`Aeropuerto ${a.arpt}`,tipo:"arpt",a})});
   const ofs=pts.filter(p=>p.txt&&p.g&&p.g.items[0].precision==="noticiero").sort((a,b)=>b.lat-a.lat);
   ofs.forEach((p,i)=>p.dy=(i-(ofs.length-1)/2)*22);
-  G.htmlElementsData(pts).ringsData(rings).arcsData(arcs).pathsData(paths.filter(x=>x.p.length>=2));
+  G.htmlElementsData(pts).pathsData(BASEP.concat(trazasSat())).ringsData(rings).arcsData(arcs);
   const cnt=(id,v)=>{const el=document.getElementById(id),de=+el.textContent||0;if(reduce||de===v){el.textContent=v;return}
     const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/900);el.textContent=Math.round(de+(v-de)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)};
   cnt("cNot",prN.length);cnt("cPre",preoc.length);cnt("cAv",(m.aviones||[]).length);cnt("cSat",(m.satelites||[]).length);
@@ -200,7 +221,9 @@ function clic(p){volar(p.lat,p.lng,Math.max(.12,Math.min(G.pointOfView().altitud
   if(p.tipo==="grupo")return hojaNoticia(p.g.items);
   if(p.tipo==="avion"){const a=p.a;return abrir(`<h3 id="htit">Avión ${esc(a.callsign||a.hex)}</h3><span class="pill" style="--c:${p.c}">${p.c===C.az?"Militar de EE. UU.":p.c===C.ro?"Militar extranjero":"No identificado"}</span><p class="met">${esc(a.pais||"")} · ${esc(a.tipo||"")} ${a.desc?"· "+esc(a.desc):""}</p>`)}
   if(p.tipo==="barco"){const b=p.b;return abrir(`<h3 id="htit">${esc(b.nombre)}</h3><p class="met">${esc(b.clase||"")} · MMSI ${esc(b.mmsi||"")}</p>`)}
-  if(p.tipo==="sat"){const s=p.s;return abrir(`<h3 id="htit">Satélite ${esc(s.nombre)}</h3><span class="pill" style="--c:${p.c}">${p.c===C.az?"EE. UU.":p.c===C.ro?"Extranjero":"No identificado"}</span><p class="met">${esc(s.pais)} · ${s.alt_km} km de altura · pasa a ${s.dist_min_km} km de PR · NORAD ${esc(s.norad)}</p>`)}
+  if(p.tipo==="sat"){const s=p.s,v=velSat(s);return abrir(`<h3 id="htit">Satélite ${esc(s.nombre)}</h3><span class="pill" style="--c:${p.c}">${p.c===C.az?"EE. UU.":p.c===C.ro?"Extranjero":"No identificado"}</span>
+    <p>${v?`Va a <b>${v.toFixed(1)} km por segundo</b> (unos ${Math.round(v*3600).toLocaleString("es-PR")} km/h), a ${s.alt_km} km de altura.`:""} Su paso más cercano a Puerto Rico en esta vuelta es a ${s.dist_min_km} km.</p>
+    <p class="met">${esc(s.pais)} · NORAD ${esc(s.norad)} · La estela corta muestra por dónde pasó en el último minuto y medio.</p>`)}
   if(p.tipo==="puerto"){const x=p.p;return abrir(`<h3 id="htit">${esc(limpio(x.nombre))}</h3><span class="pill" style="--c:${p.c}">${esc(x.estado)}</span><p class="met">${esc(x.rol||"")}</p>`)}
   if(p.tipo==="tfr"){const t=p.t;return abrir(`<h3 id="htit">Zona aérea restringida ${esc(t.id)}</h3><span class="pill" style="--c:${p.c}">${t.nueva?"Nueva (últimas 48 h)":"Lleva más de 48 h"}</span><p class="met">${esc(t.lugar)} · ${esc(limpio(t.motivo||""))}</p><a href="${esc(url(t.url))}" target="_blank" rel="noopener">Ver en la FAA ↗</a>`)}
   if(p.tipo==="arpt"){const a=p.a;return abrir(`<h3 id="htit">Aeropuerto ${esc(a.arpt)}</h3>${(a.problemas||[]).map(x=>`<p class="met">${esc(x.tipo)} · ${esc(x.motivo||"")}</p>`).join("")||'<p class="met">Sin novedades</p>'}`)}

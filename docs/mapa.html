@@ -213,7 +213,7 @@ body.vmapa main{max-width:1240px}
 .escalera.dc{margin-top:12px}.escalera.dc .pel{height:44px}.escalera.dc .pel.on{height:52px}
 .chips2{display:flex;flex-wrap:wrap;gap:8px}.chip2{background:var(--carta);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:14px}
 .lista li.sig{display:flex;align-items:center;gap:10px}.lista li.sig>div{flex:1}
-.mapbtn2.globo{margin-top:10px;background:linear-gradient(120deg,#0B1424,#0E2240)}
+.mapbtn2.globo{margin-top:28px;background:linear-gradient(120deg,#0B1424,#0E2240)}
 .tag{display:inline-block;background:color-mix(in srgb,#3B8CF6 22%,transparent);color:#BFD8FF;border-radius:6px;padding:0 6px;font-size:12px}
 </style>
 <link rel="icon" type="image/svg+xml" href="icono.svg"><link rel="apple-touch-icon" href="icono-180.png">
@@ -421,8 +421,7 @@ function fila(id,ico,tit,sub,n,cuerpo,txt){return `<details class="fila plegable
 function grupo(t,filas){return filas.trim()?`<h2 class="gtit">${t}</h2><div class="grupo">${filas}</div>`:""}
 function mapaBoton(d){const m=d.mapa||{};
   return `<a class="mapbtn2" href="mapa.html"><span class="fico">${ic("mapa")}</span><span class="ftx"><b>Ver el mapa</b>
-    <small>${(m.aviones||[]).length} aviones · ${(m.buques||[]).length} barcos · ${(m.satelites||[]).length} satélites · ${(m.tfr||[]).length} zonas restringidas</small></span><span class="fchev"></span></a>+`<a class="mapbtn2 globo" href="beta.html"><span class="fico">${ic("globo")}</span><span class="ftx"><b>Globo de noticias <span class="tag">beta</span></b>
-    <small>Las noticias de PR y las alertas sobre PR, en un globo 3D</small></span><span class="fchev"></span></a>`;}
+    <small>${(m.aviones||[]).length} aviones · ${(m.buques||[]).length} barcos · ${(m.satelites||[]).length} satélites · ${(m.tfr||[]).length} zonas restringidas</small></span><span class="fchev"></span></a>;}
 function riesgoHTML(d){const r=d.riesgo_familiar;if(!r)return"";
   const filas=r.categorias.map(k=>`<li><span class="dot" style="background:${COL[k.nivel]}"></span><span>${emo(k.nombre)}</span>${est(k.nivel)}</li>`).join("");
   const pl=r.planes.map(p=>`<details class="plan"><summary><span>${emo(p.titulo)}</span>${p.motivos.length?`<small>${esc(p.motivos[0])}</small>`:""}</summary><ol>${p.pasos.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></details>`).join("");
@@ -583,7 +582,9 @@ function pintar(d){
     ${grupo("Más",
       (d.defcon&&d.defcon.defcon?fila("defcon","alerta","Estimación DEFCON",`No oficial · ${d.defcon.nuclear?"riesgo nuclear "+d.defcon.nuclear+" · ":""}${Object.values(d.defcon.comandos||{}).filter(v=>v<5).length} comandos en alerta`,Math.max(0,Math.min(4,5-d.defcon.defcon)),defconHTML(d),"DEFCON "+d.defcon.defcon):"")+
       fila("historial","reloj","Historial de alertas","",null,`<ul class="lista">${hist}</ul>`)+
-      fila("fuentes","base","Fuentes",fallas?`${fallas} sin responder ahora`:"Todas responden",null,`<ul class="cols">${fu}</ul><h3 style="margin-top:14px">Consulta manual</h3><ul class="cols">${man}</ul>`))}`;
+      fila("fuentes","base","Fuentes",fallas?`${fallas} sin responder ahora`:"Todas responden",null,`<ul class="cols">${fu}</ul><h3 style="margin-top:14px">Consulta manual</h3><ul class="cols">${man}</ul>`))}
+    <a class="mapbtn2 globo fin" href="beta.html"><span class="fico">${ic("globo")}</span><span class="ftx"><b>Globo de noticias <span class="tag">beta</span></b>
+    <small>Las noticias de PR y las alertas sobre PR, en un globo 3D</small></span><span class="fchev"></span></a>`;
   document.getElementById("login").hidden=true; app.hidden=false;
 
 }
