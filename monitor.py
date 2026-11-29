@@ -1347,6 +1347,12 @@ def _tle(nombre, params):
         return c["txt"]
     raise RuntimeError("CelesTrak no responde y no hay copia guardada")
 
+def _vel(sat):
+    from sgp4.api import jday
+    jd, fr = jday(NOW.year, NOW.month, NOW.day, NOW.hour, NOW.minute, NOW.second)
+    e, r, v = sat.sgp4(jd, fr)
+    return round(math.sqrt(sum(x * x for x in v)), 2) if e == 0 else None
+
 def _subpunto(sat, dt):
     from sgp4.api import jday
     jd, fr = jday(dt.year, dt.month, dt.day, dt.hour, dt.minute, dt.second)
@@ -1449,7 +1455,7 @@ def f_satelites():
             traza = []
             for m in range(-30, 61, 3):
                 p = _subpunto(sat, NOW + timedelta(minutes=m))
-                if p: traza.append([p[0], p[1], m])
+                if p: traza.append([p[0], p[1], m, p[2]])
             if not traza: continue
             dmin = min(km(p[0], p[1], 18.22, -66.59) for p in traza)
             if dmin > 3000: continue
@@ -1458,7 +1464,7 @@ def f_satelites():
             SATELITES.append({"norad": norad, "nombre": nombre, "categoria": cat, "pais": pais,
                               "nuevo": norad in nuevos_ids, "lat": ahora[0] if ahora else traza[0][0],
                               "lon": ahora[1] if ahora else traza[0][1], "alt_km": ahora[2] if ahora else None,
-                              "dist_min_km": round(dmin), "traza": traza,
+                              "dist_min_km": round(dmin), "traza": traza, "vel_kms": _vel(sat),
                               "url": f"https://celestrak.org/satcat/table-satcat.php?CATNR={norad}"})
     orden = {"adversario": 0, "no_identificado": 1, "eeuu": 2}
     SATELITES.sort(key=lambda s: (orden[s["categoria"]], not s["nuevo"], s["dist_min_km"]))

@@ -119,6 +119,10 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--az);outline-offset:
 .fc h3{margin:4px 0 0;font-weight:500;font-size:clamp(20px,5.2vw,26px);line-height:1.3;border-left:3px solid var(--c);padding-left:12px}
 .fc p{margin:0;color:#C9D3E0;font-size:16px;line-height:1.55}
 .fa{align-self:flex-start;margin-top:6px;color:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 14px;text-decoration:none;font-size:14px}
+.vivo{display:flex;gap:18px;align-items:flex-end;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;position:relative}
+.vivo b{display:block;font-weight:300;font-size:26px;font-variant-numeric:tabular-nums}.vivo .met{margin:0;font-size:12px}
+.dotvivo{position:absolute;right:12px;top:12px;width:8px;height:8px;border-radius:50%;background:#3DBE6E;animation:palpita 1.2s ease-in-out infinite}
+.mk.sat.top .b{width:22px;height:22px;left:-11px;top:-11px}
 @keyframes palpita{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
 @keyframes latido{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.75}}
 @keyframes titilar{0%,100%{opacity:1}50%{opacity:.45}}
@@ -212,7 +216,7 @@ try{G=Globe({animateIn:!reduce&&!MOVIL,rendererConfig:{antialias:!MOVIL,powerPre
 function elem(p){if(p.tipo==="medio")return elemMedio(p);const d=document.createElement("div");d._p=p;d.className="mk "+p.tipo+(p.pre?" pre":"");d.style.setProperty("--c",p.c);
   d.setAttribute("aria-label",p.etq);d.title=p.etq;const k={grupo:p.us?"banderaus":"banderapr",sat:"satelite",avion:"avion",barco:"barco",puerto:"caja",tfr:"radar",arpt:"aeropuerto"}[p.tipo];
   if(p.fade)d.style.setProperty("--f",p.fade.toFixed(2));if(p.fade)d.classList.add("viejo");
-  if(p.gv===0||p.calma)d.classList.add("calma");
+  if(p.gv===0||p.calma)d.classList.add("calma");if(p.top)d.classList.add("top");
   d.innerHTML=`<b class="b">${svgI(k,2)}</b>${p.txt?`<span style="--dy:${p.dy||0}px">${esc(p.txt)}</span>`:""}`;return d}
 function elemMedio(p){const d=document.createElement("div");d.className="md"+(p.dest?" dest":"")+(p.gv===0?" calma":"");d.style.setProperty("--c",p.c);d.style.pointerEvents="auto";
   const L=Math.hypot(p.dx,p.dy),A=Math.atan2(p.dy,p.dx)*180/Math.PI;
@@ -264,12 +268,15 @@ let D=null,SATS=[],BASEP=[],PTS=[],ZF=1;
 function minAhora(){return D?(Date.now()-new Date(D.actualizado_utc))/60000:0}
 function posSat(s,dt){const tr=s.traza||[];if(tr.length<2)return s.lat!=null?[s.lat,s.lon]:null;const t=minAhora()+dt;
   for(let i=1;i<tr.length;i++){const a=tr[i-1],b=tr[i];if(t>=a[2]&&t<=b[2]){const k=(t-a[2])/(b[2]-a[2]);let dl=b[1]-a[1];if(dl>180)dl-=360;if(dl<-180)dl+=360;
-    let ln=a[1]+dl*k;if(ln>180)ln-=360;if(ln<-180)ln+=360;return [a[0]+(b[0]-a[0])*k,ln]}}return null}
+    let ln=a[1]+dl*k;if(ln>180)ln-=360;if(ln<-180)ln+=360;const al=(a[3]!=null&&b[3]!=null)?a[3]+(b[3]-a[3])*k:s.alt_km;return [a[0]+(b[0]-a[0])*k,ln,al]}}return null}
 function velSat(s){const tr=s.traza||[];if(tr.length<2)return null;const a=tr[0],b=tr[1],R=6371+(s.alt_km||500),r=Math.PI/180;
   const d=Math.acos(Math.min(1,Math.sin(a[0]*r)*Math.sin(b[0]*r)+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.cos((b[1]-a[1])*r)))*R;return d/((b[2]-a[2])*60)}
 function trazasSat(){return SATS.map(o=>{const p=[];for(let k=-1.5;k<=0;k+=.25){const q=posSat(o.s,k);if(q)p.push([q[0],q[1],.06])}
   for(let i=1;i<p.length;i++)if(Math.abs(p[i][1]-p[i-1][1])>180)return null;return p.length>1?{p,c:o.c,a:.8,w:.3}:null}).filter(Boolean)}
 document.addEventListener("visibilitychange",()=>{if(document.hidden)G.pauseAnimation();else G.resumeAnimation()});
+let SATVIVO=null;
+setInterval(()=>{if(!SATVIVO||document.hidden)return;const q=posSat(SATVIVO,0),el=document.getElementById("altviva");if(q&&el){el.textContent=Math.round(q[2]).toLocaleString("es-PR")+" km";
+  const e2=document.getElementById("posviva");if(e2)e2.textContent=`${Math.abs(q[0]).toFixed(2)}° ${q[0]>=0?"N":"S"}, ${Math.abs(q[1]).toFixed(2)}° ${q[1]>=0?"E":"O"}`}},1000);
 setInterval(()=>{if(!SATS.length||document.hidden)return;SATS.forEach(o=>{const q=posSat(o.s,0);if(q){o.lat=q[0];o.lng=q[1]}});
   G.htmlElementsData(PTS).pathsData(BASEP.concat(trazasSat()))},2000);
 function ranking(items){const M={};items.forEach(n=>{const k=n.medio_c||n.medio;if(!k)return;(M[k]=M[k]||{nombre:k,sede:n.sede,items:[]}).items.push(n)});
@@ -338,7 +345,8 @@ function pintar(){if(!D)return;const m=D.mapa||{},geo=(D.geo||[]);
     if(tr.length>1)paths.push({p:tr.map(t=>[t.lat,t.lon,.02]),c,a:.9,w:.5})});
   if(ON.barcos)(m.buques||[]).forEach(b=>{const c=COLBUQ(b),tr=b.trazas||[];if(!tr.length)return;const u=tr[tr.length-1];
     pts.push({lat:u.lat,lng:u.lon,c,alt:.004,etq:b.nombre,tipo:"barco",b});if(tr.length>1)paths.push({p:tr.map(t=>[t.lat,t.lon,.006]),c})});
-  SATS=[];if(ON.satelites)(m.satelites||[]).forEach(s=>{const c=COLSAT(s),q=posSat(s,0);if(!q)return;const o={lat:q[0],lng:q[1],c,alt:.06,etq:`${s.nombre} · ${s.pais}`,tipo:"sat",s,pre:(s.pasos&&s.pasos.nivel>=3)};SATS.push(o);pts.push(o)});
+  const topSat=(m.satelites||[]).filter(s=>s.pasos).sort((a,b)=>(b.pasos.pasos_48h-a.pasos.pasos_48h)||(b.pasos.min_dia_48h-a.pasos.min_dia_48h))[0];
+  SATS=[];if(ON.satelites)(m.satelites||[]).forEach(s=>{const c=COLSAT(s),q=posSat(s,0);if(!q)return;const o={lat:q[0],lng:q[1],c,alt:.06,etq:`${s.nombre} · ${s.pais}`,tipo:"sat",s,pre:(s.pasos&&s.pasos.nivel>=3)||s===topSat,top:s===topSat,txt:s===topSat?"Más pasa por PR":""};SATS.push(o);pts.push(o)});
   BASEP=paths;PTS=pts;
   if(ON.puertos)(m.puertos||[]).forEach(p=>{const c=p.nivel>=3?C.ro:p.nivel>=1?C.am:C.calma;pts.push({lat:p.lat,lng:p.lon,c,alt:.004,etq:limpio(p.nombre),tipo:"puerto",p,calma:!p.nivel})});
   if(ON.zonas)(m.tfr||[]).forEach(t=>{const ar=(t.areas||[])[0];if(!ar)return;let la,lo;
@@ -359,7 +367,7 @@ function pintar(){if(!D)return;const m=D.mapa||{},geo=(D.geo||[]);
 function volar(lat,lng,alt){ctl.autoRotate=false;G.pointOfView({lat,lng,altitude:alt},reduce?0:1400)}
 const hoja=document.getElementById("hoja"),hc=document.getElementById("hc");
 function abrir(h){hc.innerHTML=h;hoja.classList.add("on")}
-document.getElementById("hx").onclick=()=>hoja.classList.remove("on");
+document.getElementById("hx").onclick=()=>{hoja.classList.remove("on");SATVIVO=null};
 addEventListener("keydown",e=>{if(e.key==="Escape")hoja.classList.remove("on")});
 function pasosHTML(x){if(!x)return"";const N=["Normal","Algo alto","Alto","Anormal"],K=[C.ve,C.am,C.na,C.ro];
   return `<div style="border-top:1px solid var(--line);margin-top:10px;padding-top:10px">
@@ -387,7 +395,8 @@ function clic(p){if(p.tipo==="medio"){volar(p.m.sede[0],p.m.sede[1],MOVIL?.16:.1
   if(p.tipo==="grupo")return hojaNoticia(p.g.items);
   if(p.tipo==="avion"){const a=p.a;return abrir(`<h3 id="htit">Avión ${esc(a.callsign||a.hex)}</h3><span class="pill" style="--c:${p.c}">${p.c===C.az?"Militar de EE. UU.":p.c===C.ro?"Militar extranjero":"No identificado"}</span><p class="met">${esc(a.pais||"")} · ${esc(a.tipo||"")} ${a.desc?"· "+esc(a.desc):""}</p>`)}
   if(p.tipo==="barco"){const b=p.b;return abrir(`<h3 id="htit">${esc(b.nombre)}</h3><p class="met">${esc(b.clase||"")} · MMSI ${esc(b.mmsi||"")}</p>`)}
-  if(p.tipo==="sat"){const s=p.s,v=velSat(s);return abrir(`<h3 id="htit">Satélite ${esc(s.nombre)}</h3><span class="pill" style="--c:${p.c}">${p.c===C.az?"EE. UU.":p.c===C.ro?"Extranjero":"No identificado"}</span>
+  if(p.tipo==="sat"){const s=p.s,v=s.vel_kms||velSat(s),q=posSat(s,0);SATVIVO=s;return abrir(`<h3 id="htit">Satélite ${esc(s.nombre)}</h3>${p.top?'<p class="met" style="color:#fff">Es el satélite que más veces ha pasado sobre Puerto Rico en las últimas 48 h.</p>':""}
+    <div class="vivo"><div><span class="met">Altitud ahora</span><b id="altviva">${q?Math.round(q[2]).toLocaleString("es-PR")+" km":"—"}</b></div><div><span class="met">Posición</span><b id="posviva" style="font-size:15px">—</b></div><span class="dotvivo" aria-hidden="true"></span></div><span class="pill" style="--c:${p.c}">${p.c===C.az?"EE. UU.":p.c===C.ro?"Extranjero":"No identificado"}</span>
     <p>${v?`Va a <b>${v.toFixed(1)} km por segundo</b> (unos ${Math.round(v*3600).toLocaleString("es-PR")} km/h), a ${s.alt_km} km de altura.`:""} Su paso más cercano a Puerto Rico en esta vuelta es a ${s.dist_min_km} km.</p>
     ${pasosHTML(s.pasos)}
     <p class="met">${esc(s.pais)} · NORAD ${esc(s.norad)} · La estela corta muestra por dónde pasó en el último minuto y medio.</p>`)}
