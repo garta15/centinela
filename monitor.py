@@ -1359,6 +1359,63 @@ def _subpunto(sat, dt):
     alt = math.sqrt(x * x + y * y + z * z) - 6371
     return round(lat, 3), round(lon, 3), round(alt)
 
+def _pasos_pr(sat, alt_km):
+    """Estima con la órbita actual cuántas veces pasa el satélite sobre PR (elevación >= 10°) en los últimos 90 días
+    y en las últimas 48 h, y cuántos minutos al día queda a la vista. Con numpy y SGP4 vectorizado."""
+    import numpy as np
+    from sgp4.api import jday
+    Re, h = 6371.0, max(150.0, float(alt_km or 500))
+    eps = math.radians(10)
+    lam = math.acos(Re * math.cos(eps) / (Re + h)) - eps          # ángulo central máximo para verlo a 10° sobre el horizonte
+    paso_min = 1 if h < 3000 else 5
+    n = int(90 * 1440 / paso_min)
+    t0 = NOW - timedelta(days=90)
+    jd0, fr0 = jday(t0.year, t0.month, t0.day, t0.hour, t0.minute, t0.second)
+    fr = fr0 + np.arange(n) * paso_min / 1440.0
+    jd = np.full(n, jd0)
+    e, r, _ = sat.sgp4_array(jd, fr)
+    ok = e == 0
+    x, y, z = r[:, 0], r[:, 1], r[:, 2]
+    t = (jd - 2451545.0) + fr
+    gmst = np.radians((280.46061837 + 360.98564736629 * t) % 360)
+    lon = np.arctan2(y, x) - gmst
+    lat = np.arctan2(z, np.hypot(x, y))
+    la0, lo0 = math.radians(18.22), math.radians(-66.45)
+    c = np.sin(lat) * math.sin(la0) + np.cos(lat) * math.cos(la0) * np.cos(lon - lo0)
+    dentro = (np.arccos(np.clip(c, -1, 1)) <= lam) & ok
+    entra = np.flatnonzero(dentro[1:] & ~dentro[:-1]) + 1
+    if dentro[0]: entra = np.concatenate([[0], entra])
+    lim48 = n - int(48 * 60 / paso_min)
+    return {"pasos_90d": int(len(entra)), "prom_dia": round(len(entra) / 90, 2),
+            "pasos_48h": int((entra >= lim48).sum()),
+            "min_dia_90d": round(float(dentro.sum()) * paso_min / 90, 1),
+            "min_dia_48h": round(float(dentro[lim48:].sum()) * paso_min / 2, 1)}
+
+def estadisticas_pasos(sats_obj):
+    """Calcula (y guarda 24 h) los pasos sobre PR de cada satélite mostrado y lo compara con los demás: Normal → Anormal."""
+    cache = ESTADO_REF.setdefault("sat_pasos", {})
+    for k in [k for k, v in cache.items() if (NOW - datetime.fromisoformat(v["t"])).total_seconds() > 86400]: cache.pop(k)
+    for s in SATELITES:
+        if s["norad"] in cache or s["norad"] not in sats_obj: continue
+        try:
+            cache[s["norad"]] = {"t": NOW.isoformat(timespec="minutes"), "alt": s.get("alt_km"), **_pasos_pr(sats_obj[s["norad"]], s.get("alt_km"))}
+        except Exception as e:
+            print("  ! pasos", s["nombre"], str(e)[:60])
+    reg = lambda h: "LEO" if (h or 0) < 2000 else "MEO" if h < 30000 else "GEO"     # se compara con satélites de órbita parecida
+    alt = {x["norad"]: x.get("alt_km") for x in SATELITES}
+    meds = {}
+    for k in ("LEO", "MEO", "GEO"):
+        exp = sorted(v["min_dia_90d"] for n, v in cache.items() if v["min_dia_90d"] > 0 and reg(alt.get(n, v.get("alt")) or 500) == k)
+        meds[k] = exp[len(exp) // 2] if len(exp) >= 3 else None
+    for s in SATELITES:
+        st = cache.get(s["norad"])
+        if not st: continue
+        med = meds.get(reg(s.get("alt_km") or 500)) or st["min_dia_90d"]
+        r_pob = (st["min_dia_48h"] / med) if med else 0
+        r_propio = (st["pasos_48h"] / 2) / st["prom_dia"] if st["prom_dia"] else 0
+        nivel = 3 if r_pob >= 6 else 2 if r_pob >= 3 else 1 if (r_pob >= 1.5 or r_propio >= 1.5) else 0
+        s["pasos"] = {k: v for k, v in st.items() if k not in ("t", "alt")} | {"orbita": reg(s.get("alt_km") or 500), "mediana_min_dia": med, "veces_lo_normal": round(r_pob, 1), "nivel": nivel}
+
 def f_satelites():
     """CelesTrak + SGP4: satélites militares de EE. UU., de adversarios y no identificados que pasan cerca de PR."""
     from sgp4.api import Satrec
@@ -1371,6 +1428,7 @@ def f_satelites():
         except Exception as e:
             print("  ! TLE", g, e)
     vistos = set()
+    objs = {}
     for g, txt in textos.items():
         l = [x.rstrip() for x in txt.splitlines() if x.strip()]
         for i in range(0, len(l) - 2, 3):
@@ -1393,6 +1451,7 @@ def f_satelites():
             if not traza: continue
             dmin = min(km(p[0], p[1], 18.22, -66.59) for p in traza)
             if dmin > 3000: continue
+            objs[norad] = sat
             ahora = _subpunto(sat, NOW)
             SATELITES.append({"norad": norad, "nombre": nombre, "categoria": cat, "pais": pais,
                               "nuevo": norad in nuevos_ids, "lat": ahora[0] if ahora else traza[0][0],
@@ -1405,6 +1464,10 @@ def f_satelites():
     cuenta = {}
     SATELITES[:] = [s for s in SATELITES if cuenta.setdefault(s["categoria"], 0) < tope[s["categoria"]]
                     and not cuenta.__setitem__(s["categoria"], cuenta[s["categoria"]] + 1)]
+    try:
+        estadisticas_pasos(objs)
+    except Exception as e:
+        print("  ! estadísticas de pasos", e)
     nuevos_adv = [s for s in SATELITES if s["categoria"] in ("adversario", "no_identificado") and s["nuevo"] and s["dist_min_km"] < 1500]
     if nuevos_adv:
         out.append(senal("CelesTrak", "Satélites", 1,
@@ -1961,6 +2024,7 @@ def main():
     estado["log_buques_ais"] = ESTADO_REF.get("log_buques_ais", {})
     estado["defcon_cache"] = ESTADO_REF.get("defcon_cache", {})
     estado["med_ver"] = ESTADO_REF.get("med_ver")
+    estado["sat_pasos"] = ESTADO_REF.get("sat_pasos", {})
 
     escribir_salidas(nivel, resumen, senales, fuentes, estado["historial"])
     json.dump(estado, open(STATE_FILE, "w"), ensure_ascii=False, indent=1)

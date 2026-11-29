@@ -67,13 +67,15 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--az);outline-offset:
 }
 @media (prefers-reduced-motion:reduce){.hoja{transition:none}}
 .mk{position:relative;width:0;height:0;border:0;padding:0;background:none;cursor:pointer;color:var(--tx);font:500 12px "IBM Plex Sans",sans-serif;transition:opacity .2s}
-.mk .b{position:absolute;left:-11px;top:-11px;width:22px;height:22px;border-radius:6px;background:var(--c);display:grid;place-items:center;border:1.5px solid rgba(255,255,255,.85);box-shadow:0 1px 4px rgba(0,0,0,.7);transition:opacity .6s,filter .6s}
-.mk .b svg{width:14px;height:14px;color:#fff;display:block}
-.mk.grupo .b{border-radius:50%;animation:palpita 2.6s ease-in-out infinite}.mk.grupo.pre .b{animation-duration:1.5s}
-.mk.sat .b{width:18px;height:18px;left:-9px;top:-9px;border-radius:5px}.mk.sat .b svg{width:12px;height:12px}
-.mk.tfr .b{border-radius:50%}
+.mk .b{position:absolute;left:-10px;top:-10px;width:20px;height:20px;display:block;color:var(--c);transition:opacity .6s,filter .6s}
+.mk .b::before{content:"";position:absolute;inset:-9px}
+.mk .b svg{width:100%;height:100%;display:block;filter:drop-shadow(0 0 1.5px rgba(0,0,0,.95)) drop-shadow(0 1px 1px rgba(0,0,0,.8))}
+.mk.calma .b{opacity:.7;transform:scale(.85)}.mk.calma span{opacity:.75}
+.mk.grupo.pre .b,.mk.sat.pre .b{animation:palpita 1.4s ease-in-out infinite}
+.mk.sat .b{width:17px;height:17px;left:-8.5px;top:-8.5px}
+.mk.avion .b,.mk.barco .b{width:21px;height:21px;left:-10.5px;top:-10.5px}
 .mk.viejo{opacity:calc(1 - var(--f) * .8)!important}.mk.viejo .b,.mk.viejo span{filter:blur(calc(var(--f) * 1.6px));animation:none}
-.mk span{position:absolute;left:16px;top:calc(-10px + var(--dy,0px));white-space:nowrap;color:#fff;font:500 12px "IBM Plex Sans",sans-serif;text-shadow:0 0 6px #000,0 0 2px #000;padding:1px 6px;border-radius:6px;background:rgba(7,9,12,.6);border:1px solid color-mix(in srgb,var(--c) 50%,transparent)}
+.mk span{position:absolute;left:16px;top:calc(-10px + var(--dy,0px));white-space:nowrap;color:#fff;font:500 12px "IBM Plex Sans",sans-serif;text-shadow:0 0 6px #000,0 0 2px #000;padding:1px 6px;border-radius:6px;background:rgba(7,9,12,.6);border:1px solid rgba(255,255,255,.18)}
 @keyframes palpita{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
 @keyframes latido{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.75}}
 @keyframes titilar{0%,100%{opacity:1}50%{opacity:.45}}
@@ -89,7 +91,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--az);outline-offset:
 <div class="ui arriba"><span class="chip"><span class="m">Actualizado</span><b id="hace">—</b></span><a class="chip" href="index.html">Panel</a></div>
 
 <section class="ui lista" id="lista" aria-label="Noticias en el globo"><button class="cerrar" id="lcerrar" aria-label="Cerrar lista">×</button><h2>Lo más reciente <span class="cnt" id="nlista">0</span></h2><div class="items" id="items"></div>
-  <p class="lnota"><span style="color:#0E9FC0">●</span> noticia de PR · <span style="color:#7357D9">●</span> seguridad o servicios en PR · <span style="color:#C9378F">●</span> alerta de afuera que menciona a PR. Las líneas se apagan a los 30 min; si 3 o más noticieros la repiten por más de 2 h, la línea sigue con el centro blanco. Las noticias que nadie repite se desvanecen entre las 2 y 3 horas.</p><p class="lnota">Ubicación aproximada: el pueblo, estado o país que menciona la noticia. Si no menciona ninguno, se pone donde está el noticiero.</p></section>
+  <p class="lnota">Banderas: <b>PR</b> o <b>EE. UU.</b> según a quién afecta. <span style="color:#8A97A8">●</span> en calma · <span style="color:#E0B400">●</span> de cuidado · <span style="color:#E5393E">●</span> grave (desastre, terrorismo, seguridad nacional o cierre total). Las líneas se apagan a los 30 min; si 3 o más noticieros la repiten por más de 2 h sigue con el centro blanco. Lo que nadie repite se desvanece entre las 2 y 3 horas.</p><p class="lnota">Ubicación aproximada: el pueblo, estado o país que menciona la noticia. Si no menciona ninguno, se pone donde está el noticiero.</p></section>
 
 <div class="ui num" aria-label="Resumen"><div><b id="cNot">0</b><span>Noticias de PR</span></div><div><b id="cPre">0</b><span>Preocupantes</span></div>
   <div><b id="cAv">0</b><span>Aviones<span class="largo"> militares</span></span></div><div><b id="cSat">0</b><span>Satélites</span></div></div>
@@ -102,7 +104,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--az);outline-offset:
 <script src="vendor/topojson-client.min.js"></script>
 <script>
 const PR={lat:18.22,lng:-66.45};
-const C={pr:"#0E9FC0",pre:"#7357D9",mundo:"#C9378F",az:"#2F7FE0",ro:"#E0393E",am:"#D9A300",ve:"#1E9E4A",na:"#E8731A"};
+const C={calma:"#8A97A8",pr:"#8A97A8",pre:"#E0B400",mundo:"#E0B400",grave:"#E5393E",az:"#3B82F6",ro:"#E5393E",am:"#E0B400",ve:"#22A85A",na:"#EE7B22"};
 const AREA={electrica:"Electricidad",telecom:"Comunicaciones",ciber:"Ciber",caribe:"Militar Caribe",pr:"Seguridad",emergencia:"Emergencia",espacio:"GPS y espacio",suministros:"Suministros"};
 const PREC={pueblo:"Pueblo mencionado en la noticia",estado:"Estado mencionado en la noticia",pais:"País mencionado en la noticia",noticiero:"Sin lugar en la noticia: se muestra donde está el noticiero",pr:"Menciona a Puerto Rico"};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -114,6 +116,12 @@ const rgba=(hex,a)=>{const n=parseInt(hex.slice(1),16);return `rgba(${n>>16},${n
 const COLPAIS=p=>!p||/descon|sin |^\?/i.test(p)?C.am:/^EE\. ?UU/.test(p)?C.az:C.ro;
 const COLSAT=s=>s.categoria==="no_identificado"?C.am:/^EE\. ?UU/.test(s.pais||"")?C.az:C.ro;
 const COLBUQ=b=>{const m=String(b.mmsi||"");if(!/^\d{9}$/.test(m))return C.am;const d=+m.slice(0,3);return (d===338||(d>=366&&d<=369)||d===303)?C.az:(d>=201&&d<=775?C.ro:C.am)};
+const GRAVE=/hurac|tormenta tropical|terremoto|tsunami|terroris|atentado|ataque|bomba|explosi|amenaza|evacua|tirador|seguridad nacional|guerra|misil|estado de emergencia|apag[oó]n (general|total|masivo)|toda la isla|colaps|hurricane|earthquake|attack|terror|threat|missile|evacuat|state of emergency|blackout|islandwide|warship|buques? de guerra|despliegue militar/i;
+function gravedad(n){const t=n.titulo||"",a=n.areas||[];
+  if(GRAVE.test(t)||a.includes("emergencia")||(a.includes("pr")&&/amenaza|evacua|bomba|terror|seguridad nacional/i.test(t)))return 2;
+  if(a.length||n.tipo==="mundo")return 1;return 0}
+const COLG=[C.calma,C.am,C.grave];
+const esUS=n=>n.precision==="estado";
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const MOVIL=matchMedia("(max-width:760px)").matches||/iPhone|iPad|Android/i.test(navigator.userAgent);
 function quitarCarga(){const cg=document.getElementById("cargando");if(!cg)return;cg.style.opacity=0;setTimeout(()=>cg.remove(),650)}
@@ -126,10 +134,10 @@ window.addEventListener("error",()=>quitarCarga());
   for(let i=0;i<420;i++){const a=r()*.7+.15;x.fillStyle=`rgba(${190+r()*60|0},${210+r()*45|0},255,${a*a})`;x.fillRect(r()*c.width,r()*c.height,r()<.08?2*devicePixelRatio:devicePixelRatio,r()<.08?2*devicePixelRatio:devicePixelRatio)}}
   dib();addEventListener("resize",dib)})();
 
-const ICG={"caja":"<path d=\"M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z\"/><path d=\"M3.5 7.5 12 12l8.5-4.5\"/><path d=\"M12 12v9\"/><path d=\"M7.8 5.2l8.5 4.6\"/>","banderapr": "<rect x=\"2.5\" y=\"5\" width=\"19\" height=\"14\" rx=\"1\"/><path d=\"M2.5 5 11 12l-8.5 7\"/><path d=\"M7.6 9.2h13.9M7.6 14.8h13.9\"/><path d=\"M5.3 10.6l.5 1 1.1.1-.8.7.2 1.1-1-.5-1 .5.2-1.1-.8-.7 1.1-.1z\" fill=\"currentColor\" stroke-width=\".6\"/>", "alerta": "<path d=\"M12 3.5 21.5 20h-19z\"/><path d=\"M12 10v4.5\"/><path d=\"M12 17.3h.01\"/>", "avion": "<path d=\"M12 2.5c.8 0 1.5.7 1.5 1.5v5l7.5 4.5v2l-7.5-2.5V18l2 1.5V21L12 20l-3.5 1v-1.5l2-1.5v-5L3 15.5v-2l7.5-4.5V4c0-.8.7-1.5 1.5-1.5z\"/>", "barco": "<path d=\"M3 15.5h18l-2.5 4.5h-13z\"/><path d=\"M7 15.5v-4h9v4\"/><path d=\"M11.5 11.5V5\"/><path d=\"M9 7.5h5\"/>", "satelite": "<rect x=\"9.5\" y=\"9.5\" width=\"5\" height=\"5\" rx=\"1\"/><rect x=\"2.5\" y=\"9\" width=\"5\" height=\"6\" rx=\".8\"/><rect x=\"16.5\" y=\"9\" width=\"5\" height=\"6\" rx=\".8\"/><path d=\"M7.5 12h2M14.5 12h2M12 9.5V7\"/><path d=\"M9.5 4.8a3.5 3.5 0 0 1 5 0\"/>", "puerto": "<path d=\"M2.5 15h19l-2.5 5h-14z\"/><path d=\"M5.5 15v-3.5h5V15\"/><path d=\"M10.5 15V9h5v6\"/><path d=\"M18 15V5\"/><path d=\"M18 5h-4.5\"/>", "radar": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"4.5\"/><path d=\"M12 12l6.4-6.4\"/><circle cx=\"12\" cy=\"12\" r=\".6\" fill=\"currentColor\"/>", "aeropuerto": "<path d=\"M12 3.5 21.5 20h-19z\"/><path d=\"M12 9.5l3 6h-6z\"/>", "escudo": "<path d=\"M12 3l7.5 3v5.5c0 4.6-3.2 7.7-7.5 9-4.3-1.3-7.5-4.4-7.5-9V6z\"/><path d=\"M9 12l2 2 4-4\"/>"};
+const ICG={"banderaus":"<rect x=\"2.5\" y=\"5\" width=\"19\" height=\"14\" rx=\"1\"/><path d=\"M2.5 12h19M11 8.5h10.5M2.5 15.5h19\"/><path d=\"M11 5v7\"/><g fill=\"currentColor\" stroke=\"none\"><circle cx=\"4.7\" cy=\"7.2\" r=\".75\"/><circle cx=\"6.8\" cy=\"7.2\" r=\".75\"/><circle cx=\"8.9\" cy=\"7.2\" r=\".75\"/><circle cx=\"5.75\" cy=\"9.8\" r=\".75\"/><circle cx=\"7.85\" cy=\"9.8\" r=\".75\"/></g>","caja":"<path d=\"M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z\"/><path d=\"M3.5 7.5 12 12l8.5-4.5\"/><path d=\"M12 12v9\"/><path d=\"M7.8 5.2l8.5 4.6\"/>","banderapr": "<rect x=\"2.5\" y=\"5\" width=\"19\" height=\"14\" rx=\"1\"/><path d=\"M2.5 5 11 12l-8.5 7\"/><path d=\"M7.6 9.2h13.9M7.6 14.8h13.9\"/><path d=\"M5.3 10.6l.5 1 1.1.1-.8.7.2 1.1-1-.5-1 .5.2-1.1-.8-.7 1.1-.1z\" fill=\"currentColor\" stroke-width=\".6\"/>", "alerta": "<path d=\"M12 3.5 21.5 20h-19z\"/><path d=\"M12 10v4.5\"/><path d=\"M12 17.3h.01\"/>", "avion": "<path d=\"M12 2.5c.8 0 1.5.7 1.5 1.5v5l7.5 4.5v2l-7.5-2.5V18l2 1.5V21L12 20l-3.5 1v-1.5l2-1.5v-5L3 15.5v-2l7.5-4.5V4c0-.8.7-1.5 1.5-1.5z\"/>", "barco": "<path d=\"M3 15.5h18l-2.5 4.5h-13z\"/><path d=\"M7 15.5v-4h9v4\"/><path d=\"M11.5 11.5V5\"/><path d=\"M9 7.5h5\"/>", "satelite": "<rect x=\"9.5\" y=\"9.5\" width=\"5\" height=\"5\" rx=\"1\"/><rect x=\"2.5\" y=\"9\" width=\"5\" height=\"6\" rx=\".8\"/><rect x=\"16.5\" y=\"9\" width=\"5\" height=\"6\" rx=\".8\"/><path d=\"M7.5 12h2M14.5 12h2M12 9.5V7\"/><path d=\"M9.5 4.8a3.5 3.5 0 0 1 5 0\"/>", "puerto": "<path d=\"M2.5 15h19l-2.5 5h-14z\"/><path d=\"M5.5 15v-3.5h5V15\"/><path d=\"M10.5 15V9h5v6\"/><path d=\"M18 15V5\"/><path d=\"M18 5h-4.5\"/>", "radar": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"4.5\"/><path d=\"M12 12l6.4-6.4\"/><circle cx=\"12\" cy=\"12\" r=\".6\" fill=\"currentColor\"/>", "aeropuerto": "<path d=\"M12 3.5 21.5 20h-19z\"/><path d=\"M12 9.5l3 6h-6z\"/>", "escudo": "<path d=\"M12 3l7.5 3v5.5c0 4.6-3.2 7.7-7.5 9-4.3-1.3-7.5-4.4-7.5-9V6z\"/><path d=\"M9 12l2 2 4-4\"/>"};
 const svgI=(k,w)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w||2}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICG[k]}</svg>`;
-const CAPAS=[["noticias","Noticias de PR",C.pr,true],["alertas","Alertas sobre PR",C.mundo,true],["aviones","Aviones","#CFD8E3",true],["barcos","Barcos","#CFD8E3",true],
-  ["satelites","Satélites","#CFD8E3",true],["puertos","Puertos",C.ve,true],["zonas","Zonas restringidas",C.na,false],["aeropuertos","Aeropuertos",C.ve,false]];
+const CAPAS=[["noticias","Noticias de PR","#CFD8E3",true],["alertas","Alertas sobre PR","#CFD8E3",true],["aviones","Aviones","#CFD8E3",true],["barcos","Barcos","#CFD8E3",true],
+  ["satelites","Satélites","#CFD8E3",true],["puertos","Puertos","#CFD8E3",true],["zonas","Zonas restringidas",C.na,false],["aeropuertos","Aeropuertos","#CFD8E3",false]];
 const ON=Object.fromEntries(CAPAS.map(c=>[c[0],c[3]]));
 document.getElementById("capas").innerHTML=CAPAS.map(([k,t,c])=>`<button class="capa" data-k="${k}" aria-pressed="${ON[k]}" style="--c:${c}"><i></i>${t}</button>`).join("");
 
@@ -143,9 +151,10 @@ try{G=Globe({animateIn:!reduce&&!MOVIL,rendererConfig:{antialias:!MOVIL,powerPre
   .arcStartLat("a").arcStartLng("b").arcEndLat("c").arcEndLng("d").arcColor("col").arcStroke(a=>a.w*ZF).arcDashLength("dl").arcDashGap("dg").arcDashInitialGap("ig").arcDashAnimateTime(a=>reduce?0:a.tm).arcAltitudeAutoScale(.4).arcsTransitionDuration(0)
   .pathPoints("p").pathPointLat(p=>p[0]).pathPointLng(p=>p[1]).pathPointAlt(p=>p[2]).pathColor(p=>[rgba(p.c,0),rgba(p.c,p.a||.6)]).pathStroke(p=>(p.w||.35)*ZF).pathDashLength(1).pathDashGap(0).pathDashAnimateTime(0).pathTransitionDuration(0);
 function elem(p){const d=document.createElement("button");d.style.pointerEvents="auto";d.className="mk "+p.tipo+(p.pre?" pre":"");d.style.setProperty("--c",p.c);
-  d.setAttribute("aria-label",p.etq);d.title=p.etq;const k={grupo:p.mundo?"alerta":"banderapr",sat:"satelite",avion:"avion",barco:"barco",puerto:"caja",tfr:"radar",arpt:"aeropuerto"}[p.tipo];
+  d.setAttribute("aria-label",p.etq);d.title=p.etq;const k={grupo:p.us?"banderaus":"banderapr",sat:"satelite",avion:"avion",barco:"barco",puerto:"caja",tfr:"radar",arpt:"aeropuerto"}[p.tipo];
   if(p.fade)d.style.setProperty("--f",p.fade.toFixed(2));if(p.fade)d.classList.add("viejo");
-  d.innerHTML=`<b class="b">${svgI(k,2.2)}</b>${p.txt?`<span style="--dy:${p.dy||0}px">${esc(p.txt)}</span>`:""}`;d.onclick=e=>{e.stopPropagation();clic(p)};return d}
+  if(p.gv===0||p.calma)d.classList.add("calma");
+  d.innerHTML=`<b class="b">${svgI(k,2)}</b>${p.txt?`<span style="--dy:${p.dy||0}px">${esc(p.txt)}</span>`:""}`;d.onclick=e=>{e.stopPropagation();clic(p)};return d}
 if(G.htmlElementVisibilityModifier)G.htmlElementVisibilityModifier((el,v)=>{el.style.visibility=v?"visible":"hidden";el.style.pointerEvents=v?"auto":"none"});
 }catch(e){document.getElementById("cargando").innerHTML='Este teléfono no pudo abrir el globo 3D. <a href="index.html">Volver al panel</a>';throw e}
 window._G=G;
@@ -182,11 +191,11 @@ function pintar(){if(!D)return;const m=D.mapa||{},geo=(D.geo||[]);
   const preoc=geo.filter(n=>n.tipo==="mundo"||(n.areas||[]).length);
   if(ON.noticias||ON.alertas){
     grupo(geo.filter(n=>(n.tipo==="pr"&&ON.noticias)||(n.tipo==="mundo"&&ON.alertas))).forEach(g=>{
-      const mundo=g.items.some(n=>n.tipo==="mundo"),c=mundo?C.mundo:g.pre?C.pre:C.pr,n=g.items.length;
+      const mundo=g.items.some(n=>n.tipo==="mundo"),gv=Math.max(...g.items.map(gravedad)),c=COLG[gv],n=g.items.length,us=g.items.every(esUS);
       const nom=g.items[0].precision==="noticiero"||n>=3;
       const viva=g.items.some(x=>(x.eco_medios||0)>=3&&(x.eco_horas||0)>=2), edadMin=Math.min(...g.items.map(x=>(Date.now()-new Date(x.hora_utc))/60000));
       const fade=viva?0:Math.max(0,Math.min(1,(edadMin-120)/60));   /* más de 2 h sin eco: se desvanece durante 1 h */
-      pts.push({lat:g.lat,lng:g.lng,c,alt:.004,etq:`${g.items[0].lugar} · ${n} noticia${n>1?"s":""}`,tipo:"grupo",g,pre:g.pre||mundo,mundo,fade,txt:nom?`${g.items[0].lugar}${n>1?" · "+n:""}`:""});
+      pts.push({lat:g.lat,lng:g.lng,c,alt:.004,etq:`${g.items[0].lugar} · ${n} noticia${n>1?"s":""}`,tipo:"grupo",g,pre:gv>=2,gv,us,mundo,fade,txt:nom?`${g.items[0].lugar}${n>1?" · "+n:""}`:""});
     })}
   if(ON.noticias||ON.alertas)geo.forEach(n=>{if(n.tipo==="pr"&&!ON.noticias||n.tipo==="mundo"&&!ON.alertas)return;
     let a,b,c2,d2;
@@ -194,7 +203,7 @@ function pintar(){if(!D)return;const m=D.mapa||{},geo=(D.geo||[]);
     else if(n.precision==="pais"||n.precision==="estado"){a=n.lat;b=n.lon;c2=PR.lat;d2=PR.lng}else return;
     const eco=(n.eco_medios||0)>=3&&(n.eco_horas||0)>=2, edad=(Date.now()-new Date(n.hora_utc))/60000;
     if(!eco&&edad>30)return;
-    const col=n.tipo==="mundo"?C.mundo:(n.areas||[]).length?C.pre:C.pr;
+    const col=gravedad(n)===2?C.grave:gravedad(n)===1?C.am:"#B9C6D6";
     const al=eco?.85:Math.max(.15,1-edad/30*.85), tm=eco?11000:1800+edad*160;
     const ig=(()=>{let h=0;for(const ch of n.titulo)h=(h*31+ch.charCodeAt(0))%997;return h/997})();
     const g={items:[n]};
@@ -206,13 +215,13 @@ function pintar(){if(!D)return;const m=D.mapa||{},geo=(D.geo||[]);
     if(tr.length>1)paths.push({p:tr.map(t=>[t.lat,t.lon,.02]),c,a:.9,w:.5})});
   if(ON.barcos)(m.buques||[]).forEach(b=>{const c=COLBUQ(b),tr=b.trazas||[];if(!tr.length)return;const u=tr[tr.length-1];
     pts.push({lat:u.lat,lng:u.lon,c,alt:.004,etq:b.nombre,tipo:"barco",b});if(tr.length>1)paths.push({p:tr.map(t=>[t.lat,t.lon,.006]),c})});
-  SATS=[];if(ON.satelites)(m.satelites||[]).forEach(s=>{const c=COLSAT(s),q=posSat(s,0);if(!q)return;const o={lat:q[0],lng:q[1],c,alt:.06,etq:`${s.nombre} · ${s.pais}`,tipo:"sat",s};SATS.push(o);pts.push(o)});
+  SATS=[];if(ON.satelites)(m.satelites||[]).forEach(s=>{const c=COLSAT(s),q=posSat(s,0);if(!q)return;const o={lat:q[0],lng:q[1],c,alt:.06,etq:`${s.nombre} · ${s.pais}`,tipo:"sat",s,pre:(s.pasos&&s.pasos.nivel>=3)};SATS.push(o);pts.push(o)});
   BASEP=paths;PTS=pts;
-  if(ON.puertos)(m.puertos||[]).forEach(p=>{const c=p.nivel>=3?C.ro:p.nivel>=1?C.am:C.ve;pts.push({lat:p.lat,lng:p.lon,c,alt:.004,etq:limpio(p.nombre),tipo:"puerto",p})});
+  if(ON.puertos)(m.puertos||[]).forEach(p=>{const c=p.nivel>=3?C.ro:p.nivel>=1?C.am:C.calma;pts.push({lat:p.lat,lng:p.lon,c,alt:.004,etq:limpio(p.nombre),tipo:"puerto",p})});
   if(ON.zonas)(m.tfr||[]).forEach(t=>{const ar=(t.areas||[])[0];if(!ar)return;let la,lo;
     if(ar.puntos){la=ar.puntos.reduce((s,p)=>s+p[0],0)/ar.puntos.length;lo=ar.puntos.reduce((s,p)=>s+p[1],0)/ar.puntos.length}else if(ar.centro){[la,lo]=ar.centro}else return;
     const c=t.nueva?C.na:C.ro;pts.push({lat:la,lng:lo,c,alt:.004,etq:`Zona restringida · ${t.lugar}`,tipo:"tfr",t})});
-  if(ON.aeropuertos)(m.aeropuertos||[]).forEach(a=>{const c=a.nivel>=3?C.ro:a.nivel>=1?C.am:C.ve;pts.push({lat:a.lat,lng:a.lon,c,alt:.004,etq:`Aeropuerto ${a.arpt}`,tipo:"arpt",a})});
+  if(ON.aeropuertos)(m.aeropuertos||[]).forEach(a=>{const c=a.nivel>=3?C.ro:a.nivel>=1?C.am:C.calma;pts.push({lat:a.lat,lng:a.lon,c,alt:.004,etq:`Aeropuerto ${a.arpt}`,tipo:"arpt",a})});
   const ofs=pts.filter(p=>p.txt&&p.g&&p.g.items[0].precision==="noticiero").sort((a,b)=>b.lat-a.lat);
   ofs.forEach((p,i)=>p.dy=(i-(ofs.length-1)/2)*22);
   G.htmlElementsData(pts).pathsData(BASEP.concat(trazasSat())).ringsData(rings).arcsData(arcs);
@@ -222,7 +231,7 @@ function pintar(){if(!D)return;const m=D.mapa||{},geo=(D.geo||[]);
   document.getElementById("hace").textContent=hace(D.actualizado_utc);
   const lista=[...mun,...prN.filter(n=>(n.areas||[]).length),...prN.filter(n=>!(n.areas||[]).length)].slice(0,60);
   document.getElementById("nlista").textContent=lista.length;
-  document.getElementById("items").innerHTML=lista.map((n,i)=>`<button class="it" data-i="${i}" style="--c:${n.tipo==="mundo"?C.mundo:(n.areas||[]).length?C.pre:C.pr}">
+  document.getElementById("items").innerHTML=lista.map((n,i)=>`<button class="it" data-i="${i}" style="--c:${COLG[gravedad(n)]}">
     <span class="t">${esc(limpio(n.titulo))}</span><span class="d">${esc(n.lugar)} · ${esc(n.medio||"")} · ${hace(n.hora_utc)}</span></button>`).join("");
   document.querySelectorAll(".it").forEach(b=>b.onclick=()=>{const n=lista[+b.dataset.i];volar(n.lat,n.lon,n.precision==="pais"||n.precision==="estado"?.9:.12);hojaNoticia([n]);
     if(innerWidth<=760)document.getElementById("lista").classList.remove("on")});
@@ -232,10 +241,15 @@ const hoja=document.getElementById("hoja"),hc=document.getElementById("hc");
 function abrir(h){hc.innerHTML=h;hoja.classList.add("on")}
 document.getElementById("hx").onclick=()=>hoja.classList.remove("on");
 addEventListener("keydown",e=>{if(e.key==="Escape")hoja.classList.remove("on")});
+function pasosHTML(x){if(!x)return"";const N=["Normal","Algo alto","Alto","Anormal"],K=[C.ve,C.am,C.na,C.ro];
+  return `<div style="border-top:1px solid var(--line);margin-top:10px;padding-top:10px">
+    <p style="margin:0 0 6px">En los últimos 3 meses pasó sobre Puerto Rico unas <b>${String(x.prom_dia).replace(".",",")} veces al día</b> en promedio (${x.pasos_90d} pasos). En las últimas 48 h: <b>${x.pasos_48h} pasos</b>, unos ${Math.round(x.min_dia_48h)} min al día a la vista.</p>
+    <div style="display:flex;gap:4px;margin:8px 0 4px">${N.map((t,i)=>`<div style="flex:1;text-align:center;font-size:12px;padding:5px 2px;border-radius:6px;${i===x.nivel?`background:${K[i]};color:#fff;font-weight:600`:`background:rgba(255,255,255,.06);color:var(--mut)`}">${t}</div>`).join("")}</div>
+    <p class="met">Comparado con otros satélites de órbita parecida (${x.orbita}): ${String(x.veces_lo_normal).replace(".",",")} veces lo normal. Calculado con su órbita actual; si cambió de órbita en estos meses, el promedio es aproximado.</p></div>`}
 function hojaNoticia(items){const n0=items[0];
   abrir(`<h3 id="htit">${esc(n0.lugar)} <span class="met">· ${items.length} noticia${items.length>1?"s":""}</span></h3><p class="met">${esc(PREC[n0.precision]||"")}</p>`+
-    items.slice(0,12).map(n=>{const c=n.tipo==="mundo"?C.mundo:(n.areas||[]).length?C.pre:C.pr;
-      return `<div style="border-top:1px solid var(--line);padding:10px 0"><span class="pill" style="--c:${c}">${n.tipo==="mundo"?"Menciona a PR":(n.areas||[]).length?"Seguridad o servicios":"Noticia de PR"}</span>
+    items.slice(0,12).map(n=>{const gv=gravedad(n),c=COLG[gv];
+      return `<div style="border-top:1px solid var(--line);padding:10px 0"><span class="pill" style="--c:${c}">${["En calma","De cuidado","Grave"][gv]}${n.tipo==="mundo"?" · menciona a PR":esUS(n)?" · EE. UU.":""}</span>
       <div><a href="${esc(url(n.url))}" target="_blank" rel="noopener">${esc(limpio(n.titulo))} ↗</a></div>
       <div class="met">${esc(n.medio||"")} · ${hora(n.hora_utc)}${(n.areas||[]).length?" · "+n.areas.map(a=>`<span class="tag">${esc(AREA[a]||a)}</span>`).join(""):n.tema?" · "+esc(n.tema):""}</div></div>`}).join(""))}
 function clic(p){volar(p.lat,p.lng,Math.max(.12,Math.min(G.pointOfView().altitude,.6)));
@@ -244,6 +258,7 @@ function clic(p){volar(p.lat,p.lng,Math.max(.12,Math.min(G.pointOfView().altitud
   if(p.tipo==="barco"){const b=p.b;return abrir(`<h3 id="htit">${esc(b.nombre)}</h3><p class="met">${esc(b.clase||"")} · MMSI ${esc(b.mmsi||"")}</p>`)}
   if(p.tipo==="sat"){const s=p.s,v=velSat(s);return abrir(`<h3 id="htit">Satélite ${esc(s.nombre)}</h3><span class="pill" style="--c:${p.c}">${p.c===C.az?"EE. UU.":p.c===C.ro?"Extranjero":"No identificado"}</span>
     <p>${v?`Va a <b>${v.toFixed(1)} km por segundo</b> (unos ${Math.round(v*3600).toLocaleString("es-PR")} km/h), a ${s.alt_km} km de altura.`:""} Su paso más cercano a Puerto Rico en esta vuelta es a ${s.dist_min_km} km.</p>
+    ${pasosHTML(s.pasos)}
     <p class="met">${esc(s.pais)} · NORAD ${esc(s.norad)} · La estela corta muestra por dónde pasó en el último minuto y medio.</p>`)}
   if(p.tipo==="puerto"){const x=p.p;return abrir(`<h3 id="htit">${esc(limpio(x.nombre))}</h3><span class="pill" style="--c:${p.c}">${esc(x.estado)}</span><p class="met">${esc(x.rol||"")}</p>`)}
   if(p.tipo==="tfr"){const t=p.t;return abrir(`<h3 id="htit">Zona aérea restringida ${esc(t.id)}</h3><span class="pill" style="--c:${p.c}">${t.nueva?"Nueva (últimas 48 h)":"Lleva más de 48 h"}</span><p class="met">${esc(t.lugar)} · ${esc(limpio(t.motivo||""))}</p><a href="${esc(url(t.url))}" target="_blank" rel="noopener">Ver en la FAA ↗</a>`)}
