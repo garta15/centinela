@@ -151,9 +151,17 @@ def _sede(medio):
         if _n(k) in _n(medio or ""): return v
     return SEDE_DEFECTO
 
-def geo_noticias(noticias_pr, titulares, limite_pr=120):
+def geo_noticias(noticias_pr, titulares, limite_pr=120, externos=()):
     out = []
     ecos = _ecos(noticias_pr[:limite_pr])
+    ext_tok = [_tokens(t) for t in externos]
+    def externas(titulo):
+        a = _tokens(titulo)
+        return sum(1 for b in ext_tok if len(a & b) >= 2 and len(a & b) / max(1, min(len(a), len(b))) >= 0.34)
+    def validacion(eco_m, ext):
+        if (eco_m >= 2 and ext >= 1) or ext >= 2 or eco_m >= 3: return "alta"
+        if eco_m >= 2 or ext >= 1: return "media"
+        return "baja"
     for i, a in enumerate(noticias_pr[:limite_pr]):
         txt = a["titulo"] + " " + a.get("desc", "")
         lat, lon, lugar, prec = ubicar(txt, medio=a.get("medio") or "")
@@ -163,7 +171,8 @@ def geo_noticias(noticias_pr, titulares, limite_pr=120):
                     "areas": a.get("areas", []), "hora_utc": a["t"].isoformat(timespec="minutes"),
                     "sede": list(_sede(a.get("medio"))), "medio_c": canon(a.get("medio")),
                     "eco_medios": ecos[i][0], "eco_horas": ecos[i][1], "eco_n": ecos[i][2], "eco_id": ecos[i][3], "primero": ecos[i][4],
-                    "resumen": re.sub(r"\s+", " ", a.get("desc", "")).strip()[:260]})
+                    "resumen": re.sub(r"\s+", " ", a.get("desc", "")).strip()[:260],
+                    "externas": externas(a["titulo"]), "validacion": validacion(ecos[i][0], externas(a["titulo"]))})
     for t in titulares:
         if not menciona_pr(t["titulo"]): continue
         lat, lon, lugar, prec = ubicar(t["titulo"].replace("Puerto Rico", ""), preferir_pr=False)

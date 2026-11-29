@@ -89,6 +89,21 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--az);outline-offset:
 .md.dest{z-index:5}.md.dest .et{flex-wrap:wrap;max-width:190px;background:#0C1118;color:#fff;border:1.5px solid var(--c);padding:7px 11px;font-size:14px;box-shadow:0 4px 18px rgba(0,0,0,.6);white-space:normal;text-align:center}
 .md.dest .et em{display:block;width:100%;font-style:normal;font-size:11px;color:var(--c);font-weight:600}
 .md.dest .pt{width:11px;height:11px;left:-5.5px;top:-5.5px;animation:palpita 1.6s ease-in-out infinite}
+.rank{top:calc(max(18px,env(safe-area-inset-top)) + 64px);right:18px;width:300px;background:rgba(9,12,17,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:14px;padding:8px 10px}
+.rk-h{display:flex;justify-content:space-between;align-items:baseline;width:100%;background:none;border:0;color:var(--tx);font:600 13px "IBM Plex Sans",sans-serif;padding:2px 2px 6px;cursor:pointer}
+.rk-h small{color:var(--mut);font-weight:400;font-size:11px}
+#rkL{list-style:none;margin:0;padding:0}#rkL li{border-top:1px solid var(--line)}
+#rkL button{display:grid;grid-template-columns:16px 1fr auto;grid-template-rows:auto auto;column-gap:8px;width:100%;background:none;border:0;color:var(--tx);font:13px "IBM Plex Sans",sans-serif;padding:6px 2px;text-align:left;cursor:pointer}
+.rp{grid-row:1/3;color:var(--mut);font-weight:600;align-self:center}.rn{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rm{color:var(--mut);font-size:11px;text-align:right;white-space:nowrap}
+.rm .up{color:#3DBE6E;margin-right:3px;font-size:9px}.rm .dn{color:#8A97A8;margin-right:3px;font-size:9px}
+.rv{grid-column:2;height:4px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden;align-self:center}.rv i{display:block;height:100%;border-radius:4px}
+.rpct{grid-column:3;font-size:11px;color:var(--mut);text-align:right}
+.rv.big{display:block;height:6px;margin:6px 0 2px}
+.rkfila{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);color:var(--tx);font:inherit;padding:10px 0;cursor:pointer}.rkfila b{display:block;font-weight:600}.rkfila .met{display:block;margin:2px 0}
+@media (max-width:760px){.rank{left:12px;right:12px;width:auto;top:calc(max(18px,env(safe-area-inset-top)) + 124px);padding:4px 10px;border-radius:12px}
+  .rk-h{padding:2px 0 2px;font-size:12px}.rk-h small{font-size:10px}
+  #rkL li{display:none}#rkL li.on{display:block;animation:entra .45s ease}#rkL button{padding:4px 0}}
+@keyframes entra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes palpita{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
 @keyframes latido{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.75}}
 @keyframes titilar{0%,100%{opacity:1}50%{opacity:.45}}
@@ -109,6 +124,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--az);outline-offset:
 <div class="ui num" aria-label="Resumen"><div><b id="cNot">0</b><span>Noticias de PR</span></div><div><b id="cPre">0</b><span>Preocupantes</span></div>
   <div><b id="cAv">0</b><span>Aviones<span class="largo"> militares</span></span></div><div><b id="cSat">0</b><span>Satélites</span></div></div>
 
+<section class="ui rank" id="rank" aria-label="Ranking de noticieros"><button class="rk-h" id="rkH"><span>Noticieros más al día</span><small>validación con otras fuentes</small></button><ol id="rkL"></ol></section>
 <div class="ui capas" id="capas"></div>
 <div class="ui zoom"><button id="zout" aria-label="Alejar">−</button><button id="zin" aria-label="Acercar">+</button><button class="pr" id="zpr" aria-label="Acercar a Puerto Rico">PR</button><button class="pr abrir" id="ver">Noticias</button></div>
 <div class="ui hoja" id="hoja" role="dialog" aria-modal="false" aria-labelledby="htit"><button class="x" id="hx" aria-label="Cerrar">×</button><div id="hc"></div></div>
@@ -205,6 +221,33 @@ function trazasSat(){return SATS.map(o=>{const p=[];for(let k=-1.5;k<=0;k+=.25){
 document.addEventListener("visibilitychange",()=>{if(document.hidden)G.pauseAnimation();else G.resumeAnimation()});
 setInterval(()=>{if(!SATS.length||document.hidden)return;SATS.forEach(o=>{const q=posSat(o.s,0);if(q){o.lat=q[0];o.lng=q[1]}});
   G.htmlElementsData(PTS).pathsData(BASEP.concat(trazasSat()))},2000);
+function ranking(items){const M={};items.forEach(n=>{const k=n.medio_c||n.medio;if(!k)return;(M[k]=M[k]||{nombre:k,sede:n.sede,items:[]}).items.push(n)});
+  const ahora=Date.now();return Object.values(M).map(m=>{const it=m.items,ult=Math.min(...it.map(n=>(ahora-new Date(n.hora_utc))/60000));
+    const p3=it.filter(n=>(ahora-new Date(n.hora_utc))/60000<=180).length, prim=it.filter(n=>n.primero&&(n.eco_medios||0)>=2).length;
+    const va=it.filter(n=>n.validacion==="alta").length, vm=it.filter(n=>n.validacion==="media").length, vr=(va+vm*.5)/it.length;
+    const sc=35*vr+25*Math.min(1,p3/4)+20*Math.min(1,prim/3)+20*Math.max(0,1-ult/360);
+    return {...m,ult,p3,prim,va,vm,vr,sc}}).sort((a,b)=>b.sc-a.sc)}
+const VCOL=v=>v>=.6?C.ve:v>=.3?C.am:"#6B7787";
+function pintarRanking(items){const R=ranking(items),L=document.getElementById("rkL");RANK=R;
+  let prev={};try{prev=JSON.parse(localStorage.getItem("rk_prev")||"{}")}catch(e){}
+  const pos0=[...L.children].reduce((o,li)=>(o[li.dataset.k]=li.getBoundingClientRect().top,o),{});
+  L.innerHTML=R.slice(0,MOVIL?6:5).map((m,i)=>{const d=prev[m.nombre]!=null?prev[m.nombre]-i:0;
+    return `<li data-k="${esc(m.nombre)}"><button data-i="${i}"><span class="rp">${i+1}</span><span class="rn">${esc(m.nombre)}</span>
+      <span class="rm">${d>0?'<b class="up">▲</b>':d<0?'<b class="dn">▼</b>':""}hace ${m.ult<60?Math.max(1,Math.round(m.ult))+" min":Math.round(m.ult/60)+" h"}</span>
+      <span class="rv" title="Validación ${Math.round(m.vr*100)}%"><i style="width:${Math.round(m.vr*100)}%;background:${VCOL(m.vr)}"></i></span><span class="rpct">${Math.round(m.vr*100)}%</span></button></li>`}).join("");
+  if(!reduce)[...L.children].forEach(li=>{const y0=pos0[li.dataset.k];if(y0==null)return;const dy=y0-li.getBoundingClientRect().top;if(!dy)return;
+    li.animate([{transform:`translateY(${dy}px)`},{transform:"none"}],{duration:600,easing:"cubic-bezier(.2,.8,.2,1)"})});
+  rotar(0);
+  try{localStorage.setItem("rk_prev",JSON.stringify(Object.fromEntries(R.map((m,i)=>[m.nombre,i]))))}catch(e){}
+  L.querySelectorAll("button").forEach(b=>b.onclick=()=>hojaMedio({m:R[+b.dataset.i],top:null}))}
+let RANK=[],RKI=0;
+function rotar(i){if(!MOVIL)return;const li=[...document.querySelectorAll("#rkL li")];if(!li.length)return;RKI=i%li.length;li.forEach((x,k)=>x.classList.toggle("on",k===RKI))}
+setInterval(()=>{if(MOVIL&&!document.hidden)rotar(RKI+1)},4000);
+function hojaRanking(){abrir(`<h3 id="htit">Noticieros más al día</h3><p class="met">Se ordenan por lo recientes que están, cuántas noticias sacaron en 3 h, cuántas veces publicaron primero y qué parte de sus noticias confirman otros medios o fuentes externas (prensa nacional e internacional y avisos oficiales).</p>`+
+  RANK.map((m,i)=>`<button class="rkfila" data-i="${i}"><b>${i+1}. ${esc(m.nombre)}</b><span class="met">Última hace ${m.ult<60?Math.max(1,Math.round(m.ult))+" min":Math.round(m.ult/60)+" h"} · ${m.p3} en 3 h · ${m.prim} primicia${m.prim===1?"":"s"} · ${m.items.length} en 24 h</span>
+    <span class="rv big"><i style="width:${Math.round(m.vr*100)}%;background:${VCOL(m.vr)}"></i></span><span class="met">Validación ${Math.round(m.vr*100)}%: ${m.va} con validación alta, ${m.vm} media, ${m.items.length-m.va-m.vm} sin confirmar</span></button>`).join(""));
+  document.querySelectorAll(".rkfila").forEach(b=>b.onclick=()=>hojaMedio({m:RANK[+b.dataset.i],top:null}))}
+document.getElementById("rkH").onclick=hojaRanking;
 function noticiaTop(items){const C2={};items.forEach(n=>{const k=n.eco_id??n.titulo;(C2[k]=C2[k]||[]).push(n)});
   let mejor=null,ms=-1;Object.values(C2).forEach(g=>{const gv=Math.max(...g.map(gravedad)),med=new Set(g.map(x=>x.medio_c)).size,
     edad=(Date.now()-Math.max(...g.map(x=>+new Date(x.hora_utc))))/3600000,sc=gv*10+med*3+(edad<6?2:0)-edad*.1;
@@ -224,13 +267,6 @@ function pintar(){if(!D)return;const m=D.mapa||{},geo=(D.geo||[]);
       const fade=viva?0:Math.max(0,Math.min(1,(edadMin-120)/60));   /* más de 2 h sin eco: se desvanece durante 1 h */
       pts.push({lat:g.lat,lng:g.lng,c,alt:.004,etq:`${g.items[0].lugar} · ${n} noticia${n>1?"s":""}`,tipo:"grupo",g,pre:gv>=2,gv,us,mundo,fade,txt:nom?`${g.items[0].lugar}${n>1?" · "+n:""}`:""});
     })}
-  if(ON.noticias){const M={};prN.forEach(n=>{const k=n.medio_c||n.medio||"Noticiero";(M[k]=M[k]||{nombre:k,sede:n.sede||[n.lat,n.lon],items:[]}).items.push(n)});
-    const meds=Object.values(M).sort((a,b)=>b.items.length-a.items.length), top=noticiaTop(prN);
-    const N=meds.length, R0=MOVIL?78:96;
-    meds.forEach((m,i)=>{const ang=(-160+(N>1?i*320/(N-1):0))*Math.PI/180, rad=R0+(i%2)*26;
-      const gv=Math.max(...m.items.map(gravedad)), dest=top&&top.medio_c===m.nombre;
-      pts.push({lat:m.sede[0],lng:m.sede[1],c:COLG[gv],alt:.004,tipo:"medio",m,gv,dest,top:dest?top:null,
-        dx:Math.round(Math.cos(ang)*rad),dy:Math.round(Math.sin(ang)*rad),etq:`${m.nombre} · ${m.items.length} noticias`})})}
   if(ON.noticias||ON.alertas)geo.forEach(n=>{if(n.tipo==="pr"&&!ON.noticias||n.tipo==="mundo"&&!ON.alertas)return;
     let a,b,c2,d2;
     if(n.precision==="pueblo"&&n.sede){a=n.sede[0];b=n.sede[1];c2=n.lat;d2=n.lon;if(Math.abs(a-c2)+Math.abs(b-d2)<.06)return}
@@ -259,6 +295,7 @@ function pintar(){if(!D)return;const m=D.mapa||{},geo=(D.geo||[]);
   const ofs=pts.filter(p=>p.txt&&p.g&&p.g.items[0].precision==="noticiero").sort((a,b)=>b.lat-a.lat);
   ofs.forEach((p,i)=>p.dy=(i-(ofs.length-1)/2)*22);
   G.htmlElementsData(pts).pathsData(BASEP.concat(trazasSat())).ringsData(rings).arcsData(arcs);
+  pintarRanking(prN);
   const cnt=(id,v)=>{const el=document.getElementById(id),de=+el.textContent||0;if(reduce||de===v){el.textContent=v;return}
     const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/900);el.textContent=Math.round(de+(v-de)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)};
   cnt("cNot",prN.length);cnt("cPre",preoc.length);cnt("cAv",(m.aviones||[]).length);cnt("cSat",(m.satelites||[]).length);
@@ -282,10 +319,10 @@ function pasosHTML(x){if(!x)return"";const N=["Normal","Algo alto","Alto","Anorm
     <div style="display:flex;gap:4px;margin:8px 0 4px">${N.map((t,i)=>`<div style="flex:1;text-align:center;font-size:12px;padding:5px 2px;border-radius:6px;${i===x.nivel?`background:${K[i]};color:#fff;font-weight:600`:`background:rgba(255,255,255,.06);color:var(--mut)`}">${t}</div>`).join("")}</div>
     <p class="met">Comparado con otros satélites de órbita parecida (${x.orbita}): ${String(x.veces_lo_normal).replace(".",",")} veces lo normal. Calculado con su órbita actual; si cambió de órbita en estos meses, el promedio es aproximado.</p></div>`}
 function filaNoticia(n,abierta){const gv=gravedad(n),c=COLG[gv];
-  return `<div style="border-top:1px solid var(--line);padding:10px 0"><span class="pill" style="--c:${c}">${["En calma","De cuidado","Grave"][gv]}</span>${n.primero&&(n.eco_medios||0)>=2?`<span class="pill" style="--c:#fff">Lo publicó primero</span>`:""}
+  return `<div style="border-top:1px solid var(--line);padding:10px 0"><span class="pill" style="--c:${c}">${["En calma","De cuidado","Grave"][gv]}</span><span class="pill" style="--c:${n.validacion==="alta"?C.ve:n.validacion==="media"?C.am:"#6B7787"}">Validación ${n.validacion||"baja"}</span>${n.primero&&(n.eco_medios||0)>=2?`<span class="pill" style="--c:#fff">Lo publicó primero</span>`:""}
     <div><a href="${esc(url(n.url))}" target="_blank" rel="noopener">${esc(limpio(n.titulo))} ↗</a></div>
     ${n.resumen&&abierta?`<p style="margin:6px 0;color:#C9D3E0">${esc(limpio(n.resumen))}…</p>`:""}
-    <div class="met">${hora(n.hora_utc)}${(n.eco_medios||0)>=2?` · la publicaron ${n.eco_medios} medios`:""}${n.lugar&&n.precision!=="noticiero"?" · "+esc(n.lugar):""}</div></div>`}
+    <div class="met">${hora(n.hora_utc)}${(n.eco_medios||0)>=2?` · la publicaron ${n.eco_medios} medios`:""}${n.externas?` · ${n.externas} fuente${n.externas>1?"s":""} externa${n.externas>1?"s":""}`:""}${n.lugar&&n.precision!=="noticiero"?" · "+esc(n.lugar):""}</div></div>`}
 function hojaMedio(p){const it=[...p.m.items].sort((a,b)=>new Date(b.hora_utc)-new Date(a.hora_utc));
   if(p.top){const i=it.indexOf(p.top);if(i>0){it.splice(i,1);it.unshift(p.top)}}
   abrir(`<h3 id="htit">${esc(p.m.nombre)} <span class="met">· ${it.length} noticia${it.length>1?"s":""} en 24 h</span></h3>`+
