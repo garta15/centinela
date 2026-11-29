@@ -73,7 +73,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--az);outline-offset:
 .mk .b{position:absolute;left:-10px;top:-10px;width:20px;height:20px;display:block;color:var(--c);transition:opacity .6s,filter .6s}
 .mk .b::before{content:"";position:absolute;inset:-9px}
 .mk .b svg{width:100%;height:100%;display:block;filter:drop-shadow(0 0 1.5px rgba(0,0,0,.95)) drop-shadow(0 1px 1px rgba(0,0,0,.8))}
-.mk.calma .b{opacity:.7;transform:scale(.85)}.mk.calma span{opacity:.75}
+.mk.calma .b{opacity:.7;transform:scale(.85)}
+.mk.arpt.calma .b,.mk.puerto.calma .b{opacity:.4;transform:scale(.6)}.mk.calma span{opacity:.75}
 .mk.grupo.pre .b,.mk.sat.pre .b{animation:palpita 1.4s ease-in-out infinite}
 .mk.sat .b{width:17px;height:17px;left:-8.5px;top:-8.5px}
 .mk.avion .b,.mk.barco .b{width:21px;height:21px;left:-10.5px;top:-10.5px}
@@ -104,6 +105,19 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--az);outline-offset:
   .rk-h{padding:2px 0 2px;font-size:12px}.rk-h small{font-size:10px}
   #rkL li{display:none}#rkL li.on{display:block;animation:entra .45s ease}#rkL button{padding:4px 0}}
 @keyframes entra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.feed{position:fixed;inset:0;z-index:30;background:#07090C;display:flex;flex-direction:column}
+.feed[hidden]{display:none}
+.fh{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:max(16px,env(safe-area-inset-top)) 20px 12px;border-bottom:1px solid var(--line);position:relative}
+.fh h2{margin:0;font-weight:500;font-size:22px}.fh small{color:var(--mut);font-size:13px}
+.ff{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;width:100%}.ff::-webkit-scrollbar{display:none}
+.ff button{flex:none;background:none;border:1px solid var(--line);color:var(--mut);border-radius:99px;padding:6px 12px;font:500 13px "IBM Plex Sans",sans-serif;cursor:pointer}
+.ff button[aria-pressed="true"]{color:#fff;border-color:rgba(200,214,232,.6);background:rgba(255,255,255,.06)}
+.fx{position:absolute;right:12px;top:max(10px,env(safe-area-inset-top));width:44px;height:44px;border:0;background:none;color:#fff;font-size:28px;cursor:pointer}
+.fl{flex:1;overflow-y:auto;scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:0 20px calc(20px + env(safe-area-inset-bottom))}
+.fc{scroll-snap-align:start;min-height:calc(100% - 24px);max-width:640px;margin:0 auto;padding:28px 0 24px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;gap:10px}
+.fc h3{margin:4px 0 0;font-weight:500;font-size:clamp(20px,5.2vw,26px);line-height:1.3;border-left:3px solid var(--c);padding-left:12px}
+.fc p{margin:0;color:#C9D3E0;font-size:16px;line-height:1.55}
+.fa{align-self:flex-start;margin-top:6px;color:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 14px;text-decoration:none;font-size:14px}
 @keyframes palpita{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
 @keyframes latido{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.75}}
 @keyframes titilar{0%,100%{opacity:1}50%{opacity:.45}}
@@ -118,15 +132,18 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--az);outline-offset:
   <div><h1>OSINT<br>Puerto Rico</h1><small>Globo de noticias <span class="beta">beta</span></small></div></div>
 <div class="ui arriba"><span class="chip"><span class="m">Actualizado</span><b id="hace">—</b></span><a class="chip" href="index.html">Panel</a></div>
 
-<section class="ui lista" id="lista" aria-label="Noticias en el globo"><button class="cerrar" id="lcerrar" aria-label="Cerrar lista">×</button><h2>Lo más reciente <span class="cnt" id="nlista">0</span></h2><div class="items" id="items"></div>
-  <p class="lnota">Banderas: <b>PR</b> o <b>EE. UU.</b> según a quién afecta. <span style="color:#8A97A8">●</span> en calma · <span style="color:#E0B400">●</span> de cuidado · <span style="color:#E5393E">●</span> grave (desastre, terrorismo, seguridad nacional o cierre total). Las líneas se apagan a los 30 min; si 3 o más noticieros la repiten por más de 2 h sigue con el centro blanco. Lo que nadie repite se desvanece entre las 2 y 3 horas.</p><p class="lnota">Ubicación aproximada: el pueblo, estado o país que menciona la noticia. Si no menciona ninguno, se pone donde está el noticiero.</p></section>
+<section class="feed" id="feed" aria-label="Noticias" hidden>
+  <header class="fh"><div><h2>Noticias</h2><small id="fcount"></small></div>
+    <div class="ff" id="ffil"><button data-f="todas" aria-pressed="true">Todas</button><button data-f="graves" aria-pressed="false">Graves</button><button data-f="cuidado" aria-pressed="false">De cuidado</button><button data-f="validadas" aria-pressed="false">Validadas</button></div>
+    <button class="fx" id="fcerrar" aria-label="Volver al globo">×</button></header>
+  <div class="fl" id="flist"></div></section>
 
 <div class="ui num" aria-label="Resumen"><div><b id="cNot">0</b><span>Noticias de PR</span></div><div><b id="cPre">0</b><span>Preocupantes</span></div>
   <div><b id="cAv">0</b><span>Aviones<span class="largo"> militares</span></span></div><div><b id="cSat">0</b><span>Satélites</span></div></div>
 
 <section class="ui rank" id="rank" aria-label="Ranking de noticieros"><button class="rk-h" id="rkH"><span>Noticieros más al día</span><small>validación con otras fuentes</small></button><ol id="rkL"></ol></section>
 <div class="ui capas" id="capas"></div>
-<div class="ui zoom"><button id="zout" aria-label="Alejar">−</button><button id="zin" aria-label="Acercar">+</button><button class="pr" id="zpr" aria-label="Acercar a Puerto Rico">PR</button><button class="pr abrir" id="ver">Noticias</button></div>
+<div class="ui zoom"><button id="zout" aria-label="Alejar">−</button><button id="zin" aria-label="Acercar">+</button><button class="pr" id="zpr" aria-label="Acercar a Puerto Rico">PR</button><button class="pr" id="ver">Noticias</button></div>
 <div class="ui hoja" id="hoja" role="dialog" aria-modal="false" aria-labelledby="htit"><button class="x" id="hx" aria-label="Cerrar">×</button><div id="hc"></div></div>
 
 <script src="vendor/globe.gl.min.js"></script>
@@ -214,8 +231,26 @@ G.renderer().domElement.addEventListener("pointerdown",()=>ctl.autoRotate=false)
 function tam(){G.width(innerWidth).height(innerHeight)}addEventListener("resize",tam);tam();
 
 fetch(MOVIL?"vendor/countries-110m.json":"vendor/countries-50m.json").then(r=>r.json()).then(w=>{const f=topojson.feature(w,w.objects.countries).features;
-  f.forEach(x=>x.properties.pr=x.properties.name==="Puerto Rico");G.polygonsData(f)});
+  f.forEach(x=>x.properties.pr=x.properties.name==="Puerto Rico");POLY=f;G.polygonsData(f).polygonCapColor(colorPais)});
+G.onPolygonClick(f=>{const x=PAISGV[f.properties.name];if(!x)return;abrir(`<h3 id="htit">${esc(f.properties.name==="United States of America"?"Estados Unidos":f.properties.name)} <span class="met">· ${x.items.length} noticia${x.items.length>1?"s":""}</span></h3>`+
+  [...x.items].sort((a,b)=>gravedad(b)-gravedad(a)||new Date(b.hora_utc)-new Date(a.hora_utc)).slice(0,15).map(n=>filaNoticia(n,true)).join(""))});
 
+const ATLAS={"Venezuela":"Venezuela","Cuba":"Cuba","Haití":"Haiti","Haiti":"Haiti","República Dominicana":"Dominican Rep.","Dominican Republic":"Dominican Rep.","Jamaica":"Jamaica",
+  "México":"Mexico","Mexico":"Mexico","Colombia":"Colombia","Panamá":"Panama","Panama":"Panama","Nicaragua":"Nicaragua","Guatemala":"Guatemala","Honduras":"Honduras",
+  "Islas Vírgenes":"U.S. Virgin Is.","Virgin Islands":"U.S. Virgin Is.","St. Thomas":"U.S. Virgin Is.","St. Croix":"U.S. Virgin Is.","Irán":"Iran","Iran":"Iran","Israel":"Israel",
+  "Gaza":"Palestine","Líbano":"Lebanon","Lebanon":"Lebanon","Siria":"Syria","Syria":"Syria","Irak":"Iraq","Iraq":"Iraq","Yemen":"Yemen","Ucrania":"Ukraine","Ukraine":"Ukraine",
+  "Rusia":"Russia","Russia":"Russia","China":"China","Taiwán":"Taiwan","Taiwan":"Taiwan","Corea del Norte":"North Korea","North Korea":"North Korea","Corea del Sur":"South Korea",
+  "South Korea":"South Korea","Japón":"Japan","Japan":"Japan","Filipinas":"Philippines","Philippines":"Philippines","Pakistán":"Pakistan","Pakistan":"Pakistan","India":"India",
+  "Afganistán":"Afghanistan","Afghanistan":"Afghanistan","Arabia Saudita":"Saudi Arabia","Saudi Arabia":"Saudi Arabia","Qatar":"Qatar","Turquía":"Turkey","Turkey":"Turkey",
+  "Egipto":"Egypt","Egypt":"Egypt","Reino Unido":"United Kingdom","United Kingdom":"United Kingdom","Londres":"United Kingdom","London":"United Kingdom","Francia":"France",
+  "France":"France","Alemania":"Germany","Germany":"Germany","Polonia":"Poland","Poland":"Poland","Canadá":"Canada","Canada":"Canada","Brasil":"Brazil","Brazil":"Brazil",
+  "Argentina":"Argentina","Chile":"Chile","Perú":"Peru","Ecuador":"Ecuador","Groenlandia":"Greenland","Greenland":"Greenland","Somalia":"Somalia","Sudán":"Sudan","Sudan":"Sudan",
+  "Nigeria":"Nigeria","Libia":"Libya","Libya":"Libya","Mar Rojo":"Yemen","Red Sea":"Yemen","Ormuz":"Iran","Hormuz":"Iran"};
+function paisDe(n){if(n.precision==="estado")return "United States of America";if(n.precision==="pais")return ATLAS[n.lugar]||n.lugar;return "Puerto Rico"}
+function paisesGV(geo){const o={};geo.forEach(n=>{const k=paisDe(n),g=gravedad(n);(o[k]=o[k]||{gv:0,items:[]});o[k].gv=Math.max(o[k].gv,g);o[k].items.push(n)});return o}
+let PAISGV={},POLY=[];
+function colorPais(f){const x=PAISGV[f.properties.name];if(x&&x.gv===2)return "rgba(229,57,62,.42)";if(x&&x.gv===1)return "rgba(224,180,0,.30)";
+  if(x)return f.properties.pr?"#1E2C44":"#1A2230";return f.properties.pr?"#1A2840":"#141a23"}
 let D=null,SATS=[],BASEP=[],PTS=[],ZF=1;
 /* satélites: posición en este momento, interpolada sobre su trayectoria calculada (minutos relativos a la última actualización) */
 function minAhora(){return D?(Date.now()-new Date(D.actualizado_utc))/60000:0}
@@ -267,18 +302,20 @@ function pintar(){if(!D)return;const m=D.mapa||{},geo=(D.geo||[]);
   const pts=[],rings=[],labels=[],arcs=[],paths=[];
   const prN=geo.filter(n=>n.tipo==="pr"),mun=geo.filter(n=>n.tipo==="mundo");
   const preoc=geo.filter(n=>n.tipo==="mundo"||(n.areas||[]).length);
-  if(ON.noticias||ON.alertas){
-    grupo(geo.filter(n=>(n.tipo==="pr"&&ON.noticias&&n.precision!=="noticiero")||(n.tipo==="mundo"&&ON.alertas))).forEach(g=>{
-      const mundo=g.items.some(n=>n.tipo==="mundo"),gv=Math.max(...g.items.map(gravedad)),c=COLG[gv],n=g.items.length,us=g.items.every(esUS);
-      const nom=g.items[0].precision==="noticiero"||n>=3;
+  /* banderas solo para menciones cruzadas: medios de PR hablando de EE. UU. (bandera de EE. UU. en el estado)
+     y medios de afuera hablando de PR (bandera de PR en el lugar aproximado de PR) */
+  const cruzUS=ON.noticias?prN.filter(n=>n.precision==="estado"):[], cruzPR=ON.alertas?mun.map(n=>({...n,lat:n.precision==="pueblo"?n.lat:PR.lat+((n.titulo.length%7)-3)*.03,lon:n.precision==="pueblo"?n.lon:PR.lng+((n.titulo.length%5)-2)*.05})):[];
+  grupo(cruzUS.concat(cruzPR)).forEach(g=>{
+      const gv=Math.max(...g.items.map(gravedad)),c=COLG[gv],n=g.items.length,us=g.items[0].tipo==="pr";
       const viva=g.items.some(x=>(x.eco_medios||0)>=3&&(x.eco_horas||0)>=2), edadMin=Math.min(...g.items.map(x=>(Date.now()-new Date(x.hora_utc))/60000));
-      const fade=viva?0:Math.max(0,Math.min(1,(edadMin-120)/60));   /* más de 2 h sin eco: se desvanece durante 1 h */
-      pts.push({lat:g.lat,lng:g.lng,c,alt:.004,etq:`${g.items[0].lugar} · ${n} noticia${n>1?"s":""}`,tipo:"grupo",g,pre:gv>=2,gv,us,mundo,fade,txt:nom?`${g.items[0].lugar}${n>1?" · "+n:""}`:""});
-    })}
+      const fade=viva?0:Math.max(0,Math.min(1,(edadMin-120)/60));
+      pts.push({lat:g.lat,lng:g.lng,c,alt:.004,etq:`${us?g.items[0].lugar:"Puerto Rico"} · ${n} mención${n>1?"es":""}`,tipo:"grupo",g,pre:gv>=2,gv,us,fade,txt:""});
+  });
+  PAISGV=paisesGV(geo);if(POLY.length)G.polygonCapColor(colorPais);
   if(ON.noticias||ON.alertas)geo.forEach(n=>{if(n.tipo==="pr"&&!ON.noticias||n.tipo==="mundo"&&!ON.alertas)return;
     let a,b,c2,d2;
-    if(n.precision==="pueblo"&&n.sede){a=n.sede[0];b=n.sede[1];c2=n.lat;d2=n.lon;if(Math.abs(a-c2)+Math.abs(b-d2)<.06)return}
-    else if(n.precision==="pais"||n.precision==="estado"){a=n.lat;b=n.lon;c2=PR.lat;d2=PR.lng}else return;
+    if(n.tipo==="pr"&&n.precision==="estado"){a=PR.lat;b=PR.lng;c2=n.lat;d2=n.lon}
+    else if(n.tipo==="mundo"&&(n.precision==="pais"||n.precision==="estado")){a=n.lat;b=n.lon;c2=PR.lat;d2=PR.lng}else return;
     const eco=(n.eco_medios||0)>=3&&(n.eco_horas||0)>=2, edad=(Date.now()-new Date(n.hora_utc))/60000;
     if(!eco&&edad>30)return;
     const col=gravedad(n)===2?C.grave:gravedad(n)===1?C.am:"#B9C6D6";
@@ -295,12 +332,12 @@ function pintar(){if(!D)return;const m=D.mapa||{},geo=(D.geo||[]);
     pts.push({lat:u.lat,lng:u.lon,c,alt:.004,etq:b.nombre,tipo:"barco",b});if(tr.length>1)paths.push({p:tr.map(t=>[t.lat,t.lon,.006]),c})});
   SATS=[];if(ON.satelites)(m.satelites||[]).forEach(s=>{const c=COLSAT(s),q=posSat(s,0);if(!q)return;const o={lat:q[0],lng:q[1],c,alt:.06,etq:`${s.nombre} · ${s.pais}`,tipo:"sat",s,pre:(s.pasos&&s.pasos.nivel>=3)};SATS.push(o);pts.push(o)});
   BASEP=paths;PTS=pts;
-  if(ON.puertos)(m.puertos||[]).forEach(p=>{const c=p.nivel>=3?C.ro:p.nivel>=1?C.am:C.calma;pts.push({lat:p.lat,lng:p.lon,c,alt:.004,etq:limpio(p.nombre),tipo:"puerto",p})});
+  if(ON.puertos)(m.puertos||[]).forEach(p=>{const c=p.nivel>=3?C.ro:p.nivel>=1?C.am:C.calma;pts.push({lat:p.lat,lng:p.lon,c,alt:.004,etq:limpio(p.nombre),tipo:"puerto",p,calma:!p.nivel})});
   if(ON.zonas)(m.tfr||[]).forEach(t=>{const ar=(t.areas||[])[0];if(!ar)return;let la,lo;
     if(ar.puntos){la=ar.puntos.reduce((s,p)=>s+p[0],0)/ar.puntos.length;lo=ar.puntos.reduce((s,p)=>s+p[1],0)/ar.puntos.length}else if(ar.centro){[la,lo]=ar.centro}else return;
     const c=t.nueva?C.na:C.ro;pts.push({lat:la,lng:lo,c,alt:.004,etq:`Zona restringida · ${t.lugar}`,tipo:"tfr",t})});
   const ARPS=(m.aeropuertos||[]).slice();Object.entries(ARPT_TODOS).forEach(([k,[la,lo]])=>{if(!ARPS.some(x=>x.arpt===k))ARPS.push({arpt:k,lat:la,lon:lo,nivel:0,problemas:[]})});
-  if(ON.aeropuertos)ARPS.forEach(a=>{const c=a.nivel>=3?C.ro:a.nivel>=1?C.am:C.calma;pts.push({lat:a.lat,lng:a.lon,c,alt:.004,etq:`Aeropuerto ${a.arpt}`,tipo:"arpt",a})});
+  if(ON.aeropuertos)ARPS.forEach(a=>{const c=a.nivel>=3?C.ro:a.nivel>=1?C.am:C.calma;pts.push({lat:a.lat,lng:a.lon,c,alt:.004,etq:`Aeropuerto ${a.arpt}`,tipo:"arpt",a,calma:!a.nivel})});
   const ofs=pts.filter(p=>p.txt&&p.g&&p.g.items[0].precision==="noticiero").sort((a,b)=>b.lat-a.lat);
   ofs.forEach((p,i)=>p.dy=(i-(ofs.length-1)/2)*22);
   G.htmlElementsData(pts).pathsData(BASEP.concat(trazasSat())).ringsData(rings).arcsData(arcs);
@@ -309,13 +346,7 @@ function pintar(){if(!D)return;const m=D.mapa||{},geo=(D.geo||[]);
     const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/900);el.textContent=Math.round(de+(v-de)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)};
   cnt("cNot",prN.length);cnt("cPre",preoc.length);cnt("cAv",(m.aviones||[]).length);cnt("cSat",(m.satelites||[]).length);
   document.getElementById("hace").textContent=hace(D.actualizado_utc);
-  const lista=[...mun,...prN.filter(n=>(n.areas||[]).length),...prN.filter(n=>!(n.areas||[]).length)].slice(0,60);
-  document.getElementById("nlista").textContent=lista.length;
-  document.getElementById("items").innerHTML=lista.map((n,i)=>`<button class="it" data-i="${i}" style="--c:${COLG[gravedad(n)]}">
-    <span class="t">${esc(limpio(n.titulo))}</span><span class="d">${esc(n.lugar)} · ${esc(n.medio||"")} · ${hace(n.hora_utc)}</span></button>`).join("");
-  document.querySelectorAll(".it").forEach(b=>b.onclick=()=>{const n=lista[+b.dataset.i];
-    if(n.precision==="noticiero"&&n.sede){volar(n.sede[0],n.sede[1],.12);abrir(filaNoticia(n,true))}else{volar(n.lat,n.lon,n.precision==="pais"||n.precision==="estado"?.9:.12);abrir(filaNoticia(n,true))}
-    if(innerWidth<=760)document.getElementById("lista").classList.remove("on")});
+  if(!feed.hidden)pintarFeed();
 }
 function volar(lat,lng,alt){ctl.autoRotate=false;G.pointOfView({lat,lng,altitude:alt},reduce?0:1400)}
 const hoja=document.getElementById("hoja"),hc=document.getElementById("hc");
@@ -361,8 +392,21 @@ document.getElementById("capas").onclick=e=>{const b=e.target.closest(".capa");i
 document.getElementById("zin").onclick=()=>{const v=G.pointOfView();G.pointOfView({...v,altitude:Math.max(.08,v.altitude*.6)},600)};
 document.getElementById("zout").onclick=()=>{const v=G.pointOfView();G.pointOfView({...v,altitude:Math.min(4,v.altitude/.6)},600)};
 document.getElementById("zpr").onclick=()=>volar(18.2,-66.45,.22);
-document.getElementById("lcerrar").onclick=()=>document.getElementById("lista").classList.remove("on");
-document.getElementById("ver").onclick=()=>document.getElementById("lista").classList.toggle("on");
+let FIL="todas";
+function pintarFeed(){if(!D)return;const geo=D.geo||[];
+  let L=[...geo].sort((a,b)=>gravedad(b)-gravedad(a)||new Date(b.hora_utc)-new Date(a.hora_utc));
+  L=L.sort((a,b)=>new Date(b.hora_utc)-new Date(a.hora_utc));
+  if(FIL==="graves")L=L.filter(n=>gravedad(n)===2);if(FIL==="cuidado")L=L.filter(n=>gravedad(n)===1);if(FIL==="validadas")L=L.filter(n=>n.validacion==="alta"||n.validacion==="media");
+  document.getElementById("fcount").textContent=`${L.length} en las últimas 24 h · desliza para ver una a una`;
+  document.getElementById("flist").innerHTML=L.map(n=>{const gv=gravedad(n),c=COLG[gv];return `<article class="fc" style="--c:${c}">
+    <div class="fm"><span class="pill" style="--c:${c}">${["En calma","De cuidado","Grave"][gv]}</span>${n.validacion?`<span class="pill" style="--c:${n.validacion==="alta"?C.ve:n.validacion==="media"?C.am:"#6B7787"}">Validación ${n.validacion}</span>`:""}${n.primero&&(n.eco_medios||0)>=2?`<span class="pill" style="--c:#fff">Lo publicó primero</span>`:""}</div>
+    <h3>${esc(limpio(n.titulo))}</h3>${n.resumen?`<p>${esc(limpio(n.resumen))}…</p>`:""}
+    <div class="met">${esc(n.medio||"")} · ${hora(n.hora_utc)}${n.precision!=="noticiero"?" · "+esc(n.lugar):""}${(n.eco_medios||0)>=2?` · la publicaron ${n.eco_medios} medios`:""}${n.externas?` · ${n.externas} fuente${n.externas>1?"s":""} externa${n.externas>1?"s":""}`:""}</div>
+    <a class="fa" href="${esc(url(n.url))}" target="_blank" rel="noopener">Leer la noticia completa ↗</a></article>`}).join("")||'<p class="met" style="padding:20px">No hay noticias con ese filtro.</p>'}
+const feed=document.getElementById("feed");
+document.getElementById("ver").onclick=()=>{pintarFeed();feed.hidden=false;document.getElementById("flist").scrollTop=0};
+document.getElementById("fcerrar").onclick=()=>feed.hidden=true;
+document.getElementById("ffil").onclick=e=>{const b=e.target.closest("button");if(!b)return;FIL=b.dataset.f;document.querySelectorAll("#ffil button").forEach(x=>x.setAttribute("aria-pressed",x===b));pintarFeed()};
 async function cargar(){try{const r=await fetch("estado.json?t="+Date.now(),{cache:"no-store"});D=await r.json();pintar()}catch(e){console.error(e)}
   quitarCarga()}
 cargar();setInterval(cargar,300000);
