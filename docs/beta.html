@@ -75,7 +75,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--az);outline-offset:
 .mk .b::before{content:"";position:absolute;inset:-9px}
 .mk .b svg{width:100%;height:100%;display:block;filter:drop-shadow(0 0 1.5px rgba(0,0,0,.95)) drop-shadow(0 1px 1px rgba(0,0,0,.8))}
 .mk.calma .b{opacity:.7;transform:scale(.85)}
-.mk.arpt.calma .b,.mk.puerto.calma .b{opacity:.4;transform:scale(.6)}.mk.calma span{opacity:.75}
+.mk.arpt.calma .b{opacity:.75;transform:scale(.62)}.mk.puerto.calma .b{opacity:.4;transform:scale(.6)}.mk.calma span{opacity:.75}
 .mk.grupo.pre .b,.mk.sat.pre .b{animation:palpita 1.4s ease-in-out infinite}
 .mk.sat .b{width:17px;height:17px;left:-8.5px;top:-8.5px}
 .mk.avion .b,.mk.barco .b{width:21px;height:21px;left:-10.5px;top:-10.5px}
@@ -123,7 +123,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--az);outline-offset:
 .vivo b{display:block;font-weight:300;font-size:26px;font-variant-numeric:tabular-nums}.vivo .met{margin:0;font-size:12px}
 .dotvivo{position:absolute;right:12px;top:12px;width:8px;height:8px;border-radius:50%;background:#3DBE6E;animation:palpita 1.2s ease-in-out infinite}
 .mk.sat.top .b{width:22px;height:22px;left:-11px;top:-11px}
-.mk .alt{display:none;position:absolute;left:50%;top:-30px;transform:translateX(-50%);white-space:nowrap;font:500 11px "IBM Plex Sans",sans-serif;color:#E6ECF3;background:rgba(7,9,12,.7);border-radius:5px;padding:1px 5px;font-variant-numeric:tabular-nums;border:0}
+.mk .alt{display:none;transition:opacity .35s;position:absolute;left:50%;top:-30px;transform:translateX(-50%);white-space:nowrap;font:500 11px "IBM Plex Sans",sans-serif;color:#E6ECF3;background:rgba(7,9,12,.7);border-radius:5px;padding:1px 5px;font-variant-numeric:tabular-nums;border:0}
 .mk .alt::before,.mk .tops::before{display:none}
 .mk .alt[data-t="sube"]::after{content:" ▲";color:#2FBF71;font-size:9px}.mk .alt[data-t="baja"]::after{content:" ▼";color:#E9A825;font-size:9px}
 .mk .tops{position:absolute;left:14px;top:2px;white-space:nowrap;font:600 11px "IBM Plex Sans",sans-serif;color:#fff;background:rgba(7,9,12,.75);border-radius:5px;padding:1px 6px}
@@ -188,6 +188,15 @@ document.addEventListener("touchstart",e=>{if(e.touches.length>1&&!e.target.clos
   vv.addEventListener("resize",()=>{clearTimeout(t);t=setTimeout(reset,250)});
   vv.addEventListener("scroll",()=>{if(vv.scale<=1.01&&(vv.offsetTop||vv.offsetLeft))window.scrollTo(0,0)})})();
 let _ultTap=0;document.addEventListener("touchend",e=>{const n=Date.now();if(n-_ultTap<300&&!e.target.closest(".items,.hoja"))e.preventDefault();_ultTap=n},{passive:false});
+const ARPT_NOM={SJU:"San Juan|Luis Mu[nñ]oz Mar[ií]n|aeropuerto de Carolina",BQN:"Aguadilla|Rafael Hern[aá]ndez",PSE:"Ponce|Mercedita",SIG:"Isla Grande",MAZ:"Mayag[uü]ez",VQS:"Vieques",CPX:"Culebra",
+  STT:"St\\.? Thomas|Santo Tom[aá]s",STX:"St\\.? Croix|Santa Cruz",ATL:"Atlanta",LAX:"Los Angeles|Los [AÁ]ngeles|LAX",ORD:"O'Hare|Chicago",DFW:"Dallas",DEN:"Denver",JFK:"JFK|Kennedy|Nueva York|New York",SFO:"San Francisco",
+  SEA:"Seattle",LAS:"Las Vegas",MCO:"Orlando",EWR:"Newark",CLT:"Charlotte",PHX:"Phoenix",IAH:"Houston",MIA:"Miami",BOS:"Boston",MSP:"Minneapolis",FLL:"Fort Lauderdale",DTW:"Detroit",PHL:"Filadelfia|Philadelphia",
+  LGA:"LaGuardia",BWI:"Baltimore",SLC:"Salt Lake",DCA:"Reagan|Washington",IAD:"Dulles",SAN:"San Diego",TPA:"Tampa",BNA:"Nashville",AUS:"Austin",HOU:"Hobby",MDW:"Midway",DAL:"Love Field",PDX:"Portland",
+  STL:"St\\.? Louis",RDU:"Raleigh",MSY:"Nueva Orleans|New Orleans",SJC:"San Jos[eé]",OAK:"Oakland",SMF:"Sacramento",HNL:"Honolulu",ANC:"Anchorage",PIT:"Pittsburgh",CLE:"Cleveland",CVG:"Cincinnati",
+  IND:"Indian[aá]polis",CMH:"Columbus",MCI:"Kansas City",SAT:"San Antonio",RSW:"Fort Myers",PBI:"Palm Beach",JAX:"Jacksonville"};
+function noticiasArpt(code){const rx=new RegExp(`(aeropuerto|airport|vuelo|flight|aerol[ií]nea|airline|FAA|pista|runway).{0,80}(${ARPT_NOM[code]||code})|(${ARPT_NOM[code]||code}).{0,80}(aeropuerto|airport|vuelo|flight|aerol[ií]nea|airline|FAA|pista|runway)|\\b${code}\\b`,"i");
+  const L=[...(D.geo||[]),...((D.titulares||[]).map(t=>({...t,tipo:"mundo",medio:(t.titulo.split(" - ").pop()||""),precision:"pr",lugar:""})))].filter(n=>rx.test(n.titulo+" "+(n.resumen||"")));
+  const vistos=new Set();return L.filter(n=>{const k=n.titulo.slice(0,60);if(vistos.has(k))return false;vistos.add(k);return true})}
 const ARPT_TODOS={SJU:[18.4394,-66.0018],BQN:[18.4949,-67.1294],PSE:[18.0083,-66.563],SIG:[18.4568,-66.0981],MAZ:[18.2557,-67.1485],VQS:[18.1148,-65.4936],CPX:[18.3133,-65.3041],STT:[18.3373,-64.9734],STX:[17.7019,-64.7986],ATL:[33.64,-84.43],LAX:[33.94,-118.41],ORD:[41.98,-87.9],DFW:[32.9,-97.04],DEN:[39.86,-104.67],JFK:[40.64,-73.78],SFO:[37.62,-122.38],SEA:[47.45,-122.31],LAS:[36.08,-115.15],MCO:[28.43,-81.31],EWR:[40.69,-74.17],CLT:[35.21,-80.94],PHX:[33.43,-112.01],IAH:[29.99,-95.34],MIA:[25.79,-80.29],BOS:[42.36,-71.01],MSP:[44.88,-93.22],FLL:[26.07,-80.15],DTW:[42.21,-83.35],PHL:[39.87,-75.24],LGA:[40.78,-73.87],BWI:[39.18,-76.67],SLC:[40.79,-111.98],DCA:[38.85,-77.04],IAD:[38.95,-77.46],SAN:[32.73,-117.19],TPA:[27.98,-82.53],BNA:[36.12,-86.68],AUS:[30.19,-97.67],HOU:[29.65,-95.28],MDW:[41.79,-87.75],DAL:[32.85,-96.85],PDX:[45.59,-122.6],STL:[38.75,-90.37],RDU:[35.88,-78.79],MSY:[29.99,-90.26],SJC:[37.36,-121.93],OAK:[37.72,-122.22],SMF:[38.7,-121.59],HNL:[21.32,-157.92],ANC:[61.17,-150.0],PIT:[40.49,-80.23],CLE:[41.41,-81.85],CVG:[39.05,-84.66],IND:[39.72,-86.29],CMH:[40.0,-82.89],MCI:[39.3,-94.71],SAT:[29.53,-98.47],RSW:[26.54,-81.76],PBI:[26.68,-80.1],JAX:[30.49,-81.69]};
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const MOVIL=matchMedia("(max-width:760px)").matches||/iPhone|iPad|Android/i.test(navigator.userAgent);
@@ -301,10 +310,20 @@ function trazasSat(){return SATS.map(o=>{const p=[];for(let k=-1.5;k<=0;k+=.25){
   for(let i=1;i<p.length;i++)if(Math.abs(p[i][1]-p[i-1][1])>180)return null;return p.length>1?{p,c:o.c,a:.8,w:.3}:null}).filter(Boolean)}
 document.addEventListener("visibilitychange",()=>{if(document.hidden)G.pauseAnimation();else G.resumeAnimation()});
 /* altura encima de cada satélite cerca de PR o sobre Norteamérica */
-function cerca(la,lo){const dpr=Math.hypot(la-PR.lat,(lo-PR.lng)*Math.cos(la*Math.PI/180))*111;return dpr<3000||(la>12&&la<72&&lo>-170&&lo<-50)}
-function altSat(o){if(!o.el)return;const sp=o.el.querySelector(".alt");if(!sp)return;const q=posSat(o.s,0);
-  if(q&&cerca(q[0],q[1])){const v=Math.round(q[2]),prev=o._alt;sp.textContent=v.toLocaleString("es-PR")+" km";sp.style.display="block";
-    sp.dataset.t=prev==null?"":v>prev?"sube":v<prev?"baja":"";o._alt=v}else sp.style.display="none"}
+const RANGO_PR=2000;   /* km: solo enseñan altura los que pasan cerca de PR */
+function distPR(la,lo){return Math.hypot(la-PR.lat,(lo-PR.lng)*Math.cos(la*Math.PI/180))*111}
+let PUNTERO=null,PUNT_T=0;
+addEventListener("pointermove",e=>{if(e.pointerType==="mouse"){PUNTERO=[e.clientX,e.clientY];PUNT_T=Date.now();SATS.forEach(altSat)}},{passive:true});
+document.getElementById("globo").addEventListener("pointerdown",e=>{PUNTERO=[e.clientX,e.clientY];PUNT_T=Date.now();setTimeout(()=>SATS.forEach(altSat),50)},{passive:true});
+function altSat(o){if(!o.el)return;const sp=o.el.querySelector(".alt");if(!sp)return;const q=posSat(o.s,0);const d=q?distPR(q[0],q[1]):1e9;
+  if(!q||d>RANGO_PR){sp.style.display="none";return}
+  const v=Math.round(q[2]),prev=o._alt;sp.textContent=v.toLocaleString("es-PR")+" km";sp.style.display="block";
+  if(prev!=null&&prev!==v)sp.dataset.t=v>prev?"sube":"baja";o._alt=v;
+  /* más visible mientras más cerca de PR; se apaga al irse */
+  let op=.12+.5*Math.max(0,1-d/RANGO_PR);
+  const alt=G.pointOfView().altitude;if(alt<.7)op+=.25*(1-alt/.7);
+  if(PUNTERO&&Date.now()-PUNT_T<(MOVIL?4000:1e9)){const r=o.el.getBoundingClientRect();if(Math.hypot(r.left-PUNTERO[0],r.top-PUNTERO[1])<70)op=1}
+  sp.style.opacity=Math.min(1,op).toFixed(2)}
 let SATVIVO=null;
 setInterval(()=>{if(!SATVIVO||document.hidden)return;const q=posSat(SATVIVO,0),el=document.getElementById("altviva");if(q&&el){el.textContent=Math.round(q[2]).toLocaleString("es-PR")+" km";
   const e2=document.getElementById("posviva");if(e2)e2.textContent=`${Math.abs(q[0]).toFixed(2)}° ${q[0]>=0?"N":"S"}, ${Math.abs(q[1]).toFixed(2)}° ${q[1]>=0?"E":"O"}`}},1000);
@@ -384,7 +403,7 @@ function pintar(){if(!D)return;const m=D.mapa||{},geo=(D.geo||[]);
     if(ar.puntos){la=ar.puntos.reduce((s,p)=>s+p[0],0)/ar.puntos.length;lo=ar.puntos.reduce((s,p)=>s+p[1],0)/ar.puntos.length}else if(ar.centro){[la,lo]=ar.centro}else return;
     const c=t.nueva?C.na:C.ro;pts.push({lat:la,lng:lo,c,alt:.004,etq:`Zona restringida · ${t.lugar}`,tipo:"tfr",t})});
   const ARPS=(m.aeropuertos||[]).slice();Object.entries(ARPT_TODOS).forEach(([k,[la,lo]])=>{if(!ARPS.some(x=>x.arpt===k))ARPS.push({arpt:k,lat:la,lon:lo,nivel:0,problemas:[]})});
-  if(ON.aeropuertos)ARPS.forEach(a=>{const c=a.nivel>=3?C.ro:a.nivel>=1?C.am:C.calma;pts.push({lat:a.lat,lng:a.lon,c,alt:.004,etq:`Aeropuerto ${a.arpt}`,tipo:"arpt",a,calma:!a.nivel})});
+  if(ON.aeropuertos)ARPS.forEach(a=>{const c=a.nivel>=3?C.ro:a.nivel>=1?C.am:C.ve;pts.push({lat:a.lat,lng:a.lon,c,alt:.004,etq:`Aeropuerto ${a.arpt}`,tipo:"arpt",a,calma:!a.nivel})});
   const ofs=pts.filter(p=>p.txt&&p.g&&p.g.items[0].precision==="noticiero").sort((a,b)=>b.lat-a.lat);
   ofs.forEach((p,i)=>p.dy=(i-(ofs.length-1)/2)*22);
   G.htmlElementsData(pts).pathsData(BASEP.concat(trazasSat())).ringsData(rings).arcsData(arcs);
@@ -433,7 +452,10 @@ function clic(p){if(p.tipo==="medio"){volar(p.m.sede[0],p.m.sede[1],MOVIL?.16:.1
     <p class="met">${esc(s.pais)} · NORAD ${esc(s.norad)} · La estela corta muestra por dónde pasó en el último minuto y medio.</p>`)}
   if(p.tipo==="puerto"){const x=p.p;return abrir(`<h3 id="htit">${esc(limpio(x.nombre))}</h3><span class="pill" style="--c:${p.c}">${esc(x.estado)}</span><p class="met">${esc(x.rol||"")}</p>`)}
   if(p.tipo==="tfr"){const t=p.t;return abrir(`<h3 id="htit">Zona aérea restringida ${esc(t.id)}</h3><span class="pill" style="--c:${p.c}">${t.nueva?"Nueva (últimas 48 h)":"Lleva más de 48 h"}</span><p class="met">${esc(t.lugar)} · ${esc(limpio(t.motivo||""))}</p><a href="${esc(url(t.url))}" target="_blank" rel="noopener">Ver en la FAA ↗</a>`)}
-  if(p.tipo==="arpt"){const a=p.a;return abrir(`<h3 id="htit">Aeropuerto ${esc(a.arpt)}</h3>${(a.problemas||[]).map(x=>`<p class="met">${esc(x.tipo)} · ${esc(x.motivo||"")}</p>`).join("")||'<p class="met">Sin novedades: la FAA no reporta cierres, demoras ni vuelos detenidos.</p>'}`)}
+  if(p.tipo==="arpt"){const a=p.a,nn=noticiasArpt(a.arpt),est=a.nivel>=3?"Cerrado o vuelos detenidos":a.nivel>=1?"Demoras o incidente":"Sin novedades";
+    return abrir(`<h3 id="htit">Aeropuerto ${esc(a.arpt)} <span class="met">· ${esc((ARPT_NOM[a.arpt]||"").split("|")[0].replace(/\\/g,""))}</span></h3><span class="pill" style="--c:${p.c}">${est}</span>
+      ${(a.problemas||[]).map(x=>`<p style="margin:8px 0 2px"><b>${esc(x.tipo)}</b>${x.fin?` · hasta ${esc(x.fin)}`:""}</p><p class="met" style="margin:0">${esc(x.motivo||"")}</p>`).join("")||'<p class="met">La FAA no reporta cierres, demoras ni vuelos detenidos.</p>'}
+      ${nn.length?`<h3 style="margin-top:14px;font-size:15px">Noticias relacionadas</h3>`+nn.slice(0,6).map(n=>filaNoticia(n,true)).join(""):(a.nivel>=1?'<p class="met">No hay noticias que mencionen este aeropuerto todavía.</p>':"")}`)}
 }
 G.onArcClick(a=>{volar(a.a,a.b,.9);hojaNoticia(a.g.items)});
 document.getElementById("capas").onclick=e=>{const b=e.target.closest(".capa");if(!b)return;const k=b.dataset.k;ON[k]=!ON[k];b.setAttribute("aria-pressed",ON[k]);pintar()};
