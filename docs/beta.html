@@ -79,6 +79,16 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--az);outline-offset:
 .mk.avion .b,.mk.barco .b{width:21px;height:21px;left:-10.5px;top:-10.5px}
 .mk.viejo{opacity:calc(1 - var(--f) * .8)!important}.mk.viejo .b,.mk.viejo span{filter:blur(calc(var(--f) * 1.6px));animation:none}
 .mk span{position:absolute;left:16px;top:calc(-10px + var(--dy,0px));white-space:nowrap;color:#fff;font:500 12px "IBM Plex Sans",sans-serif;text-shadow:0 0 6px #000,0 0 2px #000;padding:1px 6px;border-radius:6px;background:rgba(7,9,12,.6);border:1px solid rgba(255,255,255,.18)}
+.md{position:relative;width:0;height:0;font:500 12px "IBM Plex Sans",sans-serif}
+.md .pt{position:absolute;left:-3.5px;top:-3.5px;width:7px;height:7px;border-radius:50%;background:var(--c);border:1px solid #000}
+.md .ln{position:absolute;left:0;top:0;height:1px;background:rgba(200,214,232,.35);transform-origin:0 0}
+.md .et{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;background:rgba(9,12,17,.82);color:#DCE4EE;border:1px solid rgba(200,214,232,.25);
+  border-radius:8px;padding:4px 8px;cursor:pointer;font:inherit;display:flex;gap:6px;align-items:baseline;flex-wrap:nowrap;justify-content:center}
+.md .et b{font-weight:600}.md .et small{color:var(--mut);font-size:11px}
+.md.calma .et{color:#AEB9C7}
+.md.dest{z-index:5}.md.dest .et{flex-wrap:wrap;max-width:190px;background:#0C1118;color:#fff;border:1.5px solid var(--c);padding:7px 11px;font-size:14px;box-shadow:0 4px 18px rgba(0,0,0,.6);white-space:normal;text-align:center}
+.md.dest .et em{display:block;width:100%;font-style:normal;font-size:11px;color:var(--c);font-weight:600}
+.md.dest .pt{width:11px;height:11px;left:-5.5px;top:-5.5px;animation:palpita 1.6s ease-in-out infinite}
 @keyframes palpita{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
 @keyframes latido{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.75}}
 @keyframes titilar{0%,100%{opacity:1}50%{opacity:.45}}
@@ -119,7 +129,7 @@ const rgba=(hex,a)=>{const n=parseInt(hex.slice(1),16);return `rgba(${n>>16},${n
 const COLPAIS=p=>!p||/descon|sin |^\?/i.test(p)?C.am:/^EE\. ?UU/.test(p)?C.az:C.ro;
 const COLSAT=s=>s.categoria==="no_identificado"?C.am:/^EE\. ?UU/.test(s.pais||"")?C.az:C.ro;
 const COLBUQ=b=>{const m=String(b.mmsi||"");if(!/^\d{9}$/.test(m))return C.am;const d=+m.slice(0,3);return (d===338||(d>=366&&d<=369)||d===303)?C.az:(d>=201&&d<=775?C.ro:C.am)};
-const GRAVE=/hurac|tormenta tropical|terremoto|tsunami|terroris|atentado|ataque|bomba|explosi|amenaza|evacua|tirador|seguridad nacional|guerra|misil|estado de emergencia|apag[oó]n (general|total|masivo)|toda la isla|colaps|hurricane|earthquake|attack|terror|threat|missile|evacuat|state of emergency|blackout|islandwide|warship|buques? de guerra|despliegue militar/i;
+const GRAVE=/hurac|tormenta tropical|terremoto|sismo de magnitud [5-9]|tsunami|terroris|atentado|ataque|bomba|explosi|amenaza|evacua|tirador|seguridad nacional|guerra|misil|estado de emergencia|apag[oó]n (general|total|masivo)|toda la isla|colaps|hurricane|earthquake|attack|terror|threat|missile|evacuat|state of emergency|blackout|islandwide|warship|buques? de guerra|despliegue militar/i;
 function gravedad(n){const t=n.titulo||"",a=n.areas||[];
   if(GRAVE.test(t)||a.includes("emergencia")||(a.includes("pr")&&/amenaza|evacua|bomba|terror|seguridad nacional/i.test(t)))return 2;
   if(a.length||n.tipo==="mundo")return 1;return 0}
@@ -157,11 +167,17 @@ try{G=Globe({animateIn:!reduce&&!MOVIL,rendererConfig:{antialias:!MOVIL,powerPre
   .ringLat("lat").ringLng("lng").ringColor(r=>t=>rgba(r.c,Math.max(0,1-t)*.9)).ringMaxRadius("rr").ringPropagationSpeed("v").ringRepeatPeriod("per")
   .arcStartLat("a").arcStartLng("b").arcEndLat("c").arcEndLng("d").arcColor("col").arcStroke(a=>a.w*ZF).arcDashLength("dl").arcDashGap("dg").arcDashInitialGap("ig").arcDashAnimateTime(a=>reduce?0:a.tm).arcAltitudeAutoScale(.4).arcsTransitionDuration(0)
   .pathPoints("p").pathPointLat(p=>p[0]).pathPointLng(p=>p[1]).pathPointAlt(p=>p[2]).pathColor(p=>[rgba(p.c,0),rgba(p.c,p.a||.6)]).pathStroke(p=>(p.w||.35)*ZF).pathDashLength(1).pathDashGap(0).pathDashAnimateTime(0).pathTransitionDuration(0);
-function elem(p){const d=document.createElement("button");d.style.pointerEvents="auto";d.className="mk "+p.tipo+(p.pre?" pre":"");d.style.setProperty("--c",p.c);
+function elem(p){if(p.tipo==="medio")return elemMedio(p);const d=document.createElement("button");d.style.pointerEvents="auto";d.className="mk "+p.tipo+(p.pre?" pre":"");d.style.setProperty("--c",p.c);
   d.setAttribute("aria-label",p.etq);d.title=p.etq;const k={grupo:p.us?"banderaus":"banderapr",sat:"satelite",avion:"avion",barco:"barco",puerto:"caja",tfr:"radar",arpt:"aeropuerto"}[p.tipo];
   if(p.fade)d.style.setProperty("--f",p.fade.toFixed(2));if(p.fade)d.classList.add("viejo");
   if(p.gv===0||p.calma)d.classList.add("calma");
   d.innerHTML=`<b class="b">${svgI(k,2)}</b>${p.txt?`<span style="--dy:${p.dy||0}px">${esc(p.txt)}</span>`:""}`;d.onclick=e=>{e.stopPropagation();clic(p)};return d}
+function elemMedio(p){const d=document.createElement("div");d.className="md"+(p.dest?" dest":"")+(p.gv===0?" calma":"");d.style.setProperty("--c",p.c);d.style.pointerEvents="auto";
+  const L=Math.hypot(p.dx,p.dy),A=Math.atan2(p.dy,p.dx)*180/Math.PI;
+  d.innerHTML=`<i class="pt"></i><i class="ln" style="width:${L-6}px;transform:rotate(${A}deg)"></i>
+   <button class="et" style="left:${p.dx}px;top:${p.dy}px" aria-label="${esc(p.etq)}"><b>${esc(p.m.nombre)}</b><small>${p.m.items.length}</small>
+   ${p.dest?`<em>Primicia · la repitieron ${p.top._eco} medios</em>`:""}</button>`;
+  d.querySelector(".et").onclick=e=>{e.stopPropagation();clic(p)};return d}
 if(G.htmlElementVisibilityModifier)G.htmlElementVisibilityModifier((el,v)=>{el.style.visibility=v?"visible":"hidden";el.style.pointerEvents=v?"auto":"none"});
 }catch(e){document.getElementById("cargando").innerHTML='Este teléfono no pudo abrir el globo 3D. <a href="index.html">Volver al panel</a>';throw e}
 window._G=G;
@@ -189,6 +205,10 @@ function trazasSat(){return SATS.map(o=>{const p=[];for(let k=-1.5;k<=0;k+=.25){
 document.addEventListener("visibilitychange",()=>{if(document.hidden)G.pauseAnimation();else G.resumeAnimation()});
 setInterval(()=>{if(!SATS.length||document.hidden)return;SATS.forEach(o=>{const q=posSat(o.s,0);if(q){o.lat=q[0];o.lng=q[1]}});
   G.htmlElementsData(PTS).pathsData(BASEP.concat(trazasSat()))},2000);
+function noticiaTop(items){const C2={};items.forEach(n=>{const k=n.eco_id??n.titulo;(C2[k]=C2[k]||[]).push(n)});
+  let mejor=null,ms=-1;Object.values(C2).forEach(g=>{const gv=Math.max(...g.map(gravedad)),med=new Set(g.map(x=>x.medio_c)).size,
+    edad=(Date.now()-Math.max(...g.map(x=>+new Date(x.hora_utc))))/3600000,sc=gv*10+med*3+(edad<6?2:0)-edad*.1;
+    if(med>=2&&sc>ms){ms=sc;mejor=g.find(x=>x.primero)||g.sort((a,b)=>new Date(a.hora_utc)-new Date(b.hora_utc))[0];mejor._eco=med}});return mejor}
 function grupo(items){const g={};items.forEach(n=>{const k=n.precision==="noticiero"?"N:"+n.lugar:n.lugar+"|"+n.tipo;(g[k]=g[k]||{items:[],lat:0,lng:0}).items.push(n)});
   return Object.values(g).map(x=>{x.lat=x.items[0].lat;x.lng=x.items[0].lon;x.pre=x.items.some(n=>n.tipo==="mundo"||(n.areas||[]).length);x.n=x.items;return x})}
 
@@ -197,13 +217,20 @@ function pintar(){if(!D)return;const m=D.mapa||{},geo=(D.geo||[]);
   const prN=geo.filter(n=>n.tipo==="pr"),mun=geo.filter(n=>n.tipo==="mundo");
   const preoc=geo.filter(n=>n.tipo==="mundo"||(n.areas||[]).length);
   if(ON.noticias||ON.alertas){
-    grupo(geo.filter(n=>(n.tipo==="pr"&&ON.noticias)||(n.tipo==="mundo"&&ON.alertas))).forEach(g=>{
+    grupo(geo.filter(n=>(n.tipo==="pr"&&ON.noticias&&n.precision!=="noticiero")||(n.tipo==="mundo"&&ON.alertas))).forEach(g=>{
       const mundo=g.items.some(n=>n.tipo==="mundo"),gv=Math.max(...g.items.map(gravedad)),c=COLG[gv],n=g.items.length,us=g.items.every(esUS);
       const nom=g.items[0].precision==="noticiero"||n>=3;
       const viva=g.items.some(x=>(x.eco_medios||0)>=3&&(x.eco_horas||0)>=2), edadMin=Math.min(...g.items.map(x=>(Date.now()-new Date(x.hora_utc))/60000));
       const fade=viva?0:Math.max(0,Math.min(1,(edadMin-120)/60));   /* más de 2 h sin eco: se desvanece durante 1 h */
       pts.push({lat:g.lat,lng:g.lng,c,alt:.004,etq:`${g.items[0].lugar} · ${n} noticia${n>1?"s":""}`,tipo:"grupo",g,pre:gv>=2,gv,us,mundo,fade,txt:nom?`${g.items[0].lugar}${n>1?" · "+n:""}`:""});
     })}
+  if(ON.noticias){const M={};prN.forEach(n=>{const k=n.medio_c||n.medio||"Noticiero";(M[k]=M[k]||{nombre:k,sede:n.sede||[n.lat,n.lon],items:[]}).items.push(n)});
+    const meds=Object.values(M).sort((a,b)=>b.items.length-a.items.length), top=noticiaTop(prN);
+    const N=meds.length, R0=MOVIL?78:96;
+    meds.forEach((m,i)=>{const ang=(-160+(N>1?i*320/(N-1):0))*Math.PI/180, rad=R0+(i%2)*26;
+      const gv=Math.max(...m.items.map(gravedad)), dest=top&&top.medio_c===m.nombre;
+      pts.push({lat:m.sede[0],lng:m.sede[1],c:COLG[gv],alt:.004,tipo:"medio",m,gv,dest,top:dest?top:null,
+        dx:Math.round(Math.cos(ang)*rad),dy:Math.round(Math.sin(ang)*rad),etq:`${m.nombre} · ${m.items.length} noticias`})})}
   if(ON.noticias||ON.alertas)geo.forEach(n=>{if(n.tipo==="pr"&&!ON.noticias||n.tipo==="mundo"&&!ON.alertas)return;
     let a,b,c2,d2;
     if(n.precision==="pueblo"&&n.sede){a=n.sede[0];b=n.sede[1];c2=n.lat;d2=n.lon;if(Math.abs(a-c2)+Math.abs(b-d2)<.06)return}
@@ -240,7 +267,8 @@ function pintar(){if(!D)return;const m=D.mapa||{},geo=(D.geo||[]);
   document.getElementById("nlista").textContent=lista.length;
   document.getElementById("items").innerHTML=lista.map((n,i)=>`<button class="it" data-i="${i}" style="--c:${COLG[gravedad(n)]}">
     <span class="t">${esc(limpio(n.titulo))}</span><span class="d">${esc(n.lugar)} · ${esc(n.medio||"")} · ${hace(n.hora_utc)}</span></button>`).join("");
-  document.querySelectorAll(".it").forEach(b=>b.onclick=()=>{const n=lista[+b.dataset.i];volar(n.lat,n.lon,n.precision==="pais"||n.precision==="estado"?.9:.12);hojaNoticia([n]);
+  document.querySelectorAll(".it").forEach(b=>b.onclick=()=>{const n=lista[+b.dataset.i];
+    if(n.precision==="noticiero"&&n.sede){volar(n.sede[0],n.sede[1],.12);abrir(filaNoticia(n,true))}else{volar(n.lat,n.lon,n.precision==="pais"||n.precision==="estado"?.9:.12);abrir(filaNoticia(n,true))}
     if(innerWidth<=760)document.getElementById("lista").classList.remove("on")});
 }
 function volar(lat,lng,alt){ctl.autoRotate=false;G.pointOfView({lat,lng,altitude:alt},reduce?0:1400)}
@@ -253,13 +281,24 @@ function pasosHTML(x){if(!x)return"";const N=["Normal","Algo alto","Alto","Anorm
     <p style="margin:0 0 6px">En los últimos 3 meses pasó sobre Puerto Rico unas <b>${String(x.prom_dia).replace(".",",")} veces al día</b> en promedio (${x.pasos_90d} pasos). En las últimas 48 h: <b>${x.pasos_48h} pasos</b>, unos ${Math.round(x.min_dia_48h)} min al día a la vista.</p>
     <div style="display:flex;gap:4px;margin:8px 0 4px">${N.map((t,i)=>`<div style="flex:1;text-align:center;font-size:12px;padding:5px 2px;border-radius:6px;${i===x.nivel?`background:${K[i]};color:#fff;font-weight:600`:`background:rgba(255,255,255,.06);color:var(--mut)`}">${t}</div>`).join("")}</div>
     <p class="met">Comparado con otros satélites de órbita parecida (${x.orbita}): ${String(x.veces_lo_normal).replace(".",",")} veces lo normal. Calculado con su órbita actual; si cambió de órbita en estos meses, el promedio es aproximado.</p></div>`}
+function filaNoticia(n,abierta){const gv=gravedad(n),c=COLG[gv];
+  return `<div style="border-top:1px solid var(--line);padding:10px 0"><span class="pill" style="--c:${c}">${["En calma","De cuidado","Grave"][gv]}</span>${n.primero&&(n.eco_medios||0)>=2?`<span class="pill" style="--c:#fff">Lo publicó primero</span>`:""}
+    <div><a href="${esc(url(n.url))}" target="_blank" rel="noopener">${esc(limpio(n.titulo))} ↗</a></div>
+    ${n.resumen&&abierta?`<p style="margin:6px 0;color:#C9D3E0">${esc(limpio(n.resumen))}…</p>`:""}
+    <div class="met">${hora(n.hora_utc)}${(n.eco_medios||0)>=2?` · la publicaron ${n.eco_medios} medios`:""}${n.lugar&&n.precision!=="noticiero"?" · "+esc(n.lugar):""}</div></div>`}
+function hojaMedio(p){const it=[...p.m.items].sort((a,b)=>new Date(b.hora_utc)-new Date(a.hora_utc));
+  if(p.top){const i=it.indexOf(p.top);if(i>0){it.splice(i,1);it.unshift(p.top)}}
+  abrir(`<h3 id="htit">${esc(p.m.nombre)} <span class="met">· ${it.length} noticia${it.length>1?"s":""} en 24 h</span></h3>`+
+    (p.top?`<p class="met" style="color:#fff">Primicia del momento: fue el primero en publicar la noticia que más medios están repitiendo.</p>`:"")+
+    it.slice(0,20).map((n,i)=>filaNoticia(n,i===0||(n.resumen&&i<3))).join(""))}
 function hojaNoticia(items){const n0=items[0];
   abrir(`<h3 id="htit">${esc(n0.lugar)} <span class="met">· ${items.length} noticia${items.length>1?"s":""}</span></h3><p class="met">${esc(PREC[n0.precision]||"")}</p>`+
     items.slice(0,12).map(n=>{const gv=gravedad(n),c=COLG[gv];
       return `<div style="border-top:1px solid var(--line);padding:10px 0"><span class="pill" style="--c:${c}">${["En calma","De cuidado","Grave"][gv]}${n.tipo==="mundo"?" · menciona a PR":esUS(n)?" · EE. UU.":""}</span>
       <div><a href="${esc(url(n.url))}" target="_blank" rel="noopener">${esc(limpio(n.titulo))} ↗</a></div>
       <div class="met">${esc(n.medio||"")} · ${hora(n.hora_utc)}${(n.areas||[]).length?" · "+n.areas.map(a=>`<span class="tag">${esc(AREA[a]||a)}</span>`).join(""):n.tema?" · "+esc(n.tema):""}</div></div>`}).join(""))}
-function clic(p){volar(p.lat,p.lng,Math.max(.12,Math.min(G.pointOfView().altitude,.6)));
+function clic(p){if(p.tipo==="medio"){volar(p.m.sede[0],p.m.sede[1],MOVIL?.16:.1);return hojaMedio(p)}
+  volar(p.lat,p.lng,Math.max(.12,Math.min(G.pointOfView().altitude,.6)));
   if(p.tipo==="grupo")return hojaNoticia(p.g.items);
   if(p.tipo==="avion"){const a=p.a;return abrir(`<h3 id="htit">Avión ${esc(a.callsign||a.hex)}</h3><span class="pill" style="--c:${p.c}">${p.c===C.az?"Militar de EE. UU.":p.c===C.ro?"Militar extranjero":"No identificado"}</span><p class="met">${esc(a.pais||"")} · ${esc(a.tipo||"")} ${a.desc?"· "+esc(a.desc):""}</p>`)}
   if(p.tipo==="barco"){const b=p.b;return abrir(`<h3 id="htit">${esc(b.nombre)}</h3><p class="met">${esc(b.clase||"")} · MMSI ${esc(b.mmsi||"")}</p>`)}

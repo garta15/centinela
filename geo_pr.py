@@ -132,8 +132,19 @@ def _ecos(items):
         medios = {items[i].get("medio") for i in g}
         ts = [items[i]["t"] for i in g]
         h = (max(ts) - min(ts)).total_seconds() / 3600
-        for i in g: res[i] = (len(medios), round(h, 1), len(g))
+        primero = min(g, key=lambda i: items[i]["t"])
+        for i in g: res[i] = (len(medios), round(h, 1), len(g), min(g), i == primero)
     return res
+
+ALIAS = {"metro puerto rico": "Metro PR", "metro": "Metro PR", "el vocero de puerto rico": "El Vocero", "telemundo puerto rico": "Telemundo PR",
+         "wapa.tv": "WAPA", "wapa": "WAPA", "noticentro": "WAPA", "cpi": "Centro de Periodismo Investigativo", "univision": "Univision Puerto Rico"}
+def canon(medio):
+    m = _n(medio or "").strip()
+    if not m: return "Noticiero de PR"
+    if m in ALIAS: return ALIAS[m]
+    for k in SEDES:
+        if _n(k) in m or m.replace(" ", "") == _n(k).replace(" ", ""): return k
+    return (medio or "").strip()
 
 def _sede(medio):
     for k, v in SEDES.items():
@@ -150,7 +161,9 @@ def geo_noticias(noticias_pr, titulares, limite_pr=120):
         out.append({"tipo": "pr", "lat": round(lat, 4), "lon": round(lon, 4), "lugar": lugar, "precision": prec,
                     "titulo": a["titulo"].rsplit(" - ", 1)[0][:200], "url": a.get("url", ""), "medio": a.get("medio", ""),
                     "areas": a.get("areas", []), "hora_utc": a["t"].isoformat(timespec="minutes"),
-                    "sede": list(_sede(a.get("medio"))), "eco_medios": ecos[i][0], "eco_horas": ecos[i][1], "eco_n": ecos[i][2]})
+                    "sede": list(_sede(a.get("medio"))), "medio_c": canon(a.get("medio")),
+                    "eco_medios": ecos[i][0], "eco_horas": ecos[i][1], "eco_n": ecos[i][2], "eco_id": ecos[i][3], "primero": ecos[i][4],
+                    "resumen": re.sub(r"\s+", " ", a.get("desc", "")).strip()[:260]})
     for t in titulares:
         if not menciona_pr(t["titulo"]): continue
         lat, lon, lugar, prec = ubicar(t["titulo"].replace("Puerto Rico", ""), preferir_pr=False)
