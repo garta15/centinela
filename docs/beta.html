@@ -123,6 +123,10 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--az);outline-offset:
 .vivo b{display:block;font-weight:300;font-size:26px;font-variant-numeric:tabular-nums}.vivo .met{margin:0;font-size:12px}
 .dotvivo{position:absolute;right:12px;top:12px;width:8px;height:8px;border-radius:50%;background:#3DBE6E;animation:palpita 1.2s ease-in-out infinite}
 .mk.sat.top .b{width:22px;height:22px;left:-11px;top:-11px}
+.mk .alt{display:none;position:absolute;left:50%;top:-30px;transform:translateX(-50%);white-space:nowrap;font:500 11px "IBM Plex Sans",sans-serif;color:#E6ECF3;background:rgba(7,9,12,.7);border-radius:5px;padding:1px 5px;font-variant-numeric:tabular-nums;border:0}
+.mk .alt::before,.mk .tops::before{display:none}
+.mk .alt[data-t="sube"]::after{content:" ▲";color:#2FBF71;font-size:9px}.mk .alt[data-t="baja"]::after{content:" ▼";color:#E9A825;font-size:9px}
+.mk .tops{position:absolute;left:14px;top:2px;white-space:nowrap;font:600 11px "IBM Plex Sans",sans-serif;color:#fff;background:rgba(7,9,12,.75);border-radius:5px;padding:1px 6px}
 @keyframes palpita{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
 @keyframes latido{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.75}}
 @keyframes titilar{0%,100%{opacity:1}50%{opacity:.45}}
@@ -208,15 +212,16 @@ let G;
 try{G=Globe({animateIn:!reduce&&!MOVIL,rendererConfig:{antialias:!MOVIL,powerPreference:"high-performance"}})(document.getElementById("globo"))
   .backgroundColor("rgba(0,0,0,0)").showAtmosphere(true).atmosphereColor("#2F7BFF").atmosphereAltitude(.2)
   .polygonCapColor(f=>f.properties.pr?"#1A2840":"#141a23").polygonSideColor(()=>"rgba(0,0,0,0)")
-  .polygonStrokeColor(f=>f.properties.pr?"#4DA3FF":"#283349").polygonAltitude(f=>f.properties.pr?.007:.004)
+  .polygonStrokeColor(bordeColor).polygonAltitude(f=>f.properties.pr?.007:.004)
   .htmlLat("lat").htmlLng("lng").htmlAltitude("alt").htmlElement(elem).htmlTransitionDuration(1000)
   .ringLat("lat").ringLng("lng").ringColor(r=>t=>rgba(r.c,Math.max(0,1-t)*.9)).ringMaxRadius("rr").ringPropagationSpeed("v").ringRepeatPeriod("per")
   .arcStartLat("a").arcStartLng("b").arcEndLat("c").arcEndLng("d").arcColor("col").arcStroke(a=>a.w*ZF).arcDashLength("dl").arcDashGap("dg").arcDashInitialGap("ig").arcDashAnimateTime(a=>reduce?0:a.tm).arcAltitudeAutoScale(.4).arcsTransitionDuration(0)
-  .pathPoints("p").pathPointLat(p=>p[0]).pathPointLng(p=>p[1]).pathPointAlt(p=>p[2]).pathColor(p=>[rgba(p.c,0),rgba(p.c,p.a||.6)]).pathStroke(p=>(p.w||.35)*ZF).pathDashLength(1).pathDashGap(0).pathDashAnimateTime(0).pathTransitionDuration(0);
+  .pathPoints("p").pathPointLat(p=>p[0]).pathPointLng(p=>p[1]).pathPointAlt(p=>p[2]).pathColor(p=>p.borde?rgba(p.c,p.a):[rgba(p.c,0),rgba(p.c,p.a||.6)]).pathStroke(p=>p.borde?p.w*Math.max(.2,ZF):(p.w||.35)*ZF).pathDashLength(p=>p.dl||1).pathDashGap(p=>p.dg||0).pathDashAnimateTime(p=>reduce?0:(p.tm||0)).pathTransitionDuration(0);
 function elem(p){if(p.tipo==="medio")return elemMedio(p);const d=document.createElement("div");d._p=p;d.className="mk "+p.tipo+(p.pre?" pre":"");d.style.setProperty("--c",p.c);
   d.setAttribute("aria-label",p.etq);d.title=p.etq;const k={grupo:p.us?"banderaus":"banderapr",sat:"satelite",avion:"avion",barco:"barco",puerto:"caja",tfr:"radar",arpt:"aeropuerto"}[p.tipo];
   if(p.fade)d.style.setProperty("--f",p.fade.toFixed(2));if(p.fade)d.classList.add("viejo");
   if(p.gv===0||p.calma)d.classList.add("calma");if(p.top)d.classList.add("top");
+  if(p.tipo==="sat"){d.innerHTML=`<b class="b">${svgI(k,2)}</b><span class="alt" style="--dy:-18px"></span>${p.top?'<span class="tops">Más pasa por PR</span>':""}`;p.el=d;altSat(p);return d}
   d.innerHTML=`<b class="b">${svgI(k,2)}</b>${p.txt?`<span style="--dy:${p.dy||0}px">${esc(p.txt)}</span>`:""}`;return d}
 function elemMedio(p){const d=document.createElement("div");d.className="md"+(p.dest?" dest":"")+(p.gv===0?" calma":"");d.style.setProperty("--c",p.c);d.style.pointerEvents="auto";
   const L=Math.hypot(p.dx,p.dy),A=Math.atan2(p.dy,p.dx)*180/Math.PI;
@@ -235,7 +240,7 @@ window._G=G;
       const b=(m.querySelector(".b")||m).getBoundingClientRect(),d=Math.hypot(b.left+b.width/2-e.clientX,b.top+b.height/2-e.clientY);if(d<dm){dm=d;mejor=m}});
     if(mejor){window._tapMk=Date.now();clic(mejor._p)}})})();
 let zt=null;G.onZoom(v=>{const z=Math.max(.04,Math.min(1,v.altitude/2.3));if(Math.abs(z-ZF)/ZF<.18)return;ZF=z;clearTimeout(zt);
-  zt=setTimeout(()=>{G.arcStroke(a=>a.w*ZF).pathStroke(p=>(p.w||.35)*ZF)},120)});G.renderer().setPixelRatio(Math.min(devicePixelRatio||1,MOVIL?1.75:2));
+  zt=setTimeout(()=>{G.arcStroke(a=>a.w*ZF).pathStroke(p=>p.borde?p.w*Math.max(.2,ZF):(p.w||.35)*ZF)},120)});G.renderer().setPixelRatio(Math.min(devicePixelRatio||1,MOVIL?1.75:2));
 const mat=G.globeMaterial();mat.color.set("#0E131B");mat.emissive.set("#05080D");mat.shininess=6;
 G.pointOfView({lat:22,lng:-66,altitude:2.3},0);
 const ctl=G.controls();ctl.autoRotate=!reduce;ctl.autoRotateSpeed=.25;ctl.enableDamping=true;
@@ -243,7 +248,7 @@ G.renderer().domElement.addEventListener("pointerdown",()=>ctl.autoRotate=false)
 function tam(){G.width(innerWidth).height(innerHeight)}addEventListener("resize",tam);tam();
 
 fetch(MOVIL?"vendor/countries-110m.json":"vendor/countries-50m.json").then(r=>r.json()).then(w=>{const f=topojson.feature(w,w.objects.countries).features;
-  f.forEach(x=>x.properties.pr=x.properties.name==="Puerto Rico");POLY=f;G.polygonsData(f).polygonCapColor(colorPais)});
+  f.forEach(x=>x.properties.pr=x.properties.name==="Puerto Rico");POLY=f;G.polygonsData(f).polygonCapColor(colorPais);if(D)pintar()});
 G.onPolygonClick(f=>{if(Date.now()-(window._tapMk||0)<600)return;const x=PAISGV[f.properties.name];if(!x)return;abrir(`<h3 id="htit">${esc(f.properties.name==="United States of America"?"Estados Unidos":f.properties.name)} <span class="met">· ${x.items.length} noticia${x.items.length>1?"s":""}</span></h3>`+
   [...x.items].sort((a,b)=>gravedad(b)-gravedad(a)||new Date(b.hora_utc)-new Date(a.hora_utc)).slice(0,15).map(n=>filaNoticia(n,true)).join(""))});
 
@@ -259,10 +264,31 @@ const ATLAS={"Venezuela":"Venezuela","Cuba":"Cuba","Haití":"Haiti","Haiti":"Hai
   "Argentina":"Argentina","Chile":"Chile","Perú":"Peru","Ecuador":"Ecuador","Groenlandia":"Greenland","Greenland":"Greenland","Somalia":"Somalia","Sudán":"Sudan","Sudan":"Sudan",
   "Nigeria":"Nigeria","Libia":"Libya","Libya":"Libya","Mar Rojo":"Yemen","Red Sea":"Yemen","Ormuz":"Iran","Hormuz":"Iran"};
 function paisDe(n){if(n.precision==="estado")return "United States of America";if(n.precision==="pais")return ATLAS[n.lugar]||n.lugar;return "Puerto Rico"}
+const PANEL={verde:"#2FBF71",amarillo:"#E9A825",rojo:"#E5484D"};
+/* rojo solo si algo muy grave afecta a todo el país y se nota en el silencio de los noticieros (o el nivel general es crítico) */
+function nivelPais(nombre,x){const pr=nombre==="Puerto Rico";
+  if(pr&&D){const fu=Object.values(D.noticieros_pr||{}),caidos=fu.filter(v=>!v).length/Math.max(1,fu.length);
+    const ult=Math.min(...(D.geo||[]).filter(n=>n.tipo==="pr").map(n=>(Date.now()-new Date(n.hora_utc))/60000),9999);
+    if((D.nivel>=4)||(x&&x.gv===2&&(ult>120||caidos>=.5)))return "rojo"}
+  return x&&x.gv>=1?"amarillo":"verde"}
+let FL=0;
+function bordeColor(f){const nm=f.properties.name,base=f.properties.pr?"#4DA3FF":"#283349";if(!D)return base;
+  const mostrar=nm==="Puerto Rico"||nm==="United States of America"||(PAISGV[nm]&&PAISGV[nm].gv>=1);if(!mostrar)return base;
+  const nv=nivelPais(nm,PAISGV[nm]),c=PANEL[nv],on=nv==="verde"?true:nv==="rojo"?FL%2===0:FL%4<2;return rgba(c,on?1:.35)}
+setInterval(()=>{if(document.hidden||!POLY.length||!D)return;FL++;const hay=Object.keys(PAISGV).some(k=>PAISGV[k].gv>=1)||nivelPais("Puerto Rico",PAISGV["Puerto Rico"])!=="verde";
+  if(hay)G.polygonStrokeColor(bordeColor)},450);
+function bordesPaises(){const out=[];if(!POLY.length)return out;
+  const mostrar=new Set(["Puerto Rico","United States of America",...Object.keys(PAISGV).filter(k=>PAISGV[k].gv>=1)]);
+  POLY.forEach(f=>{const nm=f.properties.name;if(!mostrar.has(nm))return;const nv=nivelPais(nm,PAISGV[nm]),c=PANEL[nv];
+    const g=f.geometry,polys=g.type==="Polygon"?[g.coordinates]:g.coordinates;
+    polys.forEach(pl=>{const ring=pl[0];if(ring.length<(nm==="Puerto Rico"?4:12))return;
+      const pts=ring.map(([lo,la])=>[la,lo,.013]);
+      out.push({p:pts,c,a:.5,w:.35,borde:true});
+      out.push({p:pts,c,a:nv==="verde"?.75:.95,w:nv==="rojo"?.9:.65,borde:true,dl:nv==="rojo"?.25:.12,dg:nv==="rojo"?.25:.88,tm:nv==="rojo"?2500:nv==="amarillo"?6000:14000})})});
+  return out}
 function paisesGV(geo){const o={};geo.forEach(n=>{const k=paisDe(n),g=gravedad(n);(o[k]=o[k]||{gv:0,items:[]});o[k].gv=Math.max(o[k].gv,g);o[k].items.push(n)});return o}
 let PAISGV={},POLY=[];
-function colorPais(f){const x=PAISGV[f.properties.name];if(x&&x.gv===2)return "rgba(229,57,62,.42)";if(x&&x.gv===1)return "rgba(224,180,0,.30)";
-  if(x)return f.properties.pr?"#1E2C44":"#1A2230";return f.properties.pr?"#1A2840":"#141a23"}
+function colorPais(f){return f.properties.pr?"#1A2840":"#141a23"}
 let D=null,SATS=[],BASEP=[],PTS=[],ZF=1;
 /* satélites: posición en este momento, interpolada sobre su trayectoria calculada (minutos relativos a la última actualización) */
 function minAhora(){return D?(Date.now()-new Date(D.actualizado_utc))/60000:0}
@@ -274,10 +300,15 @@ function velSat(s){const tr=s.traza||[];if(tr.length<2)return null;const a=tr[0]
 function trazasSat(){return SATS.map(o=>{const p=[];for(let k=-1.5;k<=0;k+=.25){const q=posSat(o.s,k);if(q)p.push([q[0],q[1],.06])}
   for(let i=1;i<p.length;i++)if(Math.abs(p[i][1]-p[i-1][1])>180)return null;return p.length>1?{p,c:o.c,a:.8,w:.3}:null}).filter(Boolean)}
 document.addEventListener("visibilitychange",()=>{if(document.hidden)G.pauseAnimation();else G.resumeAnimation()});
+/* altura encima de cada satélite cerca de PR o sobre Norteamérica */
+function cerca(la,lo){const dpr=Math.hypot(la-PR.lat,(lo-PR.lng)*Math.cos(la*Math.PI/180))*111;return dpr<3000||(la>12&&la<72&&lo>-170&&lo<-50)}
+function altSat(o){if(!o.el)return;const sp=o.el.querySelector(".alt");if(!sp)return;const q=posSat(o.s,0);
+  if(q&&cerca(q[0],q[1])){const v=Math.round(q[2]),prev=o._alt;sp.textContent=v.toLocaleString("es-PR")+" km";sp.style.display="block";
+    sp.dataset.t=prev==null?"":v>prev?"sube":v<prev?"baja":"";o._alt=v}else sp.style.display="none"}
 let SATVIVO=null;
 setInterval(()=>{if(!SATVIVO||document.hidden)return;const q=posSat(SATVIVO,0),el=document.getElementById("altviva");if(q&&el){el.textContent=Math.round(q[2]).toLocaleString("es-PR")+" km";
   const e2=document.getElementById("posviva");if(e2)e2.textContent=`${Math.abs(q[0]).toFixed(2)}° ${q[0]>=0?"N":"S"}, ${Math.abs(q[1]).toFixed(2)}° ${q[1]>=0?"E":"O"}`}},1000);
-setInterval(()=>{if(!SATS.length||document.hidden)return;SATS.forEach(o=>{const q=posSat(o.s,0);if(q){o.lat=q[0];o.lng=q[1]}});
+setInterval(()=>{if(!SATS.length||document.hidden)return;SATS.forEach(o=>{const q=posSat(o.s,0);if(q){o.lat=q[0];o.lng=q[1]}altSat(o)});
   G.htmlElementsData(PTS).pathsData(BASEP.concat(trazasSat()))},2000);
 function ranking(items){const M={};items.forEach(n=>{const k=n.medio_c||n.medio;if(!k)return;(M[k]=M[k]||{nombre:k,sede:n.sede,items:[]}).items.push(n)});
   const ahora=Date.now();return Object.values(M).map(m=>{const it=m.items,ult=Math.min(...it.map(n=>(ahora-new Date(n.hora_utc))/60000));
@@ -326,7 +357,7 @@ function pintar(){if(!D)return;const m=D.mapa||{},geo=(D.geo||[]);
       const fade=viva?0:Math.max(0,Math.min(1,(edadMin-120)/60));
       pts.push({lat:g.lat,lng:g.lng,c,alt:.004,etq:`${us?g.items[0].lugar:"Puerto Rico"} · ${n} mención${n>1?"es":""}`,tipo:"grupo",g,pre:gv>=2,gv,us,fade,txt:""});
   });
-  PAISGV=paisesGV(geo);if(POLY.length)G.polygonCapColor(colorPais);
+  PAISGV=paisesGV(geo);
   if(ON.noticias||ON.alertas)geo.forEach(n=>{if(n.tipo==="pr"&&!ON.noticias||n.tipo==="mundo"&&!ON.alertas)return;
     let a,b,c2,d2;
     if(n.tipo==="pr"&&n.precision==="estado"){a=PR.lat;b=PR.lng;c2=n.lat;d2=n.lon}
@@ -346,8 +377,8 @@ function pintar(){if(!D)return;const m=D.mapa||{},geo=(D.geo||[]);
   if(ON.barcos)(m.buques||[]).forEach(b=>{const c=COLBUQ(b),tr=b.trazas||[];if(!tr.length)return;const u=tr[tr.length-1];
     pts.push({lat:u.lat,lng:u.lon,c,alt:.004,etq:b.nombre,tipo:"barco",b});if(tr.length>1)paths.push({p:tr.map(t=>[t.lat,t.lon,.006]),c})});
   const topSat=(m.satelites||[]).filter(s=>s.pasos).sort((a,b)=>(b.pasos.pasos_48h-a.pasos.pasos_48h)||(b.pasos.min_dia_48h-a.pasos.min_dia_48h))[0];
-  SATS=[];if(ON.satelites)(m.satelites||[]).forEach(s=>{const c=COLSAT(s),q=posSat(s,0);if(!q)return;const o={lat:q[0],lng:q[1],c,alt:.06,etq:`${s.nombre} · ${s.pais}`,tipo:"sat",s,pre:(s.pasos&&s.pasos.nivel>=3)||s===topSat,top:s===topSat,txt:s===topSat?"Más pasa por PR":""};SATS.push(o);pts.push(o)});
-  BASEP=paths;PTS=pts;
+  SATS=[];if(ON.satelites)(m.satelites||[]).forEach(s=>{const c=COLSAT(s),q=posSat(s,0);if(!q)return;const o={lat:q[0],lng:q[1],c,alt:.06,etq:`${s.nombre} · ${s.pais}`,tipo:"sat",s,pre:(s.pasos&&s.pasos.nivel>=3)||s===topSat,top:s===topSat,txt:""};SATS.push(o);pts.push(o)});
+  BASEP=paths.concat(bordesPaises());PTS=pts;
   if(ON.puertos)(m.puertos||[]).forEach(p=>{const c=p.nivel>=3?C.ro:p.nivel>=1?C.am:C.calma;pts.push({lat:p.lat,lng:p.lon,c,alt:.004,etq:limpio(p.nombre),tipo:"puerto",p,calma:!p.nivel})});
   if(ON.zonas)(m.tfr||[]).forEach(t=>{const ar=(t.areas||[])[0];if(!ar)return;let la,lo;
     if(ar.puntos){la=ar.puntos.reduce((s,p)=>s+p[0],0)/ar.puntos.length;lo=ar.puntos.reduce((s,p)=>s+p[1],0)/ar.puntos.length}else if(ar.centro){[la,lo]=ar.centro}else return;
