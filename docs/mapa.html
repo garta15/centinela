@@ -583,7 +583,7 @@ function pintar(d){
       (d.defcon&&d.defcon.defcon?fila("defcon","alerta","Estimación DEFCON",`No oficial · ${d.defcon.nuclear?"riesgo nuclear "+d.defcon.nuclear+" · ":""}${Object.values(d.defcon.comandos||{}).filter(v=>v<5).length} comandos en alerta`,Math.max(0,Math.min(4,5-d.defcon.defcon)),defconHTML(d),"DEFCON "+d.defcon.defcon):"")+
       fila("historial","reloj","Historial de alertas","",null,`<ul class="lista">${hist}</ul>`)+
       fila("fuentes","base","Fuentes",fallas?`${fallas} sin responder ahora`:"Todas responden",null,`<ul class="cols">${fu}</ul><h3 style="margin-top:14px">Consulta manual</h3><ul class="cols">${man}</ul>`))}
-    <a class="mapbtn2 globo fin" href="beta.html"><span class="fico">${ic("globo")}</span><span class="ftx"><b>Globo de noticias <span class="tag">beta</span></b>
+    <a class="mapbtn2 globo fin" href="beta.html?v=${Date.now()}"><span class="fico">${ic("globo")}</span><span class="ftx"><b>Globo de noticias <span class="tag">beta</span></b>
     <small>Las noticias de PR y las alertas sobre PR, en un globo 3D</small></span><span class="fchev"></span></a>`;
   document.getElementById("login").hidden=true; app.hidden=false;
 
