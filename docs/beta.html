@@ -154,6 +154,13 @@ const esUS=n=>n.precision==="estado";
 /* el gesto de pellizcar mueve el globo, nunca agranda la página (iPhone/Android) */
 ["gesturestart","gesturechange","gestureend"].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
 document.addEventListener("touchmove",e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+document.addEventListener("touchstart",e=>{if(e.touches.length>1&&!e.target.closest("#globo"))e.preventDefault()},{passive:false});
+/* Firefox/Chrome en iPhone a veces agrandan la página aunque se pida que no: si pasa, se devuelve al tamaño normal */
+(function(){const vv=window.visualViewport,meta=document.querySelector('meta[name=viewport]');if(!vv||!meta)return;const base=meta.content;let t=null;
+  function reset(){if(vv.scale<=1.01)return;meta.content=base.replace("maximum-scale=1","maximum-scale=1.0001");
+    requestAnimationFrame(()=>{meta.content=base;window.scrollTo(0,0)})}
+  vv.addEventListener("resize",()=>{clearTimeout(t);t=setTimeout(reset,250)});
+  vv.addEventListener("scroll",()=>{if(vv.scale<=1.01&&(vv.offsetTop||vv.offsetLeft))window.scrollTo(0,0)})})();
 let _ultTap=0;document.addEventListener("touchend",e=>{const n=Date.now();if(n-_ultTap<300&&!e.target.closest(".items,.hoja"))e.preventDefault();_ultTap=n},{passive:false});
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const MOVIL=matchMedia("(max-width:760px)").matches||/iPhone|iPad|Android/i.test(navigator.userAgent);
