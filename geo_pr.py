@@ -1,0 +1,128 @@
+"""Ubicación aproximada de noticias para el globo (beta).
+Busca en el título/resumen un pueblo de PR, un barrio conocido, un estado de EE. UU. o un país;
+si no encuentra nada, usa la ubicación del noticiero que la publicó."""
+import re, unicodedata, zlib
+
+def _n(t):
+    return unicodedata.normalize("NFKD", t or "").encode("ascii", "ignore").decode().lower()
+
+MUNICIPIOS = {
+ "Adjuntas": (18.163, -66.722), "Aguada": (18.380, -67.188), "Aguadilla": (18.427, -67.154), "Aguas Buenas": (18.257, -66.103),
+ "Aibonito": (18.140, -66.266), "Añasco": (18.283, -67.140), "Arecibo": (18.472, -66.716), "Arroyo": (17.966, -66.061),
+ "Barceloneta": (18.451, -66.539), "Barranquitas": (18.186, -66.306), "Bayamón": (18.398, -66.156), "Cabo Rojo": (18.087, -67.146),
+ "Caguas": (18.234, -66.039), "Camuy": (18.484, -66.845), "Canóvanas": (18.379, -65.901), "Carolina": (18.381, -65.957),
+ "Cataño": (18.441, -66.118), "Cayey": (18.112, -66.166), "Ceiba": (18.264, -65.648), "Ciales": (18.336, -66.469),
+ "Cidra": (18.176, -66.161), "Coamo": (18.080, -66.358), "Comerío": (18.218, -66.226), "Corozal": (18.341, -66.317),
+ "Culebra": (18.303, -65.301), "Dorado": (18.459, -66.268), "Fajardo": (18.326, -65.653), "Guánica": (17.972, -66.908),
+ "Guayama": (17.984, -66.114), "Guayanilla": (18.019, -66.792), "Guaynabo": (18.357, -66.111), "Gurabo": (18.254, -65.973),
+ "Hatillo": (18.486, -66.825), "Hormigueros": (18.140, -67.127), "Humacao": (18.150, -65.827), "Isabela": (18.501, -67.024),
+ "Jayuya": (18.219, -66.592), "Juana Díaz": (18.052, -66.507), "Juncos": (18.228, -65.921), "Lajas": (18.050, -67.059),
+ "Lares": (18.295, -66.878), "Las Marías": (18.251, -66.992), "Las Piedras": (18.183, -65.866), "Loíza": (18.431, -65.880),
+ "Luquillo": (18.373, -65.717), "Manatí": (18.428, -66.492), "Maricao": (18.181, -66.980), "Maunabo": (18.007, -65.899),
+ "Mayagüez": (18.201, -67.140), "Moca": (18.395, -67.113), "Morovis": (18.326, -66.407), "Naguabo": (18.212, -65.735),
+ "Naranjito": (18.301, -66.245), "Orocovis": (18.227, -66.391), "Patillas": (18.006, -66.016), "Peñuelas": (18.056, -66.722),
+ "Ponce": (18.011, -66.614), "Quebradillas": (18.474, -66.939), "Rincón": (18.340, -67.250), "Río Grande": (18.380, -65.831),
+ "Sabana Grande": (18.078, -66.961), "Salinas": (17.977, -66.298), "San Germán": (18.083, -67.045), "San Juan": (18.466, -66.106),
+ "San Lorenzo": (18.190, -65.961), "San Sebastián": (18.337, -66.990), "Santa Isabel": (17.966, -66.405), "Toa Alta": (18.388, -66.248),
+ "Toa Baja": (18.444, -66.255), "Trujillo Alto": (18.355, -66.007), "Utuado": (18.265, -66.700), "Vega Alta": (18.412, -66.331),
+ "Vega Baja": (18.444, -66.387), "Vieques": (18.126, -65.440), "Villalba": (18.127, -66.492), "Yabucoa": (18.050, -65.879),
+ "Yauco": (18.035, -66.850),
+}   # Florida (PR) se omite: casi siempre la noticia habla del estado de Florida
+BARRIOS = {"Río Piedras": "San Juan", "Santurce": "San Juan", "Hato Rey": "San Juan", "Condado": "San Juan", "Viejo San Juan": "San Juan",
+           "Old San Juan": "San Juan", "Puerta de Tierra": "San Juan", "Isla Verde": "Carolina", "Levittown": "Toa Baja",
+           "Roosevelt Roads": "Ceiba", "Punta Salinas": "Toa Baja", "Muñiz": "Carolina", "Costa Sur": "Guayanilla",
+           "Aguirre": "Salinas", "Palo Seco": "Toa Baja", "Fort Buchanan": "Guaynabo", "Ramey": "Aguadilla", "Camp Santiago": "Salinas"}
+ESTADOS = {
+ "Alabama": (32.8, -86.8), "Alaska": (64.0, -150.0), "Arizona": (34.3, -111.7), "Arkansas": (34.9, -92.4), "California": (37.2, -119.5),
+ "Colorado": (39.0, -105.5), "Connecticut": (41.6, -72.7), "Delaware": (39.0, -75.5), "Florida": (28.6, -82.4), "Georgia": (32.7, -83.4),
+ "Hawaii": (20.8, -156.3), "Idaho": (44.4, -114.6), "Illinois": (40.0, -89.2), "Indiana": (39.9, -86.3), "Iowa": (42.1, -93.5),
+ "Kansas": (38.5, -98.4), "Kentucky": (37.5, -85.3), "Louisiana": (31.1, -92.0), "Maine": (45.4, -69.2), "Maryland": (39.0, -76.8),
+ "Massachusetts": (42.3, -71.8), "Michigan": (44.3, -85.4), "Minnesota": (46.3, -94.3), "Mississippi": (32.7, -89.7), "Missouri": (38.4, -92.5),
+ "Montana": (47.0, -109.6), "Nebraska": (41.5, -99.8), "Nevada": (39.3, -116.6), "New Hampshire": (43.7, -71.6), "New Jersey": (40.2, -74.7),
+ "New Mexico": (34.4, -106.1), "New York": (42.9, -75.5), "Nueva York": (40.71, -74.0), "North Carolina": (35.6, -79.4), "North Dakota": (47.5, -100.5),
+ "Ohio": (40.3, -82.8), "Oklahoma": (35.6, -97.5), "Oregon": (43.9, -120.6), "Pennsylvania": (40.9, -77.8), "Pensilvania": (40.9, -77.8),
+ "Rhode Island": (41.7, -71.5), "South Carolina": (33.9, -80.9), "South Dakota": (44.4, -100.2), "Tennessee": (35.9, -86.4), "Texas": (31.5, -99.3),
+ "Utah": (39.3, -111.7), "Vermont": (44.1, -72.7), "Virginia": (37.5, -78.9), "Washington": (38.9, -77.04), "Wisconsin": (44.6, -89.9),
+ "Wyoming": (43.0, -107.6), "Carolina del Norte": (35.6, -79.4), "Carolina del Sur": (33.9, -80.9), "Nuevo México": (34.4, -106.1),
+ "Nueva Jersey": (40.2, -74.7), "Washington D.C.": (38.9, -77.04), "Pentagon": (38.87, -77.06), "Pentágono": (38.87, -77.06),
+ "Casa Blanca": (38.9, -77.04), "White House": (38.9, -77.04), "Miami": (25.77, -80.19), "Orlando": (28.54, -81.38),
+}
+PAISES = {
+ "Venezuela": (10.5, -66.9), "Cuba": (23.1, -82.4), "Haití": (18.6, -72.3), "Haiti": (18.6, -72.3), "República Dominicana": (18.5, -69.9),
+ "Dominican Republic": (18.5, -69.9), "Jamaica": (18.0, -76.8), "México": (19.4, -99.1), "Mexico": (19.4, -99.1), "Colombia": (4.7, -74.1),
+ "Panamá": (9.0, -79.5), "Panama": (9.0, -79.5), "Nicaragua": (12.1, -86.3), "Guatemala": (14.6, -90.5), "Honduras": (14.1, -87.2),
+ "Islas Vírgenes": (18.34, -64.93), "Virgin Islands": (18.34, -64.93), "St. Thomas": (18.34, -64.93), "St. Croix": (17.73, -64.75),
+ "Irán": (35.7, 51.4), "Iran": (35.7, 51.4), "Israel": (31.8, 35.2), "Gaza": (31.5, 34.45), "Líbano": (33.9, 35.5), "Lebanon": (33.9, 35.5),
+ "Siria": (33.5, 36.3), "Syria": (33.5, 36.3), "Irak": (33.3, 44.4), "Iraq": (33.3, 44.4), "Yemen": (15.4, 44.2), "Mar Rojo": (20.0, 38.5),
+ "Red Sea": (20.0, 38.5), "Ucrania": (50.45, 30.5), "Ukraine": (50.45, 30.5), "Rusia": (55.75, 37.6), "Russia": (55.75, 37.6),
+ "China": (39.9, 116.4), "Taiwán": (25.0, 121.5), "Taiwan": (25.0, 121.5), "Corea del Norte": (39.0, 125.75), "North Korea": (39.0, 125.75),
+ "Corea del Sur": (37.55, 126.99), "South Korea": (37.55, 126.99), "Japón": (35.68, 139.7), "Japan": (35.68, 139.7), "Filipinas": (14.6, 121.0),
+ "Philippines": (14.6, 121.0), "Pakistán": (33.7, 73.0), "Pakistan": (33.7, 73.0), "India": (28.6, 77.2), "Afganistán": (34.5, 69.2),
+ "Afghanistan": (34.5, 69.2), "Arabia Saudita": (24.7, 46.7), "Saudi Arabia": (24.7, 46.7), "Qatar": (25.3, 51.5), "Turquía": (39.9, 32.85),
+ "Turkey": (39.9, 32.85), "Egipto": (30.0, 31.2), "Egypt": (30.0, 31.2), "Reino Unido": (51.5, -0.13), "United Kingdom": (51.5, -0.13),
+ "Londres": (51.5, -0.13), "London": (51.5, -0.13), "Francia": (48.85, 2.35), "France": (48.85, 2.35), "Alemania": (52.5, 13.4),
+ "Germany": (52.5, 13.4), "Polonia": (52.2, 21.0), "Poland": (52.2, 21.0), "Canadá": (45.4, -75.7), "Canada": (45.4, -75.7),
+ "Brasil": (-15.8, -47.9), "Brazil": (-15.8, -47.9), "Argentina": (-34.6, -58.4), "Chile": (-33.45, -70.66), "Perú": (-12.05, -77.04),
+ "Ecuador": (-0.18, -78.47), "Groenlandia": (64.2, -51.7), "Greenland": (64.2, -51.7), "Ormuz": (26.6, 56.3), "Hormuz": (26.6, 56.3),
+ "Somalia": (2.05, 45.3), "Sudán": (15.5, 32.5), "Sudan": (15.5, 32.5), "Nigeria": (9.06, 7.5), "Libia": (32.9, 13.2), "Libya": (32.9, 13.2),
+}
+# sede aproximada de cada noticiero (cuando la noticia no dice dónde pasó)
+SEDES = {"El Nuevo Día": (18.403, -66.098), "Primera Hora": (18.400, -66.094), "Metro PR": (18.423, -66.058), "NotiCel": (18.414, -66.063),
+         "El Vocero": (18.463, -66.088), "The Weekly Journal": (18.460, -66.083), "Telemundo PR": (18.388, -66.122),
+         "Centro de Periodismo Investigativo": (18.399, -66.050), "NotiUno": (18.420, -66.066), "Radio Isla": (18.428, -66.073),
+         "Es Noticia": (18.435, -66.060), "WAPA": (18.380, -66.130), "Wapa.tv": (18.380, -66.130), "Univision Puerto Rico": (18.372, -66.115)}
+SEDE_DEFECTO = (18.43, -66.07)
+PR = (18.22, -66.45)
+
+def _rx(nombres):
+    orden = sorted(nombres, key=len, reverse=True)
+    return re.compile(r"\b(" + "|".join(re.escape(_n(x)) for x in orden) + r")\b")
+_NM = {_n(k): k for k in MUNICIPIOS}; _RXM = _rx(MUNICIPIOS)
+_NB = {_n(k): v for k, v in BARRIOS.items()}; _RXB = _rx(BARRIOS)
+_NE = {_n(k): k for k in ESTADOS}; _RXE = _rx(ESTADOS)
+_NP = {_n(k): k for k in PAISES}; _RXP = _rx(PAISES)
+_RXPR = re.compile(r"puerto ric|boricua|\bpr\b|borinquen")
+
+def _jit(clave, lat, lon, r=0.035):
+    h = zlib.crc32(clave.encode())
+    return lat + ((h & 0xFF) / 255 - .5) * r, lon + (((h >> 8) & 0xFF) / 255 - .5) * r
+
+def ubicar(texto, medio=None, preferir_pr=True):
+    """Devuelve (lat, lon, lugar, precision) — precision: pueblo | estado | pais | noticiero | pr"""
+    t = _n(texto)
+    orden = [("pueblo", _RXM), ("barrio", _RXB), ("pais", _RXP), ("estado", _RXE)] if preferir_pr else \
+            [("pais", _RXP), ("estado", _RXE), ("pueblo", _RXM), ("barrio", _RXB)]
+    for tipo, rx in orden:
+        m = next((x for x in rx.finditer(t) if not (x.group(1) == "carolina" and t[x.end():x.end() + 9] in (" del nort", " del sur"))), None)
+        if not m: continue
+        k = m.group(1)
+        if tipo == "pueblo": nom = _NM[k]; return (*MUNICIPIOS[nom], nom, "pueblo")
+        if tipo == "barrio": nom = _NB[k]; return (*MUNICIPIOS[nom], nom, "pueblo")
+        if tipo == "pais": nom = _NP[k]; return (*PAISES[nom], nom, "pais")
+        if tipo == "estado": nom = _NE[k]; return (*ESTADOS[nom], nom, "estado")
+    if medio is not None:
+        for k, v in SEDES.items():
+            if _n(k) in _n(medio): return (*v, k, "noticiero")
+        return (*SEDE_DEFECTO, medio or "Noticiero de PR", "noticiero")
+    return (*PR, "Puerto Rico", "pr")
+
+def menciona_pr(texto):
+    return bool(_RXPR.search(_n(texto))) or bool(_RXM.search(_n(texto)))
+
+def geo_noticias(noticias_pr, titulares, limite_pr=120):
+    out = []
+    for a in noticias_pr[:limite_pr]:
+        txt = a["titulo"] + " " + a.get("desc", "")
+        lat, lon, lugar, prec = ubicar(txt, medio=a.get("medio") or "")
+        lat, lon = _jit(a["titulo"], lat, lon, .05 if prec == "noticiero" else .03)
+        out.append({"tipo": "pr", "lat": round(lat, 4), "lon": round(lon, 4), "lugar": lugar, "precision": prec,
+                    "titulo": a["titulo"].rsplit(" - ", 1)[0][:200], "url": a.get("url", ""), "medio": a.get("medio", ""),
+                    "areas": a.get("areas", []), "hora_utc": a["t"].isoformat(timespec="minutes")})
+    for t in titulares:
+        if not menciona_pr(t["titulo"]): continue
+        lat, lon, lugar, prec = ubicar(t["titulo"].replace("Puerto Rico", ""), preferir_pr=False)
+        lat, lon = _jit(t["titulo"], lat, lon, .3 if prec in ("pais", "estado") else .05)
+        out.append({"tipo": "mundo", "lat": round(lat, 4), "lon": round(lon, 4), "lugar": lugar, "precision": prec,
+                    "titulo": t["titulo"].rsplit(" - ", 1)[0][:200], "url": t.get("url", ""), "medio": (t["titulo"].rsplit(" - ", 1) + [""])[1],
+                    "tema": t.get("tema", ""), "hora_utc": t["hora_utc"]})
+    return out

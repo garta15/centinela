@@ -516,6 +516,13 @@ def noticias_pr():
           sum(1 for a in NOTICIAS_PR if a["areas"]), "con área")
     return NOTICIAS_PR
 
+def _geo_seguro():
+    try:
+        import geo_pr
+        return geo_pr.geo_noticias(NOTICIAS_PR, TITULARES)
+    except Exception as e:
+        print("  ! geo noticias", e); return []
+
 def f_noticieros_pr():
     noticias_pr()
     ok = [m for m, n in _NPR["fuentes"].items() if n]
@@ -1705,6 +1712,7 @@ def escribir_salidas(nivel, resumen, senales, estado_fuentes, historial):
         "noticias_pr": [{"hora_utc": a["t"].isoformat(timespec="minutes"), "titulo": a["titulo"].rsplit(" - ", 1)[0][:200],
                          "url": a["url"], "medio": a["medio"], "areas": a.get("areas", [])} for a in NOTICIAS_PR[:40]],
         "noticieros_pr": _NPR["fuentes"],
+        "geo": _geo_seguro(),
         "aviones_militares": AVIONES[:60],
         "medidores": MEDIDORES,
         "log_aviones": ESTADO_REF.get("log_aviones", [])[:20],
