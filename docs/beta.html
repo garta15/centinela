@@ -35,7 +35,7 @@ a{color:#BFD8FF}
 .capa i{width:8px;height:8px;border-radius:50%;background:var(--c)}.capa[aria-pressed="true"]{color:#fff;border-color:rgba(77,163,255,.45)}
 .capa[aria-pressed="false"] i{opacity:.3}
 .zoom{left:50%;transform:translateX(-50%);bottom:24px;display:flex;gap:4px;background:var(--glass);border:1px solid var(--line);border-radius:99px;padding:4px}
-.zoom button{width:44px;height:40px;border-radius:99px;border:0;background:none;color:#fff;font:500 18px "IBM Plex Sans";cursor:pointer}
+.zoom button{display:flex;align-items:center;justify-content:center;width:44px;height:40px;border-radius:99px;border:0;background:none;color:#fff;font:500 18px "IBM Plex Sans";cursor:pointer}
 .zoom button:hover{background:rgba(255,255,255,.07)}.zoom .pr{width:auto;padding:0 14px;font-size:13px}
 button:focus-visible,a:focus-visible{outline:2px solid var(--az);outline-offset:2px}
 .hoja{left:50%;transform:translate(-50%,120%);bottom:0;width:min(520px,100vw);background:rgba(12,16,23,.94);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
@@ -48,15 +48,22 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--az);outline-offset:
 #cargando{position:fixed;inset:0;display:grid;place-items:center;z-index:20;color:var(--mut);background:var(--bg);transition:opacity .6s}
 .lnota{font-size:11px;color:var(--mut);margin-top:8px}
 .abrir{display:none}
+.lista .cerrar{display:none;position:absolute;right:10px;top:10px;width:40px;height:40px;border:0;background:none;color:var(--mut);font-size:24px;cursor:pointer}
 @media (max-width:760px){
   .marca h1{font-size:19px}.marca svg{width:26px;height:26px}
   .num{top:auto;bottom:auto;right:auto;left:0;top:calc(max(18px,env(safe-area-inset-top)) + 66px);width:100%;grid-template-columns:repeat(4,1fr);padding:0 12px}
   .num div{padding:4px 8px;border-bottom:0!important}.num b{font-size:22px}.num span{font-size:11px}
   .arriba .m{display:none}
-  .lista{display:none;left:0;right:0;bottom:0;width:100%;max-height:60vh;background:rgba(12,16,23,.95);border-radius:20px 20px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));border:1px solid var(--line);z-index:8}
+  .lista{display:none;left:0;right:0;bottom:0;width:100%;max-height:60vh;background:rgba(10,13,19,.98);border-radius:20px 20px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));border:1px solid var(--line);z-index:8}
   .lista.on{display:flex}
   .abrir{display:inline-flex}
-  .capas{bottom:78px}
+  .capas{bottom:76px;left:0;transform:none;width:100%;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:0 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .capas::-webkit-scrollbar{display:none}.capa{flex:none;padding:8px 12px;font-size:13px}
+  .zoom{bottom:max(16px,env(safe-area-inset-bottom))}.zoom .pr{padding:0 12px;white-space:nowrap}
+  .num .largo{display:none}
+  .lista{z-index:12}.lista .cerrar{display:block}
+  .lista::before{content:"";display:block;width:40px;height:4px;border-radius:4px;background:#3a475b;margin:-8px auto 10px}
+  .hoja{z-index:13}
 }
 @media (prefers-reduced-motion:reduce){.hoja{transition:none}}
 .mk{position:relative;width:0;height:0;border:0;padding:0;background:none;cursor:pointer;color:var(--tx);font:500 12px "IBM Plex Sans",sans-serif;transition:opacity .2s}
@@ -82,14 +89,14 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--az);outline-offset:
   <div><h1>OSINT<br>Puerto Rico</h1><small>Globo de noticias <span class="beta">beta</span></small></div></div>
 <div class="ui arriba"><span class="chip"><span class="m">Actualizado</span><b id="hace">—</b></span><a class="chip" href="index.html">Panel</a></div>
 
-<section class="ui lista" id="lista" aria-label="Noticias en el globo"><h2>Lo más reciente <span class="cnt" id="nlista">0</span></h2><div class="items" id="items"></div>
+<section class="ui lista" id="lista" aria-label="Noticias en el globo"><button class="cerrar" id="lcerrar" aria-label="Cerrar lista">×</button><h2>Lo más reciente <span class="cnt" id="nlista">0</span></h2><div class="items" id="items"></div>
   <p class="lnota"><span style="color:#A9D8FF">━</span> noticia de menos de 30 min (se apaga poco a poco) · <span style="color:#FFB020">━</span> seguridad o servicios · <span style="color:#FF4D4D">━</span> la repiten 3 o más noticieros por más de 2 h</p><p class="lnota">Ubicación aproximada: el pueblo, estado o país que menciona la noticia. Si no menciona ninguno, se pone donde está el noticiero.</p></section>
 
 <div class="ui num" aria-label="Resumen"><div><b id="cNot">0</b><span>Noticias de PR</span></div><div><b id="cPre">0</b><span>Preocupantes</span></div>
-  <div><b id="cAv">0</b><span>Aviones militares</span></div><div><b id="cSat">0</b><span>Satélites</span></div></div>
+  <div><b id="cAv">0</b><span>Aviones<span class="largo"> militares</span></span></div><div><b id="cSat">0</b><span>Satélites</span></div></div>
 
 <div class="ui capas" id="capas"></div>
-<div class="ui zoom"><button id="zout" aria-label="Alejar">−</button><button id="zin" aria-label="Acercar">+</button><button class="pr" id="zpr">Puerto Rico</button><button class="pr abrir" id="ver">Noticias</button></div>
+<div class="ui zoom"><button id="zout" aria-label="Alejar">−</button><button id="zin" aria-label="Acercar">+</button><button class="pr" id="zpr" aria-label="Acercar a Puerto Rico">PR</button><button class="pr abrir" id="ver">Noticias</button></div>
 <div class="ui hoja" id="hoja" role="dialog" aria-modal="false" aria-labelledby="htit"><button class="x" id="hx" aria-label="Cerrar">×</button><div id="hc"></div></div>
 
 <script src="vendor/globe.gl.min.js"></script>
@@ -109,6 +116,10 @@ const COLPAIS=p=>!p||/descon|sin |^\?/i.test(p)?C.am:/^EE\. ?UU/.test(p)?C.az:C.
 const COLSAT=s=>s.categoria==="no_identificado"?C.am:/^EE\. ?UU/.test(s.pais||"")?C.az:C.ro;
 const COLBUQ=b=>{const m=String(b.mmsi||"");if(!/^\d{9}$/.test(m))return C.am;const d=+m.slice(0,3);return (d===338||(d>=366&&d<=369)||d===303)?C.az:(d>=201&&d<=775?C.ro:C.am)};
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const MOVIL=matchMedia("(max-width:760px)").matches||/iPhone|iPad|Android/i.test(navigator.userAgent);
+function quitarCarga(){const cg=document.getElementById("cargando");if(!cg)return;cg.style.opacity=0;setTimeout(()=>cg.remove(),650)}
+setTimeout(quitarCarga,7000);   /* nunca se queda en "Cargando" */
+window.addEventListener("error",()=>quitarCarga());
 
 /* estrellas */
 (function(){const c=document.getElementById("estrellas"),x=c.getContext("2d");function dib(){c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio;
@@ -121,7 +132,8 @@ const CAPAS=[["noticias","Noticias de PR",C.pr,true],["alertas","Alertas sobre P
 const ON=Object.fromEntries(CAPAS.map(c=>[c[0],c[3]]));
 document.getElementById("capas").innerHTML=CAPAS.map(([k,t,c])=>`<button class="capa" data-k="${k}" aria-pressed="${ON[k]}" style="--c:${c}"><i></i>${t}</button>`).join("");
 
-const G=Globe({animateIn:!reduce})(document.getElementById("globo"))
+let G;
+try{G=Globe({animateIn:!reduce&&!MOVIL,rendererConfig:{antialias:!MOVIL,powerPreference:"high-performance"}})(document.getElementById("globo"))
   .backgroundColor("rgba(0,0,0,0)").showAtmosphere(true).atmosphereColor("#2F7BFF").atmosphereAltitude(.2)
   .polygonCapColor(f=>f.properties.pr?"#1A2840":"#141a23").polygonSideColor(()=>"rgba(0,0,0,0)")
   .polygonStrokeColor(f=>f.properties.pr?"#4DA3FF":"#283349").polygonAltitude(f=>f.properties.pr?.007:.004)
@@ -132,13 +144,15 @@ const G=Globe({animateIn:!reduce})(document.getElementById("globo"))
 function elem(p){const d=document.createElement("button");d.className="mk "+p.tipo+(p.pre?" pre":"");d.style.setProperty("--c",p.c);
   d.setAttribute("aria-label",p.etq);d.title=p.etq;d.innerHTML=p.tipo==="sat"?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><rect x="2.5" y="9" width="5" height="6" rx=".8"/><rect x="16.5" y="9" width="5" height="6" rx=".8"/><path d="M7.5 12h2M14.5 12h2M12 9.5V7"/></svg>`:`<i></i>${p.txt?`<span style="--dy:${p.dy||0}px">${esc(p.txt)}</span>`:""}`;d.onclick=e=>{e.stopPropagation();clic(p)};return d}
 if(G.htmlElementVisibilityModifier)G.htmlElementVisibilityModifier((el,v)=>{el.style.opacity=v?1:0;el.style.pointerEvents=v?"auto":"none"});
-window._G=G;const mat=G.globeMaterial();mat.color.set("#0E131B");mat.emissive.set("#05080D");mat.shininess=6;
+}catch(e){document.getElementById("cargando").innerHTML='Este teléfono no pudo abrir el globo 3D. <a href="index.html">Volver al panel</a>';throw e}
+window._G=G;G.renderer().setPixelRatio(Math.min(devicePixelRatio||1,MOVIL?1.75:2));
+const mat=G.globeMaterial();mat.color.set("#0E131B");mat.emissive.set("#05080D");mat.shininess=6;
 G.pointOfView({lat:22,lng:-66,altitude:2.3},0);
 const ctl=G.controls();ctl.autoRotate=!reduce;ctl.autoRotateSpeed=.25;ctl.enableDamping=true;
 G.renderer().domElement.addEventListener("pointerdown",()=>ctl.autoRotate=false);
 function tam(){G.width(innerWidth).height(innerHeight)}addEventListener("resize",tam);tam();
 
-fetch("vendor/countries-50m.json").then(r=>r.json()).then(w=>{const f=topojson.feature(w,w.objects.countries).features;
+fetch(MOVIL?"vendor/countries-110m.json":"vendor/countries-50m.json").then(r=>r.json()).then(w=>{const f=topojson.feature(w,w.objects.countries).features;
   f.forEach(x=>x.properties.pr=x.properties.name==="Puerto Rico");G.polygonsData(f)});
 
 let D=null,SATS=[],BASEP=[],PTS=[];
@@ -151,6 +165,7 @@ function velSat(s){const tr=s.traza||[];if(tr.length<2)return null;const a=tr[0]
   const d=Math.acos(Math.min(1,Math.sin(a[0]*r)*Math.sin(b[0]*r)+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.cos((b[1]-a[1])*r)))*R;return d/((b[2]-a[2])*60)}
 function trazasSat(){return SATS.map(o=>{const p=[];for(let k=-1.5;k<=0;k+=.25){const q=posSat(o.s,k);if(q)p.push([q[0],q[1],.06])}
   for(let i=1;i<p.length;i++)if(Math.abs(p[i][1]-p[i-1][1])>180)return null;return p.length>1?{p,c:o.c,a:.8,w:.3}:null}).filter(Boolean)}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)G.pauseAnimation();else G.resumeAnimation()});
 setInterval(()=>{if(!SATS.length||document.hidden)return;SATS.forEach(o=>{const q=posSat(o.s,0);if(q){o.lat=q[0];o.lng=q[1]}});
   G.htmlElementsData(PTS).pathsData(BASEP.concat(trazasSat()))},2000);
 function grupo(items){const g={};items.forEach(n=>{const k=n.precision==="noticiero"?"N:"+n.lugar:n.lugar+"|"+n.tipo;(g[k]=g[k]||{items:[],lat:0,lng:0}).items.push(n)});
@@ -233,9 +248,10 @@ document.getElementById("capas").onclick=e=>{const b=e.target.closest(".capa");i
 document.getElementById("zin").onclick=()=>{const v=G.pointOfView();G.pointOfView({...v,altitude:Math.max(.08,v.altitude*.6)},600)};
 document.getElementById("zout").onclick=()=>{const v=G.pointOfView();G.pointOfView({...v,altitude:Math.min(4,v.altitude/.6)},600)};
 document.getElementById("zpr").onclick=()=>volar(18.2,-66.45,.22);
+document.getElementById("lcerrar").onclick=()=>document.getElementById("lista").classList.remove("on");
 document.getElementById("ver").onclick=()=>document.getElementById("lista").classList.toggle("on");
 async function cargar(){try{const r=await fetch("estado.json?t="+Date.now(),{cache:"no-store"});D=await r.json();pintar()}catch(e){console.error(e)}
-  const cg=document.getElementById("cargando");cg.style.opacity=0;setTimeout(()=>cg.remove(),700)}
+  quitarCarga()}
 cargar();setInterval(cargar,300000);
 setTimeout(()=>{if(ctl.autoRotate)volar(18.2,-66.45,innerWidth<=760?.9:.7)},reduce?0:3500);
 </script></body></html>
