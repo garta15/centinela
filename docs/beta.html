@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="color-scheme" content="dark"><meta name="theme-color" content="#07090C">
 <title>Globo · OSINT Puerto Rico (beta)</title>
 <link rel="icon" type="image/svg+xml" href="icono.svg"><link rel="apple-touch-icon" href="icono-180.png">
@@ -8,7 +8,10 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#07090C;--tx:#EEF1F6;--mut:#8B97A8;--line:rgba(120,150,190,.18);--glass:rgba(14,19,27,.72);--az:#4DA3FF;--am:#FFB020;--ro:#FF4D4D;--ve:#22C55E;--na:#FF8C1A;--ama:#FFD34D}
-*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:15px/1.45 "IBM Plex Sans",system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+html,body{touch-action:none;overscroll-behavior:none;-webkit-text-size-adjust:100%;-webkit-user-select:none;user-select:none}
+#globo,#globo *,.mk{touch-action:none}
+.items,.hoja,.capas{touch-action:pan-x pan-y}.hoja,.items{-webkit-user-select:text;user-select:text}html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:15px/1.45 "IBM Plex Sans",system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
 #estrellas{position:fixed;inset:0;z-index:0}#globo{position:fixed;inset:0;z-index:1}
 .ui{position:fixed;z-index:5}
 a{color:#BFD8FF}
@@ -122,6 +125,10 @@ function gravedad(n){const t=n.titulo||"",a=n.areas||[];
   if(a.length||n.tipo==="mundo")return 1;return 0}
 const COLG=[C.calma,C.am,C.grave];
 const esUS=n=>n.precision==="estado";
+/* el gesto de pellizcar mueve el globo, nunca agranda la página (iPhone/Android) */
+["gesturestart","gesturechange","gestureend"].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+document.addEventListener("touchmove",e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+let _ultTap=0;document.addEventListener("touchend",e=>{const n=Date.now();if(n-_ultTap<300&&!e.target.closest(".items,.hoja"))e.preventDefault();_ultTap=n},{passive:false});
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const MOVIL=matchMedia("(max-width:760px)").matches||/iPhone|iPad|Android/i.test(navigator.userAgent);
 function quitarCarga(){const cg=document.getElementById("cargando");if(!cg)return;cg.style.opacity=0;setTimeout(()=>cg.remove(),650)}
