@@ -132,6 +132,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--az);outline-offset:
 @keyframes titilar{0%,100%{opacity:1}50%{opacity:.45}}
 @media (prefers-reduced-motion:reduce){.mk svg{animation:none!important}}
 .mk span::before{content:"";position:absolute;right:100%;top:50%;width:12px;height:1px;background:color-mix(in srgb,var(--c) 60%,transparent);transform-origin:right;transform:rotate(calc(var(--dy,0px) * -1deg * 1.6))}
+.fc.anuncio{justify-content:center}.an-cab{display:flex;justify-content:space-between;font-size:11px;color:var(--mut,#8CA3BF);margin-bottom:8px}.an-cab a{color:inherit}
+.an-p{display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit;border:1px solid var(--line,#22405F);border-radius:14px;padding:14px}.an-p img{width:64px;height:64px;border-radius:10px;object-fit:cover}
+.an-p b{display:block;font-size:17px}.an-p small{display:block;opacity:.75;font-size:14px}
 </style></head><body>
 <canvas id="estrellas" aria-hidden="true"></canvas>
 <div id="globo" aria-label="Globo con noticias y elementos de seguridad alrededor de Puerto Rico"></div>
@@ -155,6 +158,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--az);outline-offset:
 <div class="ui zoom"><button id="zout" aria-label="Alejar">−</button><button id="zin" aria-label="Acercar">+</button><button class="pr" id="zpr" aria-label="Acercar a Puerto Rico">PR</button><button class="pr" id="ver">Noticias</button></div>
 <div class="ui hoja" id="hoja" role="dialog" aria-modal="false" aria-labelledby="htit"><button class="x" id="hx" aria-label="Cerrar">×</button><div id="hc"></div></div>
 
+<script src="anuncios.js" defer></script>
 <script src="vendor/globe.gl.min.js"></script>
 <script src="vendor/topojson-client.min.js"></script>
 <script>
@@ -468,11 +472,12 @@ function pintarFeed(){if(!D)return;const geo=D.geo||[];
   L=L.sort((a,b)=>new Date(b.hora_utc)-new Date(a.hora_utc));
   if(FIL==="graves")L=L.filter(n=>gravedad(n)===2);if(FIL==="cuidado")L=L.filter(n=>gravedad(n)===1);if(FIL==="validadas")L=L.filter(n=>n.validacion==="alta"||n.validacion==="media");
   document.getElementById("fcount").textContent=`${L.length} en las últimas 24 h · desliza para ver una a una`;
-  document.getElementById("flist").innerHTML=L.map(n=>{const gv=gravedad(n),c=COLG[gv];return `<article class="fc" style="--c:${c}">
+  document.getElementById("flist").innerHTML=L.map((n,i)=>{const gv=gravedad(n),c=COLG[gv];return `<article class="fc" style="--c:${c}">
     <div class="fm"><span class="pill" style="--c:${c}">${["En calma","De cuidado","Grave"][gv]}</span>${n.validacion?`<span class="pill" style="--c:${n.validacion==="alta"?C.ve:n.validacion==="media"?C.am:"#6B7787"}">Validación ${n.validacion}</span>`:""}${n.primero&&(n.eco_medios||0)>=2?`<span class="pill" style="--c:#fff">Lo publicó primero</span>`:""}</div>
     <h3>${esc(limpio(n.titulo))}</h3>${n.resumen?`<p>${esc(limpio(n.resumen))}…</p>`:""}
     <div class="met">${esc(n.medio||"")} · ${hora(n.hora_utc)}${n.precision!=="noticiero"?" · "+esc(n.lugar):""}${(n.eco_medios||0)>=2?` · la publicaron ${n.eco_medios} medios`:""}${n.externas?` · ${n.externas} fuente${n.externas>1?"s":""} externa${n.externas>1?"s":""}`:""}</div>
-    <a class="fa" href="${esc(url(n.url))}" target="_blank" rel="noopener">Leer la noticia completa ↗</a></article>`}).join("")||'<p class="met" style="padding:20px">No hay noticias con ese filtro.</p>'}
+    <a class="fa" href="${esc(url(n.url))}" target="_blank" rel="noopener">Leer la noticia completa ↗</a></article>${(i+1)%8===0&&i<L.length-1?'<div class="fc anuncio" data-lugar="globo"></div>':""}`}).join("")||'<p class="met" style="padding:20px">No hay noticias con ese filtro.</p>';
+  window.APR_ANUNCIOS&&APR_ANUNCIOS.pintar(document.getElementById("flist"))}
 const feed=document.getElementById("feed");
 document.getElementById("ver").onclick=()=>{pintarFeed();feed.hidden=false;document.getElementById("flist").scrollTop=0};
 document.getElementById("fcerrar").onclick=()=>feed.hidden=true;

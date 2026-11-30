@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Suscripción · OSINT Puerto Rico</title>
+<meta name="description" content="Resumen de seguridad de Puerto Rico cada mañana en tu email, sin anuncios. $5.99 al año.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0A1626">
+<link rel="stylesheet" href="cuenta.css">
+</head><body><main>
+<a class="volver" href="./">‹ Volver al panel</a>
+<h1>Empieza cada día sabiendo qué pasó</h1>
+<p class="mut">Cada mañana a las 6:30 te llega a tu email un resumen de lo que pasó ayer en Puerto Rico, los riesgos que hubo y qué revisar de tu plan familiar según el riesgo de hoy.</p>
+
+<div class="precio"><b>$5.99</b><span>al año · menos de 50¢ al mes</span></div>
+<ul class="inc">
+  <li>Resumen cada mañana a las 6:30<small>Las noticias de ayer de los temas que tú escojas, de los noticieros de PR y las agencias.</small></li>
+  <li>Los riesgos de ayer, explicados<small>El nivel más alto que se alcanzó y las alertas que se activaron, en palabras simples.</small></li>
+  <li>Tu plan de seguridad familiar<small>Qué tener listo según el riesgo de hoy: agua, comida, luz, comunicación, documentos.</small></li>
+  <li>El panel y el globo sin anuncios<small>En todos los teléfonos donde entres con tu email.</small></li>
+</ul>
+
+<form id="f" novalidate>
+  <label for="email">Tu email</label>
+  <input id="email" type="email" autocomplete="email" inputmode="email" required placeholder="nombre@ejemplo.com">
+  <button id="b" type="submit">Suscribirme por $5.99 al año</button>
+  <p class="msg" id="msg" role="status"></p>
+</form>
+<p class="mut peq">El pago lo procesa Stripe; nosotros nunca vemos tu tarjeta. Se renueva cada año al mismo precio y te avisamos antes. Cancelas cuando quieras desde <a href="cuenta.html">Mi cuenta</a> y sigues teniendo el servicio hasta el final del año pagado. Al suscribirte aceptas los <a href="terminos.html">Términos</a> y la <a href="privacidad.html">Política de privacidad</a>.</p>
+
+<h2>¿Ya te suscribiste?</h2>
+<p class="mut">Entra en este teléfono con tu email en <a href="cuenta.html">Mi cuenta</a>.</p>
+<footer><a href="privacidad.html">Privacidad</a> · <a href="terminos.html">Términos</a></footer>
+</main>
+<script>
+const API=window.APR_API||"https://api.alertapr.com";
+const f=document.getElementById("f"),b=document.getElementById("b"),msg=document.getElementById("msg"),em=document.getElementById("email");
+if(new URLSearchParams(location.search).has("cancelado")){msg.textContent="No se completó el pago. Puedes intentarlo otra vez cuando quieras.";}
+f.onsubmit=async e=>{e.preventDefault();msg.className="msg";
+  const v=em.value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){msg.className="msg err";msg.textContent="Escribe tu email completo, por ejemplo nombre@gmail.com.";em.focus();return}
+  b.disabled=true;b.textContent="Abriendo el pago seguro…";
+  try{const r=await fetch(API+"/api/checkout",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({email:v})});
+    const j=await r.json();if(!r.ok||!j.url)throw new Error(j.error||"No se pudo abrir el pago.");location.href=j.url}
+  catch(err){msg.className="msg err";msg.textContent=err.message==="Failed to fetch"?"No hay conexión con el servicio. Intenta otra vez en unos minutos.":err.message;b.disabled=false;b.textContent="Suscribirme por $5.99 al año"}};
+em.addEventListener("input",()=>{if(msg.classList.contains("err"))msg.textContent=""});
+</script></body></html>

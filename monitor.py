@@ -1770,6 +1770,47 @@ def cifrar(obj, clave):
 
 
 # ------------------------------------------------------------------ salidas
+def archivar_dia(status):
+    """Guarda en docs/archivo/AAAA-MM-DD.json (día de Puerto Rico) lo que pasó en el día: noticias de PR, alertas sobre PR,
+    señales oficiales, nivel máximo y riesgo. Lo usa el resumen que se envía cada mañana. Se guardan 35 días."""
+    from zoneinfo import ZoneInfo
+    tz = ZoneInfo("America/Puerto_Rico")
+    carpeta = os.path.join(DOCS, "archivo"); os.makedirs(carpeta, exist_ok=True)
+    def dia(iso):
+        try: return datetime.fromisoformat(str(iso).replace("Z", "+00:00")).astimezone(tz).date().isoformat()
+        except Exception: return None
+    hoy = NOW.astimezone(tz).date().isoformat()
+    por_dia = {}
+    for n in status.get("geo", []):
+        d = dia(n.get("hora_utc"))
+        if d: por_dia.setdefault(d, {"noticias": []})["noticias"].append(
+            {k: n.get(k) for k in ("tipo", "titulo", "url", "medio", "medio_c", "areas", "hora_utc", "lugar", "precision",
+                                   "validacion", "eco_medios", "externas", "resumen")})
+    por_dia.setdefault(hoy, {"noticias": []})
+    for d, nuevo in por_dia.items():
+        f = os.path.join(carpeta, d + ".json")
+        try: viejo = json.load(open(f))
+        except Exception: viejo = {"fecha": d, "noticias": [], "senales": [], "nivel_max": 0, "niveles": {}}
+        vistos = {x["titulo"] for x in viejo["noticias"]}
+        viejo["noticias"] += [x for x in nuevo["noticias"] if x["titulo"] not in vistos]
+        if d == hoy:
+            vs = {x["clave"] for x in viejo["senales"]}
+            for s in status.get("senales", []):
+                k = (s.get("fuente", "") + "|" + s.get("titulo", ""))[:200]
+                if s.get("nivel", 0) >= 1 and k not in vs:
+                    viejo["senales"].append({"clave": k, "fuente": s.get("fuente"), "titulo": s.get("titulo"), "detalle": (s.get("detalle") or "")[:300],
+                                             "nivel": s.get("nivel"), "url": s.get("url"), "seccion": s.get("seccion"), "hora_utc": NOW.isoformat(timespec="minutes")})
+                    vs.add(k)
+            viejo["nivel_max"] = max(viejo.get("nivel_max", 0), status.get("nivel", 0))
+            viejo["niveles"][NOW.astimezone(tz).strftime("%H:%M")] = status.get("nivel", 0)
+            rf = status.get("riesgo_familiar") or {}
+            if rf and rf.get("indice", 0) >= (viejo.get("riesgo") or {}).get("indice", -1):
+                viejo["riesgo"] = {k: rf.get(k) for k in ("indice", "etiqueta", "color", "categorias", "planes")}
+            viejo["actualizado_utc"] = NOW.isoformat(timespec="minutes")
+        json.dump(viejo, open(f, "w"), ensure_ascii=False)
+    for f in sorted(os.listdir(carpeta))[:-35]:
+        if f.endswith(".json"): os.remove(os.path.join(carpeta, f))
+
 def escribir_salidas(nivel, resumen, senales, estado_fuentes, historial):
     os.makedirs(DOCS, exist_ok=True)
     url = CFG.get("url_panel", "")
@@ -1815,6 +1856,8 @@ def escribir_salidas(nivel, resumen, senales, estado_fuentes, historial):
         status["historial"] = historial[:40]
         status["consulta_manual"] = CFG.get("consulta_manual", [])
         json.dump(status, open(os.path.join(DOCS, "estado.json"), "w"), ensure_ascii=False)   # público: solo datos públicos
+        try: archivar_dia(status)
+        except Exception as e: print("  ! archivo diario", e)
         if os.path.exists(os.path.join(DOCS, "estado.enc")): os.remove(os.path.join(DOCS, "estado.enc"))
         for viejo in ("status.json", "alerta.txt"):
             if os.path.exists(os.path.join(DOCS, viejo)):

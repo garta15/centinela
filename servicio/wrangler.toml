@@ -1,0 +1,24 @@
+name = "alertapr-api"
+main = "src/index.js"
+compatibility_date = "2025-10-01"
+workers_dev = true
+# Cuando alertapr.com esté en Cloudflare, el servicio responde en api.alertapr.com
+routes = [{ pattern = "api.alertapr.com", custom_domain = true }]
+
+# Base de datos gratis de Cloudflare (D1). El id lo llena el paso de instalación.
+[[d1_databases]]
+binding = "DB"
+database_name = "alertapr"
+database_id = "REEMPLAZAR_CON_ID_D1"
+
+# Resumen diario: 6:30 a.m. hora de Puerto Rico (10:30 UTC; PR no cambia la hora)
+[triggers]
+crons = ["30 10 * * *"]
+
+[vars]
+SITIO = "https://alertapr.com"
+DATOS = "https://alertapr.com"
+REMITENTE = "OSINT Puerto Rico <resumen@alertapr.com>"
+STRIPE_PRICE_ID = "REEMPLAZAR_price_..."
+DIRECCION_POSTAL = "REEMPLAZAR: dirección postal del negocio (requisito de la ley CAN-SPAM)"
+# Secretos (no van aquí): STRIPE_SECRET, STRIPE_WEBHOOK_SECRET, RESEND_API_KEY

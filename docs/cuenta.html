@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Mi cuenta · OSINT Puerto Rico</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0A1626">
+<link rel="stylesheet" href="cuenta.css">
+</head><body><main>
+<a class="volver" href="./">‹ Volver al panel</a>
+<div id="v"><p class="mut">Cargando tu cuenta…</p></div>
+<footer><a href="privacidad.html">Privacidad</a> · <a href="terminos.html">Términos</a></footer>
+</main>
+<script>
+const API=window.APR_API||"https://api.alertapr.com";
+const v=document.getElementById("v"),q=new URLSearchParams(location.search);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tok={get(){try{return localStorage.getItem("apr_t")||""}catch(e){return""}},
+  set(t){try{localStorage.setItem("apr_t",t);localStorage.removeItem("apr_c")}catch(e){}},
+  borrar(){try{localStorage.removeItem("apr_t");localStorage.removeItem("apr_c")}catch(e){}}};
+async function api(ruta,cuerpo){const r=await fetch(API+ruta,cuerpo?{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(cuerpo)}:{});
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||"Algo falló. Intenta otra vez.");return j}
+const ESTADO={activo:["Activa","#2FB57A"],pago_fallido:["Pago pendiente","#E9A825"],cancelado:["Cancelada","#E5484D"],pendiente:["Pendiente","#8CA3BF"]};
+const fecha=s=>s?new Date(s).toLocaleDateString("es-PR",{day:"numeric",month:"long",year:"numeric"}):"";
+
+function entrar(aviso){
+  v.innerHTML=`<h1>Mi cuenta</h1>
+  <p class="mut">${aviso||"Escribe el email con el que te suscribiste. Te enviamos un enlace para entrar en este teléfono."}</p>
+  <form id="fe" novalidate><label for="em">Tu email</label>
+  <input id="em" type="email" autocomplete="email" inputmode="email" placeholder="nombre@ejemplo.com">
+  <button id="be">Enviarme el enlace</button><p class="msg" id="me" role="status"></p></form>
+  <h2>¿Todavía no te suscribes?</h2><p class="mut">Resumen cada mañana y sin anuncios por $5.99 al año.</p>
+  <a class="boton" href="suscripcion.html">Ver la suscripción</a>`;
+  document.getElementById("fe").onsubmit=async e=>{e.preventDefault();const em=document.getElementById("em").value.trim(),m=document.getElementById("me"),b=document.getElementById("be");
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){m.className="msg err";m.textContent="Escribe tu email completo.";return}
+    b.disabled=true;try{const j=await api("/api/entrar",{email:em});m.className="msg ok";m.textContent=j.mensaje+" Revisa también la carpeta de spam."}
+    catch(err){m.className="msg err";m.textContent=err.message}b.disabled=false}}
+
+async function cuenta(t,aviso){
+  let c;try{c=await api("/api/cuenta?t="+encodeURIComponent(t))}catch(e){tok.borrar();return entrar("No encontramos tu cuenta en este teléfono. Escribe tu email y te enviamos un enlace para entrar.")}
+  const [et,col]=ESTADO[c.estado]||ESTADO.pendiente;
+  v.innerHTML=`<h1>Mi cuenta</h1>${aviso?`<p class="msg ok">${aviso}</p>`:""}
+  <div class="caja"><p style="margin:0">${esc(c.email)}</p>
+    <p style="margin:6px 0 0"><span class="estado" style="--c:${col}">${et}</span>
+    <span class="mut peq">${c.vence?(c.estado==="cancelado"?" · terminó el ":" · se renueva el ")+fecha(c.vence):""}</span></p>
+    ${c.estado==="pago_fallido"?`<p class="peq" style="margin:10px 0 0">El último cobro no pasó. Actualiza tu tarjeta en “Pago y factura” para no perder el servicio.</p>`:""}</div>
+  <h2>Tu resumen de la mañana</h2>
+  <label class="interruptor"><input type="checkbox" id="res" ${c.resumen?"checked":""}> Enviarme el resumen cada día a las 6:30 a.m.</label>
+  <p class="mut peq" style="margin:0">Escoge de qué temas quieres noticias. Los riesgos de ayer y tu plan familiar llegan siempre.</p>
+  <div class="temas" id="tm">${Object.entries(c.todos).map(([k,n])=>`<label class="tema"><input type="checkbox" value="${k}" ${c.temas.includes(k)?"checked":""}>${esc(n)}</label>`).join("")}</div>
+  <button id="gu">Guardar mis temas</button><p class="msg" id="mg" role="status"></p>
+  <button class="sec" id="pr" ${c.activo?"":"disabled"}>Enviarme un resumen de muestra ahora</button><p class="msg" id="mp" role="status"></p>
+  <h2>Pago y factura</h2>
+  <p class="mut">Cambia tu tarjeta, ve tus recibos o cancela la renovación. Lo maneja Stripe de forma segura.</p>
+  <button class="sec" id="po">Abrir pago y factura</button><p class="msg" id="mo" role="status"></p>
+  ${c.activo?"":`<a class="boton" href="suscripcion.html">Suscribirme otra vez</a>`}
+  <h2>Este teléfono</h2>
+  <button class="sec" id="sa">Salir de mi cuenta en este teléfono</button>`;
+  const msg=(id,t,ok)=>{const m=document.getElementById(id);m.className="msg "+(ok?"ok":"err");m.textContent=t};
+  document.getElementById("gu").onclick=async e=>{const temas=[...document.querySelectorAll("#tm input:checked")].map(x=>x.value);
+    if(!temas.length&&document.getElementById("res").checked)return msg("mg","Escoge al menos un tema, o apaga el resumen.");
+    e.target.disabled=true;try{await api("/api/preferencias",{t,temas,resumen:document.getElementById("res").checked});msg("mg","Temas guardados. Tu próximo resumen los usará.",1)}catch(err){msg("mg",err.message)}e.target.disabled=false};
+  document.getElementById("res").onchange=()=>document.getElementById("gu").click();
+  document.getElementById("pr").onclick=async e=>{e.target.disabled=true;try{const j=await api("/api/prueba-resumen",{t});msg("mp",`Enviado a ${c.email} con ${j.noticias} noticia(s). Puede tardar un minuto.`,1)}catch(err){msg("mp",err.message)}e.target.disabled=false};
+  document.getElementById("po").onclick=async e=>{e.target.disabled=true;try{location.href=(await api("/api/portal",{t})).url}catch(err){msg("mo",err.message);e.target.disabled=false}};
+  document.getElementById("sa").onclick=()=>{tok.borrar();entrar("Saliste de tu cuenta en este teléfono.")};
+}
+
+(async()=>{
+  try{
+    if(q.get("s")){v.innerHTML='<p class="mut">Confirmando tu pago…</p>';
+      const j=await api("/api/confirmar?s="+encodeURIComponent(q.get("s")));tok.set(j.token);history.replaceState(null,"","cuenta.html");
+      return cuenta(j.token,"¡Listo! Tu suscripción está activa. Escoge los temas de tu resumen.")}
+    if(q.get("t")){tok.set(q.get("t"));}
+    const t=tok.get();
+    if(q.has("baja")){if(t)await api("/api/baja?t="+encodeURIComponent(t)).catch(()=>{});history.replaceState(null,"","cuenta.html");
+      return t?cuenta(t,"Ya no te enviaremos el resumen por email. Puedes volver a activarlo aquí."):entrar("Para dejar de recibir el resumen, entra con tu email y apaga “Enviarme el resumen”.")}
+    history.replaceState(null,"","cuenta.html");
+    return t?cuenta(t):entrar();
+  }catch(e){v.innerHTML=`<h1>Mi cuenta</h1><p class="msg err">${esc(e.message==="Failed to fetch"?"No hay conexión con el servicio. Intenta otra vez en unos minutos.":e.message)}</p><a class="boton" href="cuenta.html">Intentar otra vez</a>`}
+})();
+</script></body></html>
