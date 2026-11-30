@@ -1,7 +1,10 @@
 {
-  "_ayuda": "adsense_client: tu ID 'ca-pub-...' cuando Google apruebe el sitio. adsense_slots: el ID de cada bloque de anuncio. patrocinios: anuncios propios que vendes directo (activo true/false, hasta = fecha de fin).",
+  "_ayuda": "adsense_client: tu ID 'ca-pub-...' cuando Google apruebe el sitio. adsense_slots: el ID de cada bloque de anuncio. patrocinios: anuncios propios que vendes directo (activo true/false, hasta = fecha de fin). demo: true muestra anuncios de EJEMPLO (negocios inventados) para ver cómo se verían; ponlo en false para usar los reales.",
   "adsense_client": "",
-  "adsense_slots": { "panel": "", "globo": "" },
+  "adsense_slots": {
+    "panel": "",
+    "globo": ""
+  },
   "patrocinios": [
     {
       "activo": true,
@@ -10,6 +13,33 @@
       "url": "mailto:anuncios@alertapr.com?subject=Patrocinio%20OSINT%20Puerto%20Rico",
       "imagen": "",
       "hasta": ""
+    }
+  ],
+  "demo": true,
+  "ejemplos": [
+    {
+      "titulo": "Placas Solares del Este",
+      "texto": "Instalación con baterías para que no te quedes sin luz. Financiamiento disponible.",
+      "imagen": "ejemplos/solar.svg",
+      "boton": "Pide tu cotización"
+    },
+    {
+      "titulo": "Colmado La Esquina",
+      "texto": "Agua, baterías y compra para la emergencia con entrega el mismo día en tu pueblo.",
+      "imagen": "ejemplos/colmado.svg",
+      "boton": "Ver ofertas"
+    },
+    {
+      "titulo": "Seguros Isla Segura",
+      "texto": "Protege tu casa contra huracanes y terremotos. Cotiza en 5 minutos.",
+      "imagen": "ejemplos/seguro.svg",
+      "boton": "Cotizar"
+    },
+    {
+      "titulo": "Agua Manantial Boricua",
+      "texto": "Botellones a domicilio en toda el área metro. Primer botellón gratis.",
+      "imagen": "ejemplos/agua.svg",
+      "boton": "Pedir ahora"
     }
   ]
 }
