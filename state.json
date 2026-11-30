@@ -2234,9 +2234,8 @@
    "hora_utc": "2026-11-18T01:15:54+00:00"
   }
  ],
- "ultimo_nivel": 2,
+ "ultimo_nivel": 1,
  "mil_caribe": [
-  0,
   1,
   2,
   2,
@@ -2331,13 +2330,13 @@
   5,
   4,
   3,
-  2
+  2,
+  1
  ],
  "medidores_base": {
   "telecom": [
    3,
    3,
-   3,
    4,
    3,
    3,
@@ -2469,6 +2468,7 @@
    2,
    2,
    1,
+   2,
    2,
    2,
    2,
@@ -2481,7 +2481,6 @@
    2
   ],
   "ciber": [
-   28,
    28,
    27,
    20,
@@ -2624,10 +2623,10 @@
    28,
    61,
    28,
-   28
+   28,
+   29
   ],
   "electrica": [
-   39,
    40,
    47,
    38,
@@ -2770,10 +2769,10 @@
    52,
    51,
    55,
+   55,
    55
   ],
   "ataque": [
-   98,
    99,
    94,
    93,
@@ -2916,10 +2915,10 @@
    95,
    93,
    95,
-   96
+   96,
+   93
   ],
   "terror": [
-   28,
    28,
    48,
    49,
@@ -3062,10 +3061,10 @@
    30,
    59,
    31,
-   59
+   59,
+   31
   ],
   "emergencia": [
-   20,
    20,
    19,
    20,
@@ -3208,13 +3207,13 @@
    25,
    40,
    24,
-   24
+   24,
+   41
   ],
   "espacio": [
    7,
    7,
    7,
-   7,
    8,
    1,
    7,
@@ -3354,10 +3353,10 @@
    4,
    3,
    4,
-   4
+   4,
+   3
   ],
   "caribe": [
-   48,
    24,
    48,
    24,
@@ -3500,14 +3499,14 @@
    28,
    61,
    58,
-   26
+   26,
+   27
   ],
   "suministros": [
    3,
    3,
    3,
    3,
-   3,
    0,
    3,
    3,
@@ -3642,6 +3641,7 @@
    9,
    8,
    9,
+   10,
    10,
    10,
    10,
@@ -3649,7 +3649,6 @@
    10
   ],
   "pr": [
-   18,
    21,
    17,
    18,
@@ -3792,10 +3791,75 @@
    27,
    28,
    28,
-   27
+   27,
+   26
   ]
  },
  "log_aviones": [
+  {
+   "hex": "ae269f",
+   "callsign": "6573",
+   "tipo": "AS65",
+   "desc": "",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 25.44,
+   "lon": -79.31,
+   "alt": 400,
+   "visto_utc": "2026-11-30T14:50+00:00",
+   "dist_pr_km": 1538,
+   "primera_vez_utc": "2026-11-22T15:16+00:00",
+   "trazas": [
+    {
+     "lat": 25.91,
+     "lon": -80.21,
+     "t": "2026-11-30T13:50+00:00",
+     "rumbo": 86.78,
+     "nudos": 71.1,
+     "alt": 350
+    },
+    {
+     "lat": 25.88,
+     "lon": -79.93,
+     "t": "2026-11-30T14:00+00:00",
+     "rumbo": 98.9,
+     "nudos": 116.4,
+     "alt": 250
+    },
+    {
+     "lat": 25.8,
+     "lon": -79.68,
+     "t": "2026-11-30T14:10+00:00",
+     "rumbo": 125.71,
+     "nudos": 78.8,
+     "alt": 75
+    },
+    {
+     "lat": 25.78,
+     "lon": -79.38,
+     "t": "2026-11-30T14:20+00:00",
+     "rumbo": 82.52,
+     "nudos": 99.9,
+     "alt": 375
+    },
+    {
+     "lat": 25.7,
+     "lon": -79.31,
+     "t": "2026-11-30T14:30+00:00",
+     "rumbo": 182.76,
+     "nudos": 83.1,
+     "alt": 50
+    },
+    {
+     "lat": 25.44,
+     "lon": -79.31,
+     "t": "2026-11-30T14:50+00:00",
+     "rumbo": 287.8,
+     "nudos": 114.5,
+     "alt": 400
+    }
+   ]
+  },
   {
    "hex": "ae2689",
    "callsign": "C6551",
@@ -3913,62 +3977,6 @@
      "rumbo": 132.25,
      "nudos": 309.4,
      "alt": 16850
-    }
-   ]
-  },
-  {
-   "hex": "ae269f",
-   "callsign": "C6573",
-   "tipo": "AS65",
-   "desc": "",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 25.7,
-   "lon": -79.31,
-   "alt": 50,
-   "visto_utc": "2026-11-30T14:30+00:00",
-   "dist_pr_km": 1551,
-   "primera_vez_utc": "2026-11-22T15:16+00:00",
-   "trazas": [
-    {
-     "lat": 25.91,
-     "lon": -80.21,
-     "t": "2026-11-30T13:50+00:00",
-     "rumbo": 86.78,
-     "nudos": 71.1,
-     "alt": 350
-    },
-    {
-     "lat": 25.88,
-     "lon": -79.93,
-     "t": "2026-11-30T14:00+00:00",
-     "rumbo": 98.9,
-     "nudos": 116.4,
-     "alt": 250
-    },
-    {
-     "lat": 25.8,
-     "lon": -79.68,
-     "t": "2026-11-30T14:10+00:00",
-     "rumbo": 125.71,
-     "nudos": 78.8,
-     "alt": 75
-    },
-    {
-     "lat": 25.78,
-     "lon": -79.38,
-     "t": "2026-11-30T14:20+00:00",
-     "rumbo": 82.52,
-     "nudos": 99.9,
-     "alt": 375
-    },
-    {
-     "lat": 25.7,
-     "lon": -79.31,
-     "t": "2026-11-30T14:30+00:00",
-     "rumbo": 182.76,
-     "nudos": 83.1,
-     "alt": 50
     }
    ]
   },
@@ -5465,7 +5473,8 @@
   "6/9915": "2026-11-29T00:30+00:00",
   "6/9929": "2026-11-29T16:30+00:00",
   "6/9930": "2026-11-29T19:40+00:00",
-  "6/9950": "2026-11-29T20:40+00:00"
+  "6/9950": "2026-11-29T20:40+00:00",
+  "6/9982": "2026-11-30T14:50+00:00"
  },
  "tfr_base": [
   1,
@@ -5476,7 +5485,6 @@
   1,
   1,
   1,
-  1,
   2,
   2,
   2,
@@ -5520,6 +5528,7 @@
   3,
   3,
   3,
+  2,
   2,
   2,
   2,
@@ -11002,6 +11011,182 @@
    "motivo": "Temporary flight restrictions for Special Security Reasons",
    "texto": "!FDC 6/9950 ZJX FL..AIRSPACE MAYPORT, FL..TEMPORARY FLIGHT RESTRICTIONS. NOVEMBER 30-DECEMBER 5, 2026 LOCAL. PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. ANY OF THE FOLLOWING ADDITIONAL ACTIONS MAY ALSO BE TAKEN AGAINST A PILOT WHO DOES NOT COMPLY WITH THE RQMNTS OR ANY SPECIAL INSTRUCTIONS OR PROC ANNOUNCED IN THIS NOTAM:\nA) THE FAA MAY TAKE ADMINISTRATIVE ACTION, INCLUDING IMPOSING CIVIL PENALTIES AND THE SUSPENSION OR REVOCATION OF AIRMEN CERTIFICATES; OR \nB) THE UNITED STATES GOVERNMENT MAY PURSUE CRIMINAL CHARGES, INCLUDING CHARGES UNDER 49 USC SECTION 46307; OR \nC) THE UNITED STATES GOVERNMENT MAY USE DEADLY FORCE AGAINST THE AIRBORNE ACFT, IF IT IS DETERMINED THAT THE ACFT POSES AN IMMINENT SECURITY THREAT. \nPURSUANT TO 14 CFR 99.7, SPECIAL SECURITY INSTRUCTIONS, ALL ACFT FLT OPS ARE PROHIBITED: WI AN AREA DEFINED AS 301918N0812606W (CRG108004) THEN COUNTERCLOCKWISE ON A 4.2 NM ARC CENTERED ON 302329N0812528W (CRG058005.4) TO 302421N0813013W (CRG",
    "altitud": "From the surface  up to and including 2500 feet MSL"
+  },
+  "6/9982": {
+   "areas": [
+    {
+     "tipo": "poligono",
+     "puntos": [
+      [
+       26.26032099,
+       -98.23575
+      ],
+      [
+       26.25981293,
+       -98.22931141
+      ],
+      [
+       26.25830423,
+       -98.22306861
+      ],
+      [
+       26.25584075,
+       -98.21721144
+      ],
+      [
+       26.2524974,
+       -98.21191796
+      ],
+      [
+       26.24837584,
+       -98.20734909
+      ],
+      [
+       26.24360137,
+       -98.20364363
+      ],
+      [
+       26.23831914,
+       -98.20091412
+      ],
+      [
+       26.23268969,
+       -98.19924339
+      ],
+      [
+       26.22688411,
+       -98.19868206
+      ],
+      [
+       26.22107882,
+       -98.19924702
+      ],
+      [
+       26.21545019,
+       -98.20092093
+      ],
+      [
+       26.2101692,
+       -98.20365281
+      ],
+      [
+       26.20539627,
+       -98.20735952
+      ],
+      [
+       26.20127634,
+       -98.2119284
+      ],
+      [
+       26.19793453,
+       -98.21722061
+      ],
+      [
+       26.1954723,
+       -98.22307542
+      ],
+      [
+       26.19396441,
+       -98.22931503
+      ],
+      [
+       26.19345664,
+       -98.23575
+      ],
+      [
+       26.19396441,
+       -98.24218497
+      ],
+      [
+       26.1954723,
+       -98.24842458
+      ],
+      [
+       26.19793453,
+       -98.25427939
+      ],
+      [
+       26.20127634,
+       -98.2595716
+      ],
+      [
+       26.20539627,
+       -98.26414048
+      ],
+      [
+       26.2101692,
+       -98.26784719
+      ],
+      [
+       26.21545019,
+       -98.27057907
+      ],
+      [
+       26.22107882,
+       -98.27225298
+      ],
+      [
+       26.22688411,
+       -98.27281794
+      ],
+      [
+       26.23268969,
+       -98.27225661
+      ],
+      [
+       26.23831914,
+       -98.27058588
+      ],
+      [
+       26.24360137,
+       -98.26785637
+      ],
+      [
+       26.24837584,
+       -98.26415091
+      ],
+      [
+       26.2524974,
+       -98.25958204
+      ],
+      [
+       26.25584075,
+       -98.25428856
+      ],
+      [
+       26.25830423,
+       -98.24843139
+      ],
+      [
+       26.25981293,
+       -98.24218859
+      ],
+      [
+       26.26032099,
+       -98.23575
+      ],
+      [
+       26.22688889,
+       -98.23575
+      ],
+      [
+       26.22688889,
+       -98.23575
+      ],
+      [
+       26.17387664,
+       -98.24078642
+      ],
+      [
+       26.17387664,
+       -98.24078642
+      ]
+     ]
+    }
+   ],
+   "motivo": "The City of Mc Allan Holiday Parade and Celebration",
+   "texto": "!FDC 6/9982 ZHU TX..AIRSPACE MCALLAN, TX..TEMPORARY FLIGHT RESTRICTIONS. PURSUANT TO 49 U.S.C. SECTION 44812 AS AMENDED BY SECTION 935 OF THE FAA REAUTHORIZATION ACT OF 2024 FOR PROTECTION OF LARGE PUBLIC GATHERINGS. UAS FLT OPS ARE PROHIBITED WI AN AREA DEFINED AS 2NM RADIUS OF 261337N0981409W (MFE356003.2) SFC-400FT AGL EFFECTIVE 2612052300 UTC UNTIL 2612060300 UTC. DUE TO THE CITY OF MC ALLAN HOLIDAY PARADE AND CELEBRATION UAS OPS FOR OPERATIONAL, SAFETY, SECURITY, OR COMPLIANCE OVERSIGHT PURPOSES MUST CTC LE POC FOR AUTH AND COORDINATION TO OPERATE WITHIN TFR. UAS OPR WHO DO NOT COMPLY WITH APPLICABLE AIRSPACE RESTRICTIONS ARE WARNED THAT PURSUANT TO 10 U.S.C. SECTION 130I AND 6 U.S.C. SECTION 124N, THE DEPARTMENT OF DEFENSE (DOD), THE DEPARTMENT OF HOMELAND SECURITY (DHS), OR THE DEPARTMENT OF JUSTICE (DOJ) MAY TAKE SECURITY ACTION THAT RESULTS IN THE INTERFERENCE, DISRUPTION, SEIZURE, DAMAGING, OR DESTRUCTION OF UNMANNED ACFT DEEMED TO POSE A CREDIBLE SAFETY OR SECURITY THREAT TO PROTECTED PERSONNEL, FAC, OR ASSETS. THE CUSTOMS AND BORDER PROTECTION, JASON PARKER, TEL 757-214-2438, IS THE POINT OF CONTACT. 2612052300-2612060300",
+   "altitud": ""
   }
  },
  "tle_cache": {
@@ -11100,15 +11285,6 @@
  },
  "med_ver": 2,
  "sat_pasos": {
-  "20185": {
-   "t": "2026-11-29T14:50+00:00",
-   "alt": 21573,
-   "pasos_90d": 105,
-   "prom_dia": 1.17,
-   "pasos_48h": 2,
-   "min_dia_90d": 434.4,
-   "min_dia_48h": 402.5
-  },
   "66648": {
    "t": "2026-11-29T15:00+00:00",
    "alt": 1515,
@@ -15212,6 +15388,24 @@
    "pasos_48h": 6,
    "min_dia_90d": 15.0,
    "min_dia_48h": 16.0
+  },
+  "43082": {
+   "t": "2026-11-30T14:50+00:00",
+   "alt": 566,
+   "pasos_90d": 517,
+   "prom_dia": 5.74,
+   "pasos_48h": 12,
+   "min_dia_90d": 37.1,
+   "min_dia_48h": 38.0
+  },
+  "20061": {
+   "t": "2026-11-30T14:50+00:00",
+   "alt": 21336,
+   "pasos_90d": 106,
+   "prom_dia": 1.18,
+   "pasos_48h": 3,
+   "min_dia_90d": 434.3,
+   "min_dia_48h": 347.5
   }
  }
 }
