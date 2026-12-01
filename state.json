@@ -3210,7 +3210,6 @@
   0,
   0,
   0,
-  0,
   1,
   0,
   0,
@@ -3289,11 +3288,11 @@
   2,
   1,
   1,
+  2,
   2
  ],
  "medidores_base": {
   "telecom": [
-   4,
    3,
    4,
    3,
@@ -3436,10 +3435,10 @@
    6,
    6,
    6,
+   6,
    6
   ],
   "ciber": [
-   30,
    64,
    30,
    30,
@@ -3582,10 +3581,10 @@
    48,
    28,
    48,
-   47
+   47,
+   48
   ],
   "electrica": [
-   70,
    48,
    62,
    70,
@@ -3728,10 +3727,10 @@
    48,
    50,
    61,
-   57
+   57,
+   53
   ],
   "ataque": [
-   94,
    94,
    97,
    94,
@@ -3874,10 +3873,10 @@
    80,
    94,
    94,
-   94
+   94,
+   93
   ],
   "terror": [
-   49,
    50,
    19,
    50,
@@ -4020,10 +4019,10 @@
    38,
    14,
    37,
-   37
+   37,
+   14
   ],
   "emergencia": [
-   28,
    30,
    40,
    42,
@@ -4166,10 +4165,10 @@
    36,
    35,
    36,
-   52
+   52,
+   35
   ],
   "espacio": [
-   7,
    7,
    7,
    7,
@@ -4312,10 +4311,10 @@
    19,
    19,
    17,
+   17,
    17
   ],
   "caribe": [
-   30,
    29,
    55,
    54,
@@ -4458,10 +4457,10 @@
    75,
    80,
    73,
-   73
+   73,
+   81
   ],
   "suministros": [
-   10,
    10,
    10,
    10,
@@ -4604,10 +4603,10 @@
    3,
    3,
    5,
+   5,
    5
   ],
   "pr": [
-   30,
    40,
    41,
    29,
@@ -4750,6 +4749,7 @@
    13,
    14,
    14,
+   13,
    13
   ]
  },
@@ -4761,11 +4761,11 @@
    "desc": "",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 26.49,
-   "lon": -80.0,
-   "alt": 6925,
-   "visto_utc": "2026-12-01T20:20+00:00",
-   "dist_pr_km": 1655,
+   "lat": 26.0,
+   "lon": -80.83,
+   "alt": 1950,
+   "visto_utc": "2026-12-01T20:40+00:00",
+   "dist_pr_km": 1701,
    "primera_vez_utc": "2026-11-25T19:50+00:00",
    "trazas": [
     {
@@ -4791,6 +4791,46 @@
      "rumbo": 202.62,
      "nudos": 273.0,
      "alt": 6925
+    },
+    {
+     "lat": 26.0,
+     "lon": -80.83,
+     "t": "2026-12-01T20:40+00:00",
+     "rumbo": 176.14,
+     "nudos": 178.4,
+     "alt": 1950
+    }
+   ]
+  },
+  {
+   "hex": "4856f3",
+   "callsign": "CG82",
+   "tipo": "DH8A",
+   "desc": "",
+   "clase": "militar",
+   "pais": "Países Bajos",
+   "lat": 15.68,
+   "lon": -65.34,
+   "alt": 24000,
+   "visto_utc": "2026-12-01T20:40+00:00",
+   "dist_pr_km": 313,
+   "primera_vez_utc": "2026-12-01T15:30+00:00",
+   "trazas": [
+    {
+     "lat": 16.41,
+     "lon": -64.29,
+     "t": "2026-12-01T20:20+00:00",
+     "rumbo": 234.32,
+     "nudos": 183.4,
+     "alt": 9600
+    },
+    {
+     "lat": 15.68,
+     "lon": -65.34,
+     "t": "2026-12-01T20:40+00:00",
+     "rumbo": 233.75,
+     "nudos": 260.4,
+     "alt": 24000
     }
    ]
   },
@@ -4871,30 +4911,6 @@
      "rumbo": 192.04,
      "nudos": 292.4,
      "alt": 27000
-    }
-   ]
-  },
-  {
-   "hex": "4856f3",
-   "callsign": "CG82",
-   "tipo": "DH8A",
-   "desc": "",
-   "clase": "militar",
-   "pais": "Países Bajos",
-   "lat": 16.41,
-   "lon": -64.29,
-   "alt": 9600,
-   "visto_utc": "2026-12-01T20:20+00:00",
-   "dist_pr_km": 316,
-   "primera_vez_utc": "2026-12-01T15:30+00:00",
-   "trazas": [
-    {
-     "lat": 16.41,
-     "lon": -64.29,
-     "t": "2026-12-01T20:20+00:00",
-     "rumbo": 234.32,
-     "nudos": 183.4,
-     "alt": 9600
     }
    ]
   },
@@ -6906,7 +6922,6 @@
  "tfr_base": [
   2,
   2,
-  2,
   3,
   3,
   3,
@@ -7037,6 +7052,7 @@
   2,
   2,
   2,
+  3,
   3,
   3,
   3,
@@ -10826,118 +10842,6 @@
    "motivo": "Temporary flight restrictions for Special Security Reasons",
    "texto": "!FDC 6/9873 ZJX GA..AIRSPACE BRUNSWICK, GA..TEMPORARY FLIGHT RESTRICTIONS. NOVEMBER 30-DECEMBER 18, 2026 LOCAL. PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. ANY OF THE FOLLOWING ADDITIONAL ACTIONS MAY ALSO BE TAKEN AGAINST A PILOT WHO DOES NOT COMPLY WITH THE RQMNTS OR ANY SPECIAL INSTRUCTIONS OR PROC ANNOUNCED IN THIS NOTAM:\nA) THE FAA MAY TAKE ADMINISTRATIVE ACTION, INCLUDING IMPOSING CIVIL PENALTIES AND THE SUSPENSION OR REVOCATION OF AIRMEN CERTIFICATES; OR \nB) THE UNITED STATES GOVERNMENT MAY PURSUE CRIMINAL CHARGES, INCLUDING CHARGES UNDER 49 USC SECTION 46307; OR \nC) THE UNITED STATES GOVERNMENT MAY USE DEADLY FORCE AGAINST THE AIRBORNE ACFT, IF IT IS DETERMINED THAT THE ACFT POSES AN IMMINENT SECURITY THREAT. \nPURSUANT TO 14 CFR 99.7, SPECIAL SECURITY INSTRUCTIONS (SSI), ALL UNMANNED ACFT SYSTEM (UAS) FLT OPS ARE PROHIBITED: WI AN AREA DEFINED AS 0.5NM RADIUS OF 311417N0812825W (SSI357011.3) SFC-400FT AGL EFFECTIVE 2611301200 UTC (0700 LOCAL 11/",
    "altitud": ""
-  },
-  "6/9880": {
-   "areas": [
-    {
-     "tipo": "poligono",
-     "puntos": [
-      [
-       31.12083333,
-       -97.62972222
-      ],
-      [
-       31.08944444,
-       -97.64166667
-      ],
-      [
-       31.12138889,
-       -97.74277778
-      ],
-      [
-       31.1525,
-       -97.73027778
-      ],
-      [
-       31.12083333,
-       -97.62972222
-      ],
-      [
-       31.12083333,
-       -97.62972222
-      ],
-      [
-       31.12083333,
-       -97.62972222
-      ],
-      [
-       31.12083333,
-       -97.62972222
-      ],
-      [
-       31.12083333,
-       -97.62972222
-      ],
-      [
-       31.08944444,
-       -97.64166667
-      ],
-      [
-       31.08944444,
-       -97.64166667
-      ],
-      [
-       31.08944444,
-       -97.64166667
-      ],
-      [
-       31.08944444,
-       -97.64166667
-      ],
-      [
-       31.12138889,
-       -97.74277778
-      ],
-      [
-       31.12138889,
-       -97.74277778
-      ],
-      [
-       31.12138889,
-       -97.74277778
-      ],
-      [
-       31.12138889,
-       -97.74277778
-      ],
-      [
-       31.1525,
-       -97.73027778
-      ],
-      [
-       31.1525,
-       -97.73027778
-      ],
-      [
-       31.1525,
-       -97.73027778
-      ],
-      [
-       31.1525,
-       -97.73027778
-      ],
-      [
-       31.12083333,
-       -97.62972222
-      ],
-      [
-       31.12083333,
-       -97.62972222
-      ],
-      [
-       31.12083333,
-       -97.62972222
-      ],
-      [
-       31.12083333,
-       -97.62972222
-      ]
-     ]
-    }
-   ],
-   "motivo": "Temporary flight restrictions for Special Security Reasons",
-   "texto": "!FDC 6/9880 ZHU TX..AIRSPACE KILLEEN, TX..TEMPORARY FLIGHT RESTRICTIONS. NOVEMBER 30-DECEMBER 4, 2026 LOCAL. PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. ANY OF THE FOLLOWING ADDITIONAL ACTIONS MAY ALSO BE TAKEN AGAINST A PILOT WHO DOES NOT COMPLY WITH THE RQMNTS OR ANY SPECIAL INSTRUCTIONS OR PROC ANNOUNCED IN THIS NOTAM:\nA) THE FAA MAY TAKE ADMINISTRATIVE ACTION, INCLUDING IMPOSING CIVIL PENALTIES AND THE SUSPENSION OR REVOCATION OF AIRMEN CERTIFICATES; OR \nB) THE UNITED STATES GOVERNMENT MAY PURSUE CRIMINAL CHARGES, INCLUDING CHARGES UNDER 49 USC SECTION 46307; OR \nC) THE UNITED STATES GOVERNMENT MAY USE DEADLY FORCE AGAINST THE AIRBORNE ACFT, IF IT IS DETERMINED THAT THE ACFT POSES AN IMMINENT SECURITY THREAT. \nPURSUANT TO 14 CFR 99.7, SPECIAL SECURITY INSTRUCTIONS (SSI), ALL UNMANNED ACFT SYSTEM (UAS) FLT OPS ARE PROHIBITED: WI AN AREA DEFINED AS 310715N0973747W (GRK054010.8) TO 310522N0973830W (GRK062009.5) TO 310717N0974434W (GRK028006.4) TO 3109",
-   "altitud": "From the surface  up to and including 400 feet AGL"
   },
   "6/9950": {
    "areas": [
@@ -15745,7 +15649,7 @@
  },
  "log_buques_ais": {},
  "defcon_cache": {
-  "t": "2026-12-01T19:40+00:00",
+  "t": "2026-12-01T20:40+00:00",
   "d": {
    "defcon": 3,
    "codigo": "Round House",
@@ -15768,12 +15672,12 @@
    },
    "motivo": "U.S.-Iran Ceasefire, Blockade & Nuclear Standoff",
    "ult_24h": {
-    "Militar": 36,
-    "Ciber": 14,
+    "Militar": 37,
+    "Ciber": 15,
     "Diplomático": 10
    },
    "cambio": "Dec 1, 2026",
-   "leido_utc": "2026-12-01T19:40+00:00"
+   "leido_utc": "2026-12-01T20:40+00:00"
   }
  },
  "med_ver": 2,
@@ -19647,6 +19551,15 @@
    "pasos_48h": 2,
    "min_dia_90d": 429.9,
    "min_dia_48h": 287.5
+  },
+  "48865": {
+   "t": "2026-12-01T20:40+00:00",
+   "alt": 474,
+   "pasos_90d": 234,
+   "prom_dia": 2.6,
+   "pasos_48h": 5,
+   "min_dia_90d": 15.0,
+   "min_dia_48h": 15.0
   }
  }
 }
