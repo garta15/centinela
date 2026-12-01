@@ -188,9 +188,25 @@
   "3411901e8e37": "2026-12-01T12:20:23+00:00",
   "d7be907bcfcd": "2026-12-01T13:50:21+00:00",
   "e2b02db6a6a3": "2026-12-01T14:50:28+00:00",
-  "f6af39f1d62a": "2026-12-01T15:20:30+00:00"
+  "f6af39f1d62a": "2026-12-01T15:20:30+00:00",
+  "113ab9886eb2": "2026-12-01T15:30:33+00:00"
  },
  "historial": [
+  {
+   "id": "113ab9886eb2",
+   "fuente": "ADS-B (adsb.lol)",
+   "categoria": "Militar Caribe",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "6 aeronave(s) militar(es) visibles sobre el Caribe (promedio 0)",
+   "detalle": "Solo aeronaves con transpondedor encendido; muchas vuelan sin él.",
+   "lat": null,
+   "lon": null,
+   "url": "https://adsb.lol/?mil",
+   "alcance": "global",
+   "seccion": "militar",
+   "hora_utc": "2026-12-01T15:30:33+00:00"
+  },
   {
    "id": "f6af39f1d62a",
    "fuente": "Medidor de prensa",
@@ -3175,25 +3191,10 @@
    "alcance": "familia",
    "seccion": "pr",
    "hora_utc": "2026-11-18T21:38:24+00:00"
-  },
-  {
-   "id": "bf0dba7fc2b6",
-   "fuente": "GDACS",
-   "categoria": "Desastre",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "Orange notification for tropical cyclone AKVAN-26. Population affected by Category 1 (120 km/h) wind speeds or higher is 0  (11.577 million in Tropical Storm).",
-   "detalle": "Alerta ORANGE.",
-   "lat": 13.1,
-   "lon": 87.3,
-   "url": "http://www.gdacs.org/report.aspx?eventtype=TC&eventid=1001351",
-   "alcance": "global",
-   "hora_utc": "2026-11-18T01:15:54+00:00"
   }
  ],
  "ultimo_nivel": 2,
  "mil_caribe": [
-  1,
   2,
   4,
   4,
@@ -3288,13 +3289,13 @@
   1,
   3,
   4,
-  5
+  5,
+  6
  ],
  "medidores_base": {
   "telecom": [
    2,
    2,
-   2,
    1,
    1,
    1,
@@ -3435,10 +3436,10 @@
    8,
    6,
    6,
-   8
+   8,
+   7
   ],
   "ciber": [
-   30,
    64,
    63,
    30,
@@ -3581,10 +3582,10 @@
    29,
    53,
    52,
-   52
+   52,
+   28
   ],
   "electrica": [
-   59,
    56,
    68,
    54,
@@ -3727,10 +3728,10 @@
    65,
    53,
    65,
-   53
+   53,
+   67
   ],
   "ataque": [
-   93,
    93,
    96,
    93,
@@ -3873,10 +3874,10 @@
    91,
    93,
    94,
-   89
+   89,
+   90
   ],
   "terror": [
-   60,
    30,
    30,
    60,
@@ -4019,10 +4020,10 @@
    36,
    12,
    36,
-   13
+   13,
+   12
   ],
   "emergencia": [
-   26,
    26,
    27,
    41,
@@ -4165,10 +4166,10 @@
    54,
    37,
    54,
-   54
+   54,
+   35
   ],
   "espacio": [
-   3,
    2,
    2,
    4,
@@ -4311,10 +4312,10 @@
    14,
    14,
    15,
+   15,
    15
   ],
   "caribe": [
-   60,
    27,
    53,
    25,
@@ -4457,6 +4458,7 @@
    74,
    73,
    72,
+   85,
    85
   ],
   "suministros": [
@@ -4465,7 +4467,6 @@
    10,
    10,
    10,
-   10,
    11,
    11,
    11,
@@ -4603,10 +4604,10 @@
    4,
    4,
    2,
+   3,
    3
   ],
   "pr": [
-   31,
    31,
    33,
    32,
@@ -4749,7 +4750,8 @@
    27,
    21,
    24,
-   26
+   26,
+   22
   ]
  },
  "log_aviones": [
@@ -4762,8 +4764,8 @@
    "pais": "EE. UU.",
    "lat": 26.0,
    "lon": -80.42,
-   "alt": -100,
-   "visto_utc": "2026-12-01T15:20+00:00",
+   "alt": -75,
+   "visto_utc": "2026-12-01T15:30+00:00",
    "dist_pr_km": 1665,
    "primera_vez_utc": "2026-11-20T01:26+00:00",
    "trazas": [
@@ -4798,6 +4800,14 @@
      "rumbo": 0.0,
      "nudos": 0.7,
      "alt": -100
+    },
+    {
+     "lat": 26.0,
+     "lon": -80.42,
+     "t": "2026-12-01T15:30+00:00",
+     "rumbo": 0.0,
+     "nudos": 0.7,
+     "alt": -75
     }
    ]
   },
@@ -4808,11 +4818,11 @@
    "desc": "",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 26.85,
-   "lon": -78.73,
+   "lat": 26.43,
+   "lon": -78.07,
    "alt": 24950,
-   "visto_utc": "2026-12-01T15:20+00:00",
-   "dist_pr_km": 1572,
+   "visto_utc": "2026-12-01T15:30+00:00",
+   "dist_pr_km": 1491,
    "primera_vez_utc": "2026-12-01T14:50+00:00",
    "trazas": [
     {
@@ -4846,6 +4856,14 @@
      "rumbo": 125.15,
      "nudos": 260.5,
      "alt": 24950
+    },
+    {
+     "lat": 26.43,
+     "lon": -78.07,
+     "t": "2026-12-01T15:30+00:00",
+     "rumbo": 125.26,
+     "nudos": 263.3,
+     "alt": 24950
     }
    ]
   },
@@ -4856,21 +4874,13 @@
    "desc": "",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 25.5,
+   "lat": 25.66,
    "lon": -79.32,
    "alt": 3350,
-   "visto_utc": "2026-12-01T15:20+00:00",
-   "dist_pr_km": 1542,
+   "visto_utc": "2026-12-01T15:30+00:00",
+   "dist_pr_km": 1551,
    "primera_vez_utc": "2026-11-27T13:30+00:00",
    "trazas": [
-    {
-     "lat": 25.54,
-     "lon": -80.12,
-     "t": "2026-12-01T13:50+00:00",
-     "rumbo": 145.98,
-     "nudos": 293.2,
-     "alt": 16850
-    },
     {
      "lat": 24.78,
      "lon": -79.56,
@@ -4910,6 +4920,94 @@
      "rumbo": 6.92,
      "nudos": 207.5,
      "alt": 3350
+    },
+    {
+     "lat": 25.66,
+     "lon": -79.32,
+     "t": "2026-12-01T15:30+00:00",
+     "rumbo": 186.45,
+     "nudos": 178.1,
+     "alt": 3350
+    }
+   ]
+  },
+  {
+   "hex": "ae06e9",
+   "callsign": "GTMO844",
+   "tipo": "BE20",
+   "desc": "",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 24.6,
+   "lon": -77.34,
+   "alt": 22000,
+   "visto_utc": "2026-12-01T15:30+00:00",
+   "dist_pr_km": 1319,
+   "primera_vez_utc": "2026-11-18T21:38+00:00",
+   "trazas": [
+    {
+     "lat": 23.99,
+     "lon": -76.75,
+     "t": "2026-12-01T15:20+00:00",
+     "rumbo": 318.85,
+     "nudos": 294.8,
+     "alt": 22000
+    },
+    {
+     "lat": 24.6,
+     "lon": -77.34,
+     "t": "2026-12-01T15:30+00:00",
+     "rumbo": null,
+     "nudos": null,
+     "alt": 22000
+    }
+   ]
+  },
+  {
+   "hex": "ae2683",
+   "callsign": "C6542",
+   "tipo": "AS65",
+   "desc": "",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 26.82,
+   "lon": -80.08,
+   "alt": 425,
+   "visto_utc": "2026-12-01T15:30+00:00",
+   "dist_pr_km": 1681,
+   "primera_vez_utc": "2026-11-28T00:30+00:00",
+   "trazas": [
+    {
+     "lat": 26.82,
+     "lon": -80.08,
+     "t": "2026-12-01T15:30+00:00",
+     "rumbo": 17.61,
+     "nudos": 132.2,
+     "alt": 425
+    }
+   ]
+  },
+  {
+   "hex": "4856f3",
+   "callsign": "CG82",
+   "tipo": "DH8A",
+   "desc": "",
+   "clase": "militar",
+   "pais": "Países Bajos",
+   "lat": 13.91,
+   "lon": -64.24,
+   "alt": 17475,
+   "visto_utc": "2026-12-01T15:30+00:00",
+   "dist_pr_km": 541,
+   "primera_vez_utc": "2026-12-01T15:30+00:00",
+   "trazas": [
+    {
+     "lat": 13.91,
+     "lon": -64.24,
+     "t": "2026-12-01T15:30+00:00",
+     "rumbo": 78.52,
+     "nudos": 195.9,
+     "alt": 17475
     }
    ]
   },
@@ -4942,30 +5040,6 @@
      "rumbo": 124.0,
      "nudos": 473.0,
      "alt": 31000
-    }
-   ]
-  },
-  {
-   "hex": "ae06e9",
-   "callsign": "GTMO844",
-   "tipo": "BE20",
-   "desc": "",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 23.99,
-   "lon": -76.75,
-   "alt": 22000,
-   "visto_utc": "2026-12-01T15:20+00:00",
-   "dist_pr_km": 1233,
-   "primera_vez_utc": "2026-11-18T21:38+00:00",
-   "trazas": [
-    {
-     "lat": 23.99,
-     "lon": -76.75,
-     "t": "2026-12-01T15:20+00:00",
-     "rumbo": 318.85,
-     "nudos": 294.8,
-     "alt": 22000
     }
    ]
   },
@@ -5135,14 +5209,6 @@
    "dist_pr_km": 1664,
    "primera_vez_utc": "2026-12-01T12:30+00:00",
    "trazas": [
-    {
-     "lat": 27.09,
-     "lon": -79.94,
-     "t": "2026-12-01T12:30+00:00",
-     "rumbo": 162.01,
-     "nudos": 369.0,
-     "alt": 21025
-    },
     {
      "lat": 26.29,
      "lon": -79.98,
@@ -5984,21 +6050,6 @@
    "visto_utc": "2026-11-29T12:00+00:00",
    "dist_pr_km": 1947,
    "primera_vez_utc": "2026-11-24T20:05+00:00",
-   "trazas": []
-  },
-  {
-   "hex": "ae2683",
-   "callsign": "C6542",
-   "tipo": "AS65",
-   "desc": "",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 26.68,
-   "lon": -80.1,
-   "alt": -100,
-   "visto_utc": "2026-11-28T21:50+00:00",
-   "dist_pr_km": 1675,
-   "primera_vez_utc": "2026-11-28T00:30+00:00",
    "trazas": []
   },
   {
@@ -6848,7 +6899,6 @@
   2,
   2,
   2,
-  2,
   3,
   3,
   3,
@@ -6866,6 +6916,7 @@
   3,
   3,
   3,
+  1,
   1,
   1,
   1,
@@ -12945,42 +12996,6 @@
  },
  "med_ver": 2,
  "sat_pasos": {
-  "48425": {
-   "t": "2026-11-30T15:30+00:00",
-   "alt": 563,
-   "pasos_90d": 517,
-   "prom_dia": 5.74,
-   "pasos_48h": 12,
-   "min_dia_90d": 36.8,
-   "min_dia_48h": 38.0
-  },
-  "32955": {
-   "t": "2026-11-30T15:30+00:00",
-   "alt": 1506,
-   "pasos_90d": 356,
-   "prom_dia": 3.96,
-   "pasos_48h": 8,
-   "min_dia_90d": 55.4,
-   "min_dia_48h": 56.0
-  },
-  "58148": {
-   "t": "2026-11-30T15:30+00:00",
-   "alt": 914,
-   "pasos_90d": 332,
-   "prom_dia": 3.69,
-   "pasos_48h": 8,
-   "min_dia_90d": 34.7,
-   "min_dia_48h": 38.0
-  },
-  "40339": {
-   "t": "2026-11-30T15:30+00:00",
-   "alt": 1380,
-   "pasos_90d": 409,
-   "prom_dia": 4.54,
-   "pasos_48h": 10,
-   "min_dia_90d": 57.2,
-   "min_dia_48h": 57.5
-  },
   "48863": {
    "t": "2026-11-30T15:40+00:00",
    "alt": 563,
@@ -16877,6 +16892,42 @@
    "pasos_48h": 7,
    "min_dia_90d": 30.8,
    "min_dia_48h": 30.0
+  },
+  "40340": {
+   "t": "2026-12-01T15:30+00:00",
+   "alt": 1360,
+   "pasos_90d": 408,
+   "prom_dia": 4.53,
+   "pasos_48h": 10,
+   "min_dia_90d": 56.2,
+   "min_dia_48h": 57.5
+  },
+  "58148": {
+   "t": "2026-12-01T15:30+00:00",
+   "alt": 914,
+   "pasos_90d": 331,
+   "prom_dia": 3.68,
+   "pasos_48h": 7,
+   "min_dia_90d": 34.6,
+   "min_dia_48h": 31.5
+  },
+  "20550": {
+   "t": "2026-12-01T15:30+00:00",
+   "alt": 1468,
+   "pasos_90d": 364,
+   "prom_dia": 4.04,
+   "pasos_48h": 8,
+   "min_dia_90d": 56.1,
+   "min_dia_48h": 60.0
+  },
+  "A1525": {
+   "t": "2026-12-01T15:30+00:00",
+   "alt": 549,
+   "pasos_90d": 243,
+   "prom_dia": 2.7,
+   "pasos_48h": 5,
+   "min_dia_90d": 16.6,
+   "min_dia_48h": 15.0
   }
  }
 }
