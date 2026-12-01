@@ -3213,7 +3213,6 @@
   0,
   0,
   0,
-  0,
   1,
   0,
   0,
@@ -3290,11 +3289,11 @@
   1,
   1,
   2,
+  1,
   1
  ],
  "medidores_base": {
   "telecom": [
-   3,
    4,
    4,
    4,
@@ -3437,10 +3436,10 @@
    6,
    6,
    5,
+   6,
    6
   ],
   "ciber": [
-   66,
    65,
    63,
    65,
@@ -3583,10 +3582,10 @@
    28,
    49,
    27,
-   48
+   48,
+   27
   ],
   "electrica": [
-   79,
    80,
    81,
    81,
@@ -3729,10 +3728,10 @@
    56,
    56,
    60,
-   54
+   54,
+   50
   ],
   "ataque": [
-   97,
    94,
    93,
    97,
@@ -3875,10 +3874,10 @@
    93,
    79,
    80,
-   0
+   0,
+   78
   ],
   "terror": [
-   26,
    27,
    58,
    20,
@@ -4021,10 +4020,10 @@
    14,
    14,
    14,
+   38,
    38
   ],
   "emergencia": [
-   28,
    40,
    27,
    40,
@@ -4167,10 +4166,10 @@
    34,
    52,
    35,
-   55
+   55,
+   35
   ],
   "espacio": [
-   4,
    5,
    4,
    7,
@@ -4313,10 +4312,10 @@
    15,
    16,
    18,
-   18
+   18,
+   17
   ],
   "caribe": [
-   54,
    55,
    56,
    55,
@@ -4459,10 +4458,10 @@
    83,
    82,
    73,
-   75
+   75,
+   76
   ],
   "suministros": [
-   10,
    10,
    10,
    10,
@@ -4605,10 +4604,10 @@
    5,
    4,
    3,
+   4,
    4
   ],
   "pr": [
-   30,
    37,
    28,
    40,
@@ -4751,10 +4750,35 @@
    16,
    14,
    14,
-   16
+   16,
+   13
   ]
  },
  "log_aviones": [
+  {
+   "hex": "ae67fe",
+   "callsign": "BLKCAT6",
+   "tipo": "?",
+   "desc": "",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 27.92,
+   "lon": -83.61,
+   "alt": 46975,
+   "visto_utc": "2026-12-01T19:50+00:00",
+   "dist_pr_km": 2045,
+   "primera_vez_utc": "2026-12-01T19:50+00:00",
+   "trazas": [
+    {
+     "lat": 27.92,
+     "lon": -83.61,
+     "t": "2026-12-01T19:50+00:00",
+     "rumbo": 227.0,
+     "nudos": 170.0,
+     "alt": 46975
+    }
+   ]
+  },
   {
    "hex": "ae269f",
    "callsign": "C6573",
@@ -6835,7 +6859,8 @@
   "6/0073": "2026-11-30T21:20+00:00",
   "6/0167": "2026-12-01T16:10+00:00",
   "6/0177": "2026-12-01T18:00+00:00",
-  "6/0180": "2026-12-01T18:50+00:00"
+  "6/0180": "2026-12-01T18:50+00:00",
+  "6/0196": "2026-12-01T19:50+00:00"
  },
  "tfr_base": [
   2,
@@ -6845,7 +6870,6 @@
   2,
   2,
   2,
-  2,
   3,
   3,
   3,
@@ -6976,6 +7000,7 @@
   2,
   2,
   2,
+  3,
   3,
   3,
   3,
@@ -15461,6 +15486,182 @@
    "motivo": "Temporary flight restrictions for VIP Movement",
    "texto": "!FDC 6/0180 ZLA CA..AIRSPACE LOS ANGELES, CA..SIMI VALLEY, CA..TEMPORARY FLIGHT RESTRICTIONS. DECEMBER 4, 2026 LOCAL. PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. ANY OF THE FOLLOWING ADDITIONAL ACTIONS MAY ALSO BE TAKEN AGAINST A PILOT WHO DOES NOT COMPLY WITH THE RQMNTS OR ANY SPECIAL INSTRUCTIONS OR PROC ANNOUNCED IN THIS NOTAM:\nA) THE FAA MAY TAKE ADMINISTRATIVE ACTION, INCLUDING IMPOSING CIVIL PENALTIES AND THE SUSPENSION OR REVOCATION OF AIRMEN CERTIFICATES; OR \nB) THE UNITED STATES GOVERNMENT MAY PURSUE CRIMINAL CHARGES, INCLUDING CHARGES UNDER 49 USC SECTION 46307; OR \nC) THE UNITED STATES GOVERNMENT MAY USE DEADLY FORCE AGAINST THE AIRBORNE ACFT, IF IT IS DETERMINED THAT THE ACFT POSES AN IMMINENT SECURITY THREAT. \nPURSUANT TO 14 CFR 91.141, ALL ACFT FLT OPS INCLUDING REMOTE CONTROLLED ACFT OPS ARE PROHIBITED: WI AN AREA DEFINED AS 30NM RADIUS OF 335633N1182429W (LAX050001.3) SFC-17999FT MSL EFFECTIVE 2612042130 UTC (1330 LOCAL 12/04/26) UNTIL ",
    "altitud": ""
+  },
+  "6/0196": {
+   "areas": [
+    {
+     "tipo": "poligono",
+     "puntos": [
+      [
+       37.9766853,
+       -82.09111111
+      ],
+      [
+       37.97643176,
+       -82.08745081
+      ],
+      [
+       37.97567884,
+       -82.08390179
+      ],
+      [
+       37.97444943,
+       -82.08057197
+      ],
+      [
+       37.97278091,
+       -82.07756256
+      ],
+      [
+       37.970724,
+       -82.07496502
+      ],
+      [
+       37.96834124,
+       -82.07285829
+      ],
+      [
+       37.96570505,
+       -82.07130635
+      ],
+      [
+       37.96289555,
+       -82.0703563
+      ],
+      [
+       37.95999811,
+       -82.07003695
+      ],
+      [
+       37.95710079,
+       -82.07035793
+      ],
+      [
+       37.95429161,
+       -82.07130941
+      ],
+      [
+       37.95165592,
+       -82.07286242
+      ],
+      [
+       37.94927376,
+       -82.07496972
+      ],
+      [
+       37.9472175,
+       -82.07756725
+      ],
+      [
+       37.94554959,
+       -82.0805761
+      ],
+      [
+       37.94432068,
+       -82.08390486
+      ],
+      [
+       37.94356808,
+       -82.08745244
+      ],
+      [
+       37.94331465,
+       -82.09111111
+      ],
+      [
+       37.94356808,
+       -82.09476978
+      ],
+      [
+       37.94432068,
+       -82.09831736
+      ],
+      [
+       37.94554959,
+       -82.10164613
+      ],
+      [
+       37.9472175,
+       -82.10465497
+      ],
+      [
+       37.94927376,
+       -82.1072525
+      ],
+      [
+       37.95165592,
+       -82.1093598
+      ],
+      [
+       37.95429161,
+       -82.11091281
+      ],
+      [
+       37.95710079,
+       -82.11186429
+      ],
+      [
+       37.95999811,
+       -82.11218527
+      ],
+      [
+       37.96289555,
+       -82.11186592
+      ],
+      [
+       37.96570505,
+       -82.11091587
+      ],
+      [
+       37.96834124,
+       -82.10936393
+      ],
+      [
+       37.970724,
+       -82.1072572
+      ],
+      [
+       37.97278091,
+       -82.10465967
+      ],
+      [
+       37.97444943,
+       -82.10165025
+      ],
+      [
+       37.97567884,
+       -82.09832043
+      ],
+      [
+       37.97643176,
+       -82.09477142
+      ],
+      [
+       37.9766853,
+       -82.09111111
+      ],
+      [
+       37.96,
+       -82.09111111
+      ],
+      [
+       37.96,
+       -82.09111111
+      ],
+      [
+       38.349676,
+       -81.76991456
+      ],
+      [
+       38.349676,
+       -81.76991456
+      ]
+     ]
+    }
+   ],
+   "motivo": "DUE TO EMERGENCY FIRE FIGHTING",
+   "texto": "!FDC 6/0196 ZID WV..AIRSPACE CHAPMANVILLE, WV..TEMPORARY FLIGHT RESTRICTION. PURSUANT TO 14 CFR SECTION 91.137(A)(1), TEMPORARY FLIGHT RESTRICTIONS ARE IN EFFECT WI AN AREA DEFINED AS 1NM RADIUS OF 375736N0820528W (HVQ216027.9) SFC-400FT AGL EFFECTIVE 2612012000 UTC UNTIL 2612020001 UTC. DUE TO EMERGENCY FIRE FIGHTING ONLY RELIEF ACFT OPS UNDER THE DIRECTION OF WEST VIRGINIA DIVISION OF FORESTRY ARE AUTH IN THE AIRSPACE INCIDENT COMMAND MITCHELL GRUVER, TEL 304-618-9463, IS IN CHARGE OF THE OPS. THE INDIANAPOLIS /ZID/ ARTCC, TEL 317-247-2242, IS THE CDN FAC. 2612012000-2612020001",
+   "altitud": ""
   }
  },
  "tle_cache": {
@@ -15536,15 +15737,6 @@
  },
  "med_ver": 2,
  "sat_pasos": {
-  "25030": {
-   "t": "2026-11-30T19:50+00:00",
-   "alt": 21361,
-   "pasos_90d": 106,
-   "prom_dia": 1.18,
-   "pasos_48h": 2,
-   "min_dia_90d": 430.0,
-   "min_dia_48h": 367.5
-  },
   "32711": {
    "t": "2026-11-30T20:00+00:00",
    "alt": 20559,
@@ -19414,6 +19606,15 @@
    "pasos_48h": 6,
    "min_dia_90d": 33.7,
    "min_dia_48h": 31.0
+  },
+  "21930": {
+   "t": "2026-12-01T19:50+00:00",
+   "alt": 21312,
+   "pasos_90d": 106,
+   "prom_dia": 1.18,
+   "pasos_48h": 2,
+   "min_dia_90d": 428.4,
+   "min_dia_48h": 252.5
   }
  }
 }
