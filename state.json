@@ -3209,7 +3209,6 @@
  "ultimo_nivel": 1,
  "mil_caribe": [
   2,
-  2,
   1,
   1,
   1,
@@ -3303,11 +3302,11 @@
   0,
   0,
   0,
-  1
+  1,
+  0
  ],
  "medidores_base": {
   "telecom": [
-   6,
    8,
    6,
    6,
@@ -3450,10 +3449,10 @@
    5,
    6,
    5,
+   6,
    6
   ],
   "ciber": [
-   28,
    53,
    52,
    29,
@@ -3595,11 +3594,11 @@
    46,
    46,
    29,
+   30,
    30,
    30
   ],
   "electrica": [
-   64,
    64,
    62,
    64,
@@ -3742,10 +3741,10 @@
    57,
    72,
    57,
-   27
+   27,
+   69
   ],
   "ataque": [
-   96,
    95,
    95,
    96,
@@ -3888,10 +3887,10 @@
    95,
    96,
    96,
-   96
+   96,
+   99
   ],
   "terror": [
-   11,
    11,
    12,
    37,
@@ -4034,10 +4033,10 @@
    7,
    7,
    28,
+   7,
    7
   ],
   "emergencia": [
-   53,
    38,
    38,
    38,
@@ -4180,10 +4179,10 @@
    49,
    34,
    50,
-   32
+   32,
+   50
   ],
   "espacio": [
-   14,
    14,
    13,
    14,
@@ -4326,10 +4325,10 @@
    24,
    23,
    23,
-   23
+   23,
+   18
   ],
   "caribe": [
-   87,
    81,
    87,
    87,
@@ -4472,11 +4471,11 @@
    26,
    28,
    41,
-   27
+   27,
+   42
   ],
   "suministros": [
    4,
-   4,
    3,
    4,
    4,
@@ -4618,10 +4617,10 @@
    10,
    10,
    10,
-   9
+   9,
+   10
   ],
   "pr": [
-   26,
    22,
    24,
    27,
@@ -4764,7 +4763,8 @@
    27,
    21,
    23,
-   26
+   26,
+   28
   ]
  },
  "log_aviones": [
@@ -6838,7 +6838,8 @@
   "6/0196": "2026-12-01T19:50+00:00",
   "6/0380": "2026-12-02T00:20+00:00",
   "6/0485": "2026-12-02T13:10+00:00",
-  "6/0484": "2026-12-02T13:10+00:00"
+  "6/0484": "2026-12-02T13:10+00:00",
+  "6/0495": "2026-12-02T13:40+00:00"
  },
  "tfr_base": [
   1,
@@ -6855,7 +6856,6 @@
   1,
   1,
   1,
-  1,
   2,
   2,
   2,
@@ -6984,7 +6984,8 @@
   2,
   4,
   4,
-  4
+  4,
+  5
  ],
  "tfr_geo": {
   "6/6925": {
@@ -15704,6 +15705,182 @@
    "motivo": "Temporary flight restrictions for Special Security Reasons",
    "texto": "!FDC 6/0484 ZMA FL..AIRSPACE MIAMI, FL..TEMPORARY FLIGHT RESTRICTIONS. DECEMBER 5, 2026 LOCAL. PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. ANY PERSON WHO KNOWINGLY OR WILLFULLY VIOLATES THE RULES CONCERNING OPS IN THIS AIRSPACE MAY BE SUBJECT TO CERTAIN CRIMINAL PENALTIES UNDER 49 USC 40103(B)(3). PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. \nPURSUANT TO 14 CFR 99.7, SPECIAL SECURITY INSTRUCTIONS (SSI), ALL UNMANNED ACFT SYSTEM (UAS) FLT OPS ARE PROHIBITED: WI AN AREA DEFINED AS 0.5NM RADIUS OF 254915N0802039W (DHP016001.3) SFC-2000FT AGL EFFECTIVE 2612051300 UTC (0800 LOCAL 12/05/26) UNTIL 2612052200 UTC (1700 LOCAL 12/05/26). EXC AS SPECIFIED BLW: A. UAS OPS MAY BE AUTH WI THE DEFINED SSI AIRSPACE IF IN COMPLIANCE WITH THE RQMNTS LISTED BLW: 1) UAS OPS IN DCT SUPPORT OF AN ACT NTL DEFENSE, HOMELAND SECURITY, LAW ENFORCEMENT, FIREFIGHTING, SAR, OR DISASTER RESPONSE MISSION; 2) UAS OPS IN SUPPORT OF EVENT OPS; 3) COMMERCIAL UAS OPS WITH A VALID STATEMENT OF WORK; 4) MUST BE IN POSSESSION OF AN AP",
    "altitud": ""
+  },
+  "6/0495": {
+   "areas": [
+    {
+     "tipo": "poligono",
+     "puntos": [
+      [
+       25.97989594,
+       -80.22166667
+      ],
+      [
+       25.97760739,
+       -80.19276253
+      ],
+      [
+       25.97081153,
+       -80.1647399
+      ],
+      [
+       25.9597156,
+       -80.13845308
+      ],
+      [
+       25.94465787,
+       -80.11470293
+      ],
+      [
+       25.92609724,
+       -80.09421219
+      ],
+      [
+       25.90459915,
+       -80.07760345
+      ],
+      [
+       25.88081817,
+       -80.06538021
+      ],
+      [
+       25.85547801,
+       -80.05791172
+      ],
+      [
+       25.82934934,
+       -80.05542206
+      ],
+      [
+       25.80322631,
+       -80.0579836
+      ],
+      [
+       25.77790239,
+       -80.0655153
+      ],
+      [
+       25.75414631,
+       -80.07778546
+      ],
+      [
+       25.73267874,
+       -80.09441916
+      ],
+      [
+       25.7141506,
+       -80.1149099
+      ],
+      [
+       25.69912339,
+       -80.13863509
+      ],
+      [
+       25.68805235,
+       -80.16487499
+      ],
+      [
+       25.68127274,
+       -80.19283441
+      ],
+      [
+       25.67898983,
+       -80.22166667
+      ],
+      [
+       25.68127274,
+       -80.25049893
+      ],
+      [
+       25.68805235,
+       -80.27845835
+      ],
+      [
+       25.69912339,
+       -80.30469825
+      ],
+      [
+       25.7141506,
+       -80.32842344
+      ],
+      [
+       25.73267874,
+       -80.34891418
+      ],
+      [
+       25.75414631,
+       -80.36554788
+      ],
+      [
+       25.77790239,
+       -80.37781804
+      ],
+      [
+       25.80322631,
+       -80.38534974
+      ],
+      [
+       25.82934934,
+       -80.38791128
+      ],
+      [
+       25.85547801,
+       -80.38542162
+      ],
+      [
+       25.88081817,
+       -80.37795313
+      ],
+      [
+       25.90459915,
+       -80.36572989
+      ],
+      [
+       25.92609724,
+       -80.34912115
+      ],
+      [
+       25.94465787,
+       -80.32863041
+      ],
+      [
+       25.9597156,
+       -80.30488026
+      ],
+      [
+       25.97081153,
+       -80.27859344
+      ],
+      [
+       25.97760739,
+       -80.25057081
+      ],
+      [
+       25.97989594,
+       -80.22166667
+      ],
+      [
+       25.82944444,
+       -80.22166667
+      ],
+      [
+       25.82944444,
+       -80.22166667
+      ],
+      [
+       25.75190153,
+       -80.15444344
+      ],
+      [
+       25.75190153,
+       -80.15444344
+      ]
+     ]
+    }
+   ],
+   "motivo": "Temporary flight restrictions for Special Security Reasons",
+   "texto": "!FDC 6/0495 ZMA FL..AIRSPACE MIAMI, FL..TEMPORARY FLIGHT RESTRICTIONS. DECEMBER 6-9, 2026 LOCAL. PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. ANY PERSON WHO KNOWINGLY OR WILLFULLY VIOLATES THE RULES CONCERNING OPS IN THIS AIRSPACE MAY BE SUBJECT TO CERTAIN CRIMINAL PENALTIES UNDER 49 USC 40103(B)(3). PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. \nPURSUANT TO 14 CFR 99.7, SPECIAL SECURITY INSTRUCTIONS (SSI), ALL UNMANNED ACFT SYSTEM (UAS) FLT OPS ARE PROHIBITED: WI AN AREA DEFINED AS 9NM RADIUS OF 254946N0801318W (VKZ326005.9) SFC-2000FT AGL EFFECTIVE 2612061300 UTC (0800 LOCAL 12/06/26) UNTIL 2612092200 UTC (1700 LOCAL 12/09/26) DLY 1300-2200 (0800-1700 LOCAL). EXC AS SPECIFIED BLW: A. UAS OPS MAY BE AUTH WI THE DEFINED SSI AIRSPACE IF IN COMPLIANCE WITH THE RQMNTS LISTED BLW: 1) UAS OPS IN DCT SUPPORT OF AN ACT NTL DEFENSE, HOMELAND SECURITY, LAW ENFORCEMENT, FIREFIGHTING, SAR, OR DISASTER RESPONSE MISSION; 2) UAS OPS IN SUPPORT OF EVENT OPS; 3) COMMERCIAL UAS OPS WITH A VALID STATEMENT OF WORK; 4",
+   "altitud": ""
   }
  },
  "tle_cache": {
@@ -15746,7 +15923,7 @@
  },
  "log_buques_ais": {},
  "defcon_cache": {
-  "t": "2026-12-02T12:40+00:00",
+  "t": "2026-12-02T13:40+00:00",
   "d": {
    "defcon": 3,
    "codigo": "Round House",
@@ -15769,79 +15946,16 @@
    },
    "motivo": "U.S.-Iran Ceasefire, Blockade & Nuclear Standoff",
    "ult_24h": {
-    "Militar": 34,
-    "Ciber": 6,
+    "Militar": 37,
+    "Ciber": 5,
     "Diplomático": 8
    },
    "cambio": "Dec 2, 2026",
-   "leido_utc": "2026-12-02T12:40+00:00"
+   "leido_utc": "2026-12-02T13:40+00:00"
   }
  },
  "med_ver": 2,
  "sat_pasos": {
-  "20804": {
-   "t": "2026-12-01T13:40+00:00",
-   "alt": 1020,
-   "pasos_90d": 322,
-   "prom_dia": 3.58,
-   "pasos_48h": 7,
-   "min_dia_90d": 35.8,
-   "min_dia_48h": 37.5
-  },
-  "60462": {
-   "t": "2026-12-01T13:40+00:00",
-   "alt": 501,
-   "pasos_90d": 468,
-   "prom_dia": 5.2,
-   "pasos_48h": 10,
-   "min_dia_90d": 31.0,
-   "min_dia_48h": 30.0
-  },
-  "36095": {
-   "t": "2026-12-01T13:40+00:00",
-   "alt": 914,
-   "pasos_90d": 324,
-   "prom_dia": 3.6,
-   "pasos_48h": 7,
-   "min_dia_90d": 34.3,
-   "min_dia_48h": 31.0
-  },
-  "22284": {
-   "t": "2026-12-01T13:40+00:00",
-   "alt": 849,
-   "pasos_90d": 318,
-   "prom_dia": 3.53,
-   "pasos_48h": 8,
-   "min_dia_90d": 31.2,
-   "min_dia_48h": 33.0
-  },
-  "27869": {
-   "t": "2026-12-01T13:40+00:00",
-   "alt": 1512,
-   "pasos_90d": 359,
-   "prom_dia": 3.99,
-   "pasos_48h": 8,
-   "min_dia_90d": 55.7,
-   "min_dia_48h": 55.0
-  },
-  "65578": {
-   "t": "2026-12-01T13:40+00:00",
-   "alt": 955,
-   "pasos_90d": 309,
-   "prom_dia": 3.43,
-   "pasos_48h": 8,
-   "min_dia_90d": 33.2,
-   "min_dia_48h": 36.5
-  },
-  "69646": {
-   "t": "2026-12-01T13:40+00:00",
-   "alt": 505,
-   "pasos_90d": 232,
-   "prom_dia": 2.58,
-   "pasos_48h": 5,
-   "min_dia_90d": 14.9,
-   "min_dia_48h": 14.5
-  },
   "42947": {
    "t": "2026-12-01T13:50+00:00",
    "alt": 558,
@@ -19612,6 +19726,78 @@
    "pasos_48h": 8,
    "min_dia_90d": 33.3,
    "min_dia_48h": 37.0
+  },
+  "25368": {
+   "t": "2026-12-02T13:40+00:00",
+   "alt": 1531,
+   "pasos_90d": 353,
+   "prom_dia": 3.92,
+   "pasos_48h": 8,
+   "min_dia_90d": 56.9,
+   "min_dia_48h": 53.0
+  },
+  "28420": {
+   "t": "2026-12-02T13:40+00:00",
+   "alt": 1492,
+   "pasos_90d": 355,
+   "prom_dia": 3.94,
+   "pasos_48h": 8,
+   "min_dia_90d": 54.9,
+   "min_dia_48h": 56.0
+  },
+  "39013": {
+   "t": "2026-12-02T13:40+00:00",
+   "alt": 1398,
+   "pasos_90d": 414,
+   "prom_dia": 4.6,
+   "pasos_48h": 9,
+   "min_dia_90d": 57.0,
+   "min_dia_48h": 57.0
+  },
+  "60462": {
+   "t": "2026-12-02T13:40+00:00",
+   "alt": 500,
+   "pasos_90d": 469,
+   "prom_dia": 5.21,
+   "pasos_48h": 11,
+   "min_dia_90d": 31.1,
+   "min_dia_48h": 34.5
+  },
+  "A1394": {
+   "t": "2026-12-02T13:40+00:00",
+   "alt": 504,
+   "pasos_90d": 230,
+   "prom_dia": 2.56,
+   "pasos_48h": 4,
+   "min_dia_90d": 14.8,
+   "min_dia_48h": 14.0
+  },
+  "65585": {
+   "t": "2026-12-02T13:40+00:00",
+   "alt": 964,
+   "pasos_90d": 317,
+   "prom_dia": 3.52,
+   "pasos_48h": 8,
+   "min_dia_90d": 34.4,
+   "min_dia_48h": 38.5
+  },
+  "65581": {
+   "t": "2026-12-02T13:40+00:00",
+   "alt": 955,
+   "pasos_90d": 308,
+   "prom_dia": 3.42,
+   "pasos_48h": 8,
+   "min_dia_90d": 33.4,
+   "min_dia_48h": 35.5
+  },
+  "69646": {
+   "t": "2026-12-02T13:40+00:00",
+   "alt": 503,
+   "pasos_90d": 232,
+   "prom_dia": 2.58,
+   "pasos_48h": 6,
+   "min_dia_90d": 14.9,
+   "min_dia_48h": 14.0
   }
  }
 }
