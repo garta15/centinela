@@ -201,9 +201,25 @@
   "8f11cd010201": "2026-12-02T10:40:21+00:00",
   "b802e411913a": "2026-12-02T11:00:35+00:00",
   "1d9628e02455": "2026-12-02T11:00:35+00:00",
-  "c6bc74d7491a": "2026-12-02T12:20:22+00:00"
+  "c6bc74d7491a": "2026-12-02T12:20:22+00:00",
+  "9da69855d14b": "2026-12-02T14:50:22+00:00"
  },
  "historial": [
+  {
+   "id": "9da69855d14b",
+   "fuente": "ADS-B (adsb.lol)",
+   "categoria": "Militar Caribe",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "6 aeronave(s) militar(es) visibles sobre el Caribe (promedio 0)",
+   "detalle": "KC-135 (reabastecimiento)",
+   "lat": null,
+   "lon": null,
+   "url": "https://adsb.lol/?mil",
+   "alcance": "global",
+   "seccion": "militar",
+   "hora_utc": "2026-12-02T14:50:22+00:00"
+  },
   {
    "id": "c6bc74d7491a",
    "fuente": "Medidor de prensa",
@@ -3188,26 +3204,10 @@
    "alcance": "global",
    "seccion": "pr",
    "hora_utc": "2026-11-25T17:30:26+00:00"
-  },
-  {
-   "id": "50b7f1168a5f",
-   "fuente": "Medidor de prensa",
-   "categoria": "Medidor: Seguridad en Puerto Rico",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "🇵🇷 Seguridad en Puerto Rico: índice 85/100 (10 en 3 h · 59 en 24 h)",
-   "detalle": "Metro y Metrobús CDMX hoy: Estaciones sin servicio, desvíos y avance de trenes este miércoles 25 de noviembre - Tele Urban",
-   "lat": null,
-   "lon": null,
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQaldqT1JjeURYQ3RwT0d5WDlGQjN6SjBQalh6VWk4VTE2NUpJdmZENkdXdFBZZ1JlQVo3bzY2TUFoSXdBY1hoRkQyUWRoSVIyMkpxNTBHYjJxY0hqX2R3MFJqZjZ3QkIwdmJfOUtzNU1vcDlZa2pTU3JPcUxOUVE1MENJT2dha09TX3ZhSGF5SGV6TjU5X3ZrLXZtaVBvU280SnVrbFBDVzJsWV9YdXdUYWVHbldzdE9XckE?oc=5",
-   "alcance": "global",
-   "seccion": "medidores",
-   "hora_utc": "2026-11-25T17:00:38+00:00"
   }
  ],
- "ultimo_nivel": 1,
+ "ultimo_nivel": 2,
  "mil_caribe": [
-  2,
   2,
   1,
   2,
@@ -3302,11 +3302,11 @@
   2,
   3,
   3,
-  4
+  4,
+  6
  ],
  "medidores_base": {
   "telecom": [
-   8,
    6,
    6,
    8,
@@ -3449,10 +3449,10 @@
    6,
    6,
    7,
-   7
+   7,
+   6
   ],
   "ciber": [
-   29,
    53,
    52,
    52,
@@ -3595,10 +3595,10 @@
    30,
    45,
    30,
-   30
+   30,
+   41
   ],
   "electrica": [
-   65,
    53,
    65,
    53,
@@ -3741,10 +3741,10 @@
    77,
    67,
    68,
-   80
+   80,
+   67
   ],
   "ataque": [
-   91,
    93,
    94,
    89,
@@ -3887,10 +3887,10 @@
    97,
    97,
    98,
-   97
+   97,
+   98
   ],
   "terror": [
-   36,
    12,
    36,
    13,
@@ -4033,10 +4033,10 @@
    6,
    6,
    26,
-   6
+   6,
+   7
   ],
   "emergencia": [
-   54,
    37,
    54,
    54,
@@ -4179,10 +4179,10 @@
    33,
    51,
    33,
-   51
+   51,
+   37
   ],
   "espacio": [
-   14,
    14,
    15,
    15,
@@ -4325,10 +4325,10 @@
    24,
    24,
    24,
-   23
+   23,
+   18
   ],
   "caribe": [
-   74,
    73,
    72,
    85,
@@ -4471,11 +4471,11 @@
    39,
    39,
    30,
-   31
+   31,
+   39
   ],
   "suministros": [
    4,
-   4,
    2,
    3,
    3,
@@ -4617,10 +4617,10 @@
    9,
    9,
    10,
-   10
+   10,
+   9
   ],
   "pr": [
-   27,
    21,
    24,
    26,
@@ -4763,10 +4763,35 @@
    27,
    26,
    27,
-   17
+   17,
+   16
   ]
  },
  "log_aviones": [
+  {
+   "hex": "ae0259",
+   "callsign": "TEAL82",
+   "tipo": "C30J",
+   "desc": "",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 17.93,
+   "lon": -65.25,
+   "alt": 13900,
+   "visto_utc": "2026-12-02T14:50+00:00",
+   "dist_pr_km": 145,
+   "primera_vez_utc": "2026-11-30T17:10+00:00",
+   "trazas": [
+    {
+     "lat": 17.93,
+     "lon": -65.25,
+     "t": "2026-12-02T14:50+00:00",
+     "rumbo": 288.37,
+     "nudos": 279.2,
+     "alt": 13900
+    }
+   ]
+  },
   {
    "hex": "ae269f",
    "callsign": "C6573",
@@ -5662,21 +5687,6 @@
    "visto_utc": "2026-11-30T20:30+00:00",
    "dist_pr_km": 47,
    "primera_vez_utc": "2026-11-30T20:30+00:00",
-   "trazas": []
-  },
-  {
-   "hex": "ae0259",
-   "callsign": "TEAL82",
-   "tipo": "C30J",
-   "desc": "",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 18.11,
-   "lon": -65.58,
-   "alt": 6950,
-   "visto_utc": "2026-11-30T20:10+00:00",
-   "dist_pr_km": 108,
-   "primera_vez_utc": "2026-11-30T17:10+00:00",
    "trazas": []
   },
   {
@@ -6898,7 +6908,6 @@
   1,
   1,
   1,
-  1,
   2,
   2,
   2,
@@ -7030,6 +7039,7 @@
   4,
   5,
   5,
+  4,
   4,
   4,
   4,
@@ -15829,15 +15839,6 @@
  },
  "med_ver": 2,
  "sat_pasos": {
-  "19921": {
-   "t": "2026-12-01T14:50+00:00",
-   "alt": 1012,
-   "pasos_90d": 318,
-   "prom_dia": 3.53,
-   "pasos_48h": 7,
-   "min_dia_90d": 35.6,
-   "min_dia_48h": 36.0
-  },
   "43082": {
    "t": "2026-12-01T15:00+00:00",
    "alt": 563,
@@ -19617,6 +19618,42 @@
    "pasos_48h": 6,
    "min_dia_90d": 33.8,
    "min_dia_48h": 29.5
+  },
+  "65584": {
+   "t": "2026-12-02T14:50+00:00",
+   "alt": 969,
+   "pasos_90d": 308,
+   "prom_dia": 3.42,
+   "pasos_48h": 6,
+   "min_dia_90d": 33.8,
+   "min_dia_48h": 30.0
+  },
+  "65567": {
+   "t": "2026-12-02T14:50+00:00",
+   "alt": 971,
+   "pasos_90d": 315,
+   "prom_dia": 3.5,
+   "pasos_48h": 6,
+   "min_dia_90d": 34.2,
+   "min_dia_48h": 29.5
+  },
+  "65569": {
+   "t": "2026-12-02T14:50+00:00",
+   "alt": 972,
+   "pasos_90d": 308,
+   "prom_dia": 3.42,
+   "pasos_48h": 6,
+   "min_dia_90d": 33.5,
+   "min_dia_48h": 29.0
+  },
+  "65582": {
+   "t": "2026-12-02T14:50+00:00",
+   "alt": 972,
+   "pasos_90d": 309,
+   "prom_dia": 3.43,
+   "pasos_48h": 5,
+   "min_dia_90d": 33.9,
+   "min_dia_48h": 28.0
   }
  }
 }
