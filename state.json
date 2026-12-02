@@ -202,9 +202,25 @@
   "a1711ef7edad": "2026-12-02T08:00:31+00:00",
   "e6c4e1f2aa47": "2026-12-02T08:00:31+00:00",
   "6a3bb32f9a40": "2026-12-02T09:00:34+00:00",
-  "6b3379c366b7": "2026-12-02T09:00:34+00:00"
+  "6b3379c366b7": "2026-12-02T09:00:34+00:00",
+  "3aefd8650eb3": "2026-12-02T10:00:35+00:00"
  },
  "historial": [
+  {
+   "id": "3aefd8650eb3",
+   "fuente": "Medidor de prensa",
+   "categoria": "Medidor: Emergencia nacional y gobierno",
+   "nivel": 3,
+   "nivel_txt": "ALTO",
+   "titulo": "🚨 Emergencia nacional y gobierno: índice 90/100 (9 en 3 h · 47 en 24 h)",
+   "detalle": "4 medios distintos en 3 h: «martial law»",
+   "lat": null,
+   "lon": null,
+   "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE9OUzhKRFQ2a2RWRWlpTEx6Mi1ESkJTVUtiUTEwMTVCR3dzNElWZ3Q5YlZzQk5HbmdoX3lV?oc=5",
+   "alcance": "global",
+   "seccion": "medidores",
+   "hora_utc": "2026-12-02T10:00:35+00:00"
+  },
   {
    "id": "6b3379c366b7",
    "fuente": "IODA",
@@ -3189,26 +3205,10 @@
    "alcance": "global",
    "seccion": "medidores",
    "hora_utc": "2026-11-25T13:10:22+00:00"
-  },
-  {
-   "id": "3ce49ac41311",
-   "fuente": "Medidor de prensa",
-   "categoria": "Medidor: Seguridad en Puerto Rico",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "🇵🇷 Seguridad en Puerto Rico: índice 76/100 (7 en 3 h · 61 en 24 h)",
-   "detalle": "Puerto Rico rompe barreras con Jennifer Barreto, la primera madre en coronarse como Miss Universo - Chica Noticias",
-   "lat": null,
-   "lon": null,
-   "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1jYXZ3aXd2Tll3OUdVV05YQjFlQ2d6V050TThwVWNBNFQwbXpLenFQOFVtWlZ3OTRWdXZSU2o4VnJQNVlETEtpNE5ObExBc29UQWJjQTNDUENJZmlRN3o0bHBKYw?oc=5",
-   "alcance": "global",
-   "seccion": "medidores",
-   "hora_utc": "2026-11-25T12:00:29+00:00"
   }
  ],
  "ultimo_nivel": 3,
  "mil_caribe": [
-  2,
   1,
   1,
   2,
@@ -3303,12 +3303,12 @@
   0,
   0,
   0,
+  0,
   0
  ],
  "medidores_base": {
   "telecom": [
    5,
-   5,
    4,
    6,
    5,
@@ -3449,11 +3449,11 @@
    4,
    5,
    4,
+   3,
    3,
    3
   ],
   "ciber": [
-   54,
    29,
    28,
    53,
@@ -3596,10 +3596,10 @@
    50,
    50,
    29,
+   51,
    51
   ],
   "electrica": [
-   67,
    75,
    75,
    68,
@@ -3742,10 +3742,10 @@
    78,
    67,
    56,
-   67
+   67,
+   78
   ],
   "ataque": [
-   89,
    92,
    95,
    94,
@@ -3888,10 +3888,10 @@
    96,
    90,
    90,
-   89
+   89,
+   96
   ],
   "terror": [
-   13,
    12,
    12,
    12,
@@ -4034,10 +4034,10 @@
    25,
    41,
    44,
-   19
+   19,
+   42
   ],
   "emergencia": [
-   56,
    55,
    55,
    35,
@@ -4180,10 +4180,10 @@
    46,
    29,
    29,
-   46
+   46,
+   47
   ],
   "espacio": [
-   13,
    13,
    13,
    13,
@@ -4326,10 +4326,10 @@
    24,
    23,
    24,
-   23
+   23,
+   25
   ],
   "caribe": [
-   87,
    88,
    87,
    86,
@@ -4472,7 +4472,8 @@
    36,
    36,
    35,
-   48
+   48,
+   47
   ],
   "suministros": [
    5,
@@ -4480,7 +4481,6 @@
    5,
    5,
    5,
-   5,
    4,
    4,
    4,
@@ -4618,10 +4618,10 @@
    8,
    9,
    8,
-   8
+   8,
+   7
   ],
   "pr": [
-   29,
    29,
    29,
    24,
@@ -4764,7 +4764,8 @@
    24,
    24,
    22,
-   22
+   22,
+   24
   ]
  },
  "log_aviones": [
@@ -6793,7 +6794,6 @@
   1,
   1,
   1,
-  1,
   2,
   2,
   2,
@@ -6872,6 +6872,7 @@
   3,
   3,
   3,
+  2,
   2,
   2,
   2,
@@ -19149,6 +19150,15 @@
    "pasos_48h": 6,
    "min_dia_90d": 25.8,
    "min_dia_48h": 27.5
+  },
+  "23712": {
+   "t": "2026-12-02T10:00+00:00",
+   "alt": 35791,
+   "pasos_90d": 1,
+   "prom_dia": 0.01,
+   "pasos_48h": 0,
+   "min_dia_90d": 1440.0,
+   "min_dia_48h": 1440.0
   }
  }
 }
