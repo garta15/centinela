@@ -1,6 +1,5 @@
 {
  "enviadas": {
-  "e6bbc6d981a6": "2026-11-25T08:00:27+00:00",
   "df080bfc8add": "2026-11-25T10:00:42+00:00",
   "3f22ffef2cca": "2026-11-25T11:30:25+00:00",
   "3493ee15eb38": "2026-11-25T11:40:22+00:00",
@@ -199,9 +198,41 @@
   "9560b2231284": "2026-12-02T07:00:35+00:00",
   "cf2bac46cbeb": "2026-12-02T07:00:35+00:00",
   "81ed70ac8949": "2026-12-02T07:00:35+00:00",
-  "fdcd92372ed3": "2026-12-02T07:20:25+00:00"
+  "fdcd92372ed3": "2026-12-02T07:20:25+00:00",
+  "a1711ef7edad": "2026-12-02T08:00:31+00:00",
+  "e6c4e1f2aa47": "2026-12-02T08:00:31+00:00"
  },
  "historial": [
+  {
+   "id": "e6c4e1f2aa47",
+   "fuente": "IODA",
+   "categoria": "Interrupción internet",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "Caída del proveedor AS53764 (DMWIRELESS) (PR): -30%",
+   "detalle": "Fuente de datos: ping-slash24",
+   "lat": null,
+   "lon": null,
+   "url": "https://ioda.inetintel.cc.gatech.edu/asn/53764",
+   "alcance": "familia",
+   "seccion": "pr",
+   "hora_utc": "2026-12-02T08:00:31+00:00"
+  },
+  {
+   "id": "a1711ef7edad",
+   "fuente": "Medidor de prensa",
+   "categoria": "Medidor: Emergencia nacional y gobierno",
+   "nivel": 3,
+   "nivel_txt": "ALTO",
+   "titulo": "🚨 Emergencia nacional y gobierno: índice 90/100 (6 en 3 h · 25 en 24 h)",
+   "detalle": "4 medios distintos en 3 h: «martial law»",
+   "lat": null,
+   "lon": null,
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNVXNBV3d2cWEyT0d5dmZPSy1jT2pickxBMkpwRkpSaWtrZjNKdjBDLUtrYkR5bW1aQXgzc2c0bU9JNDFRallnZ3pMQmR2Nmc3c24zWW5sX2p4QzdlTFIzU0RJZTdZQVYtR0RUOHVZNEY3MXp1c3pJY0tGb2otVlNudHR2SGpMRThmM21RXzFCWUk4NXUzcmJZYkZvWllGeUNaVG9PSDV1TWlIQ0xtQlF1VHdmeGZobHRtNUJWdXptZVhxZw?oc=5",
+   "alcance": "global",
+   "seccion": "medidores",
+   "hora_utc": "2026-12-02T08:00:31+00:00"
+  },
   {
    "id": "fdcd92372ed3",
    "fuente": "Medidor de prensa",
@@ -3171,41 +3202,10 @@
    "alcance": "global",
    "seccion": "medidores",
    "hora_utc": "2026-11-25T11:30:25+00:00"
-  },
-  {
-   "id": "df080bfc8add",
-   "fuente": "Medidor de prensa",
-   "categoria": "Medidor: Seguridad en Puerto Rico",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "🇵🇷 Seguridad en Puerto Rico: índice 70/100 (6 en 3 h · 59 en 24 h)",
-   "detalle": "La nueva Miss Universo 2026 trabajó anteriormente para el ejército estadounidense. - Vietnam.vn",
-   "lat": null,
-   "lon": null,
-   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPODg4YTJoME5rWERPdWpiWWJUYjlta1NrU1NZQUhxUVNGMDhaNWdsR09kTkRQTmRBT1Q1ZDhzNUpYWGFtSHNSMzRVVE1yWm1uT2g0Y0NMTFAxS1QwdS1ZdTZqYW43WFpvTUc1ZDdOSDVBbUg1VHViWG1lOE9wUnZselNnVXY?oc=5",
-   "alcance": "global",
-   "seccion": "medidores",
-   "hora_utc": "2026-11-25T10:00:42+00:00"
-  },
-  {
-   "id": "e6bbc6d981a6",
-   "fuente": "Medidor de prensa",
-   "categoria": "Medidor: Emergencia nacional y gobierno",
-   "nivel": 3,
-   "nivel_txt": "ALTO",
-   "titulo": "🚨 Emergencia nacional y gobierno: índice 90/100 (6 en 3 h · 30 en 24 h)",
-   "detalle": "3 medios distintos en 3 h: «martial law»",
-   "lat": null,
-   "lon": null,
-   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOX2s0S0ktWENSY0FranBmdG1odWJfMVhtci1lQVFRY3dtODRhNGlZUmRzWTlxemQ5dVoyZkd4M2hOLXNGNUc3dUJDem4xVk1GcnN5NWZnWXkwRS11MzE4X0FtekU3OThYd0FBZWtxWUNfZnVUT19SbWszcHQyM3dveDcwaE5ZZFRvbllyeEZR0gGTAUFVX3lxTFB0clNMcHRjdXdCMktxY211aGNzN2pLdktkMlZKU3NPTWxRQ0gxRFdBX0NnWjlUZThlSTYyemNhMGNacXZTS29OWldXLU9KRGRYWDJXSzBrSjdKSVpIeFI4OWpfaTEzZDlVSEU2a2dIQUc5M3Q1ZUxpVDBVMGdFZTlDZUcxVzRZcl9rTWhHQjh0dGhobw?oc=5",
-   "alcance": "global",
-   "seccion": "medidores",
-   "hora_utc": "2026-11-25T08:00:27+00:00"
   }
  ],
  "ultimo_nivel": 3,
  "mil_caribe": [
-  1,
   1,
   1,
   3,
@@ -3300,11 +3300,11 @@
   0,
   0,
   0,
+  0,
   0
  ],
  "medidores_base": {
   "telecom": [
-   4,
    6,
    5,
    5,
@@ -3447,10 +3447,10 @@
    3,
    6,
    5,
-   5
+   5,
+   4
   ],
   "ciber": [
-   31,
    31,
    63,
    61,
@@ -3593,10 +3593,10 @@
    28,
    50,
    28,
-   30
+   30,
+   29
   ],
   "electrica": [
-   56,
    55,
    45,
    77,
@@ -3739,10 +3739,10 @@
    66,
    52,
    66,
-   52
+   52,
+   80
   ],
   "ataque": [
-   92,
    91,
    92,
    92,
@@ -3885,10 +3885,10 @@
    89,
    89,
    90,
-   89
+   89,
+   96
   ],
   "terror": [
-   12,
    12,
    12,
    12,
@@ -4031,10 +4031,10 @@
    41,
    42,
    23,
+   41,
    41
   ],
   "emergencia": [
-   56,
    43,
    56,
    56,
@@ -4177,10 +4177,10 @@
    30,
    28,
    27,
-   26
+   26,
+   25
   ],
   "espacio": [
-   12,
    11,
    11,
    11,
@@ -4323,10 +4323,10 @@
    20,
    24,
    20,
-   19
+   19,
+   24
   ],
   "caribe": [
-   88,
    88,
    89,
    87,
@@ -4469,7 +4469,8 @@
    57,
    40,
    40,
-   56
+   56,
+   52
   ],
   "suministros": [
    7,
@@ -4478,7 +4479,6 @@
    7,
    7,
    7,
-   7,
    6,
    6,
    6,
@@ -4615,10 +4615,10 @@
    7,
    8,
    8,
-   8
+   8,
+   7
   ],
   "pr": [
-   29,
    26,
    25,
    25,
@@ -4761,7 +4761,8 @@
    25,
    24,
    23,
-   24
+   24,
+   23
   ]
  },
  "log_aviones": [
@@ -6802,7 +6803,6 @@
   1,
   1,
   1,
-  1,
   2,
   2,
   2,
@@ -6881,6 +6881,7 @@
   3,
   3,
   3,
+  2,
   2,
   2,
   2,
@@ -15340,60 +15341,6 @@
  },
  "med_ver": 2,
  "sat_pasos": {
-  "A1270": {
-   "t": "2026-12-01T08:00+00:00",
-   "alt": 838,
-   "pasos_90d": 291,
-   "prom_dia": 3.23,
-   "pasos_48h": 6,
-   "min_dia_90d": 28.1,
-   "min_dia_48h": 28.0
-  },
-  "A1278": {
-   "t": "2026-12-01T08:00+00:00",
-   "alt": 860,
-   "pasos_90d": 942,
-   "prom_dia": 10.47,
-   "pasos_48h": 6,
-   "min_dia_90d": 16.3,
-   "min_dia_48h": 28.5
-  },
-  "A1277": {
-   "t": "2026-12-01T08:00+00:00",
-   "alt": 860,
-   "pasos_90d": 906,
-   "prom_dia": 10.07,
-   "pasos_48h": 6,
-   "min_dia_90d": 15.8,
-   "min_dia_48h": 28.5
-  },
-  "A1281": {
-   "t": "2026-12-01T08:00+00:00",
-   "alt": 861,
-   "pasos_90d": 977,
-   "prom_dia": 10.86,
-   "pasos_48h": 6,
-   "min_dia_90d": 16.5,
-   "min_dia_48h": 28.5
-  },
-  "A1276": {
-   "t": "2026-12-01T08:00+00:00",
-   "alt": 859,
-   "pasos_90d": 1047,
-   "prom_dia": 11.63,
-   "pasos_48h": 6,
-   "min_dia_90d": 17.2,
-   "min_dia_48h": 28.5
-  },
-  "44506": {
-   "t": "2026-12-01T08:00+00:00",
-   "alt": 20166,
-   "pasos_90d": 91,
-   "prom_dia": 1.01,
-   "pasos_48h": 2,
-   "min_dia_90d": 338.7,
-   "min_dia_48h": 340.0
-  },
   "A1273": {
    "t": "2026-12-01T08:10+00:00",
    "alt": 841,
@@ -19110,6 +19057,105 @@
    "pasos_48h": 9,
    "min_dia_90d": 50.9,
    "min_dia_48h": 52.5
+  },
+  "A1272": {
+   "t": "2026-12-02T08:00+00:00",
+   "alt": 871,
+   "pasos_90d": 1018,
+   "prom_dia": 11.31,
+   "pasos_48h": 6,
+   "min_dia_90d": 16.9,
+   "min_dia_48h": 29.5
+  },
+  "A1271": {
+   "t": "2026-12-02T08:00+00:00",
+   "alt": 868,
+   "pasos_90d": 947,
+   "prom_dia": 10.52,
+   "pasos_48h": 6,
+   "min_dia_90d": 16.3,
+   "min_dia_48h": 30.5
+  },
+  "A1276": {
+   "t": "2026-12-02T08:00+00:00",
+   "alt": 866,
+   "pasos_90d": 1005,
+   "prom_dia": 11.17,
+   "pasos_48h": 7,
+   "min_dia_90d": 16.8,
+   "min_dia_48h": 29.5
+  },
+  "A1270": {
+   "t": "2026-12-02T08:00+00:00",
+   "alt": 861,
+   "pasos_90d": 1089,
+   "prom_dia": 12.1,
+   "pasos_48h": 7,
+   "min_dia_90d": 17.4,
+   "min_dia_48h": 29.5
+  },
+  "A1281": {
+   "t": "2026-12-02T08:00+00:00",
+   "alt": 864,
+   "pasos_90d": 924,
+   "prom_dia": 10.27,
+   "pasos_48h": 7,
+   "min_dia_90d": 16.3,
+   "min_dia_48h": 29.5
+  },
+  "A1278": {
+   "t": "2026-12-02T08:00+00:00",
+   "alt": 863,
+   "pasos_90d": 1036,
+   "prom_dia": 11.51,
+   "pasos_48h": 7,
+   "min_dia_90d": 17.1,
+   "min_dia_48h": 29.5
+  },
+  "A1277": {
+   "t": "2026-12-02T08:00+00:00",
+   "alt": 863,
+   "pasos_90d": 1046,
+   "prom_dia": 11.62,
+   "pasos_48h": 7,
+   "min_dia_90d": 17.2,
+   "min_dia_48h": 29.0
+  },
+  "A1269": {
+   "t": "2026-12-02T08:00+00:00",
+   "alt": 869,
+   "pasos_90d": 930,
+   "prom_dia": 10.33,
+   "pasos_48h": 6,
+   "min_dia_90d": 16.2,
+   "min_dia_48h": 29.0
+  },
+  "A1268": {
+   "t": "2026-12-02T08:00+00:00",
+   "alt": 869,
+   "pasos_90d": 930,
+   "prom_dia": 10.33,
+   "pasos_48h": 6,
+   "min_dia_90d": 16.2,
+   "min_dia_48h": 28.5
+  },
+  "52084": {
+   "t": "2026-12-02T08:00+00:00",
+   "alt": 1147,
+   "pasos_90d": 368,
+   "prom_dia": 4.09,
+   "pasos_48h": 9,
+   "min_dia_90d": 46.6,
+   "min_dia_48h": 47.5
+  },
+  "44506": {
+   "t": "2026-12-02T08:00+00:00",
+   "alt": 20160,
+   "pasos_90d": 91,
+   "prom_dia": 1.01,
+   "pasos_48h": 2,
+   "min_dia_90d": 338.6,
+   "min_dia_48h": 342.5
   }
  }
 }
