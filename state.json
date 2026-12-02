@@ -211,9 +211,25 @@
   "e34a13265d42": "2026-12-02T20:00:36+00:00",
   "9a84f87f4524": "2026-12-02T20:10:30+00:00",
   "dfa0d6b81f25": "2026-12-02T20:20:27+00:00",
-  "75f392937392": "2026-12-02T20:20:27+00:00"
+  "75f392937392": "2026-12-02T20:20:27+00:00",
+  "b4fc223d692f": "2026-12-02T20:50:26+00:00"
  },
  "historial": [
+  {
+   "id": "b4fc223d692f",
+   "fuente": "Medidor de prensa",
+   "categoria": "Medidor: Satélites, GPS y espacio",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "🛰️ Satélites, GPS y espacio: índice 70/100 (7 en 3 h · 31 en 24 h)",
+   "detalle": "How to Watch the Northern Lights from 12 States This Week - People.com",
+   "lat": null,
+   "lon": null,
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQMmxrd25GNVNIS09uX09wSHg2cDdqbm5qTjBTOWdOWThhRWlfSEVHejhjM0xfN25ab1FBVl9oQlVlX1VYd3RWbEFJcGtKN1RJbmFLZGlDWmFjNTctemJBRjlfZG8weHJENk5PODBkd21tV1JIV00zWE5GQVJ5MmFGTDRkeDBoajAycnFaUFBDSTNZUzkz?oc=5",
+   "alcance": "global",
+   "seccion": "medidores",
+   "hora_utc": "2026-12-02T20:50:26+00:00"
+  },
   {
    "id": "75f392937392",
    "fuente": "Medidor de prensa",
@@ -3198,26 +3214,10 @@
    "alcance": "global",
    "seccion": "medidores",
    "hora_utc": "2026-11-26T05:10:19+00:00"
-  },
-  {
-   "id": "ab59dde86ab6",
-   "fuente": "IODA",
-   "categoria": "Internet",
-   "nivel": 3,
-   "nivel_txt": "ALTO",
-   "titulo": "Caída de internet en Us Virgin Islands: -21% (ping-slash24)",
-   "detalle": "Medido por IODA (Georgia Tech) en las últimas 3 h.",
-   "lat": null,
-   "lon": null,
-   "url": "https://ioda.inetintel.cc.gatech.edu/country/VI",
-   "alcance": "familia",
-   "seccion": "pr",
-   "hora_utc": "2026-11-26T05:00:39+00:00"
   }
  ],
  "ultimo_nivel": 3,
  "mil_caribe": [
-  0,
   0,
   0,
   0,
@@ -3312,11 +3312,11 @@
   3,
   4,
   2,
-  2
+  2,
+  1
  ],
  "medidores_base": {
   "telecom": [
-   7,
    7,
    7,
    7,
@@ -3459,10 +3459,10 @@
    9,
    10,
    10,
+   10,
    10
   ],
   "ciber": [
-   28,
    28,
    28,
    28,
@@ -3605,10 +3605,10 @@
    41,
    28,
    41,
+   41,
    41
   ],
   "electrica": [
-   54,
    54,
    61,
    63,
@@ -3751,10 +3751,10 @@
    56,
    72,
    82,
-   83
+   83,
+   65
   ],
   "ataque": [
-   83,
    94,
    84,
    94,
@@ -3897,10 +3897,10 @@
    100,
    96,
    100,
+   95,
    95
   ],
   "terror": [
-   22,
    42,
    20,
    20,
@@ -4043,10 +4043,10 @@
    10,
    10,
    23,
-   22
+   22,
+   21
   ],
   "emergencia": [
-   35,
    34,
    34,
    52,
@@ -4189,10 +4189,10 @@
    60,
    62,
    54,
-   56
+   56,
+   59
   ],
   "espacio": [
-   18,
    18,
    18,
    18,
@@ -4335,10 +4335,10 @@
    25,
    25,
    25,
-   25
+   25,
+   31
   ],
   "caribe": [
-   83,
    71,
    71,
    71,
@@ -4481,10 +4481,10 @@
    29,
    52,
    53,
-   29
+   29,
+   52
   ],
   "suministros": [
-   6,
    5,
    5,
    4,
@@ -4627,10 +4627,10 @@
    11,
    10,
    10,
-   11
+   11,
+   9
   ],
   "pr": [
-   13,
    14,
    15,
    17,
@@ -4773,10 +4773,51 @@
    20,
    33,
    19,
-   20
+   20,
+   34
   ]
  },
  "log_aviones": [
+  {
+   "hex": "ae6962",
+   "callsign": "SAM940",
+   "tipo": "GLF5",
+   "desc": "",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 25.87,
+   "lon": -80.36,
+   "alt": 5050,
+   "visto_utc": "2026-12-02T20:50+00:00",
+   "dist_pr_km": 1653,
+   "primera_vez_utc": "2026-11-29T13:50+00:00",
+   "trazas": [
+    {
+     "lat": 27.41,
+     "lon": -79.4,
+     "t": "2026-12-02T20:30+00:00",
+     "rumbo": 190.22,
+     "nudos": 484.7,
+     "alt": 29800
+    },
+    {
+     "lat": 26.37,
+     "lon": -79.83,
+     "t": "2026-12-02T20:40+00:00",
+     "rumbo": 233.9,
+     "nudos": 356.4,
+     "alt": 15825
+    },
+    {
+     "lat": 25.87,
+     "lon": -80.36,
+     "t": "2026-12-02T20:50+00:00",
+     "rumbo": 267.8,
+     "nudos": 234.2,
+     "alt": 5050
+    }
+   ]
+  },
   {
    "hex": "ae2238",
    "callsign": "C2302",
@@ -4838,38 +4879,6 @@
      "rumbo": null,
      "nudos": 11.8,
      "alt": "ground"
-    }
-   ]
-  },
-  {
-   "hex": "ae6962",
-   "callsign": "SAM940",
-   "tipo": "GLF5",
-   "desc": "",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 26.37,
-   "lon": -79.83,
-   "alt": 15825,
-   "visto_utc": "2026-12-02T20:40+00:00",
-   "dist_pr_km": 1635,
-   "primera_vez_utc": "2026-11-29T13:50+00:00",
-   "trazas": [
-    {
-     "lat": 27.41,
-     "lon": -79.4,
-     "t": "2026-12-02T20:30+00:00",
-     "rumbo": 190.22,
-     "nudos": 484.7,
-     "alt": 29800
-    },
-    {
-     "lat": 26.37,
-     "lon": -79.83,
-     "t": "2026-12-02T20:40+00:00",
-     "rumbo": 233.9,
-     "nudos": 356.4,
-     "alt": 15825
     }
    ]
   },
@@ -7774,7 +7783,6 @@
   3,
   3,
   3,
-  3,
   2,
   2,
   3,
@@ -7859,6 +7867,7 @@
   4,
   5,
   5,
+  4,
   4,
   4,
   4,
@@ -18558,15 +18567,6 @@
  },
  "med_ver": 2,
  "sat_pasos": {
-  "23278": {
-   "t": "2026-12-01T20:50+00:00",
-   "alt": 396,
-   "pasos_90d": 170,
-   "prom_dia": 1.89,
-   "pasos_48h": 4,
-   "min_dia_90d": 10.6,
-   "min_dia_48h": 11.0
-  },
   "20552": {
    "t": "2026-12-01T21:00+00:00",
    "alt": 1434,
