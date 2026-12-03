@@ -257,9 +257,41 @@
   "132e80070fb2": "2026-12-03T20:10:38+00:00",
   "5bfe8d985f3e": "2026-12-03T21:00:47+00:00",
   "8209ebca308f": "2026-12-03T21:20:26+00:00",
-  "a99a6292a51b": "2026-12-03T21:30:26+00:00"
+  "a99a6292a51b": "2026-12-03T21:30:26+00:00",
+  "8192bb3b1ed1": "2026-12-03T21:40:25+00:00",
+  "007feecee40b": "2026-12-03T21:40:25+00:00"
  },
  "historial": [
+  {
+   "id": "007feecee40b",
+   "fuente": "Energía PR",
+   "categoria": "Energía PR",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "Electricidad en Puerto Rico: Relevos de carga o apagones amplios",
+   "detalle": "Gobernadora se muestra optimista ante la salida de LUMA y dice: “Te cumplí”",
+   "lat": null,
+   "lon": null,
+   "url": "https://miluma.lumapr.com/outages/outageMap",
+   "alcance": "familia",
+   "seccion": "pr",
+   "hora_utc": "2026-12-03T21:40:25+00:00"
+  },
+  {
+   "id": "8192bb3b1ed1",
+   "fuente": "ADS-B (adsb.lol)",
+   "categoria": "Militar Caribe",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "6 aeronave(s) militar(es) visibles sobre el Caribe (promedio 0)",
+   "detalle": "Solo aeronaves con transpondedor encendido; muchas vuelan sin él.",
+   "lat": null,
+   "lon": null,
+   "url": "https://adsb.lol/?mil",
+   "alcance": "global",
+   "seccion": "militar",
+   "hora_utc": "2026-12-03T21:40:25+00:00"
+  },
   {
    "id": "a99a6292a51b",
    "fuente": "Medidor de prensa",
@@ -3229,41 +3261,10 @@
    "alcance": "global",
    "seccion": "medidores",
    "hora_utc": "2026-11-30T12:00:36+00:00"
-  },
-  {
-   "id": "e98a97892f33",
-   "fuente": "Medidor de prensa",
-   "categoria": "Medidor: Militar y naval en el Caribe",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "⚓ Militar y naval en el Caribe: índice 76/100 (11 en 3 h · 64 en 24 h)",
-   "detalle": "Iranians mock security chief’s threat to cripple US economy - Iran International",
-   "lat": null,
-   "lon": null,
-   "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9NdXo5dXhsVzY2UmpBTTZTaGxXclFlY0lldDVnWkVic1lMZkVyYnJPc3FJSllpcjVHc3cxdjUwQUZjbV8yb29zSkV0QklVRDhNclE?oc=5",
-   "alcance": "global",
-   "seccion": "medidores",
-   "hora_utc": "2026-11-30T12:00:36+00:00"
-  },
-  {
-   "id": "501c97b3af9a",
-   "fuente": "Medidor de prensa",
-   "categoria": "Medidor: Emergencia nacional y gobierno",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "🚨 Emergencia nacional y gobierno: índice 90/100 (9 en 3 h · 40 en 24 h)",
-   "detalle": "Henrico County Manager Addresses School HVAC Crisis in State of the County Speech - The Legacy Newspaper",
-   "lat": null,
-   "lon": null,
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPOE1YSUJKU2RHYVJVR0JfXzV5VEZGUTlpWEo5U0xxLXFQaVJqVUNfekFuNGp6SzlUYmgxUTRyQ0F6VUh5ZUl3TUpETWV4cVJ4aFgtdURCaGFUS09PUWtZVVhvVDF0cDN6REdna3lnUC1BMTNPd3pyY3hfdnFwSW9CV28tSlQ1UkVxN3FOVXliVE00ZFhXMWxPaGhVU2JDRVR1a2NvakpTbzhfenFrMVpMS2VjeTM?oc=5",
-   "alcance": "global",
-   "seccion": "medidores",
-   "hora_utc": "2026-11-30T12:00:36+00:00"
   }
  ],
  "ultimo_nivel": 2,
  "mil_caribe": [
-  0,
   0,
   1,
   1,
@@ -3358,11 +3359,11 @@
   1,
   1,
   1,
-  4
+  4,
+  6
  ],
  "medidores_base": {
   "telecom": [
-   9,
    10,
    10,
    10,
@@ -3504,11 +3505,11 @@
    4,
    4,
    4,
+   2,
    2,
    2
   ],
   "ciber": [
-   41,
    27,
    47,
    0,
@@ -3651,10 +3652,10 @@
    32,
    65,
    64,
+   65,
    65
   ],
   "electrica": [
-   62,
    51,
    78,
    3,
@@ -3797,10 +3798,10 @@
    50,
    61,
    60,
-   60
+   60,
+   70
   ],
   "ataque": [
-   96,
    95,
    95,
    0,
@@ -3943,10 +3944,10 @@
    94,
    94,
    93,
+   93,
    93
   ],
   "terror": [
-   9,
    9,
    9,
    0,
@@ -4089,10 +4090,10 @@
    24,
    21,
    45,
-   21
+   21,
+   22
   ],
   "emergencia": [
-   69,
    83,
    82,
    0,
@@ -4235,10 +4236,10 @@
    95,
    95,
    94,
+   94,
    94
   ],
   "espacio": [
-   30,
    26,
    31,
    1,
@@ -4381,10 +4382,10 @@
    28,
    26,
    19,
-   18
+   18,
+   24
   ],
   "caribe": [
-   24,
    24,
    51,
    1,
@@ -4527,10 +4528,10 @@
    2,
    20,
    20,
-   52
+   52,
+   51
   ],
   "suministros": [
-   9,
    8,
    9,
    3,
@@ -4673,10 +4674,10 @@
    19,
    18,
    18,
-   16
+   16,
+   19
   ],
   "pr": [
-   22,
    23,
    33,
    8,
@@ -4819,7 +4820,8 @@
    41,
    22,
    43,
-   20
+   20,
+   42
   ]
  },
  "log_aviones": [
@@ -4830,11 +4832,11 @@
    "desc": "",
    "clase": "militar",
    "pais": "Brasil",
-   "lat": 17.73,
-   "lon": -76.55,
+   "lat": 18.86,
+   "lon": -76.93,
    "alt": 43000,
-   "visto_utc": "2026-12-03T21:30+00:00",
-   "dist_pr_km": 1055,
+   "visto_utc": "2026-12-03T21:40+00:00",
+   "dist_pr_km": 1092,
    "primera_vez_utc": "2026-12-03T21:00+00:00",
    "trazas": [
     {
@@ -4860,6 +4862,14 @@
      "rumbo": 342.19,
      "nudos": 431.7,
      "alt": 43000
+    },
+    {
+     "lat": 18.86,
+     "lon": -76.93,
+     "t": "2026-12-03T21:40+00:00",
+     "rumbo": 342.17,
+     "nudos": 421.2,
+     "alt": 43000
     }
    ]
   },
@@ -4870,11 +4880,11 @@
    "desc": "",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 25.65,
-   "lon": -79.19,
-   "alt": 10900,
-   "visto_utc": "2026-12-03T21:30+00:00",
-   "dist_pr_km": 1538,
+   "lat": 25.98,
+   "lon": -79.94,
+   "alt": 2825,
+   "visto_utc": "2026-12-03T21:40+00:00",
+   "dist_pr_km": 1622,
    "primera_vez_utc": "2026-11-18T21:38+00:00",
    "trazas": [
     {
@@ -4884,6 +4894,14 @@
      "rumbo": 296.83,
      "nudos": 292.5,
      "alt": 10900
+    },
+    {
+     "lat": 25.98,
+     "lon": -79.94,
+     "t": "2026-12-03T21:40+00:00",
+     "rumbo": 288.94,
+     "nudos": 249.5,
+     "alt": 2825
     }
    ]
   },
@@ -4894,11 +4912,11 @@
    "desc": "",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 25.92,
-   "lon": -80.17,
-   "alt": 1325,
-   "visto_utc": "2026-12-03T21:30+00:00",
-   "dist_pr_km": 1639,
+   "lat": 25.79,
+   "lon": -79.81,
+   "alt": 1025,
+   "visto_utc": "2026-12-03T21:40+00:00",
+   "dist_pr_km": 1601,
    "primera_vez_utc": "2026-11-18T21:38+00:00",
    "trazas": [
     {
@@ -4908,6 +4926,14 @@
      "rumbo": 86.84,
      "nudos": 145.2,
      "alt": 1325
+    },
+    {
+     "lat": 25.79,
+     "lon": -79.81,
+     "t": "2026-12-03T21:40+00:00",
+     "rumbo": 336.95,
+     "nudos": 153.2,
+     "alt": 1025
     }
    ]
   },
@@ -4918,11 +4944,11 @@
    "desc": "",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 26.92,
-   "lon": -80.01,
-   "alt": 3800,
-   "visto_utc": "2026-12-03T21:30+00:00",
-   "dist_pr_km": 1682,
+   "lat": 26.69,
+   "lon": -80.26,
+   "alt": 1800,
+   "visto_utc": "2026-12-03T21:40+00:00",
+   "dist_pr_km": 1690,
    "primera_vez_utc": "2026-12-03T21:30+00:00",
    "trazas": [
     {
@@ -4932,6 +4958,38 @@
      "rumbo": 217.6,
      "nudos": 219.6,
      "alt": 3800
+    },
+    {
+     "lat": 26.69,
+     "lon": -80.26,
+     "t": "2026-12-03T21:40+00:00",
+     "rumbo": 92.86,
+     "nudos": 160.2,
+     "alt": 1800
+    }
+   ]
+  },
+  {
+   "hex": "e40090",
+   "callsign": "IWY774",
+   "tipo": "?",
+   "desc": "",
+   "clase": "militar",
+   "pais": "Brasil",
+   "lat": 13.82,
+   "lon": -60.99,
+   "alt": 30700,
+   "visto_utc": "2026-12-03T21:40+00:00",
+   "dist_pr_km": 773,
+   "primera_vez_utc": "2026-11-24T17:20+00:00",
+   "trazas": [
+    {
+     "lat": 13.82,
+     "lon": -60.99,
+     "t": "2026-12-03T21:40+00:00",
+     "rumbo": 291.48,
+     "nudos": 434.2,
+     "alt": 30700
     }
    ]
   },
@@ -5232,14 +5290,6 @@
     {
      "lat": 26.08,
      "lon": -80.37,
-     "t": "2026-12-03T18:40+00:00",
-     "rumbo": 306.14,
-     "nudos": 78.0,
-     "alt": 275
-    },
-    {
-     "lat": 26.08,
-     "lon": -80.37,
      "t": "2026-12-03T18:50+00:00",
      "rumbo": 78.69,
      "nudos": 5.1,
@@ -5293,14 +5343,6 @@
    "dist_pr_km": 1968,
    "primera_vez_utc": "2026-11-24T17:08+00:00",
    "trazas": [
-    {
-     "lat": 27.96,
-     "lon": -82.84,
-     "t": "2026-12-03T18:40+00:00",
-     "rumbo": 274.28,
-     "nudos": 187.5,
-     "alt": 775
-    },
     {
      "lat": 27.66,
      "lon": -83.08,
@@ -5518,14 +5560,6 @@
    "primera_vez_utc": "2026-12-03T14:40+00:00",
    "trazas": [
     {
-     "lat": 24.48,
-     "lon": -77.82,
-     "t": "2026-12-03T18:40+00:00",
-     "rumbo": 131.45,
-     "nudos": 262.8,
-     "alt": 27000
-    },
-    {
      "lat": 23.97,
      "lon": -77.2,
      "t": "2026-12-03T18:50+00:00",
@@ -5578,21 +5612,6 @@
    "visto_utc": "2026-12-03T18:20+00:00",
    "dist_pr_km": 1933,
    "primera_vez_utc": "2026-11-24T15:10+00:00",
-   "trazas": []
-  },
-  {
-   "hex": "e40090",
-   "callsign": "IWY733",
-   "tipo": "?",
-   "desc": "",
-   "clase": "militar",
-   "pais": "Brasil",
-   "lat": 14.66,
-   "lon": -60.52,
-   "alt": 31000,
-   "visto_utc": "2026-12-03T18:00+00:00",
-   "dist_pr_km": 758,
-   "primera_vez_utc": "2026-11-24T17:20+00:00",
    "trazas": []
   },
   {
@@ -7643,7 +7662,6 @@
   4,
   4,
   4,
-  4,
   2,
   2,
   2,
@@ -7740,6 +7758,7 @@
   4,
   4,
   4,
+  5,
   5,
   5,
   5,
@@ -18526,7 +18545,7 @@
   }
  },
  "defcon_cache": {
-  "t": "2026-12-03T20:40+00:00",
+  "t": "2026-12-03T21:40+00:00",
   "d": {
    "defcon": 3,
    "codigo": "Round House",
@@ -18549,26 +18568,17 @@
    },
    "motivo": "U.S.-Iran Ceasefire, Blockade & Nuclear Standoff",
    "ult_24h": {
-    "Militar": 49,
+    "Militar": 48,
     "Ciber": 10,
-    "Terrorismo": 1,
+    "Terrorismo": 2,
     "Diplomático": 5
    },
    "cambio": "Dec 3, 2026",
-   "leido_utc": "2026-12-03T20:40+00:00"
+   "leido_utc": "2026-12-03T21:40+00:00"
   }
  },
  "med_ver": 2,
  "sat_pasos": {
-  "24726": {
-   "t": "2026-12-02T21:40+00:00",
-   "alt": 1413,
-   "pasos_90d": 351,
-   "prom_dia": 3.9,
-   "pasos_48h": 8,
-   "min_dia_90d": 51.8,
-   "min_dia_48h": 52.5
-  },
   "39208": {
    "t": "2026-12-02T22:10+00:00",
    "alt": 655,
@@ -22708,6 +22718,24 @@
    "pasos_48h": 6,
    "min_dia_90d": 22.2,
    "min_dia_48h": 22.5
+  },
+  "43083": {
+   "t": "2026-12-03T21:40+00:00",
+   "alt": 567,
+   "pasos_90d": 518,
+   "prom_dia": 5.76,
+   "pasos_48h": 12,
+   "min_dia_90d": 37.3,
+   "min_dia_48h": 39.5
+  },
+  "20302": {
+   "t": "2026-12-03T21:40+00:00",
+   "alt": 21190,
+   "pasos_90d": 101,
+   "prom_dia": 1.12,
+   "pasos_48h": 2,
+   "min_dia_90d": 427.8,
+   "min_dia_48h": 305.0
   }
  }
 }
