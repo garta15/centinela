@@ -3232,7 +3232,6 @@
   0,
   0,
   0,
-  0,
   1,
   1,
   2,
@@ -3318,11 +3317,11 @@
   0,
   0,
   0,
+  0,
   0
  ],
  "medidores_base": {
   "telecom": [
-   4,
    4,
    4,
    5,
@@ -3465,10 +3464,10 @@
    8,
    7,
    8,
-   7
+   7,
+   6
   ],
   "ciber": [
-   28,
    28,
    28,
    28,
@@ -3611,10 +3610,10 @@
    23,
    23,
    42,
+   23,
    23
   ],
   "electrica": [
-   54,
    68,
    66,
    68,
@@ -3757,11 +3756,11 @@
    73,
    75,
    56,
+   56,
    56
   ],
   "ataque": [
    95,
-   95,
    86,
    87,
    95,
@@ -3903,10 +3902,10 @@
    95,
    99,
    99,
+   98,
    98
   ],
   "terror": [
-   21,
    44,
    21,
    20,
@@ -4049,10 +4048,10 @@
    19,
    12,
    12,
-   12
+   12,
+   18
   ],
   "emergencia": [
-   25,
    25,
    49,
    49,
@@ -4195,10 +4194,10 @@
    95,
    94,
    94,
-   96
+   96,
+   95
   ],
   "espacio": [
-   22,
    22,
    22,
    23,
@@ -4341,10 +4340,10 @@
    24,
    31,
    25,
-   31
+   31,
+   24
   ],
   "caribe": [
-   83,
    83,
    86,
    63,
@@ -4487,10 +4486,10 @@
    51,
    49,
    49,
-   21
+   21,
+   20
   ],
   "suministros": [
-   6,
    6,
    7,
    7,
@@ -4633,10 +4632,10 @@
    9,
    10,
    10,
+   11,
    11
   ],
   "pr": [
-   23,
    23,
    23,
    24,
@@ -4779,7 +4778,8 @@
    26,
    27,
    27,
-   25
+   25,
+   27
   ]
  },
  "log_aviones": [
@@ -7098,7 +7098,8 @@
   "6/0518": "2026-12-02T15:50+00:00",
   "6/0520": "2026-12-02T16:00+00:00",
   "6/0643": "2026-12-02T20:10+00:00",
-  "6/0766": "2026-12-02T21:30+00:00"
+  "6/0766": "2026-12-02T21:30+00:00",
+  "6/0862": "2026-12-03T03:30+00:00"
  },
  "tfr_base": [
   3,
@@ -7110,7 +7111,6 @@
   3,
   3,
   3,
-  3,
   2,
   2,
   2,
@@ -7244,7 +7244,8 @@
   2,
   2,
   2,
-  2
+  2,
+  3
  ],
  "tfr_geo": {
   "6/6925": {
@@ -17812,6 +17813,182 @@
    "motivo": "Temporary flight restrictions",
    "texto": "!FDC 6/0766 ZMP MN..AIRSPACE KEEWATIN, MN..TEMPORARY FLIGHT RESTRICTION. PURSUANT TO 14 CFR SECTION 91.137(A)(1), TEMPORARY FLIGHT RESTRICTIONS ARE IN EFFECT WI AN AREA DEFINED AS 2NM RADIUS OF 472409N0930341W (HIB291015.7) SFC-4500FT AGL EFFECTIVE 2612031730 UTC UNTIL 2612031930 UTC. US STEEL , KEYTAC MINE CONTROL, TEL 218-778-8730, IS IN CHARGE OF THE OPS. THE MINNEAPOLIS /ZMP/ ARTCC, TEL 651-463-5580, IS THE CDN FAC. 2612031730-2612031930",
    "altitud": ""
+  },
+  "6/0862": {
+   "areas": [
+    {
+     "tipo": "poligono",
+     "puntos": [
+      [
+       33.97200407,
+       -118.43027778
+      ],
+      [
+       33.97149656,
+       -118.423318
+      ],
+      [
+       33.96998947,
+       -118.41656992
+      ],
+      [
+       33.96752864,
+       -118.41023881
+      ],
+      [
+       33.96418892,
+       -118.40451719
+      ],
+      [
+       33.96007189,
+       -118.39957898
+      ],
+      [
+       33.95530272,
+       -118.39557423
+      ],
+      [
+       33.95002644,
+       -118.39262455
+      ],
+      [
+       33.94440343,
+       -118.39081939
+      ],
+      [
+       33.93860459,
+       -118.3902134
+      ],
+      [
+       33.93280614,
+       -118.39082474
+      ],
+      [
+       33.92718425,
+       -118.3926346
+      ],
+      [
+       33.92190968,
+       -118.39558778
+      ],
+      [
+       33.91714261,
+       -118.39959438
+      ],
+      [
+       33.9130278,
+       -118.40453259
+      ],
+      [
+       33.90969018,
+       -118.41025236
+      ],
+      [
+       33.90723106,
+       -118.41657998
+      ],
+      [
+       33.90572509,
+       -118.42332335
+      ],
+      [
+       33.90521797,
+       -118.43027778
+      ],
+      [
+       33.90572509,
+       -118.43723221
+      ],
+      [
+       33.90723106,
+       -118.44397558
+      ],
+      [
+       33.90969018,
+       -118.4503032
+      ],
+      [
+       33.9130278,
+       -118.45602297
+      ],
+      [
+       33.91714261,
+       -118.46096118
+      ],
+      [
+       33.92190968,
+       -118.46496778
+      ],
+      [
+       33.92718425,
+       -118.46792096
+      ],
+      [
+       33.93280614,
+       -118.46973082
+      ],
+      [
+       33.93860459,
+       -118.47034216
+      ],
+      [
+       33.94440343,
+       -118.46973617
+      ],
+      [
+       33.95002644,
+       -118.46793101
+      ],
+      [
+       33.95530272,
+       -118.46498133
+      ],
+      [
+       33.96007189,
+       -118.46097658
+      ],
+      [
+       33.96418892,
+       -118.45603837
+      ],
+      [
+       33.96752864,
+       -118.45031675
+      ],
+      [
+       33.96998947,
+       -118.44398564
+      ],
+      [
+       33.97149656,
+       -118.43723756
+      ],
+      [
+       33.97200407,
+       -118.43027778
+      ],
+      [
+       33.93861111,
+       -118.43027778
+      ],
+      [
+       33.93861111,
+       -118.43027778
+      ],
+      [
+       33.93314911,
+       -118.43201278
+      ],
+      [
+       33.93314911,
+       -118.43201278
+      ]
+     ]
+    }
+   ],
+   "motivo": "Temporary flight restrictions for Special Security Reasons",
+   "texto": "!FDC 6/0862 ZLA CA..AIRSPACE LOS ANGELES, CA..TEMPORARY FLIGHT RESTRICTIONS. DECEMBER 4, 2026 LOCAL. PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. ANY OF THE FOLLOWING ADDITIONAL ACTIONS MAY ALSO BE TAKEN AGAINST A PILOT WHO DOES NOT COMPLY WITH THE RQMNTS OR ANY SPECIAL INSTRUCTIONS OR PROC ANNOUNCED IN THIS NOTAM:\nA) THE FAA MAY TAKE ADMINISTRATIVE ACTION, INCLUDING IMPOSING CIVIL PENALTIES AND THE SUSPENSION OR REVOCATION OF AIRMEN CERTIFICATES; OR \nB) THE UNITED STATES GOVERNMENT MAY PURSUE CRIMINAL CHARGES, INCLUDING CHARGES UNDER 49 USC SECTION 46307; OR \nC) THE UNITED STATES GOVERNMENT MAY USE DEADLY FORCE AGAINST THE AIRBORNE ACFT, IF IT IS DETERMINED THAT THE ACFT POSES AN IMMINENT SECURITY THREAT. \nPURSUANT TO 14 CFR 99.7, SPECIAL SECURITY INSTRUCTIONS, ALL ACFT FLT OPS ARE PROHIBITED: WI AN AREA DEFINED AS 2NM RADIUS OF 335619N1182549W (LAX360000.3) SFC-2000FT AGL EFFECTIVE 2612042000 UTC (1200 LOCAL 12/04/26) UNTIL 2612050400 UTC (2000 LOCAL ",
+   "altitud": ""
   }
  },
  "tle_cache": {
@@ -21621,6 +21798,51 @@
    "pasos_48h": 2,
    "min_dia_90d": 425.5,
    "min_dia_48h": 425.0
+  },
+  "49390": {
+   "t": "2026-12-03T03:30+00:00",
+   "alt": 491,
+   "pasos_90d": 428,
+   "prom_dia": 4.76,
+   "pasos_48h": 11,
+   "min_dia_90d": 28.1,
+   "min_dia_48h": 32.5
+  },
+  "54700": {
+   "t": "2026-12-03T03:30+00:00",
+   "alt": 787,
+   "pasos_90d": 326,
+   "prom_dia": 3.62,
+   "pasos_48h": 9,
+   "min_dia_90d": 31.0,
+   "min_dia_48h": 34.5
+  },
+  "54374": {
+   "t": "2026-12-03T03:30+00:00",
+   "alt": 504,
+   "pasos_90d": 468,
+   "prom_dia": 5.2,
+   "pasos_48h": 11,
+   "min_dia_90d": 31.3,
+   "min_dia_48h": 32.0
+  },
+  "44450": {
+   "t": "2026-12-03T03:30+00:00",
+   "alt": 556,
+   "pasos_90d": 508,
+   "prom_dia": 5.64,
+   "pasos_48h": 12,
+   "min_dia_90d": 36.2,
+   "min_dia_48h": 39.5
+  },
+  "23833": {
+   "t": "2026-12-03T03:30+00:00",
+   "alt": 20725,
+   "pasos_90d": 108,
+   "prom_dia": 1.2,
+   "pasos_48h": 2,
+   "min_dia_90d": 433.6,
+   "min_dia_48h": 327.5
   }
  }
 }
