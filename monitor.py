@@ -2174,7 +2174,7 @@ def f_temblores_pr():
 def f_clima():
     """Clima por pueblo (NWS) y calidad del aire / polvo del Sahara (Open-Meteo CAMS) + puntos del Caribe."""
     cache = ESTADO_REF.get("clima_cache") or {}
-    if cache.get("t") and NOW.timestamp() - cache["t"] < 55 * 60:
+    if cache.get("t") and NOW.timestamp() - cache["t"] < 55 * 60 and "olas" in (cache.get("d") or {}):
         CLIMA.update(cache["d"]); return _senales_clima()
     grid = ESTADO_REF.setdefault("nws_grid", {})
     pueblos = {f: {"fips": f, "nombre": n, "lat": la, "lon": lo} for f, n, la, lo in MUNICIPIOS}
