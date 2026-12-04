@@ -265,9 +265,25 @@
   "be9386033298": "2026-12-03T22:10:24+00:00",
   "237ccb50f073": "2026-12-03T23:00:32+00:00",
   "af05669629bd": "2026-12-03T23:00:32+00:00",
-  "ccae018486fc": "2026-12-04T01:01:16+00:00"
+  "ccae018486fc": "2026-12-04T01:01:16+00:00",
+  "c6c00ccee2a2": "2026-12-04T02:30:27+00:00"
  },
  "historial": [
+  {
+   "id": "c6c00ccee2a2",
+   "fuente": "Medidor de prensa",
+   "categoria": "Medidor: Emergencia nacional y gobierno",
+   "nivel": 3,
+   "nivel_txt": "ALTO",
+   "titulo": "🚨 Emergencia nacional y gobierno: índice 90/100 (11 en 3 h · 95 en 24 h)",
+   "detalle": "3 medios distintos en 3 h: «martial law»",
+   "lat": null,
+   "lon": null,
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQNGdzS21vYk1oVzBOMnRzMmxGSEN3M0lfblpabDJWTko5WldINVlDSlYzZnlid2N0QUFkNm9adG9Va2FqZUtQbVF2M0JWaDhfSlROYVVQb1ZlMWNqNmFueXZzYTJzbnlJOFFyS0xseTY5b3ZaQlAzbDNfNjJER0pMWXZnMXBqcmktc0xWOVEwMmNqbUtqellaeFdwN0UyQlU5aVpSb9IBpAFBVV95cUxOSDlIZ1d5eFZUNjk1T2pSUWRIZE82eS1iWTRuT1Q2bE84VHdOZG5KY2x0Y1pBOE10S0hSems4YjM1ZTFlSmJER1A5LUNTVkpZTVQ2SVBRVHR5dFBMTElIaVpicEtVREpta0laOHgxc0Z1Umo4Qk1YeUpYaVBBVy1rRW16U3J2TGh1MWZURzU2N3hISWgxeVlxN2J0SUVzT29JV3Y2VQ?oc=5",
+   "alcance": "global",
+   "seccion": "medidores",
+   "hora_utc": "2026-12-04T02:30:27+00:00"
+  },
   {
    "id": "ccae018486fc",
    "fuente": "Medidor de prensa",
@@ -3252,26 +3268,10 @@
    "alcance": "global",
    "seccion": "medidores",
    "hora_utc": "2026-11-30T14:20:29+00:00"
-  },
-  {
-   "id": "bcb8b7d7d16a",
-   "fuente": "Medidor de prensa",
-   "categoria": "Medidor: Suministros y puertos de PR",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "🚢 Suministros y puertos de PR: índice 100/100 (4 en 3 h · 10 en 24 h)",
-   "detalle": "Continúa bajando el precio de la gasolina y el diésel en Puerto Rico",
-   "lat": null,
-   "lon": null,
-   "url": "https://www.metro.pr/noticias/2026/11/30/continua-bajando-el-precio-de-la-gasolina-y-el-diesel-en-puerto-rico/",
-   "alcance": "global",
-   "seccion": "medidores",
-   "hora_utc": "2026-11-30T14:00:34+00:00"
   }
  ],
- "ultimo_nivel": 1,
+ "ultimo_nivel": 3,
  "mil_caribe": [
-  0,
   0,
   0,
   0,
@@ -3366,13 +3366,13 @@
   3,
   3,
   3,
-  2
+  2,
+  0
  ],
  "medidores_base": {
   "telecom": [
    8,
    8,
-   8,
    7,
    8,
    7,
@@ -3491,6 +3491,7 @@
    2,
    2,
    2,
+   1,
    1,
    1,
    1,
@@ -3516,7 +3517,6 @@
    1
   ],
   "ciber": [
-   41,
    42,
    23,
    23,
@@ -3659,10 +3659,10 @@
    67,
    32,
    31,
-   66
+   66,
+   31
   ],
   "electrica": [
-   54,
    53,
    73,
    75,
@@ -3805,10 +3805,10 @@
    62,
    72,
    72,
-   63
+   63,
+   54
   ],
   "ataque": [
-   95,
    98,
    95,
    99,
@@ -3951,10 +3951,10 @@
    96,
    96,
    96,
+   96,
    96
   ],
   "terror": [
-   12,
    12,
    19,
    12,
@@ -4097,10 +4097,10 @@
    21,
    21,
    13,
-   13
+   13,
+   21
   ],
   "emergencia": [
-   94,
    95,
    95,
    94,
@@ -4243,10 +4243,10 @@
    95,
    0,
    93,
+   95,
    95
   ],
   "espacio": [
-   30,
    24,
    24,
    31,
@@ -4389,10 +4389,10 @@
    20,
    16,
    20,
-   19
+   19,
+   15
   ],
   "caribe": [
-   20,
    48,
    51,
    49,
@@ -4535,10 +4535,10 @@
    44,
    44,
    43,
-   20
+   20,
+   40
   ],
   "suministros": [
-   10,
    10,
    9,
    10,
@@ -4681,10 +4681,10 @@
    20,
    19,
    18,
-   18
+   18,
+   17
   ],
   "pr": [
-   25,
    28,
    26,
    27,
@@ -4827,7 +4827,8 @@
    25,
    3,
    39,
-   41
+   41,
+   25
   ]
  },
  "log_aviones": [
@@ -5141,14 +5142,6 @@
    "dist_pr_km": 1963,
    "primera_vez_utc": "2026-11-24T16:16+00:00",
    "trazas": [
-    {
-     "lat": 26.94,
-     "lon": -82.52,
-     "t": "2026-12-03T23:30+00:00",
-     "rumbo": 325.32,
-     "nudos": 209.2,
-     "alt": 825
-    },
     {
      "lat": 27.42,
      "lon": -82.78,
@@ -7525,7 +7518,6 @@
   2,
   2,
   2,
-  2,
   3,
   3,
   3,
@@ -7649,6 +7641,7 @@
   6,
   7,
   7,
+  5,
   5,
   5,
   5,
@@ -18722,33 +18715,6 @@
  },
  "med_ver": 2,
  "sat_pasos": {
-  "22184": {
-   "t": "2026-12-03T02:30+00:00",
-   "alt": 1425,
-   "pasos_90d": 352,
-   "prom_dia": 3.91,
-   "pasos_48h": 7,
-   "min_dia_90d": 52.2,
-   "min_dia_48h": 50.5
-  },
-  "45462": {
-   "t": "2026-12-03T02:30+00:00",
-   "alt": 563,
-   "pasos_90d": 513,
-   "prom_dia": 5.7,
-   "pasos_48h": 12,
-   "min_dia_90d": 37.1,
-   "min_dia_48h": 37.0
-  },
-  "54699": {
-   "t": "2026-12-03T02:30+00:00",
-   "alt": 811,
-   "pasos_90d": 332,
-   "prom_dia": 3.69,
-   "pasos_48h": 9,
-   "min_dia_90d": 32.1,
-   "min_dia_48h": 38.0
-  },
   "57890": {
    "t": "2026-12-03T02:40+00:00",
    "alt": 519,
@@ -22825,6 +22791,24 @@
    "pasos_48h": 7,
    "min_dia_90d": 15.3,
    "min_dia_48h": 15.5
+  },
+  "54699": {
+   "t": "2026-12-04T02:30+00:00",
+   "alt": 810,
+   "pasos_90d": 332,
+   "prom_dia": 3.69,
+   "pasos_48h": 7,
+   "min_dia_90d": 32.0,
+   "min_dia_48h": 30.0
+  },
+  "21976": {
+   "t": "2026-12-04T02:30+00:00",
+   "alt": 1452,
+   "pasos_90d": 366,
+   "prom_dia": 4.07,
+   "pasos_48h": 9,
+   "min_dia_90d": 55.6,
+   "min_dia_48h": 52.5
   }
  }
 }
