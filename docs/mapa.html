@@ -132,6 +132,13 @@ summary.titsec>span:first-child::before{margin-right:8px;font-size:.8em}
 .plan summary{cursor:pointer}
 /* medidores */
 .med{background:var(--carta)}.gnum{font-size:22px;font-weight:800}
+.emp-g{margin:12px 0 2px;font-size:12px;font-weight:600;color:var(--mut)}
+.lista.emp li{display:flex;gap:8px;align-items:flex-start}
+.edot{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none;margin-top:6px}
+.echips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.echip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid var(--line);border-radius:99px;font-size:12.5px;color:var(--fg);text-decoration:none}
+.echip .edot{margin-top:0;width:7px;height:7px}
+.emp-b{font-size:10.5px;padding:1px 6px;border-radius:99px;border:1px solid var(--line);color:var(--mut)}
 /* botón del mapa */
 .mapbtn{background:linear-gradient(120deg,#0E2744,#123A63);border-color:#2B5A8C}
 /* login */
@@ -232,6 +239,7 @@ body.vmapa main{max-width:1240px}
 <script src="anuncios.js" defer></script>
 <script>
 const IC={
+nube:'<path d="M7 18.5h10a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7 9.5a4.5 4.5 0 0 0 0 9z"/>',
 torre:'<path d="M12 8v13"/><path d="M8 21l4-13 4 13"/><path d="M9.3 16.5h5.4"/><circle cx="12" cy="6" r="1.5"/><path d="M8.5 3a5 5 0 0 0 0 6M15.5 3a5 5 0 0 1 0 6"/>',
 ojo:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
 caja:'<path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5"/><path d="M12 12v9"/><path d="M7.8 5.2l8.5 4.6"/>',
@@ -269,7 +277,7 @@ pregunta:'<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8 1c0
 aeropuerto:'<path d="M12 3.5 21.5 20h-19z"/><path d="M12 9.5l3 6h-6z"/>',
 ok:'<circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/>'
 };
-const EMO_IC={"🇵🇷":"banderapr","🇺🇸":"banderaus","📡":"torre","⚡":"rayo","💻":"ciberataque","🚀":"mira","🛡️":"ojo","🛡":"ojo","🚨":"alerta","🛰️":"satelite","🛰":"satelite","⚓":"ancla","🚢":"caja","🌊":"tornado","🧭":"lista"};
+const EMO_IC={"🇵🇷":"banderapr","🇺🇸":"banderaus","📡":"torre","⚡":"rayo","💻":"ciberataque","🚀":"mira","🛡️":"ojo","🛡":"ojo","🚨":"alerta","🛰️":"satelite","🛰":"satelite","⚓":"ancla","🚢":"caja","🌊":"tornado","🧭":"lista","☁️":"nube","☁":"nube"};
 const EMO_DOT={"🟢":"#2FBF71","🔵":"#3B8CF6","🟡":"#E9A825","🟠":"#F07A2B","🔴":"#E5484D"};
 function emo(t){let x=esc(t);for(const[k,v] of Object.entries(EMO_IC))x=x.split(k).join(ic(v));
   for(const[k,v] of Object.entries(EMO_DOT))x=x.split(k).join(`<span class="dot" style="background:${v};display:inline-block;margin:0 3px 0 0"></span>`);
@@ -501,6 +509,13 @@ function pintar(d){
   const med=(d.medidores||[]).map(m=>{const pct=Math.max(0,Math.min(100,m.indice)),c=COL[m.nivel];
     const arco=Math.PI*40, lleno=arco*pct/100;
     const tend=m.base==null?"aprendiendo lo normal…":(m.n24>m.base*1.5?`▲ sobre lo normal (${m.base}/día)`:m.n24<m.base*0.7?`▼ bajo lo normal (${m.base}/día)`:`≈ normal (${m.base}/día)`);
+    if(m.empresas){const grupos={};m.empresas.forEach(e=>(grupos[e.grupo]=grupos[e.grupo]||[]).push(e));
+      const orden=["Nube e internet","Comunicación y oficina","Pagos y comercio","IA y desarrollo","Datos y seguridad"];
+      const fila=e=>`<li><span class="edot" style="background:${COL[e.nivel]}"></span><div><a href="${esc(safeUrl(e.url))}" target="_blank" rel="noopener">${esc(e.nombre)}</a>${e.grande?' <span class="emp-b">clave</span>':""}
+          <div class="det">${esc(e.estado)}</div>${(e.incidentes||[]).slice(0,2).map(i=>`<div class="det">${esc(i.titulo)}</div>`).join("")}</div></li>`;
+      const chip=e=>`<a class="echip" href="${esc(safeUrl(e.url))}" target="_blank" rel="noopener"><span class="edot" style="background:${COL[0]}"></span>${esc(e.nombre)}</a>`;
+      m.extra=orden.filter(g=>grupos[g]).map(g=>{const mal=grupos[g].filter(e=>e.nivel),bien=grupos[g].filter(e=>!e.nivel);
+        return `<div class="emp-g">${esc(g)}</div>${mal.length?`<ul class="lista emp">${mal.map(fila).join("")}</ul>`:""}${bien.length?`<div class="echips">${bien.map(chip).join("")}</div>`:""}`}).join("")}
     const tl=(m.titulares||[]).map(t=>{const [h,f]=fuenteDe(t.titulo);return `<li><a href="${esc(safeUrl(t.url))}" target="_blank" rel="noopener">${esc(h)}</a><div class="det">${esc(f)} · ${hace(t.hora_utc)}</div></li>`}).join("")||`<li class="det">Sin noticias.</li>`;
     return `<details class="card med"><summary>
       <svg viewBox="0 0 100 58" class="gauge" aria-hidden="true"><path d="M10 50 A40 40 0 0 1 90 50" fill="none" stroke="var(--line)" stroke-width="10" stroke-linecap="round"/>
@@ -508,7 +523,8 @@ function pintar(d){
       <text x="50" y="48" text-anchor="middle" class="gnum">${pct}</text></svg>
       <div class="mtit">${ic(EIC[m.icono]||"medidor")} ${emo(m.nombre)}</div>
       <div style="margin-top:4px">${est(m.nivel)}</div></summary>
-      <p class="det">${m.n3} noticias en 3 h · ${m.n24} en 24 h · ${emo(m.motivo||tend)}</p><ul class="lista">${tl}</ul></details>`}).join("");
+      ${m.empresas?`<p class="det">${esc(m.motivo)}. Según la página de estado oficial de cada empresa. Las marcadas “clave” sostienen a muchos otros servicios.</p>${m.extra}`
+        :`<p class="det">${m.n3} noticias en 3 h · ${m.n24} en 24 h · ${emo(m.motivo||tend)}</p><ul class="lista">${tl}</ul>`}</details>`}).join("");
   const pts=(d.puertos||[]).map(p=>{const rep=(p.reportes||[]).map(r=>{const [h,f]=fuenteDe(r.titulo);
       return `<li><a href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener">${esc(h)}</a><div class="det">${esc(f)} · ${fechaPR(r.hora_utc)}</div></li>`}).join("");
     return `<div class="card puerto" style="border-left:6px solid ${COL[p.nivel]}"><div class="mtit">${emo(p.nombre)}</div>

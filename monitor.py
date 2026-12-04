@@ -1050,73 +1050,231 @@ def f_ioda_isp():
                              clave=f"iodaasn-{code}-{NOW:%Y%m%d%H}", alcance="familia", seccion="pr" if pais == "PR" else "eeuu"))
     return out
 
-SERVICIOS_STATUSPAGE = [("GitHub", "https://www.githubstatus.com/api/v2/summary.json"),
-                        ("Discord", "https://discordstatus.com/api/v2/summary.json"),
-                        ("OpenAI / ChatGPT", "https://status.openai.com/api/v2/summary.json"),
-                        ("Cloudflare", "https://www.cloudflarestatus.com/api/v2/summary.json"),
-                        ("Twilio (SMS)", "https://status.twilio.com/api/v2/summary.json"),
-                        ("Zoom", "https://status.zoom.us/api/v2/summary.json"),
-                        ("Dropbox", "https://status.dropbox.com/api/v2/summary.json"),
-                        ("Reddit", "https://www.redditstatus.com/api/v2/summary.json")]
+# Páginas de estado oficiales de las empresas que mueven los datos del mundo.
+# grande=True: si falla, se caen muchos otros servicios (nubes, redes de entrega, correo y oficina).
+EMPRESAS_STATUSPAGE = [   # (nombre, página pública, grupo, grande)
+    ("Cloudflare", "https://www.cloudflarestatus.com", "Nube e internet", True),
+    ("Akamai", "https://www.akamaistatus.com", "Nube e internet", True),
+    ("DigitalOcean", "https://status.digitalocean.com", "Nube e internet", False),
+    ("Akamai Cloud (Linode)", "https://status.linode.com", "Nube e internet", False),
+    ("Vercel", "https://www.vercel-status.com", "Nube e internet", False),
+    ("Netlify", "https://www.netlifystatus.com", "Nube e internet", False),
+    ("Zoom", "https://status.zoom.us", "Comunicación y oficina", False),
+    ("Discord", "https://discordstatus.com", "Comunicación y oficina", False),
+    ("Reddit", "https://www.redditstatus.com", "Comunicación y oficina", False),
+    ("Dropbox", "https://status.dropbox.com", "Comunicación y oficina", False),
+    ("Box", "https://status.box.com", "Comunicación y oficina", False),
+    ("Atlassian (Jira, Confluence)", "https://status.atlassian.com", "Comunicación y oficina", False),
+    ("Notion", "https://www.notion-status.com", "Comunicación y oficina", False),
+    ("Figma", "https://status.figma.com", "Comunicación y oficina", False),
+    ("Twilio (SMS y llamadas)", "https://status.twilio.com", "Comunicación y oficina", True),
+    ("Shopify", "https://www.shopifystatus.com", "Pagos y comercio", False),
+    ("Square", "https://issquareup.com", "Pagos y comercio", False),
+    ("Coinbase", "https://status.coinbase.com", "Pagos y comercio", False),
+    ("Robinhood", "https://status.robinhood.com", "Pagos y comercio", False),
+    ("Plaid (bancos en apps)", "https://status.plaid.com", "Pagos y comercio", False),
+    ("HubSpot", "https://status.hubspot.com", "Pagos y comercio", False),
+    ("OpenAI / ChatGPT", "https://status.openai.com", "IA y desarrollo", False),
+    ("Claude (Anthropic)", "https://status.claude.com", "IA y desarrollo", False),
+    ("GitHub", "https://www.githubstatus.com", "IA y desarrollo", True),
+    ("npm", "https://status.npmjs.org", "IA y desarrollo", False),
+    ("Docker", "https://www.dockerstatus.com", "IA y desarrollo", False),
+    ("MongoDB Cloud", "https://status.mongodb.com", "Datos y seguridad", False),
+    ("Snowflake", "https://status.snowflake.com", "Datos y seguridad", False),
+    ("Elastic Cloud", "https://status.elastic.co", "Datos y seguridad", False),
+    ("Palo Alto Networks", "https://status.paloaltonetworks.com", "Datos y seguridad", True),
+    ("New Relic", "https://status.newrelic.com", "Datos y seguridad", False),
+    ("Supabase", "https://status.supabase.com", "Datos y seguridad", False),
+    ("Epic Games", "https://status.epicgames.com", "Comunicación y oficina", False),
+]
+EMPRESAS = []   # tabla del panel: estado de cada empresa según su página oficial
+_EST_TXT = {0: "Funciona normal", 1: "Problemas menores", 2: "Problemas importantes", 3: "Caída grave"}
+US_REG = re.compile(r"US |U\.S\.|United States|Virginia|Ohio|Oregon|California|Iowa|Texas|Carolina|Chicago|Phoenix|Ashburn|"
+                    r"San Jose|Columbus|Shawnee|Boardman|Global|Multi-?region|us-|North America", re.I)
+
+# Incidentes que solo afectan otras partes del mundo: cuentan poco para PR y EE. UU.
+FUERA_REG = re.compile(r"\b(Bahrain|Bahr[eé]in|UAE|Dubai|me-(central|south)|eu-|ap-|sa-east|India|INR|France|Francia|Germany|"
+                       r"Frankfurt|London|UK\b|Ireland|Dublin|Paris|Madrid|Milan|Italy|Spain|Japan|Tokyo|Osaka|Seoul|Korea|"
+                       r"Singapore|Sydney|Melbourne|Australia|Mumbai|Hyderabad|Jakarta|Hong Kong|Taiwan|China|Brazil|BR-GRU|"
+                       r"S[aã]o Paulo|Santiago|Bogot[aá]|Johannesburg|South Africa|Tel Aviv|Israel|Stockholm|Zurich|"
+                       r"Amsterdam|Netherlands|Warsaw|Poland|Europe|EMEA|APAC|LATAM|Canada|Toronto|Montreal)\b", re.I)
+
+def _empresa(nombre, grupo, grande, nivel, url, incidentes, fuente):
+    EMPRESAS.append({"nombre": nombre, "grupo": grupo, "grande": grande, "nivel": nivel, "estado": _EST_TXT[nivel],
+                     "url": url, "fuente": fuente, "incidentes": incidentes[:4]})
+    for inc in incidentes[:3]:
+        _int(f"{nombre}: {inc['titulo']}", "Servicio" if not grande else "Nube", f"{nombre} (estado oficial)",
+             inc.get("desde", ""), inc.get("detalle", ""), min(2, inc.get("nivel", nivel)), inc.get("url") or url)
+
+def _statuspage(nombre, base, grupo, grande):
+    d = get(base + "/api/v2/summary.json").json()
+    ind = (d.get("status") or {}).get("indicator", "none")
+    incs = []
+    for inc in d.get("incidents", []):
+        if inc.get("status") in ("resolved", "postmortem"): continue
+        n = {"critical": 3, "major": 2, "minor": 1}.get(inc.get("impact"), 1)
+        ult = (inc.get("incident_updates") or [{}])[0]
+        afect = inc.get("name", "") + " " + " ".join(c.get("name", "") for c in inc.get("components", []))
+        if FUERA_REG.search(afect) and not US_REG.search(afect): n = 1      # solo fuera de PR/EE. UU.
+        incs.append({"titulo": inc.get("name", "")[:140], "nivel": n, "desde": inc.get("created_at", ""),
+                     "detalle": (ult.get("body") or inc.get("status", ""))[:220], "url": inc.get("shortlink") or base})
+    caidos = [c for c in d.get("components", []) if c.get("status") in ("major_outage", "partial_outage")
+              and not (FUERA_REG.search(c.get("name", "")) and not US_REG.search(c.get("name", "")))]
+    # el indicador general no distingue regiones: manda lo que digan los incidentes y componentes de aquí
+    nivel = max([1 if ind in ("minor", "major", "critical") else 0] + [i["nivel"] for i in incs])
+    if any(c["status"] == "major_outage" for c in caidos): nivel = max(nivel, 2)
+    if ind == "maintenance" and not incs: nivel = 0
+    _empresa(nombre, grupo, grande, nivel, base, incs, "Statuspage oficial")
+
+def _rss_items(url):
+    return list(ET.fromstring(get(url).content).iter("item"))
+
+def _texto(h):
+    return re.sub(r"\s+", " ", re.sub("<[^>]+>", " ", h or "")).strip()
 
 def f_servicios():
-    """Páginas de estado oficiales: AWS, Google, Azure, Slack y servicios con Statuspage."""
-    out = []; caidos = 0
-    for nombre, url in SERVICIOS_STATUSPAGE:
-        try:
-            d = get(url).json()
-        except Exception:
-            continue
-        for inc in d.get("incidents", []):
-            if inc.get("status") in ("resolved", "postmortem"): continue
-            imp = inc.get("impact", "none")
-            n = {"critical": 2, "major": 2, "minor": 1}.get(imp, 0)
-            _int(f"{nombre}: {inc.get('name', '')}", "Servicio", f"{nombre} (estado oficial)", inc.get("created_at", ""),
-                 f"{inc.get('status', '')} · impacto {imp}", n, inc.get("shortlink") or url.split("/api/")[0])
-            caidos += 1 if n >= 2 else 0
-    try:   # AWS
+    """Estado oficial de las grandes de la tecnología: Amazon, Microsoft, Google, Apple, Oracle, IBM, Meta y más."""
+    out = []
+    def intentar(nombre, fn):
+        try: fn()
+        except Exception as e: print("  ! estado", nombre, str(e)[:120])
+
+    def aws():
         raw = requests.get("https://health.aws.amazon.com/public/currentevents", headers=UA, timeout=TIMEOUT).content
-        for ev in json.loads(raw.decode("utf-16") if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else raw.decode("utf-8-sig")):
-            if NOW.timestamp() - int(ev.get("date", 0)) > 7 * 86400: continue
+        evs = json.loads(raw.decode("utf-16") if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else raw.decode("utf-8-sig"))
+        incs = []
+        for ev in evs:
+            if NOW.timestamp() - int(ev.get("date", 0)) > 3 * 86400: continue
             reg = ev.get("region_name", "")
-            us = bool(re.search(r"Virginia|Ohio|Oregon|California|GovCloud|Global", reg))
-            n = 2 if us and str(ev.get("status")) in ("2", "3") else 1
-            _int(f"AWS: {ev.get('service_name', '')} ({reg})", "Nube", "AWS Health (oficial)",
-                 datetime.fromtimestamp(int(ev.get("date", 0)), timezone.utc).isoformat(timespec="minutes"),
-                 (ev.get("summary") or "")[:200], n, "https://health.aws.amazon.com/health/status", reg)
-            caidos += 1 if n >= 2 else 0
-    except Exception as e:
-        print("  ! AWS", e)
-    try:   # Google (Workspace)
-        for inc in get("https://www.google.com/appsstatus/dashboard/incidents.json").json():
-            if inc.get("end"): continue
-            n = 2 if inc.get("severity") in ("high", "medium") else 1
-            _int(f"Google: {inc.get('service_name', '')}", "Servicio", "Google Workspace Status (oficial)",
-                 inc.get("begin", ""), (inc.get("external_desc") or "")[:200], n, "https://www.google.com/appsstatus/dashboard/")
-            caidos += 1 if n >= 2 else 0
-    except Exception as e:
-        print("  ! Google", e)
-    try:   # Azure
-        x = ET.fromstring(get("https://azure.status.microsoft/en-us/status/feed/").content)
-        for it in x.iter("item"):
-            _int(f"Microsoft Azure: {it.findtext('title', '')}", "Nube", "Azure Status (oficial)",
-                 it.findtext("pubDate", ""), re.sub("<[^>]+>", " ", it.findtext("description", ""))[:200], 2,
-                 it.findtext("link", "") or "https://azure.status.microsoft/")
-            caidos += 1
-    except Exception as e:
-        print("  ! Azure", e)
-    try:   # Slack
+            n = (2 if str(ev.get("status")) in ("2", "3") else 1) if US_REG.search(reg) else 1
+            incs.append({"titulo": f"{ev.get('service_name', '')} ({reg})", "nivel": n,
+                         "desde": datetime.fromtimestamp(int(ev.get("date", 0)), timezone.utc).isoformat(timespec="minutes"),
+                         "detalle": (ev.get("summary") or "")[:220]})
+        _empresa("Amazon Web Services (AWS)", "Nube e internet", True, max([0] + [i["nivel"] for i in incs]),
+                 "https://health.aws.amazon.com/health/status", incs, "AWS Health")
+    def azure():
+        incs = [{"titulo": it.findtext("title", "")[:140], "nivel": 2, "desde": it.findtext("pubDate", ""),
+                 "detalle": _texto(it.findtext("description", ""))[:220], "url": it.findtext("link", "")}
+                for it in _rss_items("https://azure.status.microsoft/en-us/status/feed/")]
+        _empresa("Microsoft Azure", "Nube e internet", True, 2 if incs else 0, "https://azure.status.microsoft/", incs, "Azure Status")
+    def m365():
+        incs = [{"titulo": f"{p.get('ServiceDisplayName')}: {p.get('Title') or p.get('Status')}"[:140],
+                 "nivel": 2 if re.search(r"Interruption|Outage|Degradation", p.get("Status", ""), re.I) else 1,
+                 "desde": p.get("LastUpdatedTime", ""), "detalle": _texto(p.get("Message"))[:220]}
+                for p in get("https://status.cloud.microsoft/api/posts/m365Consumer").json() if p.get("Status") != "Operational"]
+        _empresa("Microsoft 365, Outlook y Teams", "Comunicación y oficina", True, max([0] + [i["nivel"] for i in incs]),
+                 "https://status.cloud.microsoft/", incs, "Microsoft Service Status")
+    def gcloud():
+        incs = []
+        for i in get("https://status.cloud.google.com/incidents.json").json():
+            if i.get("end"): continue
+            locs = " ".join(l.get("title", "") for l in i.get("currently_affected_locations", []))
+            n = {"high": 3, "medium": 2}.get(i.get("severity"), 1)
+            if locs and not US_REG.search(locs) and "Multi" not in locs: n = min(n, 1)
+            incs.append({"titulo": f"{i.get('service_name', '')}: {(i.get('external_desc') or '')[:110]}", "nivel": n,
+                         "desde": i.get("begin", ""), "detalle": locs[:220], "url": "https://status.cloud.google.com/" + i.get("uri", "")})
+        _empresa("Google Cloud", "Nube e internet", True, max([0] + [i["nivel"] for i in incs]), "https://status.cloud.google.com/", incs, "Google Cloud Status")
+    def gworkspace():
+        incs = [{"titulo": f"{i.get('service_name', '')}: {(i.get('external_desc') or '')[:110]}",
+                 "nivel": 2 if i.get("severity") in ("high", "medium") else 1, "desde": i.get("begin", ""),
+                 "detalle": ""} for i in get("https://www.google.com/appsstatus/dashboard/incidents.json").json() if not i.get("end")]
+        _empresa("Google (Gmail, YouTube, Drive)", "Comunicación y oficina", True, max([0] + [i["nivel"] for i in incs]),
+                 "https://www.google.com/appsstatus/dashboard/", incs, "Google Workspace Status")
+    def apple():
+        t = get("https://www.apple.com/support/systemstatus/data/system_status_en_US.js").text
+        d = json.loads(t[t.find("{"): t.rfind("}") + 1])
+        incs = []
+        for s in d.get("services", []):
+            for ev in s.get("events", []):
+                if ev.get("eventStatus") != "ongoing": continue
+                n = 3 if ev.get("statusType") == "Outage" else 1 if ev.get("statusType") == "Maintenance" else 2
+                incs.append({"titulo": f"{s['serviceName']}: {ev.get('statusType')}", "nivel": n,
+                             "desde": ev.get("startDate", ""), "detalle": (ev.get("message") or "")[:220]})
+        _empresa("Apple (iCloud, iMessage, App Store)", "Comunicación y oficina", True, max([0] + [i["nivel"] for i in incs]),
+                 "https://www.apple.com/support/systemstatus/", incs, "Apple System Status")
+    def oracle():
+        d = get("https://ocistatus.oraclecloud.com/api/v2/components.json").json()
+        incs, vistos = [], set()
+        for r in d.get("regionHealthReports", []):
+            for sv in r.get("serviceHealthReports", []):
+                st = sv.get("serviceStatus", "NormalPerformance")
+                if st == "NormalPerformance": continue
+                us = r.get("geographicAreaName") == "North America"
+                n = (3 if "Outage" in st or "Unavailable" in st else 2) if us else 1
+                k = (sv.get("serviceName"), r.get("regionName"))
+                if k in vistos: continue
+                vistos.add(k)
+                incs.append({"titulo": f"{sv.get('serviceName')} ({r.get('regionName', '').strip()})", "nivel": n,
+                             "detalle": re.sub(r"(?<!^)(?=[A-Z])", " ", st)})
+        incs.sort(key=lambda i: -i["nivel"])
+        _empresa("Oracle Cloud", "Nube e internet", True, max([0] + [i["nivel"] for i in incs]), "https://ocistatus.oraclecloud.com/", incs, "OCI Status")
+    def ibm():
+        incs = []
+        for it in _rss_items("https://cloud.ibm.com/status/api/notifications/feed.rss"):
+            tit = it.findtext("title", "")
+            cats = [c.text or "" for c in it.findall("category")]
+            if "incident" not in cats or re.match(r"\s*(RESOLVED|CLOSED|COMPLETE)", tit, re.I): continue
+            try: t = parsedate_to_datetime(it.findtext("pubDate", ""))
+            except Exception: continue
+            if (NOW - t).total_seconds() > 2 * 86400: continue
+            det = _texto(it.findtext("description", ""))
+            us = bool(re.search(r"us-south|us-east|Dallas|Washington|Global|All regions", det, re.I))
+            incs.append({"titulo": tit[:140], "nivel": 2 if us else 1, "desde": t.isoformat(timespec="minutes"),
+                         "detalle": det[:220], "url": it.findtext("link", "")})
+        _empresa("IBM Cloud", "Nube e internet", True, max([0] + [i["nivel"] for i in incs]), "https://cloud.ibm.com/status", incs, "IBM Cloud Status")
+    def meta():
+        incs = []
+        for o in get("https://metastatus.com/data/orgs.json").json():
+            for sv in o.get("services", []):
+                st = sv.get("status", "")
+                if st == "No known issues": continue
+                incs.append({"titulo": f"{o.get('name')}: {sv.get('name')}", "nivel": 2 if re.search(r"outage|disrupt", st, re.I) else 1,
+                             "desde": sv.get("time") or "", "detalle": st})
+        _empresa("Meta (WhatsApp, Instagram, Facebook)", "Comunicación y oficina", True, max([0] + [i["nivel"] for i in incs]),
+                 "https://metastatus.com/", incs, "Meta Status")
+    def salesforce():
+        incs = []
+        for i in get("https://api.status.salesforce.com/v1/incidents/active").json():
+            n = 2 if i.get("type") == "Disruption" or i.get("affectsAll") else 1
+            incs.append({"titulo": f"{i.get('type', 'Incidente')} en {', '.join((i.get('instanceKeys') or [])[:3]) or 'varios servidores'}",
+                         "nivel": n, "desde": i.get("createdAt", ""), "detalle": i.get("additionalInformation") or "",
+                         "url": "https://status.salesforce.com/"})
+        nivel = max([0] + [i["nivel"] for i in incs])
+        if nivel == 1 and len(incs) <= 2: nivel = 0 if not any(i.get("detalle") for i in incs) else 1
+        _empresa("Salesforce", "Pagos y comercio", False, nivel, "https://status.salesforce.com/", incs, "Salesforce Trust")
+    def slack():
         d = get("https://status.slack.com/api/v2.0.0/current").json()
-        if d.get("status") != "ok":
-            for inc in d.get("active_incidents", []):
-                _int(f"Slack: {inc.get('title', '')}", "Servicio", "Slack Status (oficial)", inc.get("date_created", ""),
-                     inc.get("type", ""), 1, inc.get("url", "https://status.slack.com/"))
-    except Exception as e:
-        print("  ! Slack", e)
-    if caidos >= 4:
-        out.append(senal("Páginas de estado", "Interrupción servicios", 2,
-                         f"{caidos} servicios grandes con incidentes importantes a la vez",
-                         url="https://downdetector.com/", clave=f"multi-{NOW:%Y%m%d%H}", seccion="eeuu"))
+        incs = [{"titulo": inc.get("title", "")[:140], "nivel": 2 if inc.get("type") == "outage" else 1,
+                 "desde": inc.get("date_created", ""), "detalle": inc.get("type", ""), "url": inc.get("url", "")}
+                for inc in d.get("active_incidents", [])]
+        _empresa("Slack", "Comunicación y oficina", False, max([0] + [i["nivel"] for i in incs]), "https://status.slack.com/", incs, "Slack Status")
+
+    for nombre, fn in [("AWS", aws), ("Azure", azure), ("Microsoft 365", m365), ("Google Cloud", gcloud),
+                       ("Google Workspace", gworkspace), ("Apple", apple), ("Oracle", oracle), ("IBM", ibm),
+                       ("Meta", meta), ("Salesforce", salesforce), ("Slack", slack)]:
+        intentar(nombre, fn)
+    for nombre, base, grupo, grande in EMPRESAS_STATUSPAGE:
+        intentar(nombre, lambda: _statuspage(nombre, base, grupo, grande))
+
+    # Medidor: cuán mal están los gigantes (las grandes pesan el triple)
+    if EMPRESAS:
+        pts = sum((3 if e["grande"] else 1) * {0: 0, 1: 1, 2: 7, 3: 18}[e["nivel"]] for e in EMPRESAS)
+        grandes_mal = [e for e in EMPRESAS if e["grande"] and e["nivel"] >= 2]
+        indice = int(min(100, pts))
+        nivel = 0 if indice < 30 else 1 if indice < 60 else 2
+        if len(grandes_mal) >= 3 or sum(1 for e in grandes_mal if e["nivel"] >= 3) >= 2: nivel, indice = 3, max(indice, 90)
+        con = [e for e in EMPRESAS if e["nivel"] >= 1]
+        peor = sorted(con, key=lambda e: (-e["nivel"], not e["grande"]))
+        motivo = (f"{len(con)} de {len(EMPRESAS)} con problemas: " + ", ".join(e["nombre"].split(" (")[0] for e in peor[:3])) if con \
+            else f"Las {len(EMPRESAS)} empresas funcionan normal"
+        MEDIDORES.append({"clave": "nube", "icono": "☁️", "nombre": "Gigantes de la tecnología", "indice": indice, "nivel": nivel,
+                          "n3": len(con), "n24": len(EMPRESAS), "base": None, "medios3": 0, "motivo": motivo, "titulares": [],
+                          "empresas": sorted(EMPRESAS, key=lambda e: (-e["nivel"], not e["grande"], e["nombre"]))})
+        if nivel >= 1:
+            out.append(senal("Páginas de estado", "Interrupción servicios", nivel,
+                             f"☁️ Gigantes de la tecnología: índice {indice}/100 · {motivo}",
+                             "; ".join(f"{e['nombre']}: {e['estado']}" for e in peor[:5]),
+                             url=peor[0]["url"] if peor else "", clave=f"nube-{nivel}-{NOW:%Y%m%d%H}", seccion="medidores"))
     return out
 
 SERVICIOS_CONOCIDOS = ["AT&T", "Verizon", "T-Mobile", "Comcast", "Xfinity", "Spectrum", "Cox", "Starlink", "Claro", "Liberty",
@@ -1719,7 +1877,7 @@ FUENTES = [("Noticieros de Puerto Rico", f_noticieros_pr), ("Medidores de seguri
            ("Puertos que abastecen a PR", f_puertos),
            ("Restricciones aéreas (FAA TFR)", f_restricciones_aereas), ("Espacio aéreo (FAA NAS)", f_espacio_aereo),
            ("Cloudflare Radar (cortes y anomalías)", f_cloudflare_radar), ("NetBlocks (cortes nacionales)", f_netblocks),
-           ("IODA por proveedor (ISP)", f_ioda_isp), ("Páginas de estado (AWS, Google, Azure…)", f_servicios),
+           ("IODA por proveedor (ISP)", f_ioda_isp), ("Estado oficial de los gigantes (AWS, Microsoft, Google, Apple, Oracle, IBM…)", f_servicios),
            ("Downdetector (vía prensa)", f_downdetector_prensa),
            ("Energía EE. UU. (EIA)", f_energia_eeuu), ("Satélites (CelesTrak)", f_satelites),
            ("Buques AIS (AISStream)", f_buques_ais), ("Restricciones aéreas en mapa (FAA)", f_tfr_geometria),
