@@ -139,7 +139,7 @@ export function armarResumen({ archivo, estado, suscriptor, sitio }) {
   const html = `<!doctype html><html lang="es"><body style="margin:0;background:#0A1626;font-family:Arial,Helvetica,sans-serif;color:#E8EEF6">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#0A1626"><tr><td align="center" style="padding:24px 12px">
 <table role="presentation" width="100%" style="max-width:600px" cellpadding="0" cellspacing="0">
-<tr><td style="font-size:13px;color:#8FA6BF">OSINT Puerto Rico · resumen de la mañana</td></tr>
+<tr><td style="font-size:13px;color:#8FA6BF">Alerta PR · resumen de la mañana</td></tr>
 <tr><td style="font-size:24px;font-weight:bold;padding:4px 0 2px">${esc(fechaLarga(fecha))}</td></tr>
 <tr><td style="padding:14px 16px;background:#10223A;border-radius:12px;border-left:4px solid ${COLOR[nmax]}">
   <div style="font-size:13px;color:#8FA6BF">Nivel máximo de amenaza ayer</div>
@@ -168,11 +168,11 @@ ${plan ? `<tr><td style="padding:22px 0 4px;font-size:17px;font-weight:bold">Tu 
   <div style="font-size:12px;color:#8FA6BF;margin-top:8px">Repasa con tu familia dónde se encuentran y cómo se comunican si fallan los celulares.</div></td></tr>` : ""}
 <tr><td style="padding:22px 0"><a href="${sitio}" style="background:#3B8CF6;color:#fff;text-decoration:none;padding:12px 18px;border-radius:99px;font-size:14px;display:inline-block">Abrir el panel</a></td></tr>
 <tr><td style="font-size:12px;color:#8FA6BF;line-height:1.6;border-top:1px solid #22324a;padding-top:12px">
-  Recibes este correo porque te suscribiste a OSINT Puerto Rico. Cada noticia pertenece a su medio y periodista; aquí solo va el título y el enlace a la fuente original.<br>
+  Recibes este correo porque te suscribiste a Alerta PR. Cada noticia pertenece a su medio y periodista; aquí solo va el título y el enlace a la fuente original.<br>
   <a href="${enlaceCuenta}" style="color:#BFD8FF">Cambiar mis temas</a> · <a href="${baja}" style="color:#BFD8FF">Dejar de recibir este resumen</a><br>
   ${esc(suscriptor.direccion || "")}</td></tr>
 </table></td></tr></table></body></html>`;
-  const texto = [`OSINT Puerto Rico — ${fechaLarga(fecha)}`, `Nivel máximo ayer: ${NIVEL[nmax]}. Ahora: ${NIVEL[nivelHoy]}.`, "",
+  const texto = [`Alerta PR — ${fechaLarga(fecha)}`, `Nivel máximo ayer: ${NIVEL[nmax]}. Ahora: ${NIVEL[nivelHoy]}.`, "",
     "Riesgos de ayer:", ...(riesgos.length ? riesgos.map(s => `- ${limpio(s.titulo)}`) : ["- Ninguno oficial."]), "",
     "Posibles riesgos de hoy:", ...(hoy.length ? hoy.map(x => `- ${x.prob}: ${x.nombre}${x.lugares.length ? " (" + x.lugares.join(", ") + ")" : ""}. ${x.hacer}`) : ["- Nada nuevo."]), "",
     "Noticias de tus temas:", ...(noticias.length ? noticias.map(n => `- ${limpio(n.titulo)} (${n.medio_c || n.medio}) ${n.url}`) : ["- Ninguna."]), "",

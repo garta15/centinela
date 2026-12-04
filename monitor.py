@@ -2891,7 +2891,7 @@ def primario_vivo():
 def main():
     dry = "--dry-run" in sys.argv
     if "--test-alert" in sys.argv:
-        notificar("🧪 PRUEBA — OSINT Puerto Rico",
+        notificar("🧪 PRUEBA — Alerta PR",
                   "Esto es una prueba. Si la recibiste, el canal funciona. Toca 'Enviar mi ubicación' para probar el Atajo.",
                   3, dry)
         return

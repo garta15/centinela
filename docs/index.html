@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="index,follow">
 <meta name="referrer" content="no-referrer">
-<title>OSINT Puerto Rico</title>
+<title>Alerta PR</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <meta name="theme-color" content="#0A1626">
@@ -298,6 +298,12 @@ path.polvo{filter:blur(22px);animation:respira 9s ease-in-out infinite}.ctagl{fo
 .ola{display:inline-block;padding:1px 7px;border-radius:99px;background:color-mix(in srgb,var(--c) 85%,#000);color:#06121F;font:700 11px/18px "IBM Plex Sans",sans-serif;white-space:nowrap;box-shadow:0 0 0 1px #000a;cursor:pointer}
 .sismo{display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--c);color:#06121F;font:800 10px/1 "IBM Plex Sans",sans-serif;box-shadow:0 0 0 1.5px #000c;cursor:pointer}
 .sismo.nuevo{box-shadow:0 0 0 1.5px #000c,0 0 0 4px color-mix(in srgb,var(--c) 45%,transparent)}
+
+/* marca: ALERTA arriba, OSINT abajo y PR grande a la derecha (según el boceto) */
+.wm{display:inline-grid;grid-template-columns:auto auto;grid-template-rows:auto auto;column-gap:5px;align-items:center;line-height:.9}
+.wm-a{grid-column:1;grid-row:1;font:700 18px/0.95 "Barlow Condensed",sans-serif;letter-spacing:.06em;color:#fff}
+.wm-o{grid-column:1;grid-row:2;font:600 11.5px/1 "IBM Plex Sans",sans-serif;letter-spacing:.42em;color:#3EE0C8;margin-top:1px}
+.wm-pr{grid-column:2;grid-row:1/3;font:800 37px/.8 "Barlow Condensed",sans-serif;color:#fff;letter-spacing:.01em;text-shadow:0 0 14px rgba(62,224,200,.35)}
 </style>
 <link rel="icon" type="image/svg+xml" href="icono.svg"><link rel="apple-touch-icon" href="icono-180.png">
 </head><body><main>
@@ -831,7 +837,7 @@ function pintar(d){
   const nuevasTfr=(d.tfrs||[]).filter(t=>t.nuevo).length;
   const fallas=Object.values(d.fuentes||{}).filter(v=>!v.ok).length;
   const ultAv=(d.log_aviones||[])[0], ultBq=(d.log_buques||[])[0];
-  app.innerHTML=`<header class="cab"><div class="marca"><img src="icono.svg" class="logo" alt="" width="32" height="32">OSINT Puerto Rico</div>
+  app.innerHTML=`<header class="cab"><div class="marca"><img src="icono.svg" class="logo" alt="" width="36" height="36"><span class="wm" aria-label="Alerta PR, OSINT"><span class="wm-a">ALERTA</span><span class="wm-o">OSINT</span><span class="wm-pr">PR</span></span></div>
       <div class="det">Actualizado ${hace(d.actualizado_utc)}</div></header>
     <section class="hero2" style="--c:${COL[n]}"><div class="hz">Nivel de amenaza en Puerto Rico</div>
       <div class="nivel">${FR[n]}</div><div class="nnum">Nivel ${n} de 5</div><ol class="escalera" aria-label="Escala de amenaza">${esc5}</ol>

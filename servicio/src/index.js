@@ -1,4 +1,4 @@
-// Servicio de OSINT Puerto Rico (Cloudflare Worker, plan gratis):
+// Servicio de Alerta PR (Cloudflare Worker, plan gratis):
 // suscripción anual con Stripe, cuenta sin anuncios, temas del resumen y envío diario por Resend.
 import { armarResumen, fechaAyerPR, TEMAS } from "./resumen.js";
 
@@ -102,7 +102,7 @@ export default {
           const s = await env.DB.prepare("SELECT * FROM suscriptores WHERE email=?").bind(email.toLowerCase()).first();
           if (s && (!s.ultimo_enlace || Date.now() - new Date(s.ultimo_enlace + "Z") > 120e3)) {
             const l = `${env.SITIO}/cuenta.html?t=${s.token}`;
-            await enviar(env, s.email, "Tu enlace para entrar a OSINT Puerto Rico",
+            await enviar(env, s.email, "Tu enlace para entrar a Alerta PR",
               `<p>Toca este enlace para entrar a tu cuenta en este teléfono:</p><p><a href="${l}">${l}</a></p><p>Si no lo pediste, ignora este correo.</p>`,
               `Entra a tu cuenta: ${l}`);
             await env.DB.prepare("UPDATE suscriptores SET ultimo_enlace=datetime('now') WHERE email=?").bind(s.email).run();
