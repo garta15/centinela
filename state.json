@@ -3293,7 +3293,6 @@
   0,
   0,
   0,
-  0,
   1,
   1,
   0,
@@ -3371,7 +3370,8 @@
   0,
   3,
   4,
-  5
+  5,
+  3
  ],
  "medidores_base": {
   "telecom": [
@@ -3457,6 +3457,134 @@
  },
  "log_aviones": [
   {
+   "hex": "ae223a",
+   "callsign": "C2303",
+   "tipo": "CN35",
+   "desc": "",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 26.18,
+   "lon": -79.25,
+   "alt": 4275,
+   "visto_utc": "2026-12-04T19:10+00:00",
+   "dist_pr_km": 1574,
+   "primera_vez_utc": "2026-12-01T17:20+00:00",
+   "trazas": [
+    {
+     "lat": 25.91,
+     "lon": -79.89,
+     "t": "2026-12-04T18:40+00:00",
+     "rumbo": 87.38,
+     "nudos": 175.2,
+     "alt": 975
+    },
+    {
+     "lat": 25.93,
+     "lon": -79.34,
+     "t": "2026-12-04T18:50+00:00",
+     "rumbo": 87.31,
+     "nudos": 170.2,
+     "alt": 975
+    },
+    {
+     "lat": 25.98,
+     "lon": -79.17,
+     "t": "2026-12-04T19:00+00:00",
+     "rumbo": 270.0,
+     "nudos": 173.0,
+     "alt": 2275
+    },
+    {
+     "lat": 26.18,
+     "lon": -79.25,
+     "t": "2026-12-04T19:10+00:00",
+     "rumbo": 30.45,
+     "nudos": 171.7,
+     "alt": 4275
+    }
+   ]
+  },
+  {
+   "hex": "0be2b0",
+   "callsign": "JDFT11",
+   "tipo": "B350",
+   "desc": "",
+   "clase": "militar",
+   "pais": "Jamaica",
+   "lat": 27.36,
+   "lon": -83.39,
+   "alt": 15750,
+   "visto_utc": "2026-12-04T19:10+00:00",
+   "dist_pr_km": 1997,
+   "primera_vez_utc": "2026-12-04T18:40+00:00",
+   "trazas": [
+    {
+     "lat": 27.99,
+     "lon": -82.53,
+     "t": "2026-12-04T18:40+00:00",
+     "rumbo": null,
+     "nudos": 0.0,
+     "alt": "ground"
+    },
+    {
+     "lat": 27.85,
+     "lon": -82.87,
+     "t": "2026-12-04T18:50+00:00",
+     "rumbo": 221.76,
+     "nudos": 187.7,
+     "alt": 11775
+    },
+    {
+     "lat": 27.46,
+     "lon": -83.22,
+     "t": "2026-12-04T19:00+00:00",
+     "rumbo": 224.12,
+     "nudos": 183.9,
+     "alt": 15775
+    },
+    {
+     "lat": 27.36,
+     "lon": -83.39,
+     "t": "2026-12-04T19:10+00:00",
+     "rumbo": 20.77,
+     "nudos": 217.1,
+     "alt": 15750
+    }
+   ]
+  },
+  {
+   "hex": "ae749d",
+   "callsign": "170478",
+   "tipo": "P8",
+   "desc": "P-8 Poseidon (patrulla marítima)",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 27.13,
+   "lon": -80.66,
+   "alt": 31000,
+   "visto_utc": "2026-12-04T19:10+00:00",
+   "dist_pr_km": 1748,
+   "primera_vez_utc": "2026-12-03T16:10+00:00",
+   "trazas": [
+    {
+     "lat": 26.11,
+     "lon": -80.13,
+     "t": "2026-12-04T19:00+00:00",
+     "rumbo": 303.0,
+     "nudos": 425.0,
+     "alt": 33000
+    },
+    {
+     "lat": 27.13,
+     "lon": -80.66,
+     "t": "2026-12-04T19:10+00:00",
+     "rumbo": 337.0,
+     "nudos": 463.0,
+     "alt": 31000
+    }
+   ]
+  },
+  {
    "hex": "ae2689",
    "callsign": "C6551",
    "tipo": "AS65",
@@ -3497,86 +3625,6 @@
    ]
   },
   {
-   "hex": "ae223a",
-   "callsign": "C2303",
-   "tipo": "CN35",
-   "desc": "",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 25.98,
-   "lon": -79.17,
-   "alt": 2275,
-   "visto_utc": "2026-12-04T19:00+00:00",
-   "dist_pr_km": 1555,
-   "primera_vez_utc": "2026-12-01T17:20+00:00",
-   "trazas": [
-    {
-     "lat": 25.91,
-     "lon": -79.89,
-     "t": "2026-12-04T18:40+00:00",
-     "rumbo": 87.38,
-     "nudos": 175.2,
-     "alt": 975
-    },
-    {
-     "lat": 25.93,
-     "lon": -79.34,
-     "t": "2026-12-04T18:50+00:00",
-     "rumbo": 87.31,
-     "nudos": 170.2,
-     "alt": 975
-    },
-    {
-     "lat": 25.98,
-     "lon": -79.17,
-     "t": "2026-12-04T19:00+00:00",
-     "rumbo": 270.0,
-     "nudos": 173.0,
-     "alt": 2275
-    }
-   ]
-  },
-  {
-   "hex": "0be2b0",
-   "callsign": "JDFT11",
-   "tipo": "B350",
-   "desc": "",
-   "clase": "militar",
-   "pais": "Jamaica",
-   "lat": 27.46,
-   "lon": -83.22,
-   "alt": 15775,
-   "visto_utc": "2026-12-04T19:00+00:00",
-   "dist_pr_km": 1986,
-   "primera_vez_utc": "2026-12-04T18:40+00:00",
-   "trazas": [
-    {
-     "lat": 27.99,
-     "lon": -82.53,
-     "t": "2026-12-04T18:40+00:00",
-     "rumbo": null,
-     "nudos": 0.0,
-     "alt": "ground"
-    },
-    {
-     "lat": 27.85,
-     "lon": -82.87,
-     "t": "2026-12-04T18:50+00:00",
-     "rumbo": 221.76,
-     "nudos": 187.7,
-     "alt": 11775
-    },
-    {
-     "lat": 27.46,
-     "lon": -83.22,
-     "t": "2026-12-04T19:00+00:00",
-     "rumbo": 224.12,
-     "nudos": 183.9,
-     "alt": 15775
-    }
-   ]
-  },
-  {
    "hex": "ae5bb9",
    "callsign": "R27599",
    "tipo": "H60",
@@ -3605,30 +3653,6 @@
      "rumbo": 176.47,
      "nudos": 81.2,
      "alt": 3700
-    }
-   ]
-  },
-  {
-   "hex": "ae749d",
-   "callsign": "170478",
-   "tipo": "P8",
-   "desc": "P-8 Poseidon (patrulla marítima)",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 26.11,
-   "lon": -80.13,
-   "alt": 33000,
-   "visto_utc": "2026-12-04T19:00+00:00",
-   "dist_pr_km": 1645,
-   "primera_vez_utc": "2026-12-03T16:10+00:00",
-   "trazas": [
-    {
-     "lat": 26.11,
-     "lon": -80.13,
-     "t": "2026-12-04T19:00+00:00",
-     "rumbo": 303.0,
-     "nudos": 425.0,
-     "alt": 33000
     }
    ]
   },
@@ -3943,14 +3967,6 @@
    "primera_vez_utc": "2026-11-24T16:16+00:00",
    "trazas": [
     {
-     "lat": 26.76,
-     "lon": -82.19,
-     "t": "2026-12-04T16:01+00:00",
-     "rumbo": 242.71,
-     "nudos": 211.6,
-     "alt": 1900
-    },
-    {
      "lat": 27.44,
      "lon": -82.82,
      "t": "2026-12-04T16:14+00:00",
@@ -4111,14 +4127,6 @@
    "primera_vez_utc": "2026-11-23T21:57+00:00",
    "trazas": [
     {
-     "lat": 25.86,
-     "lon": -80.8,
-     "t": "2026-12-04T16:01+00:00",
-     "rumbo": 73.34,
-     "nudos": 153.4,
-     "alt": 1225
-    },
-    {
      "lat": 25.91,
      "lon": -80.28,
      "t": "2026-12-04T16:14+00:00",
@@ -4141,24 +4149,7 @@
    "visto_utc": "2026-12-04T16:10+00:00",
    "dist_pr_km": 1944,
    "primera_vez_utc": "2026-12-04T15:50+00:00",
-   "trazas": [
-    {
-     "lat": 27.63,
-     "lon": -83.15,
-     "t": "2026-12-04T16:01+00:00",
-     "rumbo": 4.54,
-     "nudos": 379.2,
-     "alt": 12750
-    },
-    {
-     "lat": 27.82,
-     "lon": -82.5,
-     "t": "2026-12-04T16:10+00:00",
-     "rumbo": 216.41,
-     "nudos": 298.2,
-     "alt": 350
-    }
-   ]
+   "trazas": []
   },
   {
    "hex": "ae61d0",
@@ -4173,16 +4164,7 @@
    "visto_utc": "2026-12-04T16:01+00:00",
    "dist_pr_km": 1986,
    "primera_vez_utc": "2026-12-02T18:10+00:00",
-   "trazas": [
-    {
-     "lat": 27.78,
-     "lon": -83.02,
-     "t": "2026-12-04T16:01+00:00",
-     "rumbo": 101.52,
-     "nudos": 325.6,
-     "alt": 6300
-    }
-   ]
+   "trazas": []
   },
   {
    "hex": "ae2709",
@@ -6469,10 +6451,10 @@
   "6/1207": "2026-12-04T17:40+00:00",
   "6/1206": "2026-12-04T17:40+00:00",
   "6/1205": "2026-12-04T17:50+00:00",
-  "6/1219": "2026-12-04T18:20+00:00"
+  "6/1219": "2026-12-04T18:20+00:00",
+  "6/1222": "2026-12-04T19:10+00:00"
  },
  "tfr_base": [
-  5,
   5,
   5,
   5,
@@ -6611,6 +6593,7 @@
   11,
   11,
   11,
+  12,
   12,
   12,
   12,
@@ -16296,6 +16279,182 @@
    "motivo": "Temporary flight restrictions for Special Security Reasons",
    "texto": "!FDC 6/1219 ZHN HI..AIRSPACE KAPOLEI, HI..TEMPORARY FLIGHT RESTRICTIONS. DECEMBER 10, 2026 LOCAL. PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. ANY PERSON WHO KNOWINGLY OR WILLFULLY VIOLATES THE RULES CONCERNING OPS IN THIS AIRSPACE MAY BE SUBJECT TO CERTAIN CRIMINAL PENALTIES UNDER 49 USC 40103(B)(3). PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. \nPURSUANT TO 14 CFR 99.7, SPECIAL SECURITY INSTRUCTIONS (SSI), ALL UNMANNED ACFT SYSTEM (UAS) FLT OPS ARE PROHIBITED: WI AN AREA DEFINED AS 0.3NM RADIUS OF 212017N1580723W (HNL268010.9) SFC-400FT AGL EFFECTIVE 2612110300 UTC (1700 LOCAL 12/10/26) UNTIL 2612110500 UTC (1900 LOCAL 12/10/26). EXC AS SPECIFIED BLW: A. UAS OPS MAY BE AUTH WI THE DEFINED SSI AIRSPACE IF IN COMPLIANCE WITH THE RQMNTS LISTED BLW: 1) UAS OPS IN DCT SUPPORT OF AN ACT NTL DEFENSE, HOMELAND SECURITY, LAW ENFORCEMENT, FIREFIGHTING, SAR, OR DISASTER RESPONSE MISSION; 2) UAS OPS IN SUPPORT OF EVENT OPS; 3) COMMERCIAL UAS OPS WITH A VALID STATEMENT OF WORK; 4) MUST BE IN POSSESSION OF AN ",
    "altitud": ""
+  },
+  "6/1222": {
+   "areas": [
+    {
+     "tipo": "poligono",
+     "puntos": [
+      [
+       45.95666212,
+       -86.96055556
+      ],
+      [
+       45.95640891,
+       -86.95640721
+      ],
+      [
+       45.95565698,
+       -86.95238503
+      ],
+      [
+       45.9544292,
+       -86.94861131
+      ],
+      [
+       45.9527629,
+       -86.94520079
+      ],
+      [
+       45.95070875,
+       -86.94225713
+      ],
+      [
+       45.9483292,
+       -86.93986978
+      ],
+      [
+       45.94569658,
+       -86.93811124
+      ],
+      [
+       45.94289093,
+       -86.93703486
+      ],
+      [
+       45.9399975,
+       -86.93667326
+      ],
+      [
+       45.93710423,
+       -86.93703731
+      ],
+      [
+       45.934299,
+       -86.93811584
+      ],
+      [
+       45.93166705,
+       -86.93987598
+      ],
+      [
+       45.9292883,
+       -86.94226418
+      ],
+      [
+       45.92723501,
+       -86.94520784
+      ],
+      [
+       45.92556952,
+       -86.94861751
+      ],
+      [
+       45.92434239,
+       -86.95238963
+      ],
+      [
+       45.92359089,
+       -86.95640966
+      ],
+      [
+       45.92333783,
+       -86.96055556
+      ],
+      [
+       45.92359089,
+       -86.96470145
+      ],
+      [
+       45.92434239,
+       -86.96872148
+      ],
+      [
+       45.92556952,
+       -86.97249361
+      ],
+      [
+       45.92723501,
+       -86.97590328
+      ],
+      [
+       45.9292883,
+       -86.97884693
+      ],
+      [
+       45.93166705,
+       -86.98123513
+      ],
+      [
+       45.934299,
+       -86.98299527
+      ],
+      [
+       45.93710423,
+       -86.9840738
+      ],
+      [
+       45.9399975,
+       -86.98443785
+      ],
+      [
+       45.94289093,
+       -86.98407625
+      ],
+      [
+       45.94569658,
+       -86.98299987
+      ],
+      [
+       45.9483292,
+       -86.98124133
+      ],
+      [
+       45.95070875,
+       -86.97885398
+      ],
+      [
+       45.9527629,
+       -86.97591032
+      ],
+      [
+       45.9544292,
+       -86.9724998
+      ],
+      [
+       45.95565698,
+       -86.96872608
+      ],
+      [
+       45.95640891,
+       -86.9647039
+      ],
+      [
+       45.95666212,
+       -86.96055556
+      ],
+      [
+       45.94,
+       -86.96055556
+      ],
+      [
+       45.94,
+       -86.96055556
+      ],
+      [
+       45.72263528,
+       -87.08959828
+      ],
+      [
+       45.72263528,
+       -87.08959828
+      ]
+     ]
+    }
+   ],
+   "motivo": "Temporary flight restrictions",
+   "texto": "!FDC 6/1222 ZMP MI..AIRSPACE RAPID RIVER, MI..TEMPORARY FLIGHT RESTRICTION. PURSUANT TO 14 CFR SECTION 91.137(A)(1), TEMPORARY FLIGHT RESTRICTIONS ARE IN EFFECT WI AN AREA DEFINED AS 1NM RADIUS OF 455624N0865738W (ESC022014.1) SFC-6000FT AGL EFFECTIVE 2612081300 UTC UNTIL 2612081600 UTC. TC ENERGY, ROBERT HARDWICK, TEL 906-630-0936, IS IN CHARGE OF THE OPS. THE MINNEAPOLIS /ZMP/ ARTCC, TEL 651-463-5580, IS THE CDN FAC. 2612081300-2612081600",
+   "altitud": ""
   }
  },
  "tle_cache": {
@@ -16372,15 +16531,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "22058": {
-   "t": "2026-12-03T19:10+00:00",
-   "alt": 19168,
-   "pasos_90d": 124,
-   "prom_dia": 1.38,
-   "pasos_48h": 3,
-   "min_dia_90d": 403.1,
-   "min_dia_48h": 457.5
-  },
   "68759": {
    "t": "2026-12-03T19:20+00:00",
    "alt": 547,
@@ -20475,6 +20625,51 @@
    "pasos_48h": 2,
    "min_dia_90d": 431.2,
    "min_dia_48h": 270.0
+  },
+  "36519": {
+   "t": "2026-12-04T19:10+00:00",
+   "alt": 974,
+   "pasos_90d": 306,
+   "prom_dia": 3.4,
+   "pasos_48h": 6,
+   "min_dia_90d": 33.7,
+   "min_dia_48h": 30.0
+  },
+  "66313": {
+   "t": "2026-12-04T19:10+00:00",
+   "alt": 7496,
+   "pasos_90d": 388,
+   "prom_dia": 4.31,
+   "pasos_48h": 8,
+   "min_dia_90d": 391.8,
+   "min_dia_48h": 362.5
+  },
+  "52907": {
+   "t": "2026-12-04T19:10+00:00",
+   "alt": 494,
+   "pasos_90d": 460,
+   "prom_dia": 5.11,
+   "pasos_48h": 10,
+   "min_dia_90d": 30.4,
+   "min_dia_48h": 29.0
+  },
+  "43032": {
+   "t": "2026-12-04T19:10+00:00",
+   "alt": 908,
+   "pasos_90d": 324,
+   "prom_dia": 3.6,
+   "pasos_48h": 8,
+   "min_dia_90d": 34.3,
+   "min_dia_48h": 38.5
+  },
+  "60465": {
+   "t": "2026-12-04T19:10+00:00",
+   "alt": 475,
+   "pasos_90d": 449,
+   "prom_dia": 4.99,
+   "pasos_48h": 10,
+   "min_dia_90d": 28.7,
+   "min_dia_48h": 28.0
   }
  }
 }
