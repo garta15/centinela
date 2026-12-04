@@ -372,7 +372,7 @@ function poblar(){sats=Array.from({length:5},()=>{const s=nuevoSat();s.p=Math.ra
 }
 // datos reales cuando hay conexión (temperaturas por pueblo y temblores de los últimos días)
 async function cargarDatos(){try{if(window.__ESTADO){const d=window.__ESTADO;const T={};((d.clima||{}).pueblos||[]).forEach(p=>{if(p.temp_c!=null)T[p.nombre]=Math.round(p.temp_c*9/5+32)});datos.temps=T;datos.sismos=(d.temblores||[]).filter(s=>s.mag>=2.5).slice(0,7);return}const ac=new AbortController();setTimeout(()=>ac.abort(),2500);
-  const d=await (await fetch("https://garta15.github.io/centinela/estado.json?t="+Date.now(),{signal:ac.signal})).json();
+  const d=await (await fetch("estado.json?t="+Date.now(),{signal:ac.signal})).json();
   const T={};((d.clima||{}).pueblos||[]).forEach(p=>{if(p.temp_c!=null)T[p.nombre]=Math.round(p.temp_c*9/5+32)});datos.temps=T;
   datos.sismos=(d.temblores||[]).filter(s=>s.mag>=2.5).slice(0,7);}catch(e){}}
 const MENSAJES=[[0,"Encendiendo el radar…"],[1300,"Escuchando satélites…"],[2500,"Rastreando aviones y barcos…"],[3700,"Leyendo sismos…"],[4500,"Midiendo temperaturas por pueblo…"],[6200,"Listo"]];
@@ -501,7 +501,7 @@ const safeUrl=u=>/^https?:\/\//i.test(u||"")?u:"#";
 // Se prueban varias copias de los datos: la de al lado, GitHub Pages y la copia cruda de GitHub.
 async function cargarEstado(){
   let ultimo="";
-  const fuentes=[...new Set([DATOS+"estado.json","https://garta15.github.io/centinela/estado.json","https://raw.githubusercontent.com/garta15/centinela/main/docs/estado.json"])];
+  const fuentes=[DATOS+"estado.json"];
   for(const u of fuentes){
     try{const r=await fetch(u+"?t="+Date.now(),{cache:"no-store"});if(r.ok)return await r.json();ultimo="código "+r.status}
     catch(e){ultimo=e.message}
@@ -633,8 +633,8 @@ document.addEventListener("toggle",e=>{const t=e.target;if(t.classList&&t.classL
 function fechaPR(iso){try{return new Date(iso).toLocaleString("es-PR",{timeZone:"America/Puerto_Rico",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})}catch(e){return iso}}
 function fuenteDe(t){const i=t.lastIndexOf(" - ");return i>0?[t.slice(0,i),t.slice(i+3)]:[t,""];}
 const VISTA="panel";
-// En github.io (o en local) los datos están al lado; en cualquier otro dominio se leen en vivo desde GitHub Pages.
-const DATOS=/github\.io$|^localhost$|^127\./.test(location.hostname)?"":"https://garta15.github.io/centinela/";
+// Los datos en vivo (estado.json) están en el mismo sitio que la página.
+const DATOS="";
 function sec(id,tit,det,cuerpo,def=false){return `<details class="plegable" data-id="${id}" ${abierto(id,def)?"open":""}><summary class="titsec"><span>${tit}</span><span class="det">${det?det+" · ":""}<span class="ver"></span></span></summary>${cuerpo}</details>`}
 function mapaHTML(d,alto){return `    <h2 class="maptit">${ic("mapa")} Mapa de Puerto Rico y alrededores</h2><p class="det" style="margin:2px 0 0">Toca cualquier elemento para ver sus detalles.</p>
     <div class="mapwrap"><div class="hud">

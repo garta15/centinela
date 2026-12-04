@@ -1,0 +1,29 @@
+# Publica las páginas de Alerta PR en Cloudflare (alertapr.com) cuando cambia el diseño.
+# Los datos se suben aparte, cada 10 minutos, en el flujo "Centinela Familiar".
+# Necesita en GitHub → Settings → Secrets and variables → Actions: CLOUDFLARE_API_TOKEN y CLOUDFLARE_ACCOUNT_ID
+name: sitio
+on:
+  push:
+    branches: [main]
+    paths: ["panel_cifrado.html", "docs/*.html", "docs/*.css", "docs/*.svg", "docs/*.png", "docs/vendor/**", "docs/.assetsignore", "sitio/**", ".github/workflows/sitio.yml"]
+  workflow_dispatch:
+concurrency: sitio
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publicar en Cloudflare
+        if: ${{ env.CLOUDFLARE_API_TOKEN != '' }}
+        working-directory: sitio
+        run: |
+          W="npx --yes wrangler@4"
+          ID=$($W kv namespace list | python3 -c "import sys,json;print(next((n['id'] for n in json.load(sys.stdin) if n['title']=='alertapr-datos'),''))")
+          if [ -z "$ID" ]; then $W kv namespace create alertapr-datos >/dev/null; ID=$($W kv namespace list | python3 -c "import sys,json;print(next(n['id'] for n in json.load(sys.stdin) if n['title']=='alertapr-datos'))"); fi
+          sed -i "s/REEMPLAZAR_KV_ID/$ID/" wrangler.toml
+          # sube los datos actuales para que el sitio arranque con información
+          for f in estado.json pulso.json feed.xml; do $W kv key put --namespace-id "$ID" --remote "$f" --path "../docs/$f" >/dev/null; done
+          $W deploy

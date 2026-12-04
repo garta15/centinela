@@ -100,11 +100,18 @@ jobs:
           done
         continue-on-error: true
 
-      - name: Copia en Cloudflare Pages (red global, incluye Auckland, Christchurch, Zúrich, Tokio, Singapur)
+      - name: Datos en vivo a Cloudflare (alertapr.com)
         if: ${{ env.CLOUDFLARE_API_TOKEN != '' }}
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: npx --yes wrangler@4 pages deploy docs --project-name="${{ vars.CF_PROJECT || 'centinela-familiar' }}" --branch=main --commit-dirty=true
+        run: |
+          W="npx --yes wrangler@4"
+          ID=$($W kv namespace list 2>/dev/null | python3 -c "import sys,json;print(next((n['id'] for n in json.load(sys.stdin) if n['title']=='alertapr-datos'),''))")
+          if [ -z "$ID" ]; then $W kv namespace create alertapr-datos >/dev/null; ID=$($W kv namespace list | python3 -c "import sys,json;print(next(n['id'] for n in json.load(sys.stdin) if n['title']=='alertapr-datos'))"); fi
+          HOY=$(TZ=America/Puerto_Rico date +%F)
+          for f in estado.json pulso.json feed.xml "archivo/$HOY.json"; do
+            [ -f "docs/$f" ] && $W kv key put --namespace-id "$ID" --remote "$f" --path "docs/$f" >/dev/null && echo "✓ $f"
+          done
         continue-on-error: true
 
       - name: Espejos del código (Codeberg / GitLab)

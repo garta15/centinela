@@ -1,0 +1,22 @@
+# Alerta PR en Cloudflare: un solo Worker sirve las páginas (docs/) y los datos en vivo (KV).
+name = "alertapr"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[assets]
+directory = "../docs"
+binding = "ASSETS"
+not_found_handling = "404-page"
+# Los datos que cambian cada 10 minutos no van en los archivos: los sirve el Worker desde KV.
+run_worker_first = ["/estado.json", "/pulso.json", "/feed.xml", "/archivo/*"]
+
+[[kv_namespaces]]
+binding = "DATOS"
+id = "REEMPLAZAR_KV_ID"
+
+# Tu dominio (cuando alertapr.com esté en Cloudflare)
+routes = [
+  { pattern = "alertapr.com", custom_domain = true },
+  { pattern = "www.alertapr.com", custom_domain = true },
+]

@@ -481,7 +481,7 @@ const feed=document.getElementById("feed");
 document.getElementById("ver").onclick=()=>{pintarFeed();feed.hidden=false;document.getElementById("flist").scrollTop=0};
 document.getElementById("fcerrar").onclick=()=>feed.hidden=true;
 document.getElementById("ffil").onclick=e=>{const b=e.target.closest("button");if(!b)return;FIL=b.dataset.f;document.querySelectorAll("#ffil button").forEach(x=>x.setAttribute("aria-pressed",x===b));pintarFeed()};
-const DATOS=/github\.io$|^localhost$|^127\./.test(location.hostname)?"":"https://garta15.github.io/centinela/";
+const DATOS="";
 async function cargar(){try{const r=await fetch(DATOS+"estado.json?t="+Date.now(),{cache:"no-store"});D=await r.json();document.body.classList.toggle("nivel5",D.nivel===5);pintar()}catch(e){console.error(e)}
   quitarCarga()}
 cargar();setInterval(cargar,300000);
