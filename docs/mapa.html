@@ -602,7 +602,10 @@ function pintar(d){
   const hist=(d.historial||[]).slice(0,15).map(h=>`<li class="sig"><span class="dot" style="background:${COL[h.nivel]}"></span><div>${emo(h.titulo)}<div class="det">${hace(h.hora_utc)}</div></div></li>`).join("")||`<li class="det">Sin alertas registradas.</li>`;
   const fu=Object.entries(d.fuentes||{}).map(([k,v])=>`<li><span class="dot" style="background:${v.ok?COL[0]:COL[3]};display:inline-block;margin:0 6px 0 0"></span>${esc(k)}</li>`).join("");
   const man=(d.consulta_manual||[]).map(m=>`<li><a href="${esc(safeUrl(m.url))}" target="_blank" rel="noopener">${emo(m.nombre)}</a></li>`).join("");
-  const med=(d.medidores||[]).map(m=>{const pct=Math.max(0,Math.min(100,m.indice)),c=COL[m.nivel];
+  // Orden: primero lo de Puerto Rico, luego lo general y al final ciberseguridad y lo militar
+  const ORDEN_MED=["pr","embalses","agua","suministros","electrica","salud","economia","transporte","petroleo","telecom","nube","emergencia","espacio","ciber","terror","ataque","caribe","guerra"];
+  const pos=k=>{const i=ORDEN_MED.indexOf(k);return i<0?ORDEN_MED.indexOf("espacio")+0.5:i};
+  const med=[...(d.medidores||[])].sort((a,b)=>pos(a.clave)-pos(b.clave)).map(m=>{const pct=Math.max(0,Math.min(100,m.indice)),c=COL[m.nivel];
     const tend=m.base==null?"aprendiendo lo normal…":(m.n24>m.base*1.5?`▲ sobre lo normal (${m.base}/día)`:m.n24<m.base*0.7?`▼ bajo lo normal (${m.base}/día)`:`≈ normal (${m.base}/día)`);
     let cuerpo="",ancho=false;
     if(m.embalses){cuerpo=embalsesHTML(d);ancho=true}
