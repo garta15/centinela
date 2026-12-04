@@ -605,6 +605,60 @@ PELIGRO = re.compile(
     r"transport|aeropuerto|airport|vuelos?\b|flights?\b|carreter|tren|rail|"
     r"ciber|cyber|hack|ransomware|"
     r"emergenc|evacua|desastre|disaster|hurac|tsunami|sismo|terremoto|earthquake|outage|interrupci|ca[ií]da|falla", re.I)
+# Solo cuentan en los medidores los noticieros conocidos y las fuentes oficiales de gobierno (PR y EE. UU.).
+MEDIOS_FIABLES = {
+    # agencias y cadenas nacionales
+    "apnews.com", "reuters.com", "nbcnews.com", "cbsnews.com", "abcnews.go.com", "abcnews.com", "cnn.com", "foxnews.com",
+    "npr.org", "pbs.org", "nytimes.com", "washingtonpost.com", "wsj.com", "usatoday.com", "bloomberg.com", "politico.com",
+    "thehill.com", "axios.com", "cnbc.com", "bbc.com", "bbc.co.uk", "theguardian.com", "latimes.com", "time.com",
+    "newsweek.com", "aljazeera.com", "france24.com", "dw.com", "efe.com", "swissinfo.ch", "europapress.es",
+    "univision.com", "telemundo.com", "cnnespanol.cnn.com", "elnuevoherald.com", "nbcmiami.com", "local10.com",
+    # defensa, ciberseguridad e infraestructura
+    "militarytimes.com", "defensenews.com", "stripes.com", "news.usni.org", "breakingdefense.com", "defenseone.com",
+    "therecord.media", "bleepingcomputer.com", "cyberscoop.com", "securityweek.com", "darkreading.com", "utilitydive.com",
+    "spacenews.com", "space.com", "weather.com", "accuweather.com", "nhc.noaa.gov",
+    # Puerto Rico
+    "elnuevodia.com", "primerahora.com", "noticel.com", "elvocero.com", "metro.pr", "wapa.tv", "telemundopr.com",
+    "newsismybusiness.com", "periodismoinvestigativo.com", "theweeklyjournal.com", "notiuno.com", "radioisla.tv",
+    "esnoticiapr.com", "noticentro.tv", "kp43.com", "elsoldepr.com", "sincomillas.com", "caribbeanbusiness.com",
+}
+# Gobierno: solo las agencias que publican avisos y noticias (no páginas de empleos ni sitios de terceros).
+GOBIERNO_FIABLE = {
+    "whitehouse.gov", "dhs.gov", "cisa.gov", "fbi.gov", "justice.gov", "state.gov", "defense.gov", "war.gov", "fema.gov",
+    "noaa.gov", "weather.gov", "nhc.noaa.gov", "cdc.gov", "hhs.gov", "faa.gov", "energy.gov", "usgs.gov", "epa.gov",
+    "transportation.gov", "treasury.gov", "federalreserve.gov", "fdic.gov", "sec.gov", "uscg.mil", "news.uscg.mil",
+    "southcom.mil", "northcom.mil", "navy.mil", "army.mil", "af.mil", "spacecom.mil", "dvidshub.net", "nasa.gov",
+    "fortaleza.pr.gov", "salud.pr.gov", "policia.pr.gov", "manejodeemergencias.pr.gov", "acueductos.pr.gov",
+    "aee.pr.gov", "jrsp.pr.gov", "daco.pr.gov", "dtop.pr.gov", "guardianacional.pr.gov", "seguridad.pr.gov",
+}
+def es_oficial(d):
+    d = (d or "").lower()
+    return d in GOBIERNO_FIABLE
+def fuente_fiable(a):
+    d = (a.get("dominio") or "").lower()
+    if not d: return False
+    if es_oficial(d): return True
+    return any(d == f or d.endswith("." + f) for f in MEDIOS_FIABLES)
+# Cada medidor solo cuenta titulares que hablen de SU tema (evita noticias sueltas que no van con la métrica).
+TEMA_MEDIDOR = {k: re.compile(v, re.I) for k, v in {
+    "telecom": r"outage|internet|cell|phone|911|telecom|se[nñ]al|comunicaci|celular|red\b",
+    "ciber": r"cyber|ciber|hack|ransomware|breach|malware|data|datos|phishing",
+    "electrica": r"power|outage|blackout|grid|apag[oó]n|\bluz\b|LUMA|Genera|el[eé]ctric|electric|substation|subestaci",
+    "ataque": r"missile|strike|attack|nuclear|military|ataque|misil|militar|bomb|drone|dron|troops",
+    "terror": r"terror|bomb|plot|FBI|DHS|threat|amenaza|extremis|shooting|tiroteo",
+    "emergencia": r"emergenc|evacua|desastre|disaster|martial|FEMA|state of emergency",
+    "espacio": r"GPS|satellite|sat[eé]lite|solar storm|geomagnetic|Starlink|space|espacial",
+    "caribe": r"Caribbean|Caribe|Venezuela|Cuba|Navy|warship|Puerto Rico|militar|military|naval|Armada",
+    "suministros": r"puerto|port\b|ports\b|navier|shipping|escasez|shortage|combustible|gasolina|suministr|supply|carga|cargo|desabast",
+    "economia": r"econom|bank|banco|recession|recesi|inflation|inflaci|market|bolsa|default|quiebra|empleos|jobs|despid|deuda|debt",
+    "salud": r"health|salud|hospital|outbreak|brote|dengue|virus|epidem|CDC|enfermedad|medicament|pandem",
+    "agua": r"\bagua\b|water|AAA|embalse|sequ[ií]a|drought|racionamiento|acueducto",
+    "petroleo": r"\boil\b|petr[oó]le|gasolin|gas prices|fuel|combustib|OPEC|OPEP|refiner|di[eé]sel",
+    "transporte": r"flight|vuelo|airport|aeropuerto|rail|tren|traffic|tr[aá]nsito|carretera|\bAMA\b|lancha|transit|ferry|aerol[ií]nea|airline",
+    "guerra": r"\bwar\b|guerra|diplomat|mobiliz|movilizaci|NATO|OTAN|escalat|escalad|invasi",
+    "pr": r"Puerto Rico|boricua|\bPR\b|San Juan|Bayam[oó]n|Ponce|Carolina|Caguas|Mayag[uü]ez|Arecibo|polic[ií]a|Guardia",
+}.items()}
+NO_ACTUAL = re.compile(r"World War II|WWII|Segunda Guerra Mundial|Primera Guerra Mundial|World War I\b|anniversary|aniversario|veterans? (day|return)|USAJobs|WhatsApp Here", re.I)
 # Ámbito de cada medidor para los tres medidores de riesgo
 AMBITO = {"social": ["pr", "agua", "salud", "suministros", "embalses", "electrica"],
           "nacional": ["telecom", "ciber", "terror", "emergencia", "economia", "transporte", "nube"],
@@ -632,20 +686,23 @@ def _rss(q, idioma):
             continue
         tit = it.findtext("title", "")
         medio = tit.rsplit(" - ", 1)[1].strip() if " - " in tit else ""
-        out.append({"t": t, "titulo": tit, "url": it.findtext("link", ""), "medio": medio})
+        src = it.find("source")
+        dominio = re.sub(r"^https?://(www\.)?", "", (src.get("url") if src is not None else "") or "").split("/")[0].lower()
+        out.append({"t": t, "titulo": tit, "url": it.findtext("link", ""), "medio": medio, "dominio": dominio})
     return out
 
 def f_medidores():
     """Medidores: volumen de noticias en vivo (3 h y 24 h) vs. lo normal, por tema."""
     out = []
     bases = ESTADO_REF.setdefault("medidores_base", {})
-    if ESTADO_REF.get("med_ver") != 3:     # filtro de peligro y medidores nuevos: el "normal" se recalcula
-        bases.clear(); ESTADO_REF["med_ver"] = 3
+    if ESTADO_REF.get("med_ver") != 4:     # solo fuentes fiables: el "normal" se recalcula
+        bases.clear(); ESTADO_REF["med_ver"] = 4
     for clave, ico, nombre, consultas in MEDIDORES_DEF:
         arts, vistos = [], set()
-        for q, idioma in consultas:
+        for q, idioma in consultas + [(f"{consultas[0][0]} (" + " OR ".join("site:" + g for g in sorted(GOBIERNO_FIABLE)[:24]) + ")", consultas[0][1])]:
             try:
                 for a in _rss(q, idioma):
+                    if not fuente_fiable(a): continue      # solo noticieros conocidos y gobierno
                     k = a["titulo"].rsplit(" - ", 1)[0].lower()[:80]
                     if k not in vistos:
                         vistos.add(k); arts.append(a)
@@ -657,7 +714,9 @@ def f_medidores():
                 k = a["titulo"].rsplit(" - ", 1)[0].lower()[:80]
                 if k not in vistos:
                     vistos.add(k); arts.append(a)
-        arts = [a for a in arts if PELIGRO.search(a["titulo"]) and (NOW - a["t"]).total_seconds() <= 48 * 3600]   # solo riesgo real y reciente
+        tema = TEMA_MEDIDOR.get(clave)
+        arts = [a for a in arts if PELIGRO.search(a["titulo"]) and not NO_ACTUAL.search(a["titulo"])
+                and (tema is None or tema.search(a["titulo"])) and (NOW - a["t"]).total_seconds() <= 48 * 3600]   # riesgo real, del tema y reciente
         arts.sort(key=lambda a: a["t"], reverse=True)
         n24 = sum(1 for a in arts if (NOW - a["t"]).total_seconds() <= 86400)
         r3 = [a for a in arts if (NOW - a["t"]).total_seconds() <= 3 * 3600]
@@ -681,7 +740,8 @@ def f_medidores():
         MEDIDORES.append({"clave": clave, "icono": ico, "nombre": nombre, "indice": indice, "nivel": nivel,
                           "n3": n3, "n24": n24, "base": base, "medios3": len(medios3), "motivo": motivo,
                           "titulares": [{"hora_utc": a["t"].isoformat(timespec="minutes"), "titulo": a["titulo"][:200],
-                                         "url": a["url"]} for a in arts[:8]]})
+                                         "url": a["url"], "dominio": a.get("dominio", ""),
+                                         "oficial": es_oficial(a.get("dominio"))} for a in arts[:8]]})
         for a in arts[:3]:
             TITULARES.append({"hora_utc": a["t"].isoformat(timespec="minutes"), "titulo": a["titulo"][:200],
                               "url": a["url"], "seccion": clave, "tema": nombre})

@@ -762,7 +762,7 @@ function pintar(d){
       cuerpo=`<p class="det">${esc(m.motivo)}. Según la página de estado oficial de cada empresa; las “clave” sostienen a muchos otros servicios.</p>`+
         orden.filter(g=>grupos[g]).map(g=>{const mal=grupos[g].filter(e=>e.nivel),bien=grupos[g].filter(e=>!e.nivel);
         return `<div class="emp-g">${esc(g)}</div>${mal.length?`<ul class="lista emp">${mal.map(fe).join("")}</ul>`:""}${bien.length?`<div class="echips">${bien.map(chip).join("")}</div>`:""}`}).join("")}
-    else{const tl=(m.titulares||[]).slice(0,5).map(t=>{const [h,f]=fuenteDe(t.titulo);return `<li><a href="${esc(safeUrl(t.url))}" target="_blank" rel="noopener">${esc(h)}</a><div class="det">${esc(f)} · ${hace(t.hora_utc)}</div></li>`}).join("")||`<li class="det">Sin noticias de riesgo.</li>`;
+    else{const tl=(m.titulares||[]).slice(0,5).map(t=>{const [h,f]=fuenteDe(t.titulo);return `<li><a href="${esc(safeUrl(t.url))}" target="_blank" rel="noopener">${esc(h)}</a><div class="det">${t.oficial?'<span class="tag">Fuente oficial</span> ':""}${esc(f)} · ${hace(t.hora_utc)}</div></li>`}).join("")||`<li class="det">Sin noticias de riesgo de fuentes confiables.</li>`;
       cuerpo=`<p class="det">${m.n3} en 3 h · ${m.n24} en 24 h · ${emo(m.motivo||tend)}</p><ul class="lista">${tl}</ul>`}
     MEDS[m.clave]=`<h3 id="hojaTit">${ic(EIC[m.icono]||"medidor")} ${emo(m.nombre)}</h3><div class="hmed">${gauge(pct,c)}<div>${est(m.nivel)}<p class="det" style="margin:6px 0 0">${m.embalses||m.empresas?"":"Últimas 5 noticias de riesgo"}</p></div></div>${cuerpo}`;
     return mini(pct,c,ic(EIC[m.icono]||"medidor"),esc(CORTO[m.clave]||emo(m.nombre)),m.nivel,`verMed('${m.clave}')`)}).join("");
@@ -833,6 +833,7 @@ function pintar(d){
     ${climaBoton(d)}
     <section class="termo" id="termometro"><h2>${ic("medidor")} Termómetro de riesgos</h2>
       <p class="det">Toca un medidor para ver sus detalles. Solo cuentan las noticias que hablan de daño real: muertes, ataques, militares, economía, banca, salud, energía, petróleo, agua, suministros, transporte o ciberseguridad. Las noticias normales no suben los medidores.</p>
+      <p class="det">Solo se cuentan noticieros conocidos de Puerto Rico y EE. UU. y fuentes oficiales de gobierno (.gov, .mil, pr.gov).</p>
       ${riesgos3(d)}<h3 class="medsub">Por tema</h3><div class="medall">${med}</div></section>
     ${grupo("En Puerto Rico",
       fila("energia","rayo","Electricidad",esc(prE.estado||"Sin datos"),prE.nivel||0,energiaHTML(d))+
