@@ -117,7 +117,8 @@ summary.titsec>span:first-child::before{margin-right:8px;font-size:.8em}
   border:1px solid color-mix(in srgb,var(--c) 45%,var(--line))}
 .hz{color:var(--mut);font-size:14px}
 .nivel{font-size:clamp(56px,14vw,104px);font-weight:800;line-height:.9;color:var(--c);margin:6px 0 14px;text-shadow:0 0 28px color-mix(in srgb,var(--c) 35%,transparent)}
-.escalera{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.escalera{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.escalera.dc{grid-template-columns:repeat(5,1fr)}
 .pel{height:46px;border-radius:6px;background:color-mix(in srgb,var(--c) 12%,var(--carta));border:1px solid color-mix(in srgb,var(--c) 30%,transparent);
   display:flex;align-items:flex-end;padding:5px 7px;font:600 12px/1.1 "Barlow Condensed",sans-serif;color:color-mix(in srgb,var(--c) 70%,#fff)}
 .pel.bajo{background:color-mix(in srgb,var(--c) 30%,var(--carta))}
@@ -229,6 +230,28 @@ body.vmapa main{max-width:1240px}
 .plan{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px 14px;border:1px dashed #2B5A8C;border-radius:14px;color:var(--fg);text-decoration:none;font-size:14px}
 .plan b{font-weight:600}.plan small{display:block;color:var(--mut);font-size:12.5px}.plan .pp{margin-left:auto;white-space:nowrap;font-weight:600;color:#9CC8F5}
 .legal{margin:26px 0 8px;font-size:12px;color:var(--mut);text-align:center}.legal a{color:var(--mut)}
+
+/* nivel 5: la página entera pasa a negro */
+body.nivel5{--bg:#000;--card:#0B0B0B;--carta:#060606;--line:#2C2C2C;background:#000!important;background-image:none!important}
+body.nivel5 .hero2{background:#000;border:1px solid #F2F2F2}body.nivel5 .pel.on{color:#000}
+/* termómetro abierto */
+.termo{margin-top:22px}.termo h2{font:700 24px/1.1 "Barlow Condensed",sans-serif;margin:0 0 4px;display:flex;gap:8px;align-items:center;justify-content:flex-start}
+.riesgos3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.rg{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center}
+.rg b{display:block;font-size:15px}.rg small{display:block;color:var(--mut);font-size:12px;line-height:1.35;margin-top:4px}
+.medall{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.medc{background:var(--carta);border:1px solid var(--line);border-radius:16px;padding:14px}
+.medc .mcab{display:flex;gap:12px;align-items:center}.medc .gauge{width:84px;height:50px;flex:none;margin:0}.rg .gauge{width:96px;height:56px}
+.medc .mtit{font-weight:600;font-size:16px;display:flex;gap:6px;align-items:center}
+.medc .lista li{font-size:14px}.medc.ancho{grid-column:1/-1}
+.emb{list-style:none;margin:10px 0 0;padding:0}.emb li{display:grid;grid-template-columns:12px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.emb .sw{width:12px;height:12px;border-radius:3px}.emb .n{font-size:15px}.emb .n small{color:var(--mut);font-size:12.5px}
+.emb .v{text-align:right;font-variant-numeric:tabular-nums;font-size:14px}.emb .v small{display:block;color:var(--mut);font-size:12px}
+.embley{display:flex;flex-wrap:wrap;gap:6px 12px;margin:10px 0 0;font-size:12.5px;color:var(--mut)}.embley i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.siembra{margin-top:12px;padding:12px;border:1px dashed #FFFFFF66;border-radius:12px}.siembra b{font-size:15px}
+.ref{font-size:12.5px;color:var(--mut);margin-top:10px}.ref a{color:var(--mut)}
+.autor{color:var(--mut)}
+@media (max-width:640px){.riesgos3{grid-template-columns:1fr 1fr 1fr;gap:6px}.rg{padding:8px 6px}.rg small{display:none}.rg b{font-size:13px}.medall{grid-template-columns:1fr}}
 </style>
 <link rel="icon" type="image/svg+xml" href="icono.svg"><link rel="apple-touch-icon" href="icono-180.png">
 </head><body><main>
@@ -236,7 +259,6 @@ body.vmapa main{max-width:1240px}
 <div id="app" hidden></div>
 <div id="hoja" role="dialog" aria-modal="false" aria-labelledby="hojaTit"><div class="asa"></div><button class="cerrar" aria-label="Cerrar" onclick="cerrarHoja()">✕</button><div id="hojaCont"></div></div>
 </main>
-<script src="anuncios.js" defer></script>
 <script>
 const IC={
 nube:'<path d="M7 18.5h10a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7 9.5a4.5 4.5 0 0 0 0 9z"/>',
@@ -283,8 +305,8 @@ function emo(t){let x=esc(t);for(const[k,v] of Object.entries(EMO_IC))x=x.split(
   for(const[k,v] of Object.entries(EMO_DOT))x=x.split(k).join(`<span class="dot" style="background:${v};display:inline-block;margin:0 3px 0 0"></span>`);
   return x.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{1F1E6}-\u{1F1FF}]\uFE0F?/gu,"").replace(/\uFE0F/g,"")}
 function ic(n,c){return `<svg class="${c||"i"}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]||""}</svg>`}
-const NIV=["NORMAL","VIGILANCIA","ELEVADO","ALTO","CRÍTICO"],EMO=["🟢","🔵","🟡","🟠","🔴"],
-      COL=["#2FBF71","#3B8CF6","#E9A825","#F07A2B","#E5484D"];
+const NIV=["NORMAL","VIGILANCIA","ELEVADO","ALTO","CRÍTICO","CATÁSTROFE GLOBAL"],EMO=["🟢","🔵","🟡","🟠","🔴","⚫"],
+      COL=["#2FBF71","#3B8CF6","#E9A825","#F07A2B","#E5484D","#F2F2F2"];
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safeUrl=u=>/^https?:\/\//i.test(u||"")?u:"#";
@@ -377,6 +399,18 @@ function pintarMapa(d){
      .on("click",()=>abrirHoja(`<h3 id="hojaTit">${ic("barco")} ${esc(b.nombre)}</h3><p><span class="pill" style="background:${c};color:#000">${c===AZUL?"EE. UU.":c===ROJO?"Extranjero":"Sin bandera clara"} · ${esc(b.clase)}</span></p>`+
        dl([["MMSI",esc(b.mmsi)],["Última vez",fechaPR(u.t)],["Rumbo",u.rumbo!=null?Math.round(u.rumbo)+"°":""],["Velocidad",u.nudos!=null?u.nudos+" nudos":""],["Posiciones (3 h)",tr.length]])+
        `<p class="det">La línea discontinua es la dirección probable en la próxima hora.</p><p>${enlace("https://www.marinetraffic.com/en/ais/details/ships/mmsi:"+encodeURIComponent(b.mmsi),"Ver buque")}</p>`)).addTo(lb);});
+  // --- vuelos de patrón irregular (posible siembra de nubes): línea blanca ---
+  const lsi=g("siembra"),vp=d.vuelos_patron||{};
+  const vuelos=[...(vp.recientes||[])];if(vp.ultimo&&!vuelos.some(x=>x.fin_utc===vp.ultimo.fin_utc&&x.hex===vp.ultimo.hex))vuelos.push(vp.ultimo);
+  vuelos.forEach(x=>{if(!(x.puntos||[]).length)return;const largo=vp.mas_largo&&x.hex===vp.mas_largo.hex&&x.fin_utc===vp.mas_largo.fin_utc;
+    const ab=()=>abrirHoja(`<h3 id="hojaTit">${ic("avion")} ${esc(x.registro)}</h3><p><span class="pill" style="background:#fff;color:#000">Patrón irregular</span> ${esc(x.tipo)}</p>`+
+      dl([["Desde",fechaPR(x.inicio_utc)],["Hasta",fechaPR(x.fin_utc)],["Duración",x.duracion_min+" min"],["Recorrido",x.ruta_km+" km en un área de "+x.extension_km+" km"],
+          ["Giros grandes",x.giros],["Altitud media",x.alt_media_ft?x.alt_media_ft+" ft":""],["Días visto (30 días)",x.dias_vista_30d]])+
+      `<p class="det">${esc(vp.nota||"")}</p><p>${enlace("https://globe.adsb.lol/?icao="+encodeURIComponent(x.hex),"Ver la aeronave en ADS-B")}</p>`);
+    L.polyline(x.puntos,{color:"#FFFFFF",weight:largo?3.5:2,opacity:largo?.95:.6,dashArray:largo?null:"3 5"}).on("click",ab).addTo(lsi);
+    const u=x.puntos[x.puntos.length-1];L.circleMarker(u,{radius:5,color:"#000",weight:1,fillColor:"#fff",fillOpacity:1}).bindTooltip(x.registro,{direction:"top"}).on("click",ab).addTo(lsi);});
+  if(location.hash==="#siembra"&&vp.mas_largo&&(vp.mas_largo.puntos||[]).length)setTimeout(()=>MAPA.fitBounds(vp.mas_largo.puntos,{padding:[30,30]}),300);
+  else if(location.hash==="#siembra"&&vp.ultimo&&(vp.ultimo.puntos||[]).length)setTimeout(()=>MAPA.fitBounds(vp.ultimo.puntos,{padding:[30,30]}),300);
   // --- satélites ---
   const ls=g("satelites");
   (m.satelites||[]).forEach(s=>{const c=COLSAT(s);
@@ -407,7 +441,8 @@ function mapaHTML(d,alto){return `    <h2 class="maptit">${ic("mapa")} Mapa de P
       <button data-capa="satelites" onclick="toggleCapa(this)">${ic("satelite")} Satélites ${(d.mapa?.satelites||[]).length}</button>
       <button data-capa="puertos" onclick="toggleCapa(this)">${ic("puerto")} Puertos</button>
       <button data-capa="tfr" onclick="toggleCapa(this)">${ic("radar")} Zonas restringidas ${(d.mapa?.tfr||[]).length}</button>
-      <button data-capa="aeropuertos" onclick="toggleCapa(this)">${ic("aeropuerto")} Aeropuertos ${(d.mapa?.aeropuertos||[]).length}</button></div>
+      <button data-capa="aeropuertos" onclick="toggleCapa(this)">${ic("aeropuerto")} Aeropuertos ${(d.mapa?.aeropuertos||[]).length}</button>
+      <button data-capa="siembra" onclick="toggleCapa(this)">${ic("avion")} Patrón de siembra ${(d.vuelos_patron?.recientes||[]).length}</button></div>
       <div id="mapa" style="height:${alto}" role="application" aria-label="Mapa táctico"></div><div class="mapstamp">Actualizado ${hace(d.actualizado_utc)}</div></div>
     <div class="leyenda">
       <div><b>Aviones, barcos y satélites</b>
@@ -416,6 +451,8 @@ function mapaHTML(d,alto){return `    <h2 class="maptit">${ic("mapa")} Mapa de P
       <div><b>Aeropuertos y puertos</b>
         <span><i class="sw r" style="background:${VERDE}"></i>Sin novedades</span><span><i class="sw r" style="background:${AMAR}"></i>Demoras o incidente</span>
         <span><i class="sw r" style="background:${ROJO}"></i>Cerrado</span></div>
+      <div><b>Vuelos de patrón irregular</b>
+        <span><i class="sw" style="background:#fff"></i>Zigzag o círculos 40+ min (posible siembra de nubes, sin confirmar)</span></div>
       <div><b>Zonas aéreas restringidas</b>
         <span><i class="sw" style="background:${NARANJA}"></i>Nueva (últimas 48 h)</span><span><i class="sw" style="background:${ROJO}"></i>Lleva más de 48 h</span></div>
       <div><b>Símbolos</b>
@@ -424,16 +461,37 @@ function mapaHTML(d,alto){return `    <h2 class="maptit">${ic("mapa")} Mapa de P
     </div>
     ${(d.mapa?.buques||[]).length?"":'<p class="det">Ahora mismo no hay buques militares o de gobierno transmitiendo su posición cerca.</p>'}
 `;}
-const FR=["Normal","Atención","Elevado","Alto","Crítico"];
+const FR=["Normal","Atención","Elevado","Alto","Crítico","Catástrofe global"];
 const QUE=["Todo tranquilo. No hay que hacer nada.",
   "Hay algo que vigilar, pero pueden seguir su día normal.",
   "Hay señales que merecen atención. Tengan el teléfono cargado y estén pendientes.",
   "Situación seria. Repasen el plan familiar y confirmen dónde está cada uno.",
-  "Emergencia. Sigan el plan familiar ahora y las instrucciones oficiales."];
+  "Emergencia. Sigan el plan familiar ahora y las instrucciones oficiales.",
+  "Catástrofe global: guerra abierta entre países sin vía diplomática. Quédense juntos, sigan el plan familiar completo y solo las instrucciones oficiales."];
 function est(n,txt){return n==null?"":`<span class="fest" style="--c:${COL[n]}">${txt||FR[n]}</span>`}
 function fila(id,ico,tit,sub,n,cuerpo,txt){return `<details class="fila plegable" data-id="${id}" ${abierto(id,false)?"open":""}>
   <summary><span class="fico">${ic(ico)}</span><span class="ftx"><b>${tit}</b><small>${sub||""}</small></span>${est(n,txt)}<span class="fchev" aria-hidden="true"></span></summary>
   <div class="fcont">${cuerpo}</div></details>`}
+function gauge(pct,c){const arco=Math.PI*40,lleno=arco*pct/100;
+  return `<svg viewBox="0 0 100 58" class="gauge" aria-hidden="true"><path d="M10 50 A40 40 0 0 1 90 50" fill="none" stroke="var(--line)" stroke-width="10" stroke-linecap="round"/>
+    <path d="M10 50 A40 40 0 0 1 90 50" fill="none" stroke="${c}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${lleno} ${arco}"/><text x="50" y="48" text-anchor="middle" class="gnum">${pct}</text></svg>`}
+function riesgos3(d){const R=d.riesgos||[];if(!R.length)return"";
+  return `<div class="riesgos3">${R.map(r=>`<div class="rg">${gauge(Math.max(0,Math.min(100,r.indice)),COL[r.nivel])}<b>${esc(r.nombre)}</b>${est(r.nivel)}<small>${esc(r.descripcion)}</small></div>`).join("")}</div>`}
+const CEMB={desborde:"#8E5BA8",seguridad:"#8DB531",observacion:"#0A93B5",ajustes:"#FDB813",control:"#F37021",fuera:"#D7263D"};
+function embalsesHTML(d){const E=d.embalses||{},L=E.lista||[];if(!L.length)return'<p class="det">Sin datos de embalses ahora.</p>';
+  const fila=e=>`<li><span class="sw" style="background:${CEMB[e.categoria]}"></span><div class="n">${esc(e.nombre)} <small>· ${esc(e.municipio)}</small><br><small>${esc(e.categoria_txt)}${e.hasta_siguiente?` · ${e.hasta_siguiente.metros} m sobre ${esc(e.hasta_siguiente.nivel.toLowerCase())}`:""}</small></div>
+    <div class="v">${e.nivel_m.toFixed(2)} m<small>${e.cambio_24h_m==null?"":(e.cambio_24h_m>0?"▲ +":e.cambio_24h_m<0?"▼ ":"= ")+e.cambio_24h_m.toFixed(2)+" m en 24 h"}</small></div></li>`;
+  const v=d.vuelos_patron||{},u=v.ultimo;
+  const sie=`<div class="siembra"><b>${ic("avion")} Última aeronave con patrón de siembra de nubes (sin confirmar):</b>
+    ${u?`<p style="margin:6px 0 2px"><b>${esc(u.registro)}</b> (${esc(u.tipo)}) · ${fechaPR(u.fin_utc)} · ${u.duracion_min} min en zigzag/círculos · ${u.ruta_km} km recorridos${u.dias_vista_30d>1?` · visto ${u.dias_vista_30d} días este mes`:""}</p>
+       <p class="det" style="margin:0"><a href="mapa.html#siembra">Ver su vuelo en el mapa (línea blanca)</a></p>`
+      :`<p class="det" style="margin:6px 0 0">Ninguna detectada en las últimas 48 h. Vigilando ${v.vigilando||0} avioneta(s) a baja altura sobre PR.</p>`}
+    <p class="det" style="margin:8px 0 0">${esc(v.nota||"")}</p></div>`;
+  return `<p class="det">${esc(E.motivo)} · nivel ahora (USGS) y categoría oficial de la AAA${E.fecha_grafica?" del "+esc(E.fecha_grafica):""}.</p>
+    <ul class="emb">${L.map(fila).join("")}</ul>
+    <div class="embley">${Object.entries(CEMB).map(([k,c])=>`<span><i style="background:${c}"></i>${{desborde:"Desborde",seguridad:"Seguridad",observacion:"Observación",ajustes:"Ajustes",control:"Control",fuera:"Fuera de servicio"}[k]}</span>`).join("")}</div>
+    ${sie}
+    <p class="ref">Referencia de la data: ${(E.fuentes||[]).map(f=>enlace(f.url,f.nombre)).join(" · ")}${E.grafica_aaa?" · "+enlace(E.grafica_aaa,"gráfica oficial de hoy (AAA)"):""}${v.fuente?" · Vuelos: "+enlace(v.fuente.url,v.fuente.nombre):""}</p>`}
 function grupo(t,filas){return filas.trim()?`<h2 class="gtit">${t}</h2><div class="grupo">${filas}</div>`:""}
 function mapaBoton(d){const m=d.mapa||{};
   return `<a class="mapbtn2" href="mapa.html"><span class="fico">${ic("mapa")}</span><span class="ftx"><b>Ver el mapa</b>
@@ -465,9 +523,9 @@ function defconHTML(d){const x=d.defcon||{};if(!x.defcon)return"";
 const AREA_ES={electrica:"Electricidad",telecom:"Comunicaciones",ciber:"Ciber",caribe:"Militar Caribe",pr:"Seguridad",emergencia:"Emergencia",espacio:"GPS y espacio",suministros:"Suministros"};
 function npHTML(d){const L=d.noticias_pr||[];if(!L.length)return`<p class="det">Sin noticias por ahora.</p>`;
   const rel=L.filter(a=>a.areas.length), otras=L.filter(a=>!a.areas.length);
-  const li=a=>`<li>${enlace(a.url,a.titulo)}<div class="det">${esc(a.medio)} · ${fechaPR(a.hora_utc)}${a.areas.length?" · "+a.areas.map(x=>`<span class="tag">${esc(AREA_ES[x]||x)}</span>`).join(" "):""}</div></li>`;
+  const li=a=>`<li>${enlace(a.url,a.titulo)}<div class="det">${esc(a.medio)}${a.autor?` <span class="autor">· Por ${esc(a.autor)}</span>`:""} · ${fechaPR(a.hora_utc)}${a.areas.length?" · "+a.areas.map(x=>`<span class="tag">${esc(AREA_ES[x]||x)}</span>`).join(" "):""}</div></li>`;
   const fu=Object.entries(d.noticieros_pr||{}).map(([k,v])=>`<span class="chip2">${esc(k)} <b>${v??`<span class="dot" style="background:#E5484D;display:inline-block;margin:0"></span>`}</b></span>`).join("");
-  return `<p class="det">Las noticias marcadas con un área también suman al termómetro de noticias, a electricidad y a suministros.</p>
+  return `<p class="det">Cada titular lleva a la noticia completa en la página del medio. Los títulos pertenecen a sus medios y periodistas.</p>
     ${rel.length?`<div class="bloque"><h3>Seguridad y servicios</h3><ul class="lista">${rel.slice(0,15).map(li).join("")}</ul></div>`:""}
     ${otras.length?`<details class="plan"><summary>Otras ${otras.length} noticias</summary><ul class="lista">${otras.slice(0,25).map(li).join("")}</ul></details>`:""}
     <details class="plan"><summary>Noticieros consultados</summary><div class="chips2" style="margin:8px 0">${fu}</div></details>`;}
@@ -507,24 +565,20 @@ function pintar(d){
   const fu=Object.entries(d.fuentes||{}).map(([k,v])=>`<li><span class="dot" style="background:${v.ok?COL[0]:COL[3]};display:inline-block;margin:0 6px 0 0"></span>${esc(k)}</li>`).join("");
   const man=(d.consulta_manual||[]).map(m=>`<li><a href="${esc(safeUrl(m.url))}" target="_blank" rel="noopener">${emo(m.nombre)}</a></li>`).join("");
   const med=(d.medidores||[]).map(m=>{const pct=Math.max(0,Math.min(100,m.indice)),c=COL[m.nivel];
-    const arco=Math.PI*40, lleno=arco*pct/100;
     const tend=m.base==null?"aprendiendo lo normal…":(m.n24>m.base*1.5?`▲ sobre lo normal (${m.base}/día)`:m.n24<m.base*0.7?`▼ bajo lo normal (${m.base}/día)`:`≈ normal (${m.base}/día)`);
-    if(m.empresas){const grupos={};m.empresas.forEach(e=>(grupos[e.grupo]=grupos[e.grupo]||[]).push(e));
+    let cuerpo="",ancho=false;
+    if(m.embalses){cuerpo=embalsesHTML(d);ancho=true}
+    else if(m.empresas){const grupos={};m.empresas.forEach(e=>(grupos[e.grupo]=grupos[e.grupo]||[]).push(e));ancho=true;
       const orden=["Nube e internet","Comunicación y oficina","Pagos y comercio","IA y desarrollo","Datos y seguridad"];
-      const fila=e=>`<li><span class="edot" style="background:${COL[e.nivel]}"></span><div><a href="${esc(safeUrl(e.url))}" target="_blank" rel="noopener">${esc(e.nombre)}</a>${e.grande?' <span class="emp-b">clave</span>':""}
+      const fe=e=>`<li><span class="edot" style="background:${COL[e.nivel]}"></span><div><a href="${esc(safeUrl(e.url))}" target="_blank" rel="noopener">${esc(e.nombre)}</a>${e.grande?' <span class="emp-b">clave</span>':""}
           <div class="det">${esc(e.estado)}</div>${(e.incidentes||[]).slice(0,2).map(i=>`<div class="det">${esc(i.titulo)}</div>`).join("")}</div></li>`;
       const chip=e=>`<a class="echip" href="${esc(safeUrl(e.url))}" target="_blank" rel="noopener"><span class="edot" style="background:${COL[0]}"></span>${esc(e.nombre)}</a>`;
-      m.extra=orden.filter(g=>grupos[g]).map(g=>{const mal=grupos[g].filter(e=>e.nivel),bien=grupos[g].filter(e=>!e.nivel);
-        return `<div class="emp-g">${esc(g)}</div>${mal.length?`<ul class="lista emp">${mal.map(fila).join("")}</ul>`:""}${bien.length?`<div class="echips">${bien.map(chip).join("")}</div>`:""}`}).join("")}
-    const tl=(m.titulares||[]).map(t=>{const [h,f]=fuenteDe(t.titulo);return `<li><a href="${esc(safeUrl(t.url))}" target="_blank" rel="noopener">${esc(h)}</a><div class="det">${esc(f)} · ${hace(t.hora_utc)}</div></li>`}).join("")||`<li class="det">Sin noticias.</li>`;
-    return `<details class="card med"><summary>
-      <svg viewBox="0 0 100 58" class="gauge" aria-hidden="true"><path d="M10 50 A40 40 0 0 1 90 50" fill="none" stroke="var(--line)" stroke-width="10" stroke-linecap="round"/>
-      <path d="M10 50 A40 40 0 0 1 90 50" fill="none" stroke="${c}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${lleno} ${arco}"/>
-      <text x="50" y="48" text-anchor="middle" class="gnum">${pct}</text></svg>
-      <div class="mtit">${ic(EIC[m.icono]||"medidor")} ${emo(m.nombre)}</div>
-      <div style="margin-top:4px">${est(m.nivel)}</div></summary>
-      ${m.empresas?`<p class="det">${esc(m.motivo)}. Según la página de estado oficial de cada empresa. Las marcadas “clave” sostienen a muchos otros servicios.</p>${m.extra}`
-        :`<p class="det">${m.n3} noticias en 3 h · ${m.n24} en 24 h · ${emo(m.motivo||tend)}</p><ul class="lista">${tl}</ul>`}</details>`}).join("");
+      cuerpo=`<p class="det">${esc(m.motivo)}. Según la página de estado oficial de cada empresa; las “clave” sostienen a muchos otros servicios.</p>`+
+        orden.filter(g=>grupos[g]).map(g=>{const mal=grupos[g].filter(e=>e.nivel),bien=grupos[g].filter(e=>!e.nivel);
+        return `<div class="emp-g">${esc(g)}</div>${mal.length?`<ul class="lista emp">${mal.map(fe).join("")}</ul>`:""}${bien.length?`<div class="echips">${bien.map(chip).join("")}</div>`:""}`}).join("")}
+    else{const tl=(m.titulares||[]).slice(0,3).map(t=>{const [h,f]=fuenteDe(t.titulo);return `<li><a href="${esc(safeUrl(t.url))}" target="_blank" rel="noopener">${esc(h)}</a><div class="det">${esc(f)} · ${hace(t.hora_utc)}</div></li>`}).join("")||`<li class="det">Sin noticias de riesgo.</li>`;
+      cuerpo=`<p class="det">${m.n3} en 3 h · ${m.n24} en 24 h · ${emo(m.motivo||tend)}</p><ul class="lista">${tl}</ul>`}
+    return `<div class="medc${ancho?" ancho":""}"><div class="mcab">${gauge(pct,c)}<div><div class="mtit">${ic(EIC[m.icono]||"medidor")} ${emo(m.nombre)}</div><div style="margin-top:4px">${est(m.nivel)}</div></div></div>${cuerpo}</div>`}).join("");
   const pts=(d.puertos||[]).map(p=>{const rep=(p.reportes||[]).map(r=>{const [h,f]=fuenteDe(r.titulo);
       return `<li><a href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener">${esc(h)}</a><div class="det">${esc(f)} · ${fechaPR(r.hora_utc)}</div></li>`}).join("");
     return `<div class="card puerto" style="border-left:6px solid ${COL[p.nivel]}"><div class="mtit">${emo(p.nombre)}</div>
@@ -561,6 +615,7 @@ function pintar(d){
   const app=document.getElementById("app");
   if(VISTA==="mapa"){
     document.body.classList.add("vmapa");
+    document.body.classList.toggle("nivel5",n===5);
     app.innerHTML=`<div class="mapbar" style="border-left:8px solid ${COL[n]}"><a href="./" class="volver">‹ Panel</a>
       <div><span class="dot" style="background:${COL[n]};display:inline-block;margin:0 4px 0 0"></span><b>Nivel ${n} · ${FR[n]}</b> <span class="det">· Índice de riesgo ${esc((d.riesgo_familiar?.etiqueta||"").toLowerCase())} · actualizado ${hace(d.actualizado_utc)}</span></div></div>
       ${mapaHTML(d,"calc(100vh - 230px)")}`;
@@ -579,11 +634,14 @@ function pintar(d){
   app.innerHTML=`<header class="cab"><div class="marca">${ic("logo","logo")}OSINT Puerto Rico</div>
       <div class="det">Actualizado ${hace(d.actualizado_utc)}</div></header>
     <section class="hero2" style="--c:${COL[n]}"><div class="hz">Nivel de amenaza en Puerto Rico</div>
-      <div class="nivel">${FR[n]}</div><div class="nnum">Nivel ${n} de 4</div><ol class="escalera" aria-label="Escala de amenaza">${esc5}</ol>
+      <div class="nivel">${FR[n]}</div><div class="nnum">Nivel ${n} de 5</div><ol class="escalera" aria-label="Escala de amenaza">${esc5}</ol>
       <p class="que">${QUE[n]}</p>
       ${n>0?`<details class="porque"><summary>¿Por qué?</summary><p>${emo(d.resumen)}</p></details>`:""}</section>
     ${riesgoHTML(d)}
     ${mapaBoton(d)}
+    <section class="termo" id="termometro"><h2>${ic("medidor")} Termómetro de riesgos</h2>
+      <p class="det">Solo cuentan las noticias que hablan de daño real: muertes, ataques, militares, economía, banca, salud, energía, petróleo, agua, suministros, transporte o ciberseguridad. Las noticias normales no suben los medidores.</p>
+      ${riesgos3(d)}<div class="medall">${med}</div></section>
     ${grupo("En Puerto Rico",
       fila("energia","rayo","Electricidad",esc(prE.estado||"Sin datos"),prE.nivel||0,energiaHTML(d))+
       fila("interrupciones","globo","Internet y aplicaciones",`${itsPR.length?itsPR.length+" problema(s) que pueden afectar a PR":"Sin problemas que afecten a PR"}`,mx(itsPR.map(x=>x.nivel)),
@@ -600,19 +658,16 @@ function pintar(d){
         <p class="det">Con demoras programadas: ${(ea.demoras_programadas||[]).length}.</p></div>`))}
     ${grupo("Noticias",
       fila("noticiaspr","diario","Noticias de Puerto Rico",`${(d.noticias_pr||[]).length} recientes de ${Object.values(d.noticieros_pr||{}).filter(Boolean).length} noticieros · ${(d.noticias_pr||[]).filter(a=>a.areas.length).length} sobre seguridad o servicios`,null,npHTML(d))+
-      fila("medidores","medidor","Termómetro de noticias",medMax?`Lo más alto: ${esc(medMax.nombre)}`:"",medMax?medMax.nivel:0,`<p class="det">Cuánto se habla de cada tema comparado con lo normal. Toca uno para ver sus noticias.</p><div class="gridm">${med}</div>`)+
       fila("titulares","diario","Titulares","Prensa sin verificar",null,`<ul class="lista">${tit}</ul>`)+
       (nb?fila("netblocks","sinred","Cortes de internet en el mundo","Reportes de NetBlocks",null,`<ul class="lista">${nb}</ul>`):""))}
-    <div class="anuncio" data-lugar="panel"></div>
     ${grupo("Más",
       (d.defcon&&d.defcon.defcon?fila("defcon","alerta","Estimación DEFCON",`No oficial · ${d.defcon.nuclear?"riesgo nuclear "+d.defcon.nuclear+" · ":""}${Object.values(d.defcon.comandos||{}).filter(v=>v<5).length} comandos en alerta`,Math.max(0,Math.min(4,5-d.defcon.defcon)),defconHTML(d),"DEFCON "+d.defcon.defcon):"")+
       fila("historial","reloj","Historial de alertas","",null,`<ul class="lista">${hist}</ul>`)+
       fila("fuentes","base","Fuentes",fallas?`${fallas} sin responder ahora`:"Todas responden",null,`<ul class="cols">${fu}</ul><h3 style="margin-top:14px">Consulta manual</h3><ul class="cols">${man}</ul>`))}
     <a class="mapbtn2 globo fin" href="beta.html?v=${Date.now()}"><span class="fico">${ic("globo")}</span><span class="ftx"><b>Globo de noticias <span class="tag">beta</span></b>
     <small>Las noticias de PR y las alertas sobre PR, en un globo 3D</small></span><span class="fchev"></span></a>
-    <a class="plan" id="plan" href="suscripcion.html"><span><b>Resumen cada mañana, sin anuncios</b><small>Lo que pasó ayer, los riesgos y tu plan familiar en tu email</small></span><span class="pp">$5.99/año</span></a>
-    <p class="legal"><a href="cuenta.html">Mi cuenta</a> · <a href="privacidad.html">Privacidad</a> · <a href="terminos.html">Términos</a></p>`;
-  window.APR_ANUNCIOS&&APR_ANUNCIOS.pintar(app).then(()=>APR_ANUNCIOS.suscrito()).then(ok=>{const pl=document.getElementById("plan");if(ok&&pl){pl.href="cuenta.html";pl.innerHTML='<span><b>Tu suscripción está activa</b><small>Cambia los temas de tu resumen de la mañana</small></span><span class="pp">Mi cuenta</span>'}});
+    <p class="legal">Cada noticia pertenece a su medio y periodista; aquí solo se enlaza a la fuente original.<br><a href="fuentes.html">Fuentes y derechos de autor</a> · <a href="privacidad.html">Privacidad</a> · <a href="terminos.html">Términos</a></p>`;
+  document.body.classList.toggle("nivel5",n===5);
   document.getElementById("login").hidden=true; app.hidden=false;
 
 }

@@ -151,6 +151,15 @@ def _sede(medio):
         if _n(k) in _n(medio or ""): return v
     return SEDE_DEFECTO
 
+def extracto(txt, maximo=160):
+    """Extracto breve (no el artículo): primera frase del resumen que publica el propio medio en su RSS,
+    cortado en una palabra completa. La noticia completa siempre se lee en la página del medio."""
+    t = re.sub(r"\s+", " ", txt or "").strip()
+    if len(t) <= maximo: return t
+    f = re.split(r"(?<=[.!?])\s", t)[0]
+    if 40 <= len(f) <= maximo: return f
+    return t[:maximo].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+
 def geo_noticias(noticias_pr, titulares, limite_pr=120, externos=()):
     out = []
     ecos = _ecos(noticias_pr[:limite_pr])
@@ -171,7 +180,8 @@ def geo_noticias(noticias_pr, titulares, limite_pr=120, externos=()):
                     "areas": a.get("areas", []), "hora_utc": a["t"].isoformat(timespec="minutes"),
                     "sede": list(_sede(a.get("medio"))), "medio_c": canon(a.get("medio")),
                     "eco_medios": ecos[i][0], "eco_horas": ecos[i][1], "eco_n": ecos[i][2], "eco_id": ecos[i][3], "primero": ecos[i][4],
-                    "resumen": re.sub(r"\s+", " ", a.get("desc", "")).strip()[:260],
+                    "autor": a.get("autor", ""),
+                    "resumen": extracto(a.get("desc", "")),
                     "externas": externas(a["titulo"]), "validacion": validacion(ecos[i][0], externas(a["titulo"]))})
     for t in titulares:
         if not menciona_pr(t["titulo"]): continue

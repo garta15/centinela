@@ -6,8 +6,8 @@ export const TEMAS = {
   pr: "Seguridad en PR", emergencia: "Emergencias", espacio: "GPS y espacio", suministros: "Suministros y puertos",
   mundo: "Alertas de afuera sobre PR", eeuu: "Noticias de PR sobre EE. UU.", general: "Otras noticias de PR",
 };
-const NIVEL = ["Normal", "Atención", "Elevado", "Alto", "Crítico"];
-const COLOR = ["#2FBF71", "#3B8CF6", "#E9A825", "#F07A2B", "#E5484D"];
+const NIVEL = ["Normal", "Atención", "Elevado", "Alto", "Crítico", "Catástrofe global"];
+const COLOR = ["#2FBF71", "#3B8CF6", "#E9A825", "#F07A2B", "#E5484D", "#F2F2F2"];
 const GRAVE = /hurac|tormenta tropical|terremoto|sismo de magnitud [5-9]|tsunami|terroris|atentado|ataque|bomba|explosi|amenaza|evacua|tirador|seguridad nacional|guerra|misil|estado de emergencia|apag[oó]n (general|total|masivo)|toda la isla|colaps|hurricane|earthquake|attack|terror|threat|missile|evacuat|state of emergency|blackout|islandwide|warship|buques? de guerra|despliegue militar/i;
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -134,7 +134,7 @@ export function armarResumen({ archivo, estado, suscriptor, sitio }) {
     return `<tr><td style="padding:10px 0;border-top:1px solid #22324a">
       <div style="font-size:12px;color:${c};font-weight:600">${["Calma", "De cuidado", "Grave"][g]}${val ? ` · <span style="color:#8FA6BF;font-weight:400">${esc(val)}</span>` : ""}</div>
       <a href="${esc(url(n.url))}" style="color:#E8EEF6;font-size:15px;line-height:1.4;text-decoration:none">${esc(limpio(n.titulo))}</a>
-      <div style="font-size:12px;color:#8FA6BF;margin-top:2px">${esc(n.medio_c || n.medio || "")} · ${horaPR(n.hora_utc)}${(n.eco_medios || 0) >= 2 ? ` · la publicaron ${n.eco_medios} medios` : ""}</div></td></tr>`;
+      <div style="font-size:12px;color:#8FA6BF;margin-top:2px">Fuente: ${esc(n.medio_c || n.medio || "")}${n.autor ? ` · Por ${esc(n.autor)}` : ""} · ${horaPR(n.hora_utc)}${(n.eco_medios || 0) >= 2 ? ` · la publicaron ${n.eco_medios} medios` : ""}</div></td></tr>`;
   };
   const html = `<!doctype html><html lang="es"><body style="margin:0;background:#0A1626;font-family:Arial,Helvetica,sans-serif;color:#E8EEF6">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#0A1626"><tr><td align="center" style="padding:24px 12px">
@@ -143,7 +143,7 @@ export function armarResumen({ archivo, estado, suscriptor, sitio }) {
 <tr><td style="font-size:24px;font-weight:bold;padding:4px 0 2px">${esc(fechaLarga(fecha))}</td></tr>
 <tr><td style="padding:14px 16px;background:#10223A;border-radius:12px;border-left:4px solid ${COLOR[nmax]}">
   <div style="font-size:13px;color:#8FA6BF">Nivel máximo de amenaza ayer</div>
-  <div style="font-size:22px;font-weight:bold;color:${COLOR[nmax]}">${NIVEL[nmax]} (nivel ${nmax} de 4)</div>
+  <div style="font-size:22px;font-weight:bold;color:${COLOR[nmax]}">${NIVEL[nmax]} (nivel ${nmax} de 5)</div>
   <div style="font-size:13px;color:#C9D6E6;margin-top:4px">Ahora mismo: ${NIVEL[nivelHoy]}.</div></td></tr>
 ${riesgos.length ? `<tr><td style="padding:20px 0 4px;font-size:17px;font-weight:bold">Riesgos de ayer</td></tr>
 <tr><td><table role="presentation" width="100%" cellpadding="0" cellspacing="0">${riesgos.map(s => `<tr><td style="padding:8px 0;border-top:1px solid #22324a">
@@ -168,7 +168,7 @@ ${plan ? `<tr><td style="padding:22px 0 4px;font-size:17px;font-weight:bold">Tu 
   <div style="font-size:12px;color:#8FA6BF;margin-top:8px">Repasa con tu familia dónde se encuentran y cómo se comunican si fallan los celulares.</div></td></tr>` : ""}
 <tr><td style="padding:22px 0"><a href="${sitio}" style="background:#3B8CF6;color:#fff;text-decoration:none;padding:12px 18px;border-radius:99px;font-size:14px;display:inline-block">Abrir el panel</a></td></tr>
 <tr><td style="font-size:12px;color:#8FA6BF;line-height:1.6;border-top:1px solid #22324a;padding-top:12px">
-  Recibes este correo porque te suscribiste a OSINT Puerto Rico. Las noticias vienen de los noticieros de PR y fuentes abiertas; los enlaces llevan a la fuente original.<br>
+  Recibes este correo porque te suscribiste a OSINT Puerto Rico. Cada noticia pertenece a su medio y periodista; aquí solo va el título y el enlace a la fuente original.<br>
   <a href="${enlaceCuenta}" style="color:#BFD8FF">Cambiar mis temas</a> · <a href="${baja}" style="color:#BFD8FF">Dejar de recibir este resumen</a><br>
   ${esc(suscriptor.direccion || "")}</td></tr>
 </table></td></tr></table></body></html>`;

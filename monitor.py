@@ -29,8 +29,8 @@ STATE_FILE = os.path.join(BASE, "state.json")
 UA = {"User-Agent": "CentinelaFamiliar/1.0 (uso privado no comercial)"}
 TIMEOUT = 20
 
-NIVELES = ["NORMAL", "VIGILANCIA", "ELEVADO", "ALTO", "CRÍTICO"]
-EMOJI = ["🟢", "🔵", "🟡", "🟠", "🔴"]
+NIVELES = ["NORMAL", "VIGILANCIA", "ELEVADO", "ALTO", "CRÍTICO", "CATÁSTROFE GLOBAL"]
+EMOJI = ["🟢", "🔵", "🟡", "🟠", "🔴", "⚫"]
 CFG = yaml.safe_load(open(os.path.join(BASE, "config.yaml"), encoding="utf-8"))
 # Datos sensibles: vienen de Secrets/.env, nunca del repositorio público.
 #   ZONAS_FAMILIA = [{"nombre":"Base","lat":18.2,"lon":-66.5,"radio_km":600}, ...]
@@ -64,7 +64,7 @@ def zona_cercana(lat, lon):
 
 def senal(fuente, categoria, nivel, titulo, detalle="", lat=None, lon=None,
           url="", clave=None, alcance="global", seccion="infra"):
-    nivel = max(0, min(4, int(nivel)))
+    nivel = max(0, min(4, int(nivel)))   # el nivel 5 solo lo declara evaluar()
     return {
         "id": hashlib.sha1((clave or f"{fuente}|{titulo}").encode()).hexdigest()[:12],
         "fuente": fuente, "categoria": categoria, "nivel": nivel,
@@ -484,7 +484,15 @@ def _leer_feed(medio, url):
         except Exception:
             continue
         desc = re.sub(r"<[^>]+>", " ", it.findtext("description") or "")[:300]
-        if tit: out.append({"t": t.astimezone(timezone.utc), "titulo": tit, "url": link.strip(), "medio": medio, "desc": desc})
+        # Autor/periodista tal como lo publica el medio (dc:creator, author o Atom author/name)
+        autor = (it.findtext("{http://purl.org/dc/elements/1.1/}creator") or it.findtext("author")
+                 or it.findtext("{http://www.w3.org/2005/Atom}author/{http://www.w3.org/2005/Atom}name") or "")
+        autor = re.sub(r"\s+", " ", re.sub(r"<[^>]+>|\S+@\S+|\(|\)", " ", autor)).strip(" ,")[:80]
+        prim = re.sub(r"\W", "", medio.lower().split()[0]) if medio else ""
+        if autor and (re.sub(r"\W", "", autor.lower()) in re.sub(r"\W", "", medio.lower())
+                      or (len(prim) > 3 and prim in re.sub(r"\W", "", autor.lower())) or re.search(r"redacci|staff|newsroom", autor, re.I)):
+            autor = ""   # el "autor" es el propio medio o su redacción
+        if tit: out.append({"t": t.astimezone(timezone.utc), "titulo": tit, "url": link.strip(), "medio": medio, "desc": desc, "autor": autor})
     return out
 
 def noticias_pr():
@@ -552,6 +560,24 @@ MEDIDORES_DEF = [
      [('(Navy OR warship OR "aircraft carrier" OR military OR troops OR strike) (Caribbean OR "Puerto Rico" OR Venezuela OR Cuba)', "en")]),
     ("suministros", "🚢", "Suministros y puertos de PR",
      [('Puerto Rico (escasez OR desabasto OR "puerto de San Juan" OR naviera OR "huelga portuaria" OR "Ley Jones" OR combustible)', "es")]),
+    ("economia", "💵", "Economía y banca",
+     [('("bank failure" OR "bank run" OR "banking crisis" OR "stock market crash" OR "market crash" OR recession OR "debt default" OR FDIC) ("United States" OR global OR "Wall Street")', "en"),
+      ('Puerto Rico (quiebra OR "crisis económica" OR banco OR cooperativa OR inflación OR "alza en precios" OR despidos)', "es")]),
+    ("salud", "🏥", "Salud y hospitales",
+     [('(outbreak OR epidemic OR pandemic OR "health emergency" OR "hospital overwhelmed" OR CDC) ("United States" OR global OR "Puerto Rico")', "en"),
+      ('Puerto Rico (hospital OR dengue OR brote OR epidemia OR "Departamento de Salud" OR "sala de emergencia" OR medicamentos)', "es")]),
+    ("agua", "💧", "Agua potable",
+     [('Puerto Rico (AAA OR "sin agua" OR racionamiento OR sequía OR embalse OR "servicio de agua")', "es"),
+      ('("water shortage" OR "boil water" OR "water contamination" OR "water main break") ("United States" OR "Puerto Rico")', "en")]),
+    ("petroleo", "🛢️", "Petróleo y combustible",
+     [('("oil prices" OR OPEC OR "oil supply" OR "fuel shortage" OR "Strait of Hormuz" OR refinery OR "gas prices") (surge OR spike OR shortage OR attack OR cut OR disruption)', "en"),
+      ('Puerto Rico (gasolina OR combustible OR diésel OR "precio del petróleo" OR gasolineras)', "es")]),
+    ("transporte", "✈️", "Transporte y viajes",
+     [('("flights canceled" OR "ground stop" OR "airport closed" OR "air traffic control" OR "rail strike" OR "port strike" OR "transit shutdown") ("United States" OR nationwide)', "en"),
+      ('Puerto Rico (aeropuerto OR "vuelos cancelados" OR AMA OR "Tren Urbano" OR lanchas OR "cierre de carretera" OR ATM)', "es")]),
+    ("guerra", "🌐", "Guerra y tensiones mundiales",
+     [('("world war" OR "declaration of war" OR "declares war" OR "nuclear war" OR "general mobilization" OR "severs diplomatic ties" OR "Article 5" OR "military escalation")', "en"),
+      ('("guerra mundial" OR "declara la guerra" OR "guerra nuclear" OR "rompe relaciones diplomáticas" OR "movilización militar")', "es")]),
     ("pr", "🇵🇷", "Seguridad en Puerto Rico",
      [('Puerto Rico (emergencia OR avería OR "sin servicio" OR ciberataque OR amenaza OR "Guardia Nacional" OR militares OR evacuación OR "sin señal")', "es")]),
 ]
@@ -559,7 +585,30 @@ MEDIDORES_DEF = [
 FRASES_GRAVES = ["nationwide outage", "nationwide blackout", "attack on the united states", "attack on us soil",
                  "martial law", "national emergency declared", "nuclear attack", "missile attack on",
                  "defcon 2", "defcon 1", "all networks down", "internet shutdown", "cyberattack on us grid",
-                 "apagón general", "sin comunicaciones", "ataque contra estados unidos"]
+                 "apagón general", "sin comunicaciones", "ataque contra estados unidos",
+                 "world war iii", "declares war on", "declaration of war", "nuclear strike", "nuclear war",
+                 "bank run", "banking collapse", "market crash", "pandemic declared", "guerra mundial", "declara la guerra"]
+# Solo cuentan como riesgo las noticias que hablan de daño real: muertes, militares, ataques, economía, salud,
+# energía, petróleo, agua, suministros, transporte, ciberseguridad o banca. Las noticias normales no suben los medidores.
+PELIGRO = re.compile(
+    r"muert|fallec|asesin|herid|v[ií]ctima|killed|\bdead\b|deaths?\b|injur|casualt|"
+    r"milit|tropa|soldad|ej[eé]rcito|naval|armada|troops|army|navy|marines|warship|"
+    r"ataque|atac|bomb|misil|dispar|tiroteo|explosi|terror|attack|strike|missile|shoot|explos|"
+    r"guerra|\bwar\b|invasi|invad|nuclear|escalat|escalad|"
+    r"econom|recesi|recession|inflaci|inflation|crash|colaps|collapse|quiebra|bankrupt|default|despid|layoff|"
+    r"banc|bank|financ|cooperativa|bolsa|stocks?\b|"
+    r"salud|health|hospital|brote|outbreak|epidem|pandem|dengue|virus|"
+    r"energ|el[eé]ctric|apag[oó]n|\bluz\b|power|blackout|grid|"
+    r"petr[oó]le|\boil\b|gasolin|combustib|fuel|di[eé]sel|"
+    r"\bagua\b|water|sequ[ií]a|drought|racionamiento|embalse|"
+    r"suministr|supply|escasez|shortage|desabast|puerto|port\b|navier|"
+    r"transport|aeropuerto|airport|vuelos?\b|flights?\b|carreter|tren|rail|"
+    r"ciber|cyber|hack|ransomware|"
+    r"emergenc|evacua|desastre|disaster|hurac|tsunami|sismo|terremoto|earthquake|outage|interrupci|ca[ií]da|falla", re.I)
+# Ámbito de cada medidor para los tres medidores de riesgo
+AMBITO = {"social": ["pr", "agua", "salud", "suministros", "embalses", "electrica"],
+          "nacional": ["telecom", "ciber", "terror", "emergencia", "economia", "transporte", "nube"],
+          "mundial": ["ataque", "guerra", "caribe", "petroleo", "espacio"]}
 MEDIDORES = []
 
 _ULTIMA_RSS = [0.0]
@@ -590,8 +639,8 @@ def f_medidores():
     """Medidores: volumen de noticias en vivo (3 h y 24 h) vs. lo normal, por tema."""
     out = []
     bases = ESTADO_REF.setdefault("medidores_base", {})
-    if ESTADO_REF.get("med_ver") != 2:     # se añadieron los noticieros de PR: el "normal" se recalcula
-        bases.clear(); ESTADO_REF["med_ver"] = 2
+    if ESTADO_REF.get("med_ver") != 3:     # filtro de peligro y medidores nuevos: el "normal" se recalcula
+        bases.clear(); ESTADO_REF["med_ver"] = 3
     for clave, ico, nombre, consultas in MEDIDORES_DEF:
         arts, vistos = [], set()
         for q, idioma in consultas:
@@ -608,6 +657,7 @@ def f_medidores():
                 k = a["titulo"].rsplit(" - ", 1)[0].lower()[:80]
                 if k not in vistos:
                     vistos.add(k); arts.append(a)
+        arts = [a for a in arts if PELIGRO.search(a["titulo"]) and (NOW - a["t"]).total_seconds() <= 48 * 3600]   # solo riesgo real y reciente
         arts.sort(key=lambda a: a["t"], reverse=True)
         n24 = sum(1 for a in arts if (NOW - a["t"]).total_seconds() <= 86400)
         r3 = [a for a in arts if (NOW - a["t"]).total_seconds() <= 3 * 3600]
@@ -1867,6 +1917,255 @@ def evaluar_riesgo_familiar(senales):
             "planes": planes,
             "nota": "Evaluación automática con datos públicos. Ante cualquier duda, siguen mandando las instrucciones oficiales (NMEAD, FEMA, 911)."}
 
+# ------------------------------------------------------------------ vuelos de patrón irregular
+# Avionetas a baja altura sobre PR que vuelan en zigzag o en círculos durante mucho rato y vuelven a aparecer.
+# Así vuelan, entre otros, los aviones de siembra de nubes, pero también los de fotografía aérea, mapeo,
+# patrullaje, fumigación y entrenamiento: la herramienta muestra el patrón; no puede confirmar el propósito.
+PR_VUELO = (17.6, 18.9, -67.7, -65.0)
+AEROPUERTOS_PR = [(18.439, -66.002), (18.457, -66.098), (18.495, -67.129), (18.008, -66.563), (18.255, -67.149),
+                  (18.245, -65.643), (18.450, -66.675), (18.115, -65.493), (18.313, -65.304), (18.138, -65.801)]
+TIPOS_LIGEROS = re.compile(r"^(C1\d\d|C20[5-8]|C21\d|C3[0-4]\d|C402|C414|C421|C425|P28|PA\d|P32|PA3|BE\d\d|BE[0-9]|B350|"
+                           r"BE20|BE9|M20|SR2\d|DA4\d|AA5|AC\d\d|PC12|PAY\d|TBM|DHC|GA8|AT\d\d|AN2|C182|C172)", re.I)
+VUELOS_PATRON = {}
+
+def _rumbo(a, b):
+    y = math.sin(math.radians(b[1] - a[1])) * math.cos(math.radians(b[0]))
+    x = math.cos(math.radians(a[0])) * math.sin(math.radians(b[0])) - \
+        math.sin(math.radians(a[0])) * math.cos(math.radians(b[0])) * math.cos(math.radians(b[1] - a[1]))
+    return (math.degrees(math.atan2(y, x)) + 360) % 360
+
+def _analizar_sesion(pts):
+    """pts: [[lat, lon, alt, epoch]] de un mismo vuelo. Devuelve métricas del patrón."""
+    dur = (pts[-1][3] - pts[0][3]) / 60
+    ruta = sum(km(a[0], a[1], b[0], b[1]) for a, b in zip(pts, pts[1:]))
+    lats, lons = [p[0] for p in pts], [p[1] for p in pts]
+    extension = max(1.0, km(min(lats), min(lons), max(lats), max(lons)))
+    # giros: cambios de rumbo grandes entre tramos de al menos 1 km
+    tramos = [(a, b) for a, b in zip(pts, pts[1:]) if km(a[0], a[1], b[0], b[1]) >= 1.0]
+    rumbos = [_rumbo(a, b) for a, b in tramos]
+    giros = [min(abs(r2 - r1), 360 - abs(r2 - r1)) for r1, r2 in zip(rumbos, rumbos[1:])]
+    grandes = sum(1 for g in giros if g >= 60)
+    cerca_arpt = sum(1 for p in pts if min(km(p[0], p[1], a, b) for a, b in AEROPUERTOS_PR) <= 6) / len(pts)
+    altos = [p[2] for p in pts if isinstance(p[2], (int, float))]
+    return {"duracion_min": round(dur), "ruta_km": round(ruta), "extension_km": round(extension),
+            "tortuosidad": round(ruta / extension, 1), "giros": grandes, "cerca_aeropuerto": round(cerca_arpt, 2),
+            "alt_media_ft": int(sum(altos) / len(altos)) if altos else None}
+
+def f_vuelos_patron():
+    """Toma 3 lecturas ADS-B (adsb.lol) por corrida, guarda la traza de cada avioneta sobre PR por 48 h
+    y marca los vuelos largos en zigzag o círculos que se repiten."""
+    out = []
+    mem = ESTADO_REF.setdefault("vuelos_bajos", {})
+    hist = ESTADO_REF.setdefault("patron_historial", {})
+    for i in range(3):
+        if i: time.sleep(40)
+        ac = None
+        for intento in range(2):
+            try:
+                ac = get("https://api.adsb.lol/v2/point/18.2/-66.4/140").json().get("ac", []); break
+            except Exception as e:
+                if "429" in str(e) and intento == 0: time.sleep(15); continue
+                print("  ! adsb patrón", str(e)[:80])
+        if ac is None: continue
+        ahora = time.time()
+        for a in ac:
+            lat, lon, alt = a.get("lat"), a.get("lon"), a.get("alt_baro")
+            if lat is None or not en_caja(lat, lon, PR_VUELO) or not isinstance(alt, (int, float)) or alt > 16000 or alt < 300:
+                continue
+            tipo = a.get("t") or ""; cat = a.get("category") or ""
+            cs = (a.get("flight") or "").strip()
+            if cat == "A7" or (tipo and tipo.startswith(("R44", "R22", "EC", "AS3", "B06", "B407", "H60", "S76"))): continue  # helicópteros
+            if re.match(r"^[A-Z]{3}\d", cs): continue                    # vuelos de aerolíneas y rutas comerciales
+            if not (cat in ("A1", "A2") or TIPOS_LIGEROS.match(tipo)): continue
+            hx = a.get("hex", "?")
+            r = mem.setdefault(hx, {"reg": a.get("r") or cs or hx, "tipo": tipo or "?", "pts": []})
+            if a.get("r"): r["reg"] = a["r"]
+            if tipo: r["tipo"] = tipo
+            if not r["pts"] or ahora - r["pts"][-1][3] > 20:
+                r["pts"].append([round(lat, 4), round(lon, 4), int(alt), int(ahora)])
+    lim = time.time() - 48 * 3600
+    for hx in list(mem):
+        mem[hx]["pts"] = [p for p in mem[hx]["pts"] if p[3] >= lim][-500:]
+        if not mem[hx]["pts"]: del mem[hx]
+    sesiones = []
+    for hx, r in mem.items():
+        pts, act = r["pts"], []
+        grupos = []
+        for p in pts:
+            if act and p[3] - act[-1][3] > 30 * 60: grupos.append(act); act = []
+            act.append(p)
+        if act: grupos.append(act)
+        for g in grupos:
+            if len(g) < 6: continue
+            m = _analizar_sesion(g)
+            irregular = (m["duracion_min"] >= 40 and m["ruta_km"] >= 50 and m["giros"] >= 4
+                         and m["tortuosidad"] >= 2.5 and m["cerca_aeropuerto"] < 0.5)
+            if not irregular: continue
+            fin = datetime.fromtimestamp(g[-1][3], timezone.utc)
+            dia = fin.astimezone(timezone(timedelta(hours=-4))).date().isoformat()
+            dias = hist.setdefault(r["reg"], [])
+            if dia not in dias: dias.append(dia)
+            sesiones.append({"hex": hx, "registro": r["reg"], "tipo": r["tipo"], **m,
+                             "inicio_utc": datetime.fromtimestamp(g[0][3], timezone.utc).isoformat(timespec="minutes"),
+                             "fin_utc": fin.isoformat(timespec="minutes"),
+                             "puntos": [[p[0], p[1]] for p in g]})
+    lim30 = (NOW - timedelta(days=30)).date().isoformat()
+    for k in list(hist):
+        hist[k] = sorted(d for d in hist[k] if d >= lim30)[-30:]
+        if not hist[k]: del hist[k]
+    for se in sesiones: se["dias_vista_30d"] = len(hist.get(se["registro"], []))
+    sesiones.sort(key=lambda x: x["fin_utc"], reverse=True)
+    ultimo = sesiones[0] if sesiones else ESTADO_REF.get("patron_ultimo")
+    if sesiones:
+        ESTADO_REF["patron_ultimo"] = {k: v for k, v in sesiones[0].items()}
+    mas_largo = max(sesiones, key=lambda x: x["duracion_min"]) if sesiones else None
+    VUELOS_PATRON.update({"ultimo": ultimo, "mas_largo": mas_largo, "recientes": sesiones[:8],
+                          "vigilando": len(mem), "repetidos": sorted(((k, len(v)) for k, v in hist.items() if len(v) >= 2),
+                                                                      key=lambda x: -x[1])[:8],
+                          "nota": "Patrón de vuelo en zigzag o círculos durante 40 min o más, lejos de los aeropuertos. "
+                                  "Así vuelan los aviones de siembra de nubes, pero también los de fotografía aérea, mapeo, "
+                                  "patrullaje y entrenamiento. Los datos ADS-B no dicen el propósito del vuelo.",
+                          "fuente": {"nombre": "adsb.lol (ADS-B abierto, licencia ODbL)", "url": "https://adsb.lol/"}})
+    return out
+
+# ------------------------------------------------------------------ embalses de Puerto Rico
+# Nivel en tiempo real: USGS (Servicio Geológico de EE. UU.), estaciones en cada represa, cada 15 min.
+# Categoría oficial: gráfica diaria de la AAA (5:00 a.m.), leída por el color de cada barra.
+# (nombre, municipio, estación USGS, parámetro USGS que usa la AAA, principal para el área metro/servicio)
+EMBALSES_DEF = [
+    ("Carraízo", "Trujillo Alto", "50059000", "72376", True), ("La Plata", "Toa Alta", "50045000", "72380", True),
+    ("Cidra", "Cidra", "50047550", "72376", True), ("Toa Vaca", "Villalba", "50111210", "72376", False),
+    ("Río Blanco", "Naguabo", "50076800", "72376", False), ("Fajardo", "Fajardo", "50071225", "72376", False),
+    ("Carite", "Guayama", "50039995", "72376", False), ("Patillas", "Patillas", "50093045", "72376", True),
+    ("Guineo", "Orocovis", "50032290", "72376", False), ("Matrullas", "Orocovis", "50032590", "72376", False),
+    ("Guayabal", "Juana Díaz", "50111300", "72376", False), ("Garzas", "Adjuntas", "50020100", "72376", False),
+    ("Guayo", "Lares", "50141500", "72376", False), ("Lucchetti", "Yauco", "50125780", "72376", False),
+    ("Loco", "Yauco", "50128900", "72376", False), ("Dos Bocas", "Arecibo", "50027100", "72376", True),
+    ("Caonillas", "Utuado", "50026140", "72376", True), ("Guajataca", "Quebradillas", "50010800", "72376", True),
+    ("Cerrillos", "Ponce", "50113950", "72376", True),
+]
+# Umbrales en metros publicados por la AAA en su gráfica (entrada a seguridad, observación, ajustes, control).
+# None = la gráfica no lo muestra; entonces manda la categoría oficial del día.
+UMBRALES_AAA = {
+    "Carraízo": (39.70, 38.50, 37.00, 30.00), "La Plata": (47.70, 44.90, 40.50, 30.00),
+    "Cidra": (None, 400.23, 398.37, 395.50), "Toa Vaca": (None, 139.60, 132.60, 123.00),
+    "Río Blanco": (26.50, 24.25, 22.50, 20.00), "Fajardo": (48.30, 44.50, 40.50, 36.00),
+    "Carite": (541.16, 538.16, 536.16, 532.16), "Patillas": (None, 58.82, 57.00, 53.34),
+    "Guineo": (899.16, 897.33, 895.50, 893.98), "Matrullas": (733.04, 731.22, 729.39, 727.86),
+    "Guayabal": (102.72, 101.80, 99.97, 98.45), "Garzas": (733.04, 731.22, 729.39, 727.86),
+    "Guayo": (441.96, 440.13, 438.30, 436.78), "Lucchetti": (170.69, 168.86, 167.03, 165.51),
+    "Loco": (69.49, 68.88, 68.58, 67.06), "Dos Bocas": (88.09, 86.26, 84.43, 82.91),
+    "Caonillas": (248.00, 244.00, 242.00, 235.00), "Guajataca": (194.00, 190.00, 186.00, 184.00),
+    "Cerrillos": (160.90, 152.40, 144.80, 137.50),
+}
+CATEG = ["desborde", "seguridad", "observacion", "ajustes", "control", "fuera"]
+CATEG_TXT = {"desborde": "Desborde", "seguridad": "Seguridad", "observacion": "Observación", "ajustes": "Ajustes operacionales",
+             "control": "Control", "fuera": "Fuera de servicio"}
+CATEG_PUNTOS = {"desborde": 0, "seguridad": 0, "observacion": 30, "ajustes": 60, "control": 85, "fuera": 100}
+EMBALSES = {}
+
+def _categorias_aaa():
+    """Lee la gráfica oficial de hoy de la AAA y devuelve {embalse: categoría} según el color de cada barra."""
+    from PIL import Image
+    pag = get("https://www.acueductospr.com/infraestructura/niveles-de-los-embalses").text
+    m = re.findall(r'https?://appweb\.acueductospr\.com/AAA_Embalses/ImageFiles/current_chart_(\d{8})\d*\.png', pag)
+    url = re.search(r'https?://appweb\.acueductospr\.com/AAA_Embalses/ImageFiles/current_chart_\d+\.png', pag)
+    if not url: raise RuntimeError("no se encontró la gráfica de la AAA")
+    im = Image.open(io.BytesIO(get(url.group(0)).content)).convert("RGB")
+    w, h = im.size
+    # colores de la leyenda (columna izquierda): desborde, seguridad, observación, ajustes, control, fuera de servicio
+    xl = int(w * 0.024)
+    leyenda = {c: im.getpixel((xl, int(h * f))) for c, f in
+               zip(CATEG, (0.43, 0.525, 0.625, 0.72, 0.82, 0.905))}
+    y = int(h * 0.915)
+    barras, cur = [], None
+    for x in range(int(w * 0.11), w):
+        col = max(im.getpixel((x, y))) > 90
+        if col and cur is None: cur = [x, x]
+        elif col: cur[1] = x
+        elif cur:
+            if cur[1] - cur[0] > w * 0.025: barras.append(cur)
+            cur = None
+    if cur and cur[1] - cur[0] > w * 0.025: barras.append(cur)
+    barras = barras[:len(EMBALSES_DEF)]
+    if len(barras) != len(EMBALSES_DEF): raise RuntimeError(f"la gráfica tiene {len(barras)} barras")
+    dist = lambda a, b: sum((p - q) ** 2 for p, q in zip(a, b))
+    out = {}
+    for (nombre, *_), (a, b) in zip(EMBALSES_DEF, barras):
+        px = im.getpixel(((a + b) // 2, y))
+        out[nombre] = min(leyenda, key=lambda c: dist(px, leyenda[c]))
+    fecha = m[0] if m else ""
+    return out, url.group(0), (f"{fecha[:4]}-{fecha[4:6]}-{fecha[6:]}" if fecha else "")
+
+def f_embalses():
+    """Nivel de los 19 embalses que monitorea la AAA (USGS en tiempo real + categoría oficial de la AAA)."""
+    out = []
+    ids = ",".join(e[2] for e in EMBALSES_DEF)
+    d = get(f"https://waterservices.usgs.gov/nwis/iv/?format=json&sites={ids}&parameterCd=72376,72380&period=P2D").json()
+    serie = {}
+    for t in d["value"]["timeSeries"]:
+        sid = t["sourceInfo"]["siteCode"][0]["value"]; p = t["variable"]["variableCode"][0]["value"]
+        vals = [(datetime.fromisoformat(v["dateTime"]), float(v["value"])) for v in t["values"][0]["value"]
+                if v["value"] not in ("", "-999999")]
+        serie[(sid, p)] = vals
+    try:
+        oficial, graf, fgraf = _categorias_aaa()
+    except Exception as e:
+        print("  ! gráfica AAA", str(e)[:100]); oficial, graf, fgraf = {}, "", ""
+    lista = []
+    for nombre, pueblo, sid, par, principal in EMBALSES_DEF:
+        vals = serie.get((sid, par)) or []
+        if not vals: continue
+        t, v = vals[-1]
+        hace24 = min(vals, key=lambda x: abs((t - x[0]).total_seconds() - 86400))
+        cambio = round(v - hace24[1], 2) if abs((t - hace24[0]).total_seconds() - 86400) < 3 * 3600 else None
+        u = UMBRALES_AAA.get(nombre, (None,) * 4)
+        cat_calc = None
+        if u[3] is not None and v < u[3]: cat_calc = "fuera"
+        elif u[2] is not None and v < u[2]: cat_calc = "control"
+        elif u[1] is not None and v < u[1]: cat_calc = "ajustes"
+        elif u[0] is not None and v < u[0]: cat_calc = "observacion"
+        elif u[0] is not None: cat_calc = "seguridad"
+        cat_of = oficial.get(nombre)
+        # Manda la AAA; si el nivel de ahora (USGS) ya cruzó un umbral publicado hacia abajo, se usa el de ahora.
+        cat = cat_of or cat_calc or "seguridad"
+        if cat_calc and cat_of and CATEG.index(cat_calc) > CATEG.index(cat_of) and cat_of != "desborde": cat = cat_calc
+        if cat_of == "desborde" and cat_calc in ("seguridad", None): cat = "desborde"
+        prox = None   # cuánto falta para bajar al siguiente nivel
+        orden = ["seguridad", "observacion", "ajustes", "control"]
+        if cat in orden:
+            i = orden.index(cat)
+            if u[i] is not None: prox = {"nivel": CATEG_TXT[orden[i + 1]] if i < 3 else "Fuera de servicio", "metros": round(v - u[i], 2)}
+        lista.append({"nombre": nombre, "municipio": pueblo, "principal": principal, "nivel_m": round(v, 2),
+                      "cambio_24h_m": cambio, "medido_utc": t.astimezone(timezone.utc).isoformat(timespec="minutes"),
+                      "categoria": cat, "categoria_txt": CATEG_TXT[cat], "categoria_aaa": cat_of,
+                      "hasta_siguiente": prox, "usgs": f"https://waterdata.usgs.gov/monitoring-location/{sid}/"})
+    if not lista: raise RuntimeError("USGS no devolvió niveles")
+    lista.sort(key=lambda e: (-CATEG_PUNTOS[e["categoria"]], not e["principal"], e["nombre"]))
+    pesos = [(2 if e["principal"] else 1) for e in lista]
+    indice = int(round(sum(CATEG_PUNTOS[e["categoria"]] * p for e, p in zip(lista, pesos)) / sum(pesos)))
+    peores = [e for e in lista if CATEG_PUNTOS[e["categoria"]] >= 60]
+    nivel = 0 if indice < 15 else 1 if indice < 30 else 2 if indice < 50 else 3
+    if any(e["categoria"] in ("control", "fuera") and e["principal"] for e in lista): nivel = max(nivel, 2)
+    cuenta = {c: sum(1 for e in lista if e["categoria"] == c) for c in CATEG}
+    motivo = ", ".join(f"{n} en {CATEG_TXT[c].lower()}" for c, n in cuenta.items() if n and c not in ("seguridad", "desborde"))
+    motivo = motivo or "Todos en seguridad o desborde"
+    EMBALSES.update({"lista": lista, "indice": indice, "nivel": nivel, "conteo": cuenta, "motivo": motivo,
+                     "grafica_aaa": graf, "fecha_grafica": fgraf,
+                     "fuentes": [{"nombre": "USGS Water Data (nivel en tiempo real)", "url": "https://waterdata.usgs.gov/state/puerto-rico/"},
+                                 {"nombre": "Autoridad de Acueductos y Alcantarillados (categorías y umbrales oficiales)",
+                                  "url": "https://www.acueductospr.com/infraestructura/niveles-de-los-embalses"}]})
+    MEDIDORES.append({"clave": "embalses", "icono": "💧", "nombre": "Embalses de Puerto Rico", "indice": indice, "nivel": nivel,
+                      "n3": len(peores), "n24": len(lista), "base": None, "medios3": 0, "motivo": motivo, "titulares": [],
+                      "embalses": True})
+    if nivel >= 1:
+        out.append(senal("Embalses (USGS + AAA)", "Agua", nivel, f"💧 Embalses: {motivo}",
+                         "; ".join(f"{e['nombre']} {e['nivel_m']} m ({e['categoria_txt']})" for e in peores[:5]),
+                         url="https://www.acueductospr.com/infraestructura/niveles-de-los-embalses",
+                         clave=f"emb-{nivel}-{NOW:%Y%m%d}", alcance="familia", seccion="pr"))
+    return out
+
+
 FUENTES = [("Noticieros de Puerto Rico", f_noticieros_pr), ("Medidores de seguridad nacional", f_medidores),
            ("Alertas oficiales PR (NWS)", f_nws_pr), ("Alertas civiles EE. UU. (NWS)", f_nws_nacional),
            ("Huracán sobre PR (NHC)", f_huracanes), ("Tsunami (NTWC)", f_tsunami), ("Sismos fuertes (USGS)", f_sismos),
@@ -1881,10 +2180,35 @@ FUENTES = [("Noticieros de Puerto Rico", f_noticieros_pr), ("Medidores de seguri
            ("Downdetector (vía prensa)", f_downdetector_prensa),
            ("Energía EE. UU. (EIA)", f_energia_eeuu), ("Satélites (CelesTrak)", f_satelites),
            ("Buques AIS (AISStream)", f_buques_ais), ("Restricciones aéreas en mapa (FAA)", f_tfr_geometria),
-           ("Energía Puerto Rico", f_energia_pr)]
+           ("Energía Puerto Rico", f_energia_pr), ("Embalses de PR (USGS + AAA)", f_embalses),
+           ("Vuelos de patrón irregular (ADS-B)", f_vuelos_patron)]
 
 
 # ------------------------------------------------------------------ evaluación
+RIESGOS = []
+def calcular_riesgos():
+    """Tres medidores de resumen: riesgo social (vida diaria en PR), nacional (EE. UU.) y mundial."""
+    RIESGOS.clear()
+    medd = {m["clave"]: m for m in MEDIDORES}
+    nombres = {"social": ("Riesgo social", "La vida diaria en Puerto Rico: agua, luz, salud, comida y seguridad"),
+               "nacional": ("Riesgo nacional", "Estados Unidos: comunicaciones, ciberataques, terrorismo, economía y transporte"),
+               "mundial": ("Riesgo mundial", "Guerra, ataques militares, petróleo y tensiones entre países")}
+    for clave, miembros in AMBITO.items():
+        ms = sorted([medd[k] for k in miembros if k in medd], key=lambda m: -m["indice"])
+        if not ms: continue
+        idx = [m["indice"] for m in ms]
+        indice = int(round(0.6 * idx[0] + 0.4 * (sum(idx[1:4]) / max(1, len(idx[1:4]))))) if len(idx) > 1 else idx[0]
+        altos = [m for m in ms if m["nivel"] >= 2]
+        nivel = 0 if indice < 40 else 1 if indice < 60 else 2 if indice < 80 else 3
+        if len(altos) >= 3: nivel = max(nivel, 3)
+        elif altos: nivel = max(nivel, 2 if len(altos) >= 2 else 1)
+        if any(m["nivel"] >= 3 for m in ms): nivel = max(nivel, 3 if len(altos) >= 2 else 2)
+        nom, desc = nombres[clave]
+        RIESGOS.append({"clave": clave, "nombre": nom, "descripcion": desc, "indice": indice, "nivel": nivel,
+                        "motivo": ", ".join(f"{m['nombre']} ({m['indice']})" for m in ms[:3]),
+                        "miembros": [m["clave"] for m in ms]})
+    return RIESGOS
+
 def evaluar(senales):
     nivel = max([s["nivel"] for s in senales], default=0)
     # Convergencia: señales elevadas de CATEGORÍAS distintas (no 3 noticias iguales)
@@ -1901,6 +2225,15 @@ def evaluar(senales):
     if len(cats) >= conv and len(ofic) >= 2 and nivel < 3:
         nivel = 3
         motivo = f"Convergencia: señales elevadas en {len(cats)} categorías ({', '.join(sorted(cats))})."
+    # Nivel 5 — cierre y catástrofe global: guerra abierta entre potencias, sin diplomacia.
+    # Exige a la vez: medidor de guerra en ALTO (3+ medios repiten frases como "declara la guerra"),
+    # ataque militar en ALTO o DEFCON 1-2 estimado, y el riesgo mundial en ALTO.
+    medn = {m["clave"]: m["nivel"] for m in MEDIDORES}
+    rmund = next((r["nivel"] for r in RIESGOS if r["clave"] == "mundial"), 0)
+    dfc = DEFCON_EST.get("defcon") or 5
+    if medn.get("guerra", 0) >= 3 and (medn.get("ataque", 0) >= 3 or dfc <= 2) and rmund >= 3:
+        nivel = 5
+        motivo = "Catástrofe global: guerra entre países sin vía diplomática, confirmada por varias fuentes a la vez."
     top = sorted(senales, key=lambda s: (-s["nivel"], s["fuente"]))
     if nivel == 0:
         resumen = "Sin riesgos relevantes para Puerto Rico y EE. UU. en este momento."
@@ -1942,7 +2275,7 @@ def archivar_dia(status):
     for n in status.get("geo", []):
         d = dia(n.get("hora_utc"))
         if d: por_dia.setdefault(d, {"noticias": []})["noticias"].append(
-            {k: n.get(k) for k in ("tipo", "titulo", "url", "medio", "medio_c", "areas", "hora_utc", "lugar", "precision",
+            {k: n.get(k) for k in ("tipo", "titulo", "url", "medio", "medio_c", "autor", "areas", "hora_utc", "lugar", "precision",
                                    "validacion", "eco_medios", "externas", "resumen")})
     por_dia.setdefault(hoy, {"noticias": []})
     for d, nuevo in por_dia.items():
@@ -1980,11 +2313,14 @@ def escribir_salidas(nivel, resumen, senales, estado_fuentes, historial):
         "motor": os.getenv("MOTOR", "github"),
         "titulares": sorted(TITULARES, key=lambda t: t["hora_utc"], reverse=True)[:40],
         "noticias_pr": [{"hora_utc": a["t"].isoformat(timespec="minutes"), "titulo": a["titulo"].rsplit(" - ", 1)[0][:200],
-                         "url": a["url"], "medio": a["medio"], "areas": a.get("areas", [])} for a in NOTICIAS_PR[:40]],
+                         "url": a["url"], "medio": a["medio"], "autor": a.get("autor", ""), "areas": a.get("areas", [])} for a in NOTICIAS_PR[:40]],
         "noticieros_pr": _NPR["fuentes"],
         "geo": _geo_seguro(senales),
         "aviones_militares": AVIONES[:60],
         "medidores": MEDIDORES,
+        "riesgos": RIESGOS,
+        "embalses": EMBALSES,
+        "vuelos_patron": VUELOS_PATRON,
         "log_aviones": ESTADO_REF.get("log_aviones", [])[:20],
         "log_buques": ESTADO_REF.get("log_buques", [])[:20],
         "puertos": PUERTOS_EST,
@@ -2190,6 +2526,7 @@ def main():
             fuentes[nombre] = {"ok": False, "nota": str(e)[:120]}
             print(f"✗ {nombre}: {e}")
 
+    calcular_riesgos()
     nivel, resumen, senales = evaluar(senales)
     # Si muchas fuentes fallan a la vez, eso también es una señal
     caidas = sum(1 for v in fuentes.values() if not v["ok"])
