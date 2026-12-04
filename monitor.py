@@ -29,7 +29,7 @@ STATE_FILE = os.path.join(BASE, "state.json")
 UA = {"User-Agent": "CentinelaFamiliar/1.0 (uso privado no comercial)"}
 TIMEOUT = 20
 
-NIVELES = ["NORMAL", "VIGILANCIA", "ELEVADO", "ALTO", "CRÍTICO", "CATÁSTROFE GLOBAL"]
+NIVELES = ["NORMAL", "VIGILANCIA", "ELEVADO", "ALTO", "CRÍTICO", "RIESGO GLOBAL"]
 EMOJI = ["🟢", "🔵", "🟡", "🟠", "🔴", "⚫"]
 CFG = yaml.safe_load(open(os.path.join(BASE, "config.yaml"), encoding="utf-8"))
 # Datos sensibles: vienen de Secrets/.env, nunca del repositorio público.
@@ -2233,7 +2233,7 @@ def evaluar(senales):
     dfc = DEFCON_EST.get("defcon") or 5
     if medn.get("guerra", 0) >= 3 and (medn.get("ataque", 0) >= 3 or dfc <= 2) and rmund >= 3:
         nivel = 5
-        motivo = "Catástrofe global: guerra entre países sin vía diplomática, confirmada por varias fuentes a la vez."
+        motivo = "Riesgo global: guerra entre países sin vía diplomática, confirmada por varias fuentes a la vez."
     top = sorted(senales, key=lambda s: (-s["nivel"], s["fuente"]))
     if nivel == 0:
         resumen = "Sin riesgos relevantes para Puerto Rico y EE. UU. en este momento."

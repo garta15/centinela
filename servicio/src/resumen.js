@@ -6,7 +6,7 @@ export const TEMAS = {
   pr: "Seguridad en PR", emergencia: "Emergencias", espacio: "GPS y espacio", suministros: "Suministros y puertos",
   mundo: "Alertas de afuera sobre PR", eeuu: "Noticias de PR sobre EE. UU.", general: "Otras noticias de PR",
 };
-const NIVEL = ["Normal", "Atención", "Elevado", "Alto", "Crítico", "Catástrofe global"];
+const NIVEL = ["Normal", "Atención", "Elevado", "Alto", "Crítico", "Riesgo global"];
 const COLOR = ["#2FBF71", "#3B8CF6", "#E9A825", "#F07A2B", "#E5484D", "#F2F2F2"];
 const GRAVE = /hurac|tormenta tropical|terremoto|sismo de magnitud [5-9]|tsunami|terroris|atentado|ataque|bomba|explosi|amenaza|evacua|tirador|seguridad nacional|guerra|misil|estado de emergencia|apag[oó]n (general|total|masivo)|toda la isla|colaps|hurricane|earthquake|attack|terror|threat|missile|evacuat|state of emergency|blackout|islandwide|warship|buques? de guerra|despliegue militar/i;
 
