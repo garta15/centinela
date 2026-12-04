@@ -120,6 +120,7 @@ summary.titsec>span:first-child::before{margin-right:8px;font-size:.8em}
 .escalera{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
 .pel span{line-height:1.05}
 @media (max-width:600px){.escalera:not(.dc) .pel{padding:3px 2px}.escalera:not(.dc) .pel span{font-size:9px;letter-spacing:-.2px}}
+.escalera:not(.dc) .pel{height:auto!important;min-height:44px;overflow:hidden}.escalera:not(.dc) .pel.on{min-height:54px}
 .escalera.dc{grid-template-columns:repeat(5,1fr)}
 .pel{height:46px;border-radius:6px;background:color-mix(in srgb,var(--c) 12%,var(--carta));border:1px solid color-mix(in srgb,var(--c) 30%,transparent);
   display:flex;align-items:flex-end;padding:5px 7px;font:600 12px/1.1 "Barlow Condensed",sans-serif;color:color-mix(in srgb,var(--c) 70%,#fff)}
