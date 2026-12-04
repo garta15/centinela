@@ -3293,7 +3293,6 @@
   0,
   0,
   0,
-  0,
   1,
   0,
   0,
@@ -3368,11 +3367,11 @@
   0,
   0,
   0,
+  0,
   0
  ],
  "medidores_base": {
   "telecom": [
-   8,
    7,
    6,
    7,
@@ -3489,6 +3488,7 @@
    2,
    2,
    2,
+   1,
    1,
    1,
    1,
@@ -3518,7 +3518,6 @@
    1
   ],
   "ciber": [
-   42,
    23,
    23,
    41,
@@ -3661,10 +3660,10 @@
    31,
    32,
    31,
-   64
+   64,
+   63
   ],
   "electrica": [
-   56,
    56,
    56,
    56,
@@ -3807,10 +3806,10 @@
    54,
    60,
    59,
-   63
+   63,
+   54
   ],
   "ataque": [
-   99,
    98,
    98,
    98,
@@ -3953,10 +3952,10 @@
    96,
    96,
    96,
-   95
+   95,
+   97
   ],
   "terror": [
-   12,
    12,
    18,
    17,
@@ -4099,10 +4098,10 @@
    21,
    20,
    20,
-   19
+   19,
+   18
   ],
   "emergencia": [
-   94,
    96,
    95,
    95,
@@ -4245,10 +4244,10 @@
    95,
    95,
    95,
-   94
+   94,
+   95
   ],
   "espacio": [
-   25,
    31,
    24,
    31,
@@ -4391,10 +4390,10 @@
    15,
    18,
    18,
+   15,
    15
   ],
   "caribe": [
-   49,
    21,
    20,
    49,
@@ -4537,10 +4536,10 @@
    40,
    42,
    24,
+   23,
    23
   ],
   "suministros": [
-   10,
    11,
    11,
    13,
@@ -4683,10 +4682,10 @@
    17,
    18,
    15,
-   17
+   17,
+   18
   ],
   "pr": [
-   27,
    25,
    27,
    28,
@@ -4829,7 +4828,8 @@
    25,
    25,
    42,
-   25
+   25,
+   24
   ]
  },
  "log_aviones": [
@@ -5041,14 +5041,6 @@
    "trazas": [
     {
      "lat": 26.01,
-     "lon": -80.05,
-     "t": "2026-12-04T00:10+00:00",
-     "rumbo": 77.47,
-     "nudos": 9.2,
-     "alt": -175
-    },
-    {
-     "lat": 26.01,
      "lon": -80.04,
      "t": "2026-12-04T00:20+00:00",
      "rumbo": 9.46,
@@ -5103,14 +5095,6 @@
    "dist_pr_km": 1683,
    "primera_vez_utc": "2026-12-04T00:00+00:00",
    "trazas": [
-    {
-     "lat": 26.48,
-     "lon": -79.6,
-     "t": "2026-12-04T00:10+00:00",
-     "rumbo": 358.59,
-     "nudos": 294.0,
-     "alt": 48025
-    },
     {
      "lat": 27.29,
      "lon": -79.75,
@@ -7488,11 +7472,11 @@
   "6/1015": "2026-12-03T23:40+00:00",
   "6/1104": "2026-12-04T00:50+00:00",
   "6/1124": "2026-12-04T02:50+00:00",
-  "6/1123": "2026-12-04T03:00+00:00"
+  "6/1123": "2026-12-04T03:00+00:00",
+  "6/1125": "2026-12-04T03:10+00:00"
  },
  "tfr_base": [
   2,
-  2,
   3,
   3,
   3,
@@ -7616,6 +7600,7 @@
   6,
   7,
   7,
+  5,
   5,
   5,
   5,
@@ -18027,182 +18012,6 @@
    "texto": "!FDC 6/0520 ZMA FL..AIRSPACE 7NM SE PARRISH, FL..TEMPORARY FLIGHT RESTRICTION. PURSUANT TO 14 CFR SECTION 91.137(A)(1), TEMPORARY FLIGHT RESTRICTIONS ARE IN EFFECT WI AN AREA DEFINED AS 1NM RADIUS OF 273112N0821938W (SRQ067014.3) SFC-2000FT MSL EFFECTIVE 2612040800 UTC UNTIL 2612041100 UTC. FLORIDA GAS TRANSMISSION COMPANY, COLE HARRELL, TEL 863-608-5633, IS IN CHARGE OF THE OPS. THE TAMPA /TPA/ APCH, TEL 813-371-7810, IS THE CDN FAC. 2612040800-2612041100",
    "altitud": ""
   },
-  "6/0862": {
-   "areas": [
-    {
-     "tipo": "poligono",
-     "puntos": [
-      [
-       33.97200407,
-       -118.43027778
-      ],
-      [
-       33.97149656,
-       -118.423318
-      ],
-      [
-       33.96998947,
-       -118.41656992
-      ],
-      [
-       33.96752864,
-       -118.41023881
-      ],
-      [
-       33.96418892,
-       -118.40451719
-      ],
-      [
-       33.96007189,
-       -118.39957898
-      ],
-      [
-       33.95530272,
-       -118.39557423
-      ],
-      [
-       33.95002644,
-       -118.39262455
-      ],
-      [
-       33.94440343,
-       -118.39081939
-      ],
-      [
-       33.93860459,
-       -118.3902134
-      ],
-      [
-       33.93280614,
-       -118.39082474
-      ],
-      [
-       33.92718425,
-       -118.3926346
-      ],
-      [
-       33.92190968,
-       -118.39558778
-      ],
-      [
-       33.91714261,
-       -118.39959438
-      ],
-      [
-       33.9130278,
-       -118.40453259
-      ],
-      [
-       33.90969018,
-       -118.41025236
-      ],
-      [
-       33.90723106,
-       -118.41657998
-      ],
-      [
-       33.90572509,
-       -118.42332335
-      ],
-      [
-       33.90521797,
-       -118.43027778
-      ],
-      [
-       33.90572509,
-       -118.43723221
-      ],
-      [
-       33.90723106,
-       -118.44397558
-      ],
-      [
-       33.90969018,
-       -118.4503032
-      ],
-      [
-       33.9130278,
-       -118.45602297
-      ],
-      [
-       33.91714261,
-       -118.46096118
-      ],
-      [
-       33.92190968,
-       -118.46496778
-      ],
-      [
-       33.92718425,
-       -118.46792096
-      ],
-      [
-       33.93280614,
-       -118.46973082
-      ],
-      [
-       33.93860459,
-       -118.47034216
-      ],
-      [
-       33.94440343,
-       -118.46973617
-      ],
-      [
-       33.95002644,
-       -118.46793101
-      ],
-      [
-       33.95530272,
-       -118.46498133
-      ],
-      [
-       33.96007189,
-       -118.46097658
-      ],
-      [
-       33.96418892,
-       -118.45603837
-      ],
-      [
-       33.96752864,
-       -118.45031675
-      ],
-      [
-       33.96998947,
-       -118.44398564
-      ],
-      [
-       33.97149656,
-       -118.43723756
-      ],
-      [
-       33.97200407,
-       -118.43027778
-      ],
-      [
-       33.93861111,
-       -118.43027778
-      ],
-      [
-       33.93861111,
-       -118.43027778
-      ],
-      [
-       33.93314911,
-       -118.43201278
-      ],
-      [
-       33.93314911,
-       -118.43201278
-      ]
-     ]
-    }
-   ],
-   "motivo": "Temporary flight restrictions for Special Security Reasons",
-   "texto": "!FDC 6/0862 ZLA CA..AIRSPACE LOS ANGELES, CA..TEMPORARY FLIGHT RESTRICTIONS. DECEMBER 4, 2026 LOCAL. PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. ANY OF THE FOLLOWING ADDITIONAL ACTIONS MAY ALSO BE TAKEN AGAINST A PILOT WHO DOES NOT COMPLY WITH THE RQMNTS OR ANY SPECIAL INSTRUCTIONS OR PROC ANNOUNCED IN THIS NOTAM:\nA) THE FAA MAY TAKE ADMINISTRATIVE ACTION, INCLUDING IMPOSING CIVIL PENALTIES AND THE SUSPENSION OR REVOCATION OF AIRMEN CERTIFICATES; OR \nB) THE UNITED STATES GOVERNMENT MAY PURSUE CRIMINAL CHARGES, INCLUDING CHARGES UNDER 49 USC SECTION 46307; OR \nC) THE UNITED STATES GOVERNMENT MAY USE DEADLY FORCE AGAINST THE AIRBORNE ACFT, IF IT IS DETERMINED THAT THE ACFT POSES AN IMMINENT SECURITY THREAT. \nPURSUANT TO 14 CFR 99.7, SPECIAL SECURITY INSTRUCTIONS, ALL ACFT FLT OPS ARE PROHIBITED: WI AN AREA DEFINED AS 2NM RADIUS OF 335619N1182549W (LAX360000.3) SFC-2000FT AGL EFFECTIVE 2612042000 UTC (1200 LOCAL 12/04/26) UNTIL 2612050400 UTC (2000 LOCAL ",
-   "altitud": ""
-  },
   "6/0879": {
    "areas": [
     {
@@ -18969,6 +18778,182 @@
    "motivo": "Temporary flight restrictions",
    "texto": "!FDC 6/1123 ZHU TX..AIRSPACE BROWNSVILLE, TX..TEMPORARY FLIGHT RESTRICTION. PURSUANT TO 14 CFR SECTION 91.137(A)(1), TEMPORARY FLIGHT RESTRICTIONS ARE IN EFFECT WI AN AREA DEFINED AS 3.5NM RADIUS OF 255950N0970921W (HRL112030.2) SFC-11000FT AGL EFFECTIVE 2612041300 UTC UNTIL 2701010500 UTC. SPACEX, KYLE HURN, TEL 956-346-8311, IS IN CHARGE OF THE OPS. THE HOUSTON /ZHU/ ARTCC, TEL 281-230-5560, IS THE CDN FAC. 2612041300-2701010500",
    "altitud": ""
+  },
+  "6/1125": {
+   "areas": [
+    {
+     "tipo": "poligono",
+     "puntos": [
+      [
+       33.97200407,
+       -118.43027778
+      ],
+      [
+       33.97149656,
+       -118.423318
+      ],
+      [
+       33.96998947,
+       -118.41656992
+      ],
+      [
+       33.96752864,
+       -118.41023881
+      ],
+      [
+       33.96418892,
+       -118.40451719
+      ],
+      [
+       33.96007189,
+       -118.39957898
+      ],
+      [
+       33.95530272,
+       -118.39557423
+      ],
+      [
+       33.95002644,
+       -118.39262455
+      ],
+      [
+       33.94440343,
+       -118.39081939
+      ],
+      [
+       33.93860459,
+       -118.3902134
+      ],
+      [
+       33.93280614,
+       -118.39082474
+      ],
+      [
+       33.92718425,
+       -118.3926346
+      ],
+      [
+       33.92190968,
+       -118.39558778
+      ],
+      [
+       33.91714261,
+       -118.39959438
+      ],
+      [
+       33.9130278,
+       -118.40453259
+      ],
+      [
+       33.90969018,
+       -118.41025236
+      ],
+      [
+       33.90723106,
+       -118.41657998
+      ],
+      [
+       33.90572509,
+       -118.42332335
+      ],
+      [
+       33.90521797,
+       -118.43027778
+      ],
+      [
+       33.90572509,
+       -118.43723221
+      ],
+      [
+       33.90723106,
+       -118.44397558
+      ],
+      [
+       33.90969018,
+       -118.4503032
+      ],
+      [
+       33.9130278,
+       -118.45602297
+      ],
+      [
+       33.91714261,
+       -118.46096118
+      ],
+      [
+       33.92190968,
+       -118.46496778
+      ],
+      [
+       33.92718425,
+       -118.46792096
+      ],
+      [
+       33.93280614,
+       -118.46973082
+      ],
+      [
+       33.93860459,
+       -118.47034216
+      ],
+      [
+       33.94440343,
+       -118.46973617
+      ],
+      [
+       33.95002644,
+       -118.46793101
+      ],
+      [
+       33.95530272,
+       -118.46498133
+      ],
+      [
+       33.96007189,
+       -118.46097658
+      ],
+      [
+       33.96418892,
+       -118.45603837
+      ],
+      [
+       33.96752864,
+       -118.45031675
+      ],
+      [
+       33.96998947,
+       -118.44398564
+      ],
+      [
+       33.97149656,
+       -118.43723756
+      ],
+      [
+       33.97200407,
+       -118.43027778
+      ],
+      [
+       33.93861111,
+       -118.43027778
+      ],
+      [
+       33.93861111,
+       -118.43027778
+      ],
+      [
+       33.93314911,
+       -118.43201278
+      ],
+      [
+       33.93314911,
+       -118.43201278
+      ]
+     ]
+    }
+   ],
+   "motivo": "Temporary flight restrictions for Special Security Reasons",
+   "texto": "!FDC 6/1125 ZLA CA..AIRSPACE LOS ANGELES, CA..TEMPORARY FLIGHT RESTRICTIONS. DECEMBER 4, 2026 LOCAL. THIS NOTAM REPLACES NOTAM 6/0862 TO UPDATE TFR LANGUAGE AND RESTRICTIONS. PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. ANY OF THE FOLLOWING ADDITIONAL ACTIONS MAY ALSO BE TAKEN AGAINST A PILOT WHO DOES NOT COMPLY WITH THE RQMNTS OR ANY SPECIAL INSTRUCTIONS OR PROC ANNOUNCED IN THIS NOTAM:\nA) THE FAA MAY TAKE ADMINISTRATIVE ACTION, INCLUDING IMPOSING CIVIL PENALTIES AND THE SUSPENSION OR REVOCATION OF AIRMEN CERTIFICATES; OR \nB) THE UNITED STATES GOVERNMENT MAY PURSUE CRIMINAL CHARGES, INCLUDING CHARGES UNDER 49 USC SECTION 46307; OR \nC) THE UNITED STATES GOVERNMENT MAY USE DEADLY FORCE AGAINST THE AIRBORNE ACFT, IF IT IS DETERMINED THAT THE ACFT POSES AN IMMINENT SECURITY THREAT. \nPURSUANT TO 14 CFR 99.7, SPECIAL SECURITY INSTRUCTIONS (SSI), ALL UNMANNED ACFT SYSTEM (UAS) FLT OPS ARE PROHIBITED: WI AN AREA DEFINED AS 2NM RADIUS OF 335619N1182549W (LAX360",
+   "altitud": ""
   }
  },
  "tle_cache": {
@@ -19045,15 +19030,6 @@
  },
  "med_ver": 2,
  "sat_pasos": {
-  "21980": {
-   "t": "2026-12-03T03:10+00:00",
-   "alt": 1488,
-   "pasos_90d": 367,
-   "prom_dia": 4.08,
-   "pasos_48h": 9,
-   "min_dia_90d": 57.3,
-   "min_dia_48h": 57.5
-  },
   "66648": {
    "t": "2026-12-03T03:20+00:00",
    "alt": 1499,
@@ -23148,6 +23124,33 @@
    "pasos_48h": 2,
    "min_dia_90d": 431.7,
    "min_dia_48h": 355.0
+  },
+  "66647": {
+   "t": "2026-12-04T03:10+00:00",
+   "alt": 1497,
+   "pasos_90d": 356,
+   "prom_dia": 3.96,
+   "pasos_48h": 9,
+   "min_dia_90d": 55.1,
+   "min_dia_48h": 59.5
+  },
+  "28220": {
+   "t": "2026-12-04T03:10+00:00",
+   "alt": 455,
+   "pasos_90d": 215,
+   "prom_dia": 2.39,
+   "pasos_48h": 5,
+   "min_dia_90d": 12.7,
+   "min_dia_48h": 12.0
+  },
+  "21982": {
+   "t": "2026-12-04T03:10+00:00",
+   "alt": 1480,
+   "pasos_90d": 367,
+   "prom_dia": 4.08,
+   "pasos_48h": 8,
+   "min_dia_90d": 56.8,
+   "min_dia_48h": 58.5
   }
  }
 }
