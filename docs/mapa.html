@@ -276,6 +276,20 @@ body.nivel5 .hero2{background:#000;border:1px solid #F2F2F2}body.nivel5 .pel.on{
 .escalera:not(.dc) .pnum{font-size:20px}.escalera:not(.dc) .pel.on .pnum{font-size:20px}
 .escalera:not(.dc) .pel span{font-size:10.5px;line-height:1.1;height:2.2em;display:flex;align-items:flex-end;justify-content:center}
 @media (max-width:420px){.escalera:not(.dc){gap:4px}.escalera:not(.dc) .pel span{font-size:9.5px;letter-spacing:-.2px}}
+
+/* clima */
+.cres{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.cres div,.ctemp div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+.cres b,.ctemp b{display:block;font:700 22px/1.1 "Barlow Condensed",sans-serif}.cres small,.ctemp small{display:block;color:var(--mut);font-size:12px;line-height:1.3}
+.ctemp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 4px}
+.cavis{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:#3A2510;border:1px solid #C98E3A;color:#F4D9A8;font-size:14px}
+.ctag{font:600 11px/16px "IBM Plex Sans",sans-serif;color:#fff;text-shadow:0 0 3px #000,0 0 6px #000;white-space:nowrap;text-align:center;display:flex;gap:2px;align-items:center;justify-content:center;cursor:pointer}
+.gota{display:inline-block;width:7px;height:7px;background:#5DB2FF;border-radius:0 50% 50% 50%;transform:rotate(45deg)}
+path.polvo{filter:blur(22px);animation:respira 9s ease-in-out infinite}.ctagl{font:600 12px "IBM Plex Sans",sans-serif;font-style:normal;margin-right:4px}@keyframes respira{50%{opacity:.6}}
+@media (prefers-reduced-motion:reduce){path.polvo{animation:none}}
+.pbar{display:flex;gap:3px;align-items:flex-end;height:64px}.pbar i{flex:1;border-radius:3px 3px 0 0}
+.mapbtn2.clima{background:linear-gradient(120deg,#0E2B3A,#1A4458);border-color:#2B6A80;margin-top:10px}
+@media (max-width:600px){.cres{grid-template-columns:repeat(2,1fr)}}
 </style>
 <link rel="icon" type="image/svg+xml" href="icono.svg"><link rel="apple-touch-icon" href="icono-180.png">
 </head><body><main>
@@ -285,6 +299,7 @@ body.nivel5 .hero2{background:#000;border:1px solid #F2F2F2}body.nivel5 .pel.on{
 </main>
 <script>
 const IC={
+sol:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/>',
 nube:'<path d="M7 18.5h10a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7 9.5a4.5 4.5 0 0 0 0 9z"/>',
 torre:'<path d="M12 8v13"/><path d="M8 21l4-13 4 13"/><path d="M9.3 16.5h5.4"/><circle cx="12" cy="6" r="1.5"/><path d="M8.5 3a5 5 0 0 0 0 6M15.5 3a5 5 0 0 1 0 6"/>',
 ojo:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
@@ -530,6 +545,79 @@ function embalsesHTML(d){const E=d.embalses||{},L=E.lista||[];if(!L.length)retur
     <div class="embley">${Object.entries(CEMB).map(([k,c])=>`<span><i style="background:${c}"></i>${{desborde:"Desborde",seguridad:"Seguridad",observacion:"Observación",ajustes:"Ajustes",control:"Control",fuera:"Fuera de servicio"}[k]}</span>`).join("")}</div>
     ${sie}
     <p class="ref">Referencia de la data: ${(E.fuentes||[]).map(f=>enlace(f.url,f.nombre)).join(" · ")}${E.grafica_aaa?" · "+enlace(E.grafica_aaa,"gráfica oficial de hoy (AAA)"):""}${v.fuente?" · Vuelos: "+enlace(v.fuente.url,v.fuente.nombre):""}</p>`}
+
+/* ---------- clima y polvo del Sahara ---------- */
+const F=c=>c==null?null:Math.round(c*9/5+32);
+const POLVO_STOPS=[[0,[239,230,210]],[10,[232,211,163]],[40,[201,142,58]],[80,[217,98,43]],[150,[156,51,36]],[260,[104,28,24]]];
+function polvoRGB(d){if(d==null)return"rgb(86,96,110)";if(d<=0)return`rgb(${POLVO_STOPS[0][1]})`;
+  for(let i=1;i<POLVO_STOPS.length;i++){if(d<=POLVO_STOPS[i][0]){const[a,ca]=POLVO_STOPS[i-1],[b,cb]=POLVO_STOPS[i],t=(d-a)/(b-a);return`rgb(${ca.map((v,k)=>Math.round(v+(cb[k]-v)*t))})`}}
+  return`rgb(${POLVO_STOPS[5][1]})`}
+const horaC=iso=>{try{return new Date(iso).toLocaleString("es-PR",{timeZone:"America/Puerto_Rico",weekday:"short",hour:"numeric",minute:"2-digit"})}catch(e){return""}};
+const durTxt=h=>h>=48?`unos ${Math.round(h/24)} días`:h>=24?`1 día y ${h-24} h`:`${h} h`;
+function climaBoton(d){const c=d.clima||{},r=c.resumen||{};if(!c.pueblos)return"";
+  const pv=r.pueblos_con_polvo?`Polvo del Sahara en ${r.pueblos_con_polvo} pueblos`:r.polvo_proximo?`Polvo del Sahara llega ${horaC(r.polvo_proximo.inicio_utc)}`:`Polvo del Sahara: ${esc((r.polvo_nivel||"sin dato").toLowerCase())}`;
+  return `<a class="mapbtn2 clima" href="clima.html"><span class="fico">${ic("sol")}</span><span class="ftx"><b>Clima y polvo del Sahara</b>
+    <small>${r.temp_prom_c!=null?F(r.temp_prom_c)+"°F promedio · ":""}${r.pueblos_con_lluvia_24h?`lluvia en ${r.pueblos_con_lluvia_24h} pueblos (24 h) · `:""}${pv}</small></span><span class="fchev"></span></a>`}
+function climaHTML(d){const c=d.clima||{},r=c.resumen||{};
+  return `<div class="mapbar"><a href="./" class="volver">‹ Panel</a><div><b>Clima y polvo del Sahara</b> <span class="det">· actualizado ${hace(c.actualizado_utc)}</span></div></div>
+  <div class="cres">${r.temp_prom_c!=null?`<div><b>${F(r.temp_prom_c)}°F</b><small>promedio ahora</small></div><div><b>${F(r.min_noche_prom_c)}°F</b><small>mínima esta noche</small></div>`:""}
+    <div><b>${r.pueblos_con_lluvia_24h??"–"}</b><small>pueblos con lluvia en 24 h</small></div>
+    <div><b style="color:${polvoRGB(r.polvo_prom)}">${esc(r.polvo_nivel||"–")}</b><small>polvo del Sahara${r.polvo_prom!=null?` · ${r.polvo_prom} µg/m³`:""}</small></div></div>
+  ${r.polvo_proximo?`<p class="cavis">${r.polvo_proximo.ya?"Hay":"Llega"} polvo del Sahara ${r.polvo_proximo.ya?"ahora, hasta "+horaC(r.polvo_proximo.fin_utc):horaC(r.polvo_proximo.inicio_utc)} · dura ${durTxt(r.polvo_proximo.horas)}</p>`:""}
+  <div class="mapwrap"><div id="cmapa" style="height:calc(100vh - 250px);min-height:420px" role="application" aria-label="Mapa del clima del Caribe"></div>
+    <div class="mapstamp">Toca un pueblo · aleja para ver el polvo en el Caribe</div></div>
+  <div class="leyenda"><div><b>Polvo del Sahara (µg/m³)</b>${[["Mínimo",5],["Leve",25],["Moderado",60],["Denso",110],["Muy denso",200]].map(([t,v])=>`<span><i class="sw" style="background:${polvoRGB(v)}"></i>${t}</span>`).join("")}</div>
+    <div><b>En cada pueblo</b><span><i class="ctagl">84°</i> temperatura ahora (°F)</span><span><span class="gota"></span> lluvia en las próximas 6 h</span></div></div>
+  <p class="det" style="margin:8px 4px">Referencia de la data: ${(c.fuentes||[]).map(f=>enlace(f.url,f.nombre)).join(" · ")}. Los pronósticos del polvo son estimados de modelo, no mediciones.</p>`}
+let CMAPA=null;
+function hojaPueblo(p){const ll=p.lluvias_24h||[],e=p.episodio_polvo;
+  const lluv=ll.length?`<ul class="lista">${ll.map(v=>`<li>De ${horaC(v.inicio_utc)} a ${horaC(v.fin_utc).replace(/^\S+ /,"")} · <b>${v.horas} h</b> · ${v.prob} %${v.mm?` · ~${v.mm} mm`:""}</li>`).join("")}</ul>`:'<p class="det">No se esperan lluvias en las próximas 24 h.</p>';
+  let polvo;
+  if(p.polvo==null)polvo='<p class="det">Sin dato de polvo ahora.</p>';
+  else if(p.por_polvo)polvo=`<p><span class="pill" style="background:${polvoRGB(p.polvo)};color:${p.polvo>=55?"#FBF6EC":"#14202F"}">La calidad del aire es por polvo del Sahara</span></p><p>${esc(p.polvo_nivel)} · ${p.polvo} µg/m³${e?` · ${e.ya?"hasta "+horaC(e.fin_utc):"desde "+horaC(e.inicio_utc)} · dura ${durTxt(e.horas)}`:""}</p>`;
+  else if(e)polvo=`<p>Llega polvo del Sahara <b>${horaC(e.inicio_utc)}</b> y dura <b>${durTxt(e.horas)}</b> (hasta ${p.polvo_nivel?"":""}${horaC(e.fin_utc)}, pico de ${e.pico} µg/m³).</p>`;
+  else polvo=`<p class="det">Polvo ${esc((p.polvo_nivel||"").toLowerCase())} (${p.polvo} µg/m³). No se espera polvo del Sahara en los próximos 5 días.</p>`;
+  abrirHoja(`<h3 id="hojaTit">${ic("sol")} ${esc(p.nombre)}</h3>
+    <div class="ctemp"><div><b>${p.temp_c!=null?F(p.temp_c)+"°F":"–"}</b><small>ahora${p.sensacion_c!=null&&Math.abs(p.sensacion_c-p.temp_c)>=1?` · se siente ${F(p.sensacion_c)}°F`:""}</small></div>
+      <div><b>${p.min_noche_c!=null?F(p.min_noche_c)+"°F":"–"}</b><small>mínima esta noche</small></div><div><b>${p.max_hoy_c!=null?F(p.max_hoy_c)+"°F":"–"}</b><small>máxima</small></div></div>
+    <div class="bloque"><h3>Lluvia en las próximas 24 h</h3>${lluv}</div>
+    <div class="bloque"><h3>Calidad del aire ${p.aqi!=null?`<span class="det">· ${esc(p.aqi_txt)} (AQI ${p.aqi})</span>`:""}</h3>${polvo}</div>
+    <p class="det">Temperatura y lluvia: Servicio Nacional de Meteorología. Aire y polvo: Open-Meteo (Copernicus CAMS).</p>`)}
+async function pintarClima(d){
+  if(typeof L==="undefined"){document.getElementById("cmapa").innerHTML='<p class="det" style="padding:16px">No se pudo cargar el mapa.</p>';return;}
+  const c=d.clima||{},P=Object.fromEntries((c.pueblos||[]).map(p=>[p.fips,p]));
+  if(!CMAPA){CMAPA=L.map("cmapa",{zoomControl:false,minZoom:4,maxZoom:12,maxBounds:[[2,-95],[32,-30]]});
+    L.control.zoom({position:"bottomright"}).addTo(CMAPA);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:12,className:"oscuro",referrerPolicy:"strict-origin-when-cross-origin",
+      attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(CMAPA);
+    CMAPA.setView([18.22,-66.45],window.innerWidth<700?8:9);}
+  // polvo en el Caribe: círculos suaves que "respiran" despacio
+  const capaPolvo=L.layerGroup().addTo(CMAPA);
+  (c.caribe||[]).forEach(q=>{if(q.polvo==null)return;const op=Math.min(.4,Math.max(0,(q.polvo-3)/140));
+    L.circle([q.lat,q.lon],{radius:330000,stroke:false,fillColor:polvoRGB(q.polvo),fillOpacity:op,className:op>0?"polvo":"",interactive:true})
+     .on("click",()=>abrirHoja(`<h3 id="hojaTit">Polvo del Sahara en ${q.lat}° N, ${Math.abs(q.lon)}° O</h3><p>Ahora: <b>${Math.round(q.polvo)} µg/m³</b></p>
+       <div class="bloque"><h3>Próximos 3 días (cada 6 h)</h3><div class="pbar">${(q.polvo_24h||[]).map(v=>`<i title="${v} µg/m³" style="height:${Math.max(3,Math.min(60,(v||0)/2))}px;background:${polvoRGB(v)}"></i>`).join("")}</div></div>
+       <p class="det">Estimado del modelo Copernicus CAMS vía Open-Meteo.</p>`)).addTo(capaPolvo);});
+  // pueblos
+  let geo=null;try{geo=await (await fetch("vendor/pr-municipios.geojson")).json()}catch(e){}
+  if(geo)L.geoJSON(geo,{style:f=>{const p=P[f.properties.fips]||{},v=p.polvo;
+      return{color:"#9CB3CF",weight:.6,opacity:.6,fillColor:v!=null&&v>=10?polvoRGB(v):"#0E2744",fillOpacity:v!=null&&v>=10?.5:.25}},
+    onEachFeature:(f,l)=>l.on("click",()=>{const p=P[f.properties.fips];if(p)hojaPueblo(p)})}).addTo(CMAPA);
+  const capa=L.layerGroup().addTo(CMAPA),marcas=[];
+  const PRIO=["San Juan","Bayamón","Carolina","Ponce","Caguas","Mayagüez","Arecibo","Guaynabo","Toa Baja","Trujillo Alto","Humacao","Fajardo","Aguadilla","Guayama","Utuado","Cayey","Vega Baja","Manatí","Isabela","Yauco","Coamo","Barranquitas","Lares","Adjuntas","San Germán","Cabo Rojo","Río Grande","Juncos","Vieques","Culebra"];
+  (c.pueblos||[]).sort((a,b)=>((PRIO.indexOf(a.nombre)+1)||99)-((PRIO.indexOf(b.nombre)+1)||99));
+  (c.pueblos||[]).forEach(p=>{if(p.temp_c==null)return;
+    const pronto=(p.lluvias_24h||[]).some(v=>new Date(v.inicio_utc)-Date.now()<6*3600e3);
+    const mk=L.marker([p.lat,p.lon],{icon:L.divIcon({className:"",html:`<div class="ctag">${F(p.temp_c)}°${pronto?'<span class="gota"></span>':""}</div>`,iconSize:[34,16],iconAnchor:[17,8]})})
+     .bindTooltip(p.nombre,{direction:"top"}).on("click",()=>hojaPueblo(p));marcas.push([p,mk]);});
+  // sin amontonar: a cada zoom se muestran solo las etiquetas que caben (las demás aparecen al acercar)
+  const ver=()=>{const z=CMAPA.getZoom(),puestos=[];capa.clearLayers();
+    if(z>=7)marcas.forEach(([p,mk])=>{const pt=CMAPA.latLngToLayerPoint([p.lat,p.lon]);
+      if(puestos.every(q=>Math.abs(q.x-pt.x)>34||Math.abs(q.y-pt.y)>18)){puestos.push(pt);capa.addLayer(mk)}});
+    z>=8?CMAPA.removeLayer(capaPolvo):CMAPA.addLayer(capaPolvo)};
+  CMAPA.on("zoomend",ver);ver();
+  setTimeout(()=>CMAPA.invalidateSize(),50);
+}
 function grupo(t,filas){return filas.trim()?`<h2 class="gtit">${t}</h2><div class="grupo">${filas}</div>`:""}
 function mapaBoton(d){const m=d.mapa||{};
   return `<a class="mapbtn2" href="mapa.html"><span class="fico">${ic("mapa")}</span><span class="ftx"><b>Ver el mapa</b>
@@ -655,6 +743,10 @@ function pintar(d){
   const nb=(d.netblocks||[]).slice(0,8).map(n=>`<li><div class="det">${fechaPR(n.hora_utc)} · NetBlocks</div><a href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener">${emo(n.texto)}</a></li>`).join("");
   const crOk=(d.fuentes||{})["Cloudflare Radar (cortes y anomalías)"]?.ok;
   const app=document.getElementById("app");
+  if(VISTA==="clima"){
+    document.body.classList.add("vmapa");document.body.classList.toggle("nivel5",n===5);
+    app.innerHTML=climaHTML(d);document.getElementById("login").hidden=true;app.hidden=false;pintarClima(d);return;
+  }
   if(VISTA==="mapa"){
     document.body.classList.add("vmapa");
     document.body.classList.toggle("nivel5",n===5);
@@ -681,6 +773,7 @@ function pintar(d){
       ${n>0?`<details class="porque"><summary>¿Por qué?</summary><p>${emo(d.resumen)}</p></details>`:""}</section>
     ${riesgoHTML(d)}
     ${mapaBoton(d)}
+    ${climaBoton(d)}
     <section class="termo" id="termometro"><h2>${ic("medidor")} Termómetro de riesgos</h2>
       <p class="det">Toca un medidor para ver sus detalles. Solo cuentan las noticias que hablan de daño real: muertes, ataques, militares, economía, banca, salud, energía, petróleo, agua, suministros, transporte o ciberseguridad. Las noticias normales no suben los medidores.</p>
       ${riesgos3(d)}<h3 class="medsub">Por tema</h3><div class="medall">${med}</div></section>
