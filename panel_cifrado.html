@@ -63,7 +63,7 @@ details summary{cursor:pointer;margin-top:8px;font-weight:600}.av{padding-left:4
 .ico-tri{width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-bottom:16px solid;filter:drop-shadow(0 0 2px #000)}
 .ico-sat{width:18px;height:18px;filter:drop-shadow(0 0 2px #000)}.ico-sat .i{width:18px;height:18px;stroke-width:2.2}
 /* ---- ventana inferior (bottom sheet) ---- */
-#hoja{position:fixed;left:0;right:0;bottom:0;z-index:3000;max-height:62vh;overflow:auto;background:var(--card);color:var(--fg);
+#hoja{position:fixed;left:0;right:0;bottom:0;z-index:3000;max-height:75vh;overflow:auto;background:var(--card);color:var(--fg);
   border-top-left-radius:18px;border-top-right-radius:18px;box-shadow:0 -8px 30px rgba(0,0,0,.45);padding:8px 18px 22px;
   transform:translateY(calc(100% + 60px));visibility:hidden;transition:transform .25s ease,visibility 0s .25s}
 #hoja.abierta{transform:translateY(0);visibility:visible;transition:transform .25s ease}
@@ -120,7 +120,7 @@ summary.titsec>span:first-child::before{margin-right:8px;font-size:.8em}
 .escalera{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
 .pel span{line-height:1.05}
 @media (max-width:600px){.escalera:not(.dc) .pel{padding:3px 2px}.escalera:not(.dc) .pel span{font-size:9px;letter-spacing:-.2px}}
-.escalera:not(.dc) .pel{height:auto!important;min-height:44px;overflow:hidden}.escalera:not(.dc) .pel.on{min-height:54px}
+
 .escalera.dc{grid-template-columns:repeat(5,1fr)}
 .pel{height:46px;border-radius:6px;background:color-mix(in srgb,var(--c) 12%,var(--carta));border:1px solid color-mix(in srgb,var(--c) 30%,transparent);
   display:flex;align-items:flex-end;padding:5px 7px;font:600 12px/1.1 "Barlow Condensed",sans-serif;color:color-mix(in srgb,var(--c) 70%,#fff)}
@@ -256,8 +256,26 @@ body.nivel5 .hero2{background:#000;border:1px solid #F2F2F2}body.nivel5 .pel.on{
 .siembra{margin-top:12px;padding:12px;border:1px dashed #FFFFFF66;border-radius:12px}.siembra b{font-size:15px}
 .ref{font-size:12.5px;color:var(--mut);margin-top:10px}.ref a{color:var(--mut)}
 .autor{color:var(--mut)}
-@media (max-width:640px){.riesgos3{grid-template-columns:1fr 1fr 1fr;gap:6px}.rg{padding:8px 6px}.rg small{display:none}.rg b{font-size:13px}.medall{grid-template-columns:1fr}}
+@media (max-width:640px){.riesgos3{grid-template-columns:1fr 1fr 1fr;gap:6px}.rg{padding:8px 6px}.rg small{display:none}.rg b{font-size:13px}}
 .ico-avion.vivo{animation:latido 1.6s ease-in-out infinite}@keyframes latido{50%{filter:drop-shadow(0 0 6px #fff)}}
+
+/* tarjetas de medidor iguales: 3 por fila en teléfono */
+.medall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+@media (min-width:700px){.medall{grid-template-columns:repeat(6,minmax(0,1fr))}.medall.tres{grid-template-columns:repeat(3,minmax(0,1fr))}.medall.tres .mini{height:150px}}
+.mini{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;min-width:0;height:148px;padding:10px 6px;
+  background:var(--card);border:1px solid var(--line);border-radius:16px;color:var(--fg);font:inherit;cursor:pointer;text-align:center}
+.mini:active{transform:scale(.98)}.mini .gauge{width:84px;height:50px;margin:0 auto;flex:none}
+.mini .mnom{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px;line-height:1.25;font-weight:600;height:2.5em}
+.mini .mnom b{font-weight:600}.mini .fest{margin-top:auto;font-size:11px}
+.medsub{font:600 14px/1 "IBM Plex Sans",sans-serif;color:var(--mut);margin:18px 2px 0}
+.hmed{display:flex;gap:14px;align-items:center;margin:6px 0 12px}.hmed .gauge{width:110px;height:64px;margin:0}
+/* escala de niveles: seis recuadros iguales y alineados */
+.escalera:not(.dc){align-items:stretch}
+.escalera:not(.dc) .pel,.escalera:not(.dc) .pel.on{height:60px!important;min-height:0;margin-top:0;padding:6px 3px;display:flex;flex-direction:column;
+  justify-content:space-between;align-items:center;text-align:center;box-sizing:border-box;overflow:hidden}
+.escalera:not(.dc) .pnum{font-size:20px}.escalera:not(.dc) .pel.on .pnum{font-size:20px}
+.escalera:not(.dc) .pel span{font-size:10.5px;line-height:1.1;height:2.2em;display:flex;align-items:flex-end;justify-content:center}
+@media (max-width:420px){.escalera:not(.dc){gap:4px}.escalera:not(.dc) .pel span{font-size:9.5px;letter-spacing:-.2px}}
 </style>
 <link rel="icon" type="image/svg+xml" href="icono.svg"><link rel="apple-touch-icon" href="icono-180.png">
 </head><body><main>
@@ -485,8 +503,18 @@ function fila(id,ico,tit,sub,n,cuerpo,txt){return `<details class="fila plegable
 function gauge(pct,c){const arco=Math.PI*40,lleno=arco*pct/100;
   return `<svg viewBox="0 0 100 58" class="gauge" aria-hidden="true"><path d="M10 50 A40 40 0 0 1 90 50" fill="none" stroke="var(--line)" stroke-width="10" stroke-linecap="round"/>
     <path d="M10 50 A40 40 0 0 1 90 50" fill="none" stroke="${c}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${lleno} ${arco}"/><text x="50" y="48" text-anchor="middle" class="gnum">${pct}</text></svg>`}
-function riesgos3(d){const R=d.riesgos||[];if(!R.length)return"";
-  return `<div class="riesgos3">${R.map(r=>`<div class="rg">${gauge(Math.max(0,Math.min(100,r.indice)),COL[r.nivel])}<b>${esc(r.nombre)}</b>${est(r.nivel)}<small>${esc(r.descripcion)}</small></div>`).join("")}</div>`}
+const MEDS={};
+const CORTO={telecom:"Comunicaciones",ciber:"Ciberataques",electrica:"Red eléctrica",ataque:"Ataque militar",terror:"Terrorismo",
+  emergencia:"Emergencia nacional",espacio:"Satélites y GPS",caribe:"Militar Caribe",suministros:"Suministros PR",economia:"Economía y banca",
+  salud:"Salud",agua:"Agua potable",petroleo:"Petróleo",transporte:"Transporte",guerra:"Guerra mundial",pr:"Seguridad PR",
+  nube:"Gigantes tech",embalses:"Embalses PR"};
+function verMed(k){if(MEDS[k])abrirHoja(MEDS[k])}
+function mini(pct,c,ico,nom,n,accion){return `<button type="button" class="mini" onclick="${accion}">${gauge(pct,c)}<span class="mnom">${nom}</span>${est(n)}</button>`}
+function riesgos3(d){const R=d.riesgos||[];if(!R.length)return"";const medd=Object.fromEntries((d.medidores||[]).map(m=>[m.clave,m]));
+  R.forEach(r=>{const ms=(r.miembros||[]).map(k=>medd[k]).filter(Boolean);
+    MEDS["r-"+r.clave]=`<h3 id="hojaTit">${ic("escudo")} ${esc(r.nombre)}</h3><div class="hmed">${gauge(Math.max(0,Math.min(100,r.indice)),COL[r.nivel])}<div>${est(r.nivel)}<p class="det" style="margin:6px 0 0">${esc(r.descripcion)}</p></div></div>
+      <p class="det">Se calcula con estos medidores (toca uno para verlo):</p><ul class="lista">${ms.map(m=>`<li class="sig" style="cursor:pointer" onclick="verMed('${m.clave}')"><span class="dot" style="background:${COL[m.nivel]}"></span><div>${emo(m.nombre)}</div><span class="det">${m.indice}</span></li>`).join("")}</ul>`});
+  return `<div class="medall tres">${R.map(r=>mini(Math.max(0,Math.min(100,r.indice)),COL[r.nivel],"",`<b>${esc(r.nombre)}</b>`,r.nivel,`verMed('r-${r.clave}')`)).join("")}</div>`}
 const CEMB={desborde:"#8E5BA8",seguridad:"#8DB531",observacion:"#0A93B5",ajustes:"#FDB813",control:"#F37021",fuera:"#D7263D"};
 function embalsesHTML(d){const E=d.embalses||{},L=E.lista||[];if(!L.length)return'<p class="det">Sin datos de embalses ahora.</p>';
   const fila=e=>`<li><span class="sw" style="background:${CEMB[e.categoria]}"></span><div class="n">${esc(e.nombre)} <small>· ${esc(e.municipio)}</small><br><small>${esc(e.categoria_txt)}${e.hasta_siguiente?` · ${e.hasta_siguiente.metros} m sobre ${esc(e.hasta_siguiente.nivel.toLowerCase())}`:""}</small></div>
@@ -588,7 +616,8 @@ function pintar(d){
         return `<div class="emp-g">${esc(g)}</div>${mal.length?`<ul class="lista emp">${mal.map(fe).join("")}</ul>`:""}${bien.length?`<div class="echips">${bien.map(chip).join("")}</div>`:""}`}).join("")}
     else{const tl=(m.titulares||[]).slice(0,5).map(t=>{const [h,f]=fuenteDe(t.titulo);return `<li><a href="${esc(safeUrl(t.url))}" target="_blank" rel="noopener">${esc(h)}</a><div class="det">${esc(f)} · ${hace(t.hora_utc)}</div></li>`}).join("")||`<li class="det">Sin noticias de riesgo.</li>`;
       cuerpo=`<p class="det">${m.n3} en 3 h · ${m.n24} en 24 h · ${emo(m.motivo||tend)}</p><ul class="lista">${tl}</ul>`}
-    return `<details class="medc plegable${ancho?" ancho":""}" data-id="med-${m.clave}" ${abierto("med-"+m.clave,false)?"open":""}><summary class="mcab">${gauge(pct,c)}<div><div class="mtit">${ic(EIC[m.icono]||"medidor")} ${emo(m.nombre)}</div><div style="margin-top:4px">${est(m.nivel)}</div><div class="mtoca">Toca para ver ${m.embalses?"los embalses":m.empresas?"las empresas":"las últimas 5"}</div></div><span class="fchev" aria-hidden="true"></span></summary><div class="mcuerpo">${cuerpo}</div></details>`}).join("");
+    MEDS[m.clave]=`<h3 id="hojaTit">${ic(EIC[m.icono]||"medidor")} ${emo(m.nombre)}</h3><div class="hmed">${gauge(pct,c)}<div>${est(m.nivel)}<p class="det" style="margin:6px 0 0">${m.embalses||m.empresas?"":"Últimas 5 noticias de riesgo"}</p></div></div>${cuerpo}`;
+    return mini(pct,c,ic(EIC[m.icono]||"medidor"),esc(CORTO[m.clave]||emo(m.nombre)),m.nivel,`verMed('${m.clave}')`)}).join("");
   const pts=(d.puertos||[]).map(p=>{const rep=(p.reportes||[]).map(r=>{const [h,f]=fuenteDe(r.titulo);
       return `<li><a href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener">${esc(h)}</a><div class="det">${esc(f)} · ${fechaPR(r.hora_utc)}</div></li>`}).join("");
     return `<div class="card puerto" style="border-left:6px solid ${COL[p.nivel]}"><div class="mtit">${emo(p.nombre)}</div>
@@ -650,8 +679,8 @@ function pintar(d){
     ${riesgoHTML(d)}
     ${mapaBoton(d)}
     <section class="termo" id="termometro"><h2>${ic("medidor")} Termómetro de riesgos</h2>
-      <p class="det">Toca cada medidor para abrirlo. Solo cuentan las noticias que hablan de daño real: muertes, ataques, militares, economía, banca, salud, energía, petróleo, agua, suministros, transporte o ciberseguridad. Las noticias normales no suben los medidores.</p>
-      ${riesgos3(d)}<div class="medall">${med}</div></section>
+      <p class="det">Toca un medidor para ver sus detalles. Solo cuentan las noticias que hablan de daño real: muertes, ataques, militares, economía, banca, salud, energía, petróleo, agua, suministros, transporte o ciberseguridad. Las noticias normales no suben los medidores.</p>
+      ${riesgos3(d)}<h3 class="medsub">Por tema</h3><div class="medall">${med}</div></section>
     ${grupo("En Puerto Rico",
       fila("energia","rayo","Electricidad",esc(prE.estado||"Sin datos"),prE.nivel||0,energiaHTML(d))+
       fila("interrupciones","globo","Internet y aplicaciones",`${itsPR.length?itsPR.length+" problema(s) que pueden afectar a PR":"Sin problemas que afecten a PR"}`,mx(itsPR.map(x=>x.nivel)),
