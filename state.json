@@ -3279,7 +3279,6 @@
   3,
   3,
   3,
-  3,
   2,
   0,
   0,
@@ -3370,7 +3369,8 @@
   2,
   4,
   4,
-  3
+  3,
+  2
  ],
  "medidores_base": {
   "telecom": [
@@ -3589,14 +3589,6 @@
    "dist_pr_km": 1658,
    "primera_vez_utc": "2026-11-19T02:49+00:00",
    "trazas": [
-    {
-     "lat": 25.9,
-     "lon": -80.31,
-     "t": "2026-12-04T14:40+00:00",
-     "rumbo": 90.0,
-     "nudos": 93.0,
-     "alt": 150
-    },
     {
      "lat": 25.89,
      "lon": -80.28,
@@ -6432,7 +6424,9 @@
   "6/1125": "2026-12-04T03:10+00:00",
   "6/1180": "2026-12-04T14:13+00:00",
   "6/1179": "2026-12-04T14:13+00:00",
-  "6/1183": "2026-12-04T15:10+00:00"
+  "6/1183": "2026-12-04T15:10+00:00",
+  "6/1207": "2026-12-04T17:40+00:00",
+  "6/1206": "2026-12-04T17:40+00:00"
  },
  "tfr_base": [
   5,
@@ -6463,7 +6457,6 @@
   5,
   5,
   5,
-  5,
   6,
   6,
   6,
@@ -6578,7 +6571,8 @@
   8,
   8,
   8,
-  8
+  8,
+  10
  ],
  "tfr_geo": {
   "6/6925": {
@@ -16247,6 +16241,12 @@
    "motivo": "Temporary flight restrictions for Special Security Reasons",
    "texto": "!FDC 6/1207 ZHU TX..AIRSPACE U.S MEXICO BORDER, TX..TEMPORARY FLIGHT RESTRICTION. PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. ANY OF THE FOLLOWING ADDITIONAL ACTIONS MAY ALSO BE TAKEN AGAINST A PILOT WHO DOES NOT COMPLY WITH THE RQMNTS OR ANY SPECIAL INSTRUCTIONS OR PROC ANNOUNCED IN THIS NOTAM:\nA) THE FAA MAY TAKE ADMINISTRATIVE ACTION, INCLUDING IMPOSING CIVIL PENALTIES AND THE SUSPENSION OR REVOCATION OF AIRMEN CERTIFICATES; OR \nB) THE UNITED STATES GOVERNMENT MAY PURSUE CRIMINAL CHARGES, INCLUDING CHARGES UNDER 49 USC SECTION 46307; OR \nC) THE UNITED STATES GOVERNMENT MAY USE DEADLY FORCE AGAINST THE AIRBORNE ACFT, IF IT IS DETERMINED THAT THE ACFT POSES AN IMMINENT SECURITY THREAT. \nPURSUANT TO 14 CFR 99.7, SPECIAL SECURITY INSTRUCTIONS, ALL ACFT FLT OPS ARE PROHIBITED: 2612041733-2711132359",
    "altitud": ""
+  },
+  "6/1206": {
+   "areas": [],
+   "motivo": "Temporary flight restrictions for Special Security Reasons",
+   "texto": "!FDC 6/1206 ZAB TX..AIRSPACE 06 ZAB AZ, TX..TEMPORARY FLIGHT RESTRICTION. PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. ANY OF THE FOLLOWING ADDITIONAL ACTIONS MAY ALSO BE TAKEN AGAINST A PILOT WHO DOES NOT COMPLY WITH THE RQMNTS OR ANY SPECIAL INSTRUCTIONS OR PROC ANNOUNCED IN THIS NOTAM:\nA) THE FAA MAY TAKE ADMINISTRATIVE ACTION, INCLUDING IMPOSING CIVIL PENALTIES AND THE SUSPENSION OR REVOCATION OF AIRMEN CERTIFICATES; OR \nB) THE UNITED STATES GOVERNMENT MAY PURSUE CRIMINAL CHARGES, INCLUDING CHARGES UNDER 49 USC SECTION 46307; OR \nC) THE UNITED STATES GOVERNMENT MAY USE DEADLY FORCE AGAINST THE AIRBORNE ACFT, IF IT IS DETERMINED THAT THE ACFT POSES AN IMMINENT SECURITY THREAT. \nPURSUANT TO 14 CFR 99.7, SPECIAL SECURITY INSTRUCTIONS, ALL ACFT FLT OPS ARE PROHIBITED: 2612041740-2711132359",
+   "altitud": ""
   }
  },
  "tle_cache": {
@@ -16305,7 +16305,7 @@
   }
  },
  "defcon_cache": {
-  "t": "2026-12-04T16:40+00:00",
+  "t": "2026-12-04T17:40+00:00",
   "d": {
    "defcon": 3,
    "codigo": "Round House",
@@ -16328,35 +16328,17 @@
    },
    "motivo": "U.S.-Iran Ceasefire, Blockade & Nuclear Standoff",
    "ult_24h": {
-    "Militar": 42,
+    "Militar": 39,
     "Ciber": 13,
     "Terrorismo": 2,
-    "Diplomático": 8
+    "Diplomático": 7
    },
    "cambio": "Dec 4, 2026",
-   "leido_utc": "2026-12-04T16:40+00:00"
+   "leido_utc": "2026-12-04T17:40+00:00"
   }
  },
  "med_ver": 4,
  "sat_pasos": {
-  "58614": {
-   "t": "2026-12-03T17:40+00:00",
-   "alt": 498,
-   "pasos_90d": 231,
-   "prom_dia": 2.57,
-   "pasos_48h": 5,
-   "min_dia_90d": 14.7,
-   "min_dia_48h": 15.0
-  },
-  "36413": {
-   "t": "2026-12-03T17:40+00:00",
-   "alt": 1469,
-   "pasos_90d": 428,
-   "prom_dia": 4.76,
-   "pasos_48h": 10,
-   "min_dia_90d": 60.7,
-   "min_dia_48h": 61.5
-  },
   "66546": {
    "t": "2026-12-03T17:50+00:00",
    "alt": 527,
@@ -20487,6 +20469,24 @@
    "pasos_48h": 11,
    "min_dia_90d": 36.9,
    "min_dia_48h": 37.0
+  },
+  "59395": {
+   "t": "2026-12-04T17:40+00:00",
+   "alt": 497,
+   "pasos_90d": 461,
+   "prom_dia": 5.12,
+   "pasos_48h": 11,
+   "min_dia_90d": 30.6,
+   "min_dia_48h": 32.0
+  },
+  "21029": {
+   "t": "2026-12-04T17:40+00:00",
+   "alt": 1407,
+   "pasos_90d": 349,
+   "prom_dia": 3.88,
+   "pasos_48h": 7,
+   "min_dia_90d": 51.5,
+   "min_dia_48h": 49.0
   }
  }
 }
