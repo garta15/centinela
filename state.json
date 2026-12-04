@@ -3279,7 +3279,6 @@
  "ultimo_nivel": 2,
  "mil_caribe": [
   0,
-  0,
   1,
   1,
   0,
@@ -3373,7 +3372,8 @@
   4,
   3,
   3,
-  2
+  2,
+  3
  ],
  "medidores_base": {
   "telecom": [
@@ -3459,6 +3459,78 @@
  },
  "log_aviones": [
   {
+   "hex": "ae5bb9",
+   "callsign": "R27599",
+   "tipo": "H60",
+   "desc": "",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 26.94,
+   "lon": -80.57,
+   "alt": 2825,
+   "visto_utc": "2026-12-04T22:00+00:00",
+   "dist_pr_km": 1730,
+   "primera_vez_utc": "2026-12-03T17:40+00:00",
+   "trazas": [
+    {
+     "lat": 27.01,
+     "lon": -80.43,
+     "t": "2026-12-04T21:50+00:00",
+     "rumbo": 297.81,
+     "nudos": 143.6,
+     "alt": 6275
+    },
+    {
+     "lat": 26.94,
+     "lon": -80.57,
+     "t": "2026-12-04T22:00+00:00",
+     "rumbo": 97.31,
+     "nudos": 78.6,
+     "alt": 2825
+    }
+   ]
+  },
+  {
+   "hex": "3b7b7e",
+   "callsign": "DRAG972",
+   "tipo": "EC45",
+   "desc": "",
+   "clase": "militar",
+   "pais": "Francia",
+   "lat": 15.95,
+   "lon": -61.41,
+   "alt": 1925,
+   "visto_utc": "2026-12-04T22:00+00:00",
+   "dist_pr_km": 606,
+   "primera_vez_utc": "2026-12-02T22:40+00:00",
+   "trazas": [
+    {
+     "lat": 14.65,
+     "lon": -61.03,
+     "t": "2026-12-04T20:02+00:00",
+     "rumbo": 8.3,
+     "nudos": 97.0,
+     "alt": 925
+    },
+    {
+     "lat": 15.97,
+     "lon": -61.41,
+     "t": "2026-12-04T20:40+00:00",
+     "rumbo": 337.45,
+     "nudos": 127.8,
+     "alt": 1925
+    },
+    {
+     "lat": 15.95,
+     "lon": -61.41,
+     "t": "2026-12-04T22:00+00:00",
+     "rumbo": 158.02,
+     "nudos": 117.5,
+     "alt": 1925
+    }
+   ]
+  },
+  {
    "hex": "ae223a",
    "callsign": "2303",
    "tipo": "CN35",
@@ -3519,38 +3591,6 @@
      "rumbo": null,
      "nudos": 0.1,
      "alt": "ground"
-    }
-   ]
-  },
-  {
-   "hex": "ae5bb9",
-   "callsign": "R27599",
-   "tipo": "H60",
-   "desc": "",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 27.01,
-   "lon": -80.43,
-   "alt": 6275,
-   "visto_utc": "2026-12-04T21:50+00:00",
-   "dist_pr_km": 1723,
-   "primera_vez_utc": "2026-12-03T17:40+00:00",
-   "trazas": [
-    {
-     "lat": 27.09,
-     "lon": -80.48,
-     "t": "2026-12-04T19:00+00:00",
-     "rumbo": 176.47,
-     "nudos": 81.2,
-     "alt": 3700
-    },
-    {
-     "lat": 27.01,
-     "lon": -80.43,
-     "t": "2026-12-04T21:50+00:00",
-     "rumbo": 297.81,
-     "nudos": 143.6,
-     "alt": 6275
     }
    ]
   },
@@ -3616,14 +3656,6 @@
    "dist_pr_km": 1619,
    "primera_vez_utc": "2026-11-20T01:26+00:00",
    "trazas": [
-    {
-     "lat": 26.02,
-     "lon": -79.27,
-     "t": "2026-12-04T19:00+00:00",
-     "rumbo": 43.29,
-     "nudos": 118.1,
-     "alt": 800
-    },
     {
      "lat": 26.01,
      "lon": -79.48,
@@ -3771,38 +3803,6 @@
    ]
   },
   {
-   "hex": "3b7b7e",
-   "callsign": "DRAG972",
-   "tipo": "EC45",
-   "desc": "",
-   "clase": "militar",
-   "pais": "Francia",
-   "lat": 15.97,
-   "lon": -61.41,
-   "alt": 1925,
-   "visto_utc": "2026-12-04T20:40+00:00",
-   "dist_pr_km": 605,
-   "primera_vez_utc": "2026-12-02T22:40+00:00",
-   "trazas": [
-    {
-     "lat": 14.65,
-     "lon": -61.03,
-     "t": "2026-12-04T20:02+00:00",
-     "rumbo": 8.3,
-     "nudos": 97.0,
-     "alt": 925
-    },
-    {
-     "lat": 15.97,
-     "lon": -61.41,
-     "t": "2026-12-04T20:40+00:00",
-     "rumbo": 337.45,
-     "nudos": 127.8,
-     "alt": 1925
-    }
-   ]
-  },
-  {
    "hex": "ae68b8",
    "callsign": "11-3097",
    "tipo": "D328",
@@ -3856,14 +3856,6 @@
    "dist_pr_km": 1956,
    "primera_vez_utc": "2026-12-04T18:40+00:00",
    "trazas": [
-    {
-     "lat": 27.46,
-     "lon": -83.22,
-     "t": "2026-12-04T19:00+00:00",
-     "rumbo": 224.12,
-     "nudos": 183.9,
-     "alt": 15775
-    },
     {
      "lat": 27.36,
      "lon": -83.39,
@@ -3960,14 +3952,6 @@
    "dist_pr_km": 1748,
    "primera_vez_utc": "2026-12-03T16:10+00:00",
    "trazas": [
-    {
-     "lat": 26.11,
-     "lon": -80.13,
-     "t": "2026-12-04T19:00+00:00",
-     "rumbo": 303.0,
-     "nudos": 425.0,
-     "alt": 33000
-    },
     {
      "lat": 27.13,
      "lon": -80.66,
@@ -6141,6 +6125,13 @@
  ],
  "log_buques": [
   {
+   "id": "0c2d0e961b5c",
+   "fecha_utc": "2026-12-04T21:52+00:00",
+   "fuente": "Prensa: Wisevoter",
+   "texto": "Navy Seizes 227 Kilograms of Cocaine in Caribbean",
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQVUpsc1RmUkRHTk0xeFJTeW9aWHpZNk40NnB5TVBKNGFVcGFRUjRwcTNtLTdkN1NRWDRKdWtfcHVPbW0yQ1JEaDZxQ1dCLUVpaDk5VUVSZk0yVlUtaFVnNHVrUUh4VUwtaXY3Q0dNZ1U4T19CMklSYkU4NzM2UnhnYjEyS3Iza05Zay0wR2NR?oc=5"
+  },
+  {
    "id": "c0653d7c1aa3",
    "fecha_utc": "2026-11-27T03:27+00:00",
    "fuente": "Prensa: Breaking News, Latest News and Videos",
@@ -6408,7 +6399,6 @@
  "tfr_base": [
   5,
   5,
-  5,
   6,
   6,
   6,
@@ -6549,6 +6539,7 @@
   12,
   12,
   11,
+  12,
   12
  ],
  "tfr_geo": {
@@ -15573,15 +15564,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "21730": {
-   "t": "2026-12-03T22:00+00:00",
-   "alt": 1412,
-   "pasos_90d": 351,
-   "prom_dia": 3.9,
-   "pasos_48h": 7,
-   "min_dia_90d": 51.6,
-   "min_dia_48h": 50.5
-  },
   "32395": {
    "t": "2026-12-03T22:10+00:00",
    "alt": 19151,
@@ -19721,6 +19703,15 @@
    "pasos_48h": 12,
    "min_dia_90d": 40.9,
    "min_dia_48h": 42.0
+  },
+  "35498": {
+   "t": "2026-12-04T22:00+00:00",
+   "alt": 1515,
+   "pasos_90d": 355,
+   "prom_dia": 3.94,
+   "pasos_48h": 8,
+   "min_dia_90d": 55.9,
+   "min_dia_48h": 57.5
   }
  }
 }
