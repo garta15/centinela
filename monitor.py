@@ -2112,6 +2112,65 @@ def _episodio_polvo(horas, dust):
     return {"inicio_utc": ini.isoformat(timespec="minutes"), "fin_utc": fin.isoformat(timespec="minutes"),
             "horas": int((fin - ini).total_seconds() // 3600), "ya": ini <= ahora, "pico": round(pico)}
 
+# Olas para quien navega: boyas de CariCOOS/NDBC (lo medido) + pronóstico de olas del NWS por costa.
+COSTAS = [  # (nombre, lat, lon del mar frente a la costa, boya NDBC más cercana)
+    ("Costa norte · San Juan", 18.55, -66.10, "41053"), ("Costa norte · Arecibo", 18.56, -66.70, "41121"),
+    ("Costa oeste · Rincón y Mayagüez", 18.30, -67.35, "41115"), ("Costa sur · Ponce", 17.85, -66.55, "42085"),
+    ("Costa sureste · Guayama y Yabucoa", 17.88, -65.95, None), ("Este · Fajardo y Vieques", 18.25, -65.50, "41056"),
+    ("Culebra y Saint Thomas", 18.47, -65.20, "41058"),
+]
+OLAS = []
+
+def _boya(est):
+    txt = requests.get(f"https://www.ndbc.noaa.gov/data/realtime2/{est}.txt", headers=UA, timeout=TIMEOUT).text.splitlines()
+    cab = txt[0].lstrip("#").split()
+    for linea in txt[2:30]:
+        v = dict(zip(cab, linea.split()))
+        if v.get("WVHT", "MM") != "MM":
+            t = datetime(int(v["YY"]), int(v["MM"]), int(v["DD"]), int(v["hh"]), int(v["mm"]), tzinfo=timezone.utc)
+            num = lambda k: None if v.get(k, "MM") == "MM" else float(v[k])
+            return {"hora_utc": t.isoformat(timespec="minutes"), "ola_m": num("WVHT"), "periodo_s": num("DPD"),
+                    "direccion": num("MWD"), "agua_c": num("WTMP"), "viento_ms": num("WSPD"),
+                    "url": f"https://www.ndbc.noaa.gov/station_page.php?station={est}"}
+    return None
+
+def _olas(grid):
+    out = []
+    for nombre, la, lo, boya in COSTAS:
+        c = {"nombre": nombre, "lat": la, "lon": lo}
+        try:
+            k = f"mar{la},{lo}"
+            url = grid.get(k) or requests.get(f"https://api.weather.gov/points/{la},{lo}", headers=NWS_H, timeout=TIMEOUT).json()["properties"]["forecastGridData"]
+            grid[k] = url
+            serie = _serie_horaria(requests.get(url, headers=NWS_H, timeout=TIMEOUT).json()["properties"].get("waveHeight"))
+            ahora = NOW.replace(minute=0, second=0, microsecond=0)
+            val = lambda h: (serie.get(ahora + timedelta(hours=h)) or (None,))[0]
+            vals24 = [val(h) for h in range(24) if val(h) is not None]; vals48 = [val(h) for h in range(24, 48) if val(h) is not None]
+            c.update({"pron_ahora_m": val(0), "pron_max24_m": max(vals24) if vals24 else None, "pron_max48_m": max(vals48) if vals48 else None,
+                      "pron_url": f"https://marine.weather.gov/MapClick.php?lat={la}&lon={lo}"})
+        except Exception as e:
+            print("  ! olas NWS", nombre, str(e)[:60])
+        if boya:
+            try: c["boya"] = {"id": boya, **(_boya(boya) or {})}
+            except Exception as e: print("  ! boya", boya, str(e)[:60])
+        out.append(c)
+    return out
+
+SISMOS_PR = []
+def f_temblores_pr():
+    """Temblores de magnitud 2 o más en los últimos 7 días alrededor de PR (USGS, incluye la Red Sísmica de PR)."""
+    ini = (NOW - timedelta(days=7)).strftime("%Y-%m-%dT%H:%M:%S")
+    d = get("https://earthquake.usgs.gov/fdsnws/event/1/query",
+            params={"format": "geojson", "starttime": ini, "minlatitude": 16.5, "maxlatitude": 20.5,
+                    "minlongitude": -69.5, "maxlongitude": -63.5, "minmagnitude": 2, "orderby": "time"}).json()
+    for f in d.get("features", [])[:120]:
+        p, (lo, la, prof) = f["properties"], f["geometry"]["coordinates"]
+        SISMOS_PR.append({"id": f["id"], "mag": round(p["mag"], 1) if p.get("mag") is not None else None, "tipo_mag": p.get("magType"),
+                          "lugar": p.get("place") or "", "lat": round(la, 3), "lon": round(lo, 3), "prof_km": round(prof or 0, 1),
+                          "hora_utc": datetime.fromtimestamp(p["time"] / 1000, timezone.utc).isoformat(timespec="minutes"),
+                          "sentido": p.get("felt"), "tsunami": p.get("tsunami"), "url": p.get("url")})
+    return []
+
 def f_clima():
     """Clima por pueblo (NWS) y calidad del aire / polvo del Sahara (Open-Meteo CAMS) + puntos del Caribe."""
     cache = ESTADO_REF.get("clima_cache") or {}
@@ -2152,6 +2211,8 @@ def f_clima():
                            "polvo_24h": [None if x is None else round(x) for x in hd[:72:6]]})   # cada 6 h, 3 días
     except Exception as e:
         print("  ! polvo Caribe", str(e)[:100])
+    try: olas = _olas(grid)
+    except Exception as e: print("  ! olas", e); olas = []
     lista = list(pueblos.values())
     ok = [p for p in lista if p.get("temp_c") is not None]
     if not ok and not aq_ok:
@@ -2160,14 +2221,16 @@ def f_clima():
     prom = lambda k: round(sum(p[k] for p in lista if p.get(k) is not None) / max(1, sum(1 for p in lista if p.get(k) is not None)), 1)
     con_polvo = [p for p in lista if p.get("por_polvo")]
     llegan = [p["episodio_polvo"] for p in lista if p.get("episodio_polvo")]
-    CLIMA.update({"actualizado_utc": NOW.isoformat(timespec="minutes"), "pueblos": lista, "caribe": caribe,
+    CLIMA.update({"actualizado_utc": NOW.isoformat(timespec="minutes"), "pueblos": lista, "caribe": caribe, "olas": olas,
                   "resumen": {"temp_prom_c": prom("temp_c") if ok else None, "min_noche_prom_c": prom("min_noche_c") if ok else None,
                               "pueblos_con_lluvia_24h": sum(1 for p in lista if p.get("lluvias_24h")),
                               "polvo_prom": prom("polvo") if aq_ok else None, "polvo_nivel": _nivel_polvo(prom("polvo")) if aq_ok else None,
                               "pueblos_con_polvo": len(con_polvo),
                               "polvo_proximo": min(llegan, key=lambda e: e["inicio_utc"]) if llegan else None},
                   "fuentes": [{"nombre": "Servicio Nacional de Meteorología (NWS) — temperatura y lluvia por pueblo", "url": "https://www.weather.gov/sju/"},
-                              {"nombre": "Open-Meteo Air Quality (Copernicus CAMS) — polvo y calidad del aire", "url": "https://open-meteo.com/en/docs/air-quality-api"}]})
+                              {"nombre": "Open-Meteo Air Quality (Copernicus CAMS) — polvo y calidad del aire", "url": "https://open-meteo.com/en/docs/air-quality-api"},
+                              {"nombre": "Boyas CariCOOS / NOAA NDBC — olas medidas", "url": "https://www.caricoos.org/"},
+                              {"nombre": "USGS — temblores", "url": "https://earthquake.usgs.gov/earthquakes/map/"}]})
     ESTADO_REF["clima_cache"] = {"t": NOW.timestamp(), "d": dict(CLIMA)}
     return _senales_clima()
 
@@ -2334,7 +2397,8 @@ FUENTES = [("Noticieros de Puerto Rico", f_noticieros_pr), ("Medidores de seguri
            ("Energía EE. UU. (EIA)", f_energia_eeuu), ("Satélites (CelesTrak)", f_satelites),
            ("Buques AIS (AISStream)", f_buques_ais), ("Restricciones aéreas en mapa (FAA)", f_tfr_geometria),
            ("Energía Puerto Rico", f_energia_pr), ("Embalses de PR (USGS + AAA)", f_embalses),
-           ("Vuelos de patrón irregular (ADS-B)", f_vuelos_patron), ("Clima y polvo del Sahara (NWS + CAMS)", f_clima)]
+           ("Vuelos de patrón irregular (ADS-B)", f_vuelos_patron), ("Clima y polvo del Sahara (NWS + CAMS)", f_clima),
+           ("Temblores cerca de PR (USGS)", f_temblores_pr)]
 
 
 # ------------------------------------------------------------------ evaluación
@@ -2475,6 +2539,7 @@ def escribir_salidas(nivel, resumen, senales, estado_fuentes, historial):
         "embalses": EMBALSES,
         "vuelos_patron": VUELOS_PATRON,
         "clima": CLIMA,
+        "temblores": SISMOS_PR,
         "log_aviones": ESTADO_REF.get("log_aviones", [])[:20],
         "log_buques": ESTADO_REF.get("log_buques", [])[:20],
         "puertos": PUERTOS_EST,

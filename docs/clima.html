@@ -290,6 +290,14 @@ path.polvo{filter:blur(22px);animation:respira 9s ease-in-out infinite}.ctagl{fo
 .pbar{display:flex;gap:3px;align-items:flex-end;height:64px}.pbar i{flex:1;border-radius:3px 3px 0 0}
 .mapbtn2.clima{background:linear-gradient(120deg,#0E2B3A,#1A4458);border-color:#2B6A80;margin-top:10px}
 @media (max-width:600px){.cres{grid-template-columns:repeat(2,1fr)}}
+
+.aqibar{position:relative;display:flex;height:12px;border-radius:99px;overflow:visible;margin:30px 0 4px}.aqibar i{flex:1}.aqibar i:first-child{border-radius:99px 0 0 99px}.aqibar i:nth-child(6){border-radius:0 99px 99px 0}
+.aqibar b{position:absolute;top:-6px;width:4px;height:24px;margin-left:-2px;background:#fff;border-radius:2px;box-shadow:0 0 0 2px #000}
+.aqibar b span{position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:700}
+.aqilab{display:flex;font-size:10.5px;color:var(--mut);margin-bottom:10px}.aqilab span{flex:1;text-align:center}.aqilab .on{color:var(--fg);font-weight:600}
+.ola{display:inline-block;padding:1px 7px;border-radius:99px;background:color-mix(in srgb,var(--c) 85%,#000);color:#06121F;font:700 11px/18px "IBM Plex Sans",sans-serif;white-space:nowrap;box-shadow:0 0 0 1px #000a;cursor:pointer}
+.sismo{display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--c);color:#06121F;font:800 10px/1 "IBM Plex Sans",sans-serif;box-shadow:0 0 0 1.5px #000c;cursor:pointer}
+.sismo.nuevo{box-shadow:0 0 0 1.5px #000c,0 0 0 4px color-mix(in srgb,var(--c) 45%,transparent)}
 </style>
 <link rel="icon" type="image/svg+xml" href="icono.svg"><link rel="apple-touch-icon" href="icono-180.png">
 </head><body><main>
@@ -438,6 +446,8 @@ function pintarMapa(d){
      .on("click",()=>abrirHoja(`<h3 id="hojaTit">${ic("barco")} ${esc(b.nombre)}</h3><p><span class="pill" style="background:${c};color:#000">${c===AZUL?"EE. UU.":c===ROJO?"Extranjero":"Sin bandera clara"} · ${esc(b.clase)}</span></p>`+
        dl([["MMSI",esc(b.mmsi)],["Última vez",fechaPR(u.t)],["Rumbo",u.rumbo!=null?Math.round(u.rumbo)+"°":""],["Velocidad",u.nudos!=null?u.nudos+" nudos":""],["Posiciones (3 h)",tr.length]])+
        `<p class="det">La línea discontinua es la dirección probable en la próxima hora.</p><p>${enlace("https://www.marinetraffic.com/en/ais/details/ships/mmsi:"+encodeURIComponent(b.mmsi),"Ver buque")}</p>`)).addTo(lb);});
+  // --- temblores (magnitud en el círculo) ---
+  CAPAS.temblores=capaTemblores(MAPA,d);
   // --- vuelos de patrón irregular (posible siembra de nubes): línea blanca ---
   const lsi=g("siembra"),vp=d.vuelos_patron||{};
   const vuelos=[...(vp.recientes||[])];if(vp.ultimo&&!vuelos.some(x=>x.fin_utc===vp.ultimo.fin_utc&&x.hex===vp.ultimo.hex))vuelos.push(vp.ultimo);
@@ -485,6 +495,7 @@ function mapaHTML(d,alto){return `    <h2 class="maptit">${ic("mapa")} Mapa de P
       <button data-capa="puertos" onclick="toggleCapa(this)">${ic("puerto")} Puertos</button>
       <button data-capa="tfr" onclick="toggleCapa(this)">${ic("radar")} Zonas restringidas ${(d.mapa?.tfr||[]).length}</button>
       <button data-capa="aeropuertos" onclick="toggleCapa(this)">${ic("aeropuerto")} Aeropuertos ${(d.mapa?.aeropuertos||[]).length}</button>
+      <button data-capa="temblores" onclick="toggleCapa(this)">${ic("alerta")} Temblores ${(d.temblores||[]).length}</button>
       <button data-capa="siembra" onclick="toggleCapa(this)">${ic("avion")} Avionetas de siembra ${(d.vuelos_patron?.recientes||[]).length}</button></div>
       <div id="mapa" style="height:${alto}" role="application" aria-label="Mapa táctico"></div><div class="mapstamp">Actualizado ${hace(d.actualizado_utc)}</div></div>
     <div class="leyenda">
@@ -546,6 +557,41 @@ function embalsesHTML(d){const E=d.embalses||{},L=E.lista||[];if(!L.length)retur
     ${sie}
     <p class="ref">Referencia de la data: ${(E.fuentes||[]).map(f=>enlace(f.url,f.nombre)).join(" · ")}${E.grafica_aaa?" · "+enlace(E.grafica_aaa,"gráfica oficial de hoy (AAA)"):""}${v.fuente?" · Vuelos: "+enlace(v.fuente.url,v.fuente.nombre):""}</p>`}
 
+
+/* calidad del aire: barra de colores de la EPA */
+const AQI_SEG=[[50,"#00E400","Buena"],[100,"#FFFF00","Moderada"],[150,"#FF7E00","Sensibles"],[200,"#FF0000","Dañina"],[300,"#8F3F97","Muy dañina"],[500,"#7E0023","Peligrosa"]];
+function barraAQI(a){if(a==null)return"";let i=AQI_SEG.findIndex(x=>a<=x[0]);if(i<0)i=5;const lo=i?AQI_SEG[i-1][0]:0,pos=(i+Math.min(1,(a-lo)/(AQI_SEG[i][0]-lo)))/6*100;
+  return `<div class="aqibar" role="img" aria-label="Calidad del aire ${a}: ${AQI_SEG[i][2]}">${AQI_SEG.map(x=>`<i style="background:${x[1]}"></i>`).join("")}<b style="left:${pos}%"><span>${a}</span></b></div>
+    <div class="aqilab">${AQI_SEG.map((x,k)=>`<span${k===i?' class="on"':""}>${x[2]}</span>`).join("")}</div>`}
+/* olas */
+const pies=m=>m==null?null:Math.round(m*3.281);
+const COLOLA=f=>f==null?"#6B7787":f<4?"#2FBF71":f<6?"#E9A825":f<8?"#F07A2B":"#E5484D";
+const TXTOLA=f=>f==null?"Sin dato":f<4?"Mar tranquilo para la mayoría de las embarcaciones":f<6?"Mar moderado: precaución en embarcaciones pequeñas":f<8?"Mar picado: no recomendado para embarcaciones pequeñas":"Mar peligroso: no salgas en embarcaciones pequeñas";
+const CARD=g=>g==null?"":["N","NE","E","SE","S","SO","O","NO"][Math.round(g/45)%8];
+function hojaOla(o){const b=o.boya||{},fa=pies(o.pron_ahora_m),f24=pies(o.pron_max24_m),f48=pies(o.pron_max48_m),fb=pies(b.ola_m),ref=fb??fa;
+  abrirHoja(`<h3 id="hojaTit">${ic("barco")} ${esc(o.nombre)}</h3>
+    <p><span class="pill" style="background:${COLOLA(Math.max(ref||0,f24||0))};color:#000">${TXTOLA(Math.max(ref||0,f24||0))}</span></p>
+    <div class="ctemp"><div><b>${fa!=null?fa+" ft":"–"}</b><small>pronóstico ahora</small></div><div><b>${f24!=null?f24+" ft":"–"}</b><small>máximo próximas 24 h</small></div><div><b>${f48!=null?f48+" ft":"–"}</b><small>máximo mañana</small></div></div>
+    ${b.ola_m!=null?`<div class="bloque"><h3>Medido por la boya ${esc(b.id)}</h3>${dl([["Altura de las olas",`${fb} ft (${b.ola_m} m)`],["Periodo",b.periodo_s?b.periodo_s+" s":""],["Vienen del",CARD(b.direccion)],
+      ["Agua",b.agua_c!=null?F(b.agua_c)+"°F":""],["Viento",b.viento_ms!=null?Math.round(b.viento_ms*1.944)+" nudos":""],["Medido",fechaPR(b.hora_utc)]])}<p>${enlace(b.url,"Ver la boya")}</p></div>`:""}
+    <p class="det">Pronóstico de olas del Servicio Nacional de Meteorología; boyas de CariCOOS y NOAA. Antes de salir revisa siempre el ${enlace(o.pron_url||"https://www.weather.gov/sju/","pronóstico marino oficial")} y los avisos de la Guardia Costera.</p>`)}
+/* temblores */
+const COLMAG=m=>m>=5?"#E5484D":m>=4?"#F07A2B":m>=3?"#E9A825":"#9AA8B8";
+function dentro(pt,poly){let c=false;for(const anillo of poly){for(let i=0,j=anillo.length-1;i<anillo.length;j=i++){const[xi,yi]=anillo[i],[xj,yj]=anillo[j];
+  if(((yi>pt[1])!==(yj>pt[1]))&&pt[0]<(xj-xi)*(pt[1]-yi)/(yj-yi)+xi)c=!c}}return c}
+let GEO_PR=null;async function geoPR(){if(GEO_PR)return GEO_PR;try{GEO_PR=await (await fetch("vendor/pr-municipios.geojson")).json()}catch(e){GEO_PR={features:[]}}return GEO_PR}
+function pueblode(lat,lon){for(const f of (GEO_PR?.features||[])){const g=f.geometry,ps=g.type==="Polygon"?[g.coordinates]:g.coordinates;if(ps.some(p=>dentro([lon,lat],p)))return f.properties.name}return null}
+const lugarES=t=>String(t||"").replace(/^(\d+) km ([NSEW]{1,3}) of /,(m,k,d)=>`${k} km al ${d.replace(/W/g,"O")} de `).replace(/Puerto Rico/g,"PR").replace(/Dominican Republic/g,"Rep. Dominicana").replace(/U\.S\. Virgin Islands/g,"Islas Vírgenes EE. UU.").replace(/British Virgin Islands/g,"Islas Vírgenes Británicas");
+function capaTemblores(mapa,d){const L1=L.layerGroup();geoPR().then(()=>{});
+  (d.temblores||[]).forEach(t=>{if(t.mag==null)return;const h=(Date.now()-new Date(t.hora_utc))/3600e3,sz=Math.round(16+Math.max(0,t.mag-2)*6),nuevo=h<24;
+    const ic2=L.divIcon({className:"",html:`<div class="sismo${nuevo?" nuevo":""}" style="--c:${COLMAG(t.mag)};width:${sz}px;height:${sz}px;opacity:${nuevo?1:.6}">${t.mag.toFixed(1)}</div>`,iconSize:[sz,sz],iconAnchor:[sz/2,sz/2]});
+    L.marker([t.lat,t.lon],{icon:ic2,zIndexOffset:nuevo?500:0}).bindTooltip(`M${t.mag.toFixed(1)} · ${t.prof_km} km de profundidad`,{direction:"top"})
+     .on("click",async()=>{await geoPR();const pb=pueblode(t.lat,t.lon);
+       abrirHoja(`<h3 id="hojaTit">Temblor de magnitud ${t.mag.toFixed(1)}</h3><p><span class="pill" style="background:${COLMAG(t.mag)};color:#000">${pb?"En tierra · "+esc(pb):"En el mar"}</span></p>`+
+         dl([["Dónde",esc(lugarES(t.lugar))],["Profundidad",`${t.prof_km} km${t.prof_km<70?" (superficial)":t.prof_km<300?" (intermedio)":" (profundo)"}`],["Cuándo",fechaPR(t.hora_utc)],
+             ["Magnitud",`${t.mag.toFixed(1)} ${esc(t.tipo_mag||"")}`],["Lo sintieron",t.sentido?t.sentido+" reportes":""],["Tsunami",t.tsunami?"El USGS lo marcó; revisa tsunami.gov":""]])+
+         `<p class="det">Los temblores de menos de 3 rara vez se sienten. Los menos profundos y más cercanos se sienten más fuerte.</p><p>${enlace(t.url,"Ver en el USGS")}</p>`)}).addTo(L1);});
+  return L1.addTo(mapa)}
 /* ---------- clima y polvo del Sahara ---------- */
 const F=c=>c==null?null:Math.round(c*9/5+32);
 const POLVO_STOPS=[[0,[239,230,210]],[10,[232,211,163]],[40,[201,142,58]],[80,[217,98,43]],[150,[156,51,36]],[260,[104,28,24]]];
@@ -567,7 +613,12 @@ function climaHTML(d){const c=d.clima||{},r=c.resumen||{};
   <div class="mapwrap"><div id="cmapa" style="height:calc(100vh - 250px);min-height:420px" role="application" aria-label="Mapa del clima del Caribe"></div>
     <div class="mapstamp">Toca un pueblo · aleja para ver el polvo en el Caribe</div></div>
   <div class="leyenda"><div><b>Polvo del Sahara (µg/m³)</b>${[["Mínimo",5],["Leve",25],["Moderado",60],["Denso",110],["Muy denso",200]].map(([t,v])=>`<span><i class="sw" style="background:${polvoRGB(v)}"></i>${t}</span>`).join("")}</div>
-    <div><b>En cada pueblo</b><span><i class="ctagl">84°</i> temperatura ahora (°F)</span><span><span class="gota"></span> lluvia en las próximas 6 h</span></div></div>
+    <div><b>En cada pueblo</b><span><i class="ctagl">84°</i> temperatura ahora (°F)</span><span><span class="gota"></span> lluvia en las próximas 6 h</span></div>
+    <div><b>Mar y temblores</b><span><span class="ola" style="--c:#2FBF71">≈ 3 ft</span> altura de las olas</span><span><span class="sismo" style="--c:#E9A825;width:20px;height:20px;display:inline-flex">3.1</span> temblor (magnitud)</span></div></div>
+  <div class="bloque"><h3>${ic("barco")} Olas para navegar</h3><ul class="lista">${(c.olas||[]).map((o,i)=>{const fb=pies((o.boya||{}).ola_m),fa=pies(o.pron_ahora_m),f24=pies(o.pron_max24_m),r=fb??fa;
+      return `<li class="sig" style="cursor:pointer" onclick="hojaOla(CLIMA_OLAS[${i}])"><span class="dot" style="background:${COLOLA(Math.max(r||0,f24||0))}"></span><div>${esc(o.nombre)}<div class="det">${r!=null?`Ahora ${r} ft${fb!=null?" (boya)":""}`:"Sin dato"}${f24!=null?` · hasta ${f24} ft en 24 h`:""}</div></div></li>`}).join("")}</ul></div>
+  <div class="bloque"><h3>Temblores cerca de PR (7 días)</h3>${(()=>{const T=(d.temblores||[]);if(!T.length)return'<p class="det">Sin temblores de magnitud 2 o más.</p>';
+      const m=T.reduce((a,b)=>b.mag>a.mag?b:a,T[0]);return `<p class="det">${T.length} temblores · el mayor: <b>${m.mag.toFixed(1)}</b> ${esc(lugarES(m.lugar))}, ${m.prof_km} km de profundidad, ${fechaPR(m.hora_utc)}. En el mapa cada círculo dice su magnitud; los de las últimas 24 h brillan.</p>`})()}</div>
   <p class="det" style="margin:8px 4px">Referencia de la data: ${(c.fuentes||[]).map(f=>enlace(f.url,f.nombre)).join(" · ")}. Los pronósticos del polvo son estimados de modelo, no mediciones.</p>`}
 let CMAPA=null;
 function hojaPueblo(p){const ll=p.lluvias_24h||[],e=p.episodio_polvo;
@@ -581,7 +632,7 @@ function hojaPueblo(p){const ll=p.lluvias_24h||[],e=p.episodio_polvo;
     <div class="ctemp"><div><b>${p.temp_c!=null?F(p.temp_c)+"°F":"–"}</b><small>ahora${p.sensacion_c!=null&&Math.abs(p.sensacion_c-p.temp_c)>=1?` · se siente ${F(p.sensacion_c)}°F`:""}</small></div>
       <div><b>${p.min_noche_c!=null?F(p.min_noche_c)+"°F":"–"}</b><small>mínima esta noche</small></div><div><b>${p.max_hoy_c!=null?F(p.max_hoy_c)+"°F":"–"}</b><small>máxima</small></div></div>
     <div class="bloque"><h3>Lluvia en las próximas 24 h</h3>${lluv}</div>
-    <div class="bloque"><h3>Calidad del aire ${p.aqi!=null?`<span class="det">· ${esc(p.aqi_txt)} (AQI ${p.aqi})</span>`:""}</h3>${polvo}</div>
+    <div class="bloque"><h3>Calidad del aire ${p.aqi!=null?`<span class="det">· ${esc(p.aqi_txt)} (AQI ${p.aqi})</span>`:""}</h3>${barraAQI(p.aqi)}${polvo}</div>
     <p class="det">Temperatura y lluvia: Servicio Nacional de Meteorología. Aire y polvo: Open-Meteo (Copernicus CAMS).</p>`)}
 async function pintarClima(d){
   if(typeof L==="undefined"){document.getElementById("cmapa").innerHTML='<p class="det" style="padding:16px">No se pudo cargar el mapa.</p>';return;}
@@ -611,6 +662,12 @@ async function pintarClima(d){
     const mk=L.marker([p.lat,p.lon],{icon:L.divIcon({className:"",html:`<div class="ctag">${F(p.temp_c)}°${pronto?'<span class="gota"></span>':""}</div>`,iconSize:[34,16],iconAnchor:[17,8]})})
      .bindTooltip(p.nombre,{direction:"top"}).on("click",()=>hojaPueblo(p));marcas.push([p,mk]);});
   // sin amontonar: a cada zoom se muestran solo las etiquetas que caben (las demás aparecen al acercar)
+  // olas frente a cada costa
+  const capaOlas=L.layerGroup().addTo(CMAPA);
+  (c.olas||[]).forEach(o=>{const f=pies((o.boya||{}).ola_m??o.pron_ahora_m);if(f==null)return;
+    L.marker([o.lat,o.lon],{icon:L.divIcon({className:"",html:`<div class="ola" style="--c:${COLOLA(f)}">≈ ${f} ft</div>`,iconSize:[54,20],iconAnchor:[27,10]}),zIndexOffset:1000})
+     .bindTooltip(o.nombre,{direction:"top"}).on("click",()=>hojaOla(o)).addTo(capaOlas);});
+  capaTemblores(CMAPA,d);
   const ver=()=>{const z=CMAPA.getZoom(),puestos=[];capa.clearLayers();
     if(z>=7)marcas.forEach(([p,mk])=>{const pt=CMAPA.latLngToLayerPoint([p.lat,p.lon]);
       if(puestos.every(q=>Math.abs(q.x-pt.x)>34||Math.abs(q.y-pt.y)>18)){puestos.push(pt);capa.addLayer(mk)}});
@@ -745,7 +802,7 @@ function pintar(d){
   const app=document.getElementById("app");
   if(VISTA==="clima"){
     document.body.classList.add("vmapa");document.body.classList.toggle("nivel5",n===5);
-    app.innerHTML=climaHTML(d);document.getElementById("login").hidden=true;app.hidden=false;pintarClima(d);return;
+    window.CLIMA_OLAS=(d.clima||{}).olas||[];app.innerHTML=climaHTML(d);document.getElementById("login").hidden=true;app.hidden=false;pintarClima(d);return;
   }
   if(VISTA==="mapa"){
     document.body.classList.add("vmapa");
