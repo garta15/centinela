@@ -358,7 +358,7 @@ const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safeUrl=u=>/^https?:\/\//i.test(u||"")?u:"#";
 async function cargarEstado(){
-  const r=await fetch("estado.json?t="+Date.now(),{cache:"no-store"});
+  const r=await fetch(DATOS+"estado.json?t="+Date.now(),{cache:"no-store"});
   if(!r.ok) throw new Error("No se pudo descargar el estado ("+r.status+"). Vuelve a intentar en unos minutos.");
   return r.json();
 }
@@ -486,6 +486,8 @@ document.addEventListener("toggle",e=>{const t=e.target;if(t.classList&&t.classL
 function fechaPR(iso){try{return new Date(iso).toLocaleString("es-PR",{timeZone:"America/Puerto_Rico",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})}catch(e){return iso}}
 function fuenteDe(t){const i=t.lastIndexOf(" - ");return i>0?[t.slice(0,i),t.slice(i+3)]:[t,""];}
 const VISTA="{{VISTA}}";
+// En github.io (o en local) los datos están al lado; en cualquier otro dominio se leen en vivo desde GitHub Pages.
+const DATOS=/github\.io$|^localhost$|^127\./.test(location.hostname)?"":"https://garta15.github.io/centinela/";
 function sec(id,tit,det,cuerpo,def=false){return `<details class="plegable" data-id="${id}" ${abierto(id,def)?"open":""}><summary class="titsec"><span>${tit}</span><span class="det">${det?det+" · ":""}<span class="ver"></span></span></summary>${cuerpo}</details>`}
 function mapaHTML(d,alto){return `    <h2 class="maptit">${ic("mapa")} Mapa de Puerto Rico y alrededores</h2><p class="det" style="margin:2px 0 0">Toca cualquier elemento para ver sus detalles.</p>
     <div class="mapwrap"><div class="hud">
@@ -762,9 +764,16 @@ function pintar(d){
       cuerpo=`<p class="det">${esc(m.motivo)}. Según la página de estado oficial de cada empresa; las “clave” sostienen a muchos otros servicios.</p>`+
         orden.filter(g=>grupos[g]).map(g=>{const mal=grupos[g].filter(e=>e.nivel),bien=grupos[g].filter(e=>!e.nivel);
         return `<div class="emp-g">${esc(g)}</div>${mal.length?`<ul class="lista emp">${mal.map(fe).join("")}</ul>`:""}${bien.length?`<div class="echips">${bien.map(chip).join("")}</div>`:""}`}).join("")}
+    else if(m.eventos){const GR=["Solo noticia","Advertencia","Riesgo","Riesgo grave"],GC=["#6B7787","#3B8CF6","#E9A825","#E5484D"];
+      const ev=x=>`<li><span class="pill" style="background:${GC[x.gravedad]};color:#06121F">${GR[x.gravedad]}</span> <a href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener">${esc(x.titulo)}</a>
+        <div class="det">${x.oficial?'<span class="tag">Fuente oficial</span> ':""}${esc(x.medios.join(", "))}${x.n_medios>x.medios.length?` y ${x.n_medios-x.medios.length} más`:""} · ${hace(x.hora_utc)}</div>
+        <div class="det">Por qué: ${esc(x.porque)}</div></li>`;
+      cuerpo=`<p class="det">${esc(m.motivo)}.</p>
+        ${(m.eventos||[]).length?`<div class="bloque"><h3>Eventos que suben el riesgo</h3><ul class="lista">${m.eventos.map(ev).join("")}</ul></div>`:'<p class="det">Ningún evento de riesgo ahora mismo.</p>'}
+        ${(m.solo_noticias||[]).length?`<div class="bloque"><h3>Solo noticias (no suman riesgo)</h3><ul class="lista">${m.solo_noticias.map(ev).join("")}</ul></div>`:""}`}
     else{const tl=(m.titulares||[]).slice(0,5).map(t=>{const [h,f]=fuenteDe(t.titulo);return `<li><a href="${esc(safeUrl(t.url))}" target="_blank" rel="noopener">${esc(h)}</a><div class="det">${t.oficial?'<span class="tag">Fuente oficial</span> ':""}${esc(f)} · ${hace(t.hora_utc)}</div></li>`}).join("")||`<li class="det">Sin noticias de riesgo de fuentes confiables.</li>`;
       cuerpo=`<p class="det">${m.n3} en 3 h · ${m.n24} en 24 h · ${emo(m.motivo||tend)}</p><ul class="lista">${tl}</ul>`}
-    MEDS[m.clave]=`<h3 id="hojaTit">${ic(EIC[m.icono]||"medidor")} ${emo(m.nombre)}</h3><div class="hmed">${gauge(pct,c)}<div>${est(m.nivel)}<p class="det" style="margin:6px 0 0">${m.embalses||m.empresas?"":"Últimas 5 noticias de riesgo"}</p></div></div>${cuerpo}`;
+    MEDS[m.clave]=`<h3 id="hojaTit">${ic(EIC[m.icono]||"medidor")} ${emo(m.nombre)}</h3><div class="hmed">${gauge(pct,c)}<div>${est(m.nivel)}<p class="det" style="margin:6px 0 0">${m.embalses||m.empresas?"":"Riesgo medido por eventos, no por cantidad de noticias"}</p></div></div>${cuerpo}`;
     return mini(pct,c,ic(EIC[m.icono]||"medidor"),esc(CORTO[m.clave]||emo(m.nombre)),m.nivel,`verMed('${m.clave}')`)}).join("");
   const pts=(d.puertos||[]).map(p=>{const rep=(p.reportes||[]).map(r=>{const [h,f]=fuenteDe(r.titulo);
       return `<li><a href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener">${esc(h)}</a><div class="det">${esc(f)} · ${fechaPR(r.hora_utc)}</div></li>`}).join("");
@@ -832,7 +841,7 @@ function pintar(d){
     ${mapaBoton(d)}
     ${climaBoton(d)}
     <section class="termo" id="termometro"><h2>${ic("medidor")} Termómetro de riesgos</h2>
-      <p class="det">Toca un medidor para ver sus detalles. Solo cuentan las noticias que hablan de daño real: muertes, ataques, militares, economía, banca, salud, energía, petróleo, agua, suministros, transporte o ciberseguridad. Las noticias normales no suben los medidores.</p>
+      <p class="det">Toca un medidor para ver sus detalles. Los medidores no cuentan cuántas noticias hay: miden el riesgo de cada <b>evento</b>. La misma noticia repetida por muchos medios cuenta una sola vez. Cada evento se califica por lo que pasó (daño grave, falla real, solo advertencia o informativa), dónde pasó (PR, Caribe, EE. UU. u otro país), si lo confirman varios medios o una agencia oficial, y qué tan nuevo es. Lo que es solo noticia no sube el medidor.</p>
       <p class="det">Solo se cuentan noticieros conocidos de Puerto Rico y EE. UU. y fuentes oficiales de gobierno (.gov, .mil, pr.gov).</p>
       ${riesgos3(d)}<h3 class="medsub">Por tema</h3><div class="medall">${med}</div></section>
     ${grupo("En Puerto Rico",

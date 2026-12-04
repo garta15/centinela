@@ -691,8 +691,98 @@ def _rss(q, idioma):
         out.append({"t": t, "titulo": tit, "url": it.findtext("link", ""), "medio": medio, "dominio": dominio})
     return out
 
+# ------------------------------------------------------------------ cómo se mide el riesgo (no el volumen de noticias)
+_STOP_EV = set("para como este esta pero sobre desde entre hasta tras ante bajo segun cuando donde porque otro otra otros otras "
+               "with from that this have will after over into about their they what were your more than says said news".split())
+def _tok(t):
+    t = t.rsplit(" - ", 1)[0].lower()
+    return {w for w in re.findall(r"[a-záéíóúñü0-9]{4,}", t) if w not in _STOP_EV}
+
+def _agrupar_eventos(arts):
+    """Junta en un evento los titulares que cuentan lo mismo (palabras en común), aunque los publiquen 10 medios."""
+    evs = []
+    for a in sorted(arts, key=lambda a: a["t"]):
+        tk = _tok(a["titulo"])
+        if not tk: continue
+        for e in evs:
+            comun = len(tk & e["tok"])
+            if comun >= 3 or (comun >= 2 and comun / max(1, min(len(tk), len(e["tok"]))) >= 0.4):
+                e["tok"] |= tk; e["medios"].add(a.get("medio") or a.get("dominio") or "?")
+                e["oficial"] = e["oficial"] or es_oficial(a.get("dominio"))
+                e["textos"].append(a["titulo"]); break
+        else:
+            evs.append({"tok": set(tk), "t": a["t"], "titulo": a["titulo"].rsplit(" - ", 1)[0], "url": a["url"],
+                        "dominio": a.get("dominio", ""), "medios": {a.get("medio") or a.get("dominio") or "?"},
+                        "oficial": es_oficial(a.get("dominio")), "textos": [a["titulo"]]})
+    return evs
+
+# Gravedad por lo que dice el titular. 3 = daño grave confirmado; 2 = daño o falla real; 1 = advertencia; 0 = informativo.
+GRAV3 = re.compile(r"\b(killed|dead|deaths?|dies|muert[oa]s?|fallec|asesinad|massacre|masacre|explosion|explosi[oó]n|"
+                   r"missile (strike|attack)|airstrike|bombard|bombing|invad|invasi[oó]n|declares? war|declara la guerra|"
+                   r"state of emergency|estado de emergencia|martial law|ley marcial|evacuation order|orden de desalojo|"
+                   r"nationwide (outage|blackout)|apag[oó]n general|collapse[sd]?|colaps|tsunami warning|aviso de tsunami|"
+                   r"hurricane warning|aviso de hurac[aá]n|bank run|terror(ist)? attack|ataque terrorista|mass shooting|"
+                   r"nuclear (strike|attack)|shot down|derriba)", re.I)
+GRAV2 = re.compile(r"\b(outage|blackout|apag[oó]n|sin (luz|agua|servicio)|interrupci[oó]n|power cut|disrupt|ca[ií]da|"
+                   r"injur|herid|hospitaliz|attack|ataque|hack(ed|ers? (stole|breach))|ransomware|breach|filtraci[oó]n|"
+                   r"shortage|escasez|desabast|racionamiento|closed|closure|cierre|cancel|suspend|strike\b|huelga|"
+                   r"outbreak|brote|epidemi|contamin|fire\b|incendio|crash|choque|accidente|derrumbe|flood|inundaci|"
+                   r"layoffs?|despid|default|quiebra|bankrupt|recall|shooting|tiroteo|deployed|despleg)", re.I)
+GRAV1 = re.compile(r"\b(warn|advierte|alerta|threat|amenaza|risk|riesgo|could|podr[ií]a|may\b|possible|posible|"
+                   r"fear|temor|tension|tensi[oó]n|investigat|investiga|vigilancia|watch\b|plan(s|ea)?\b)", re.I)
+INFORMATIVO = re.compile(r"\b(opinion|opini[oó]n|column|columna|analysis|an[aá]lisis|editorial|explainer|qu[eé] es|c[oó]mo|"
+                         r"podcast|video:|fotos?:|anniversary|aniversario|recuerda|history|historia|review|rese[nñ]a|"
+                         r"baja (la|el)|bajan|drop(s)? in price|precio baja|estad[ií]sticas|informe anual|report finds|"
+                         r"tips|consejos|guide|gu[ií]a|award|premio|celebra|inaugura)", re.I)
+CERCA_PR = re.compile(r"Puerto Rico|boricua|\bPR\b|San Juan|Bayam[oó]n|Ponce|Carolina|Caguas|Mayag[uü]ez|Arecibo|Vieques|Culebra|"
+                      r"Guaynabo|Humacao|Fajardo|LUMA|\bAAA\b|Genera PR", re.I)
+CERCA_CARIBE = re.compile(r"Caribbean|Caribe|Antillas|Virgin Islands|Islas V[ií]rgenes|Rep(ública)? Dominicana|Dominican", re.I)
+OTRO_PAIS = re.compile(r"Russia|Rusia|Iran|Ir[aá]n|China|Chin[oa]|Ukrain|Ucrania|Israel|Gaza|Leban|L[ií]bano|Syria|Siria|Korea|Corea|"
+                       r"Taiwan|India|Pakist|Venezuela|Cuba|Mexic|M[eé]xic|Europe|Europa|Britain|UK\b|Reino Unido|France|Francia|Germany|"
+                       r"Alemania|Japan|Jap[oó]n|Africa|[AÁ]frica|Yemen|Hormuz|Ormuz", re.I)
+CERCA_EEUU = re.compile(r"United States|\bU\.?S\.?\b|America|American|EE\.? ?UU|Estados Unidos|nationwide|federal|Florida|"
+                        r"New York|Texas|California|Washington|Pentagon|Pent[aá]gono|FEMA|FBI|DHS|CISA|NORAD|Navy|Army|FAA|Northeast|"
+                        r"Delta|United Airlines|American Airlines|JetBlue", re.I)
+EEUU_FUERTE = re.compile(r"United States|Estados Unidos|on US soil|en suelo estadounidense|Pentagon|Pent[aá]gono|US forces|"
+                         r"fuerzas de EE|American (troops|soldiers|cities)|nationwide|FEMA|FBI|DHS|CISA|NORAD|FAA", re.I)
+ESPECULA = re.compile(r"\b(warns?|warning of|threat of|amenaza de|could|would|might|may\b|podr[ií]a|podr[ií]an|"
+                      r"risk of|riesgo de|fears?|teme|temen|possible|posible|expected to|se espera|outlook|pron[oó]stico|"
+                      r"preocupa|concern)", re.I)
+AMBITO_MUNDIAL = {"ataque", "guerra", "petroleo", "caribe", "espacio"}
+
+def _calificar_evento(e, clave):
+    txt = " ".join(e["textos"])
+    if INFORMATIVO.search(e["titulo"]) and not GRAV3.search(e["titulo"]): g = 0
+    elif GRAV3.search(txt): g = 3
+    elif ESPECULA.search(e["titulo"]): g = 1                 # "advierte", "podría", "amenaza de…": aún no pasó
+    elif GRAV2.search(txt): g = 2
+    elif GRAV1.search(txt): g = 1
+    else: g = 0
+    pr, car = bool(CERCA_PR.search(txt)), bool(CERCA_CARIBE.search(txt))
+    us = bool(CERCA_EEUU.search(txt)) and (not OTRO_PAIS.search(e["titulo"]) or bool(EEUU_FUERTE.search(txt)))
+    donde = "Puerto Rico" if pr else "Caribe" if car else "EE. UU." if us else "Otro país"
+    lugar = 1.5 if pr else 1.2 if car else 1.0 if us else (0.8 if clave in AMBITO_MUNDIAL else 0.4)
+    pr = pr or car
+    confirmado = e["oficial"] or len(e["medios"]) >= 3
+    conf = 1.3 if confirmado else 1.0 if len(e["medios"]) == 2 else 0.7
+    horas = (NOW - e["t"]).total_seconds() / 3600
+    nuevo = 1.0 if horas <= 6 else 0.6 if horas <= 24 else 0.3          # lo viejo que se sigue repitiendo pesa menos
+    e.update({"gravedad": g, "cerca": pr or us or clave in AMBITO_MUNDIAL, "donde": donde, "confirmado": confirmado,
+              "horas": round(horas, 1), "frase_grave": any(f in txt.lower() for f in FRASES_GRAVES),
+              "puntos": {0: 0, 1: 4, 2: 15, 3: 35}[g] * lugar * conf * nuevo})
+    por = []
+    if g >= 3: por.append("daño grave")
+    elif g == 2: por.append("falla o daño real")
+    elif g == 1: por.append("advertencia, sin daño")
+    else: por.append("informativa")
+    por.append(donde)
+    por.append(f"{len(e['medios'])} medio(s)" + (" + fuente oficial" if e["oficial"] else ""))
+    if horas > 24: por.append("noticia de hace más de 24 h")
+    e["porque"] = " · ".join(por)
+
+
 def f_medidores():
-    """Medidores: volumen de noticias en vivo (3 h y 24 h) vs. lo normal, por tema."""
+    """Medidores de RIESGO por tema: no cuentan cuántas noticias hay, sino qué tan grave, cercano, confirmado y nuevo es cada evento."""
     out = []
     bases = ESTADO_REF.setdefault("medidores_base", {})
     if ESTADO_REF.get("med_ver") != 4:     # solo fuentes fiables: el "normal" se recalcula
@@ -719,36 +809,48 @@ def f_medidores():
                 and (tema is None or tema.search(a["titulo"])) and (NOW - a["t"]).total_seconds() <= 48 * 3600]   # riesgo real, del tema y reciente
         arts.sort(key=lambda a: a["t"], reverse=True)
         n24 = sum(1 for a in arts if (NOW - a["t"]).total_seconds() <= 86400)
-        r3 = [a for a in arts if (NOW - a["t"]).total_seconds() <= 3 * 3600]
-        n3 = len(r3)
-        medios3 = {a["medio"] for a in r3 if a["medio"]}
-        hist = bases.setdefault(clave, [])
-        base = sorted(hist)[len(hist) // 2] if len(hist) >= 6 else None
-        hist.append(n24); del hist[:-144]                  # ~24 h de corridas cada 10 min
-        ref = max(base if base is not None else n24, 4)
-        r24 = n24 / ref
-        r3x = n3 / max(1.0, ref / 8)                       # lo esperado en 3 h ≈ 1/8 del día
-        indice = int(min(100, round(20 * r24 + 15 * r3x)))
-        nivel = 0 if indice < 50 else 1 if indice < 70 else 2
-        if base is None: nivel = min(nivel, 1)        # sin historial suficiente todavía: no pasar de "atención"
-        graves = sorted({f for a in r3 for f in FRASES_GRAVES if f in a["titulo"].lower()})
-        medios_graves = {a["medio"] for a in r3 if any(f in a["titulo"].lower() for f in FRASES_GRAVES)}
+        n3 = sum(1 for a in arts if (NOW - a["t"]).total_seconds() <= 3 * 3600)
+        # 1) La misma noticia repetida por muchos medios es UN solo evento (no suma riesgo por repetirse).
+        eventos = _agrupar_eventos(arts)
+        # 2) Cada evento se califica por lo que dice (gravedad), dónde pasa, si está confirmado y qué tan nuevo es.
+        for e in eventos: _calificar_evento(e, clave)
+        eventos.sort(key=lambda e: -e["puntos"])
+        riesgos = [e for e in eventos if e["gravedad"] >= 2]
+        top = [e["puntos"] for e in riesgos[:3]]
+        indice = int(min(100, round(sum(top[:1]) + 0.5 * sum(top[1:3]))))
+        graves = [e for e in riesgos if e["gravedad"] >= 3 and e["cerca"] and e["confirmado"] and e["horas"] <= 24]
+        serios = [e for e in riesgos if e["cerca"] and e["horas"] <= 24]
+        if len(graves) >= 2: nivel = 3
+        elif graves: nivel = 2
+        elif serios or any(e["gravedad"] >= 3 for e in riesgos): nivel = 1
+        else: nivel = 0
+        nivel = min(nivel, 0 if indice < 15 else 1 if indice < 35 else 2 if indice < 60 else 3) if nivel < 3 else nivel
+        frase = [e for e in riesgos if e["frase_grave"] and len(e["medios"]) >= 3 and e["horas"] <= 3]
         motivo = ""
-        if graves and len(medios_graves) >= 3:
+        if frase:
             nivel = 3; indice = max(indice, 90)
-            motivo = f"{len(medios_graves)} medios distintos en 3 h: «{graves[0]}»"
+            motivo = f"{len(frase[0]['medios'])} medios distintos en 3 h: «{frase[0]['titulo'][:90]}»"
+        elif riesgos:
+            motivo = f"{len(riesgos)} evento(s) de riesgo · {sum(1 for e in eventos if e['gravedad'] < 2)} solo noticia(s)"
+        else:
+            motivo = f"Sin eventos de riesgo · {len(eventos)} noticia(s) informativas"
+        ev_json = lambda e: {"titulo": e["titulo"][:200], "url": e["url"], "hora_utc": e["t"].isoformat(timespec="minutes"),
+                             "medios": sorted(e["medios"])[:6], "n_medios": len(e["medios"]), "oficial": e["oficial"],
+                             "gravedad": e["gravedad"], "puntos": round(e["puntos"], 1), "donde": e["donde"],
+                             "confirmado": e["confirmado"], "porque": e["porque"]}
         MEDIDORES.append({"clave": clave, "icono": ico, "nombre": nombre, "indice": indice, "nivel": nivel,
-                          "n3": n3, "n24": n24, "base": base, "medios3": len(medios3), "motivo": motivo,
-                          "titulares": [{"hora_utc": a["t"].isoformat(timespec="minutes"), "titulo": a["titulo"][:200],
-                                         "url": a["url"], "dominio": a.get("dominio", ""),
-                                         "oficial": es_oficial(a.get("dominio"))} for a in arts[:8]]})
-        for a in arts[:3]:
-            TITULARES.append({"hora_utc": a["t"].isoformat(timespec="minutes"), "titulo": a["titulo"][:200],
-                              "url": a["url"], "seccion": clave, "tema": nombre})
+                          "n3": n3, "n24": n24, "base": None, "medios3": 0, "motivo": motivo,
+                          "eventos": [ev_json(e) for e in riesgos[:6]],
+                          "solo_noticias": [ev_json(e) for e in eventos if e["gravedad"] < 2][:5],
+                          "titulares": [{"hora_utc": e["t"].isoformat(timespec="minutes"), "titulo": e["titulo"][:200],
+                                         "url": e["url"], "dominio": e["dominio"], "oficial": e["oficial"]} for e in eventos[:5]]})
+        for e in eventos[:3]:
+            TITULARES.append({"hora_utc": e["t"].isoformat(timespec="minutes"), "titulo": e["titulo"][:200],
+                              "url": e["url"], "seccion": clave, "tema": nombre})
         if nivel >= 1:
-            out.append(senal("Medidor de prensa", "Medidor: " + nombre, nivel,
-                             f"{ico} {nombre}: índice {indice}/100 ({n3} en 3 h · {n24} en 24 h)",
-                             motivo or (arts[0]["titulo"][:200] if arts else ""), url=arts[0]["url"] if arts else "",
+            out.append(senal("Medidor de riesgo", "Medidor: " + nombre, nivel,
+                             f"{ico} {nombre}: riesgo {indice}/100 ({len(riesgos)} evento(s) de riesgo)",
+                             motivo + (" · " + riesgos[0]["titulo"][:160] if riesgos else ""), url=riesgos[0]["url"] if riesgos else "",
                              clave=f"med-{clave}-{nivel}-{NOW:%Y%m%d%H}", seccion="medidores"))
     return out
 
@@ -2495,7 +2597,7 @@ def evaluar(senales):
     cats = ofic | ({"Prensa"} if prensa else set())
     conv = CFG.get("convergencia_senales", 3)
     motivo = ""
-    med2 = [m for m in senales if m["fuente"] == "Medidor de prensa" and m["nivel"] >= 2]
+    med2 = [m for m in senales if m["fuente"] in ("Medidor de prensa", "Medidor de riesgo") and m["nivel"] >= 2]
     if len(med2) >= 3 and nivel < 3:
         nivel = 3
         motivo = f"Convergencia: {len(med2)} medidores de seguridad en ELEVADO a la vez."
