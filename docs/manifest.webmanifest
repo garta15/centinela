@@ -1,0 +1,23 @@
+{
+  "name": "Alerta PR",
+  "short_name": "Alerta PR",
+  "description": "Monitor de riesgos para Puerto Rico: noticias confiables, clima, sismos, mapa y nivel de alerta en vivo.",
+  "id": "/",
+  "start_url": "/?app=1",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "lang": "es",
+  "background_color": "#050B14",
+  "theme_color": "#0A1626",
+  "categories": ["news", "weather", "utilities"],
+  "icons": [
+    { "src": "/icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icono-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Mapa", "url": "/beta.html", "icons": [{ "src": "/icono-192.png", "sizes": "192x192" }] },
+    { "name": "Clima", "url": "/clima.html", "icons": [{ "src": "/icono-192.png", "sizes": "192x192" }] }
+  ]
+}
