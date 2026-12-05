@@ -518,7 +518,8 @@ def noticias_pr():
         if k in vistos: continue
         vistos.add(k)
         txt = a["titulo"] + " " + a.get("desc", "")
-        a["areas"] = [ar for ar, rx in _RX_AREAS.items() if rx.search(txt)]
+        a["areas"] = [ar for ar, rx in _RX_AREAS.items() if rx.search(txt) and ar != "electrica"]
+        if RX_ELEC.search(a["titulo"]): a["areas"].append("electrica")
         NOTICIAS_PR.append(a)
     print("  noticieros PR:", _NPR["fuentes"], "→", len(NOTICIAS_PR), "noticias,",
           sum(1 for a in NOTICIAS_PR if a["areas"]), "con área")
@@ -1527,6 +1528,25 @@ def f_downdetector_prensa():
     return out
 
 # ------------------------------------------------------------------ energía (PR principal, EE. UU.)
+# El título debe tratar de electricidad en PR
+RX_ELEC = re.compile(r"apag[oó]n|relevos? de carga|\bluma\b|\bgenera (pr|puerto rico)\b|\baee\b|autoridad de energ[ií]a el[eé]ctrica|"
+    r"sin (luz|electricidad|servicio el[eé]ctrico)|servicio el[eé]ctrico|red el[eé]ctrica|sistema el[eé]ctrico|energ[ií]a el[eé]ctrica|"
+    r"clientes sin servicio|d[eé]ficit de generaci[oó]n|generaci[oó]n (el[eé]ctrica|de energ[ií]a)|aver[ií]as? el[eé]ctric|"
+    r"(central|planta|unidad)\w*\W+(\w+\W+){0,4}(costa sur|aguirre|palo seco|san juan|ecoel[eé]ctrica|cambalache|mayag[uü]ez|aes)|"
+    r"ecoel[eé]ctrica|tarifa de (la )?luz|factura de (la )?luz|postes? el[eé]ctric|l[ií]neas? de transmisi[oó]n", re.I)
+# Hecho en curso: falta de servicio
+RX_APAGON = re.compile(r"apag[oó]n|relevos? de carga|sin (luz|electricidad|servicio)|clientes sin servicio|interrup|"
+    r"fuera de servicio|sali[oó] de servicio|d[eé]ficit de generaci[oó]n|aver[ií]a|restablec|blackout|outage", re.I)
+# No es un hecho de ahora: análisis, historia, política, dinero, consejos
+RX_NO_EVENTO = re.compile(r"causas?|revela|informe|investigaci[oó]n|aniversario|hace (un|dos|tres|\d+) a[nñ]os|recuerd|lecciones|"
+    r"qu[eé] pas[oó]|demanda|juicio|audiencia|vistas? p[uú]blicas?|legislatura|c[aá]mara|senado|proyecto de ley|contrato|"
+    r"privatizaci|tarifa|factura|opini[oó]n|columna|editorial|simulacro|consejos|c[oó]mo prepar|qu[eé] hacer|podr[ií]a|"
+    r"riesgo de|advierte|alerta sobre|plan de|propuesta|presupuesto|fondos|fema asigna", re.I)
+RX_GENERAL = re.compile(r"apag[oó]n general|apag[oó]n total|toda la isla|todo puerto rico|isla completa|islawide|island-?wide|blackout", re.I)
+RX_EXTENSO = re.compile(r"masivo|extenso|amplio|varios municipios|cientos de miles|\d{3}[.,]\d{3}\s*clientes|relevos? de carga", re.I)
+RX_OFICIAL = re.compile(r"\bluma\b|\bgenera (pr|puerto rico)\b|\baee\b|gobernador|gobernadora|gobierno|negociado|nmead|manejo de emergencias|confirma|informa", re.I)
+def _ano_viejo(t):
+    return any(int(y) < NOW.year for y in re.findall(r"\b(19\d{2}|20\d{2})\b", t))
 ENERGIA = {"pr": {}, "us": {}}
 RADAR_PR_ELECTRICO = []      # cortes de Radar en PR con causa eléctrica (lo llena f_cloudflare_radar)
 
@@ -1583,7 +1603,7 @@ def f_energia_pr():
     out = []
     evid, nivel = [], 0
     clientes = None
-    # 1) Prensa reciente (12 h) sobre apagones, relevos de carga y generación
+    # 1) Prensa: solo noticias cuyo TÍTULO trata de la situación eléctrica de PR
     try:
         arts = [a for a in _rss('Puerto Rico (apagón OR "relevo de carga" OR "relevos de carga" OR "sin servicio eléctrico" '
                                 'OR "sin luz" OR "clientes sin servicio") (LUMA OR Genera OR AEE)', "es")
@@ -1593,37 +1613,49 @@ def f_energia_pr():
                  if (NOW - a["t"]).total_seconds() <= 24 * 3600]
     except Exception as e:
         arts = []; print("  ! prensa energía", e)
-    vist = {x["titulo"].rsplit(" - ", 1)[0].lower()[:80] for x in arts}
-    arts += [x for x in noticias_pr() if "electrica" in x["areas"] and (NOW - x["t"]).total_seconds() <= 12 * 3600
-             and x["titulo"].lower()[:80] not in vist]
-    for a in sorted(arts, key=lambda a: a["t"], reverse=True)[:8]:
-        tl = a["titulo"].lower()
-        evid.append({"fuente": "Prensa: " + (a["medio"] or "?"), "hora_utc": a["t"].isoformat(timespec="minutes"),
-                     "texto": a["titulo"].rsplit(" - ", 1)[0][:200], "url": a["url"]})
-        m = re.search(r"(\d{1,3}(?:[.,]\d{3})+|\d{4,6})\s*(?:clientes|abonados)", a["titulo"])
+    arts += [x for x in noticias_pr() if (NOW - x["t"]).total_seconds() <= 12 * 3600]
+    vistos, rel = set(), []
+    for a in sorted(arts, key=lambda a: a["t"], reverse=True):
+        tit = a["titulo"].rsplit(" - ", 1)[0]
+        k = re.sub(r"\W+", " ", tit.lower())[:70]
+        if k in vistos or not RX_ELEC.search(tit): continue
+        vistos.add(k); rel.append((a, tit))
+    # Hechos de ahora (no análisis, historia, tarifas, contratos ni consejos)
+    ahora = [(a, t) for a, t in rel if RX_APAGON.search(t) and not RX_NO_EVENTO.search(t) and not _ano_viejo(t)]
+    medios = lambda xs: {(a.get("medio") or "?").lower() for a, _ in xs}
+    oficial = any(RX_OFICIAL.search(t) for _, t in ahora)
+    general = [(a, t) for a, t in ahora if RX_GENERAL.search(t)]
+    extenso = [(a, t) for a, t in ahora if RX_EXTENSO.search(t)]
+    relevos = [(a, t) for a, t in ahora if re.search(r"relevos? de carga", t, re.I)]
+    for a, t in ahora:
+        m = re.search(r"(\d{1,3}(?:[.,]\d{3})+|\d{4,6})\s*(?:clientes|abonados)", t)
         if m and clientes is None:
             clientes = int(re.sub(r"[.,]", "", m.group(1)))
-        if re.search(r"apagón general|toda la isla|islawide|apagón total|blackout", tl): nivel = max(nivel, 4)
-        elif "relevo" in tl: nivel = max(nivel, 2)
-        elif re.search(r"apagón|sin luz|sin servicio", tl): nivel = max(nivel, 1)
-        elif re.search(r"avería|fuera de servicio|déficit", tl): nivel = max(nivel, 1)
-    if clientes:
-        nivel = max(nivel, 3 if clientes >= 300000 else 2 if clientes >= 100000 else 1)
+    n_ahora = len(medios(ahora))
+    # Rojo (4) solo con apagón general confirmado por fuente oficial y reportado por 3 o más noticieros
+    if len(medios(general)) >= 3 and oficial: nivel = 4
+    elif (len(medios(extenso)) >= 3 or (clientes or 0) >= 300000) and n_ahora >= 3 and oficial: nivel = 3
+    elif (len(medios(relevos)) >= 2 or ((clientes or 0) >= 100000 and n_ahora >= 2)): nivel = 2
+    elif ahora: nivel = 1
+    for a, t in rel[:8]:
+        evid.append({"fuente": "Prensa: " + (a.get("medio") or "?"), "hora_utc": a["t"].isoformat(timespec="minutes"),
+                     "texto": t[:200], "url": a["url"]})
+    confirmado = n_ahora >= 3
     # 2) Cloudflare Radar: cortes de internet en PR atribuidos a la electricidad
     for r in RADAR_PR_ELECTRICO:
-        nivel = max(nivel, 3 if r.get("activo") else 1)
+        nivel = max(nivel, (3 if confirmado else 2) if r.get("activo") else 1)
         evid.append({"fuente": "Cloudflare Radar", "hora_utc": r.get("inicio", ""), "texto": r.get("texto", ""),
                      "url": "https://radar.cloudflare.com/pr"})
     # 3) IODA: caída de internet en PR (suele acompañar apagones grandes)
     caida = ESTADO_REF.get("_ioda_pr_caida")
     if caida and caida >= 15:
-        nivel = max(nivel, 3 if caida >= 40 else 2)
+        nivel = max(nivel, 3 if caida >= 40 and confirmado else 2)
         evid.append({"fuente": "IODA", "hora_utc": NOW.isoformat(timespec="minutes"),
                      "texto": f"Internet en PR {caida:.0f}% bajo lo normal (posible apagón)", "url": "https://ioda.inetintel.cc.gatech.edu/country/PR"})
     textos = {0: "Sin reportes de apagones importantes", 1: "Averías o apagones locales reportados",
               2: "Relevos de carga o apagones amplios", 3: "Apagón extenso en curso", 4: "Posible apagón general de la isla"}
     ENERGIA["pr"] = {"nivel": nivel, "estado": textos[nivel], "clientes_sin_servicio": clientes, "evidencia": evid[:10],
-                     "nota": "LUMA y Genera PR no permiten lectura automática de sus datos en vivo; este estado combina prensa, Cloudflare Radar e IODA.",
+                     "nota": "Solo cuentan noticias sobre la situación eléctrica. Rojo únicamente con apagón general confirmado por LUMA, Genera o el Gobierno y reportado por 3 o más noticieros.",
                      "enlaces": [{"nombre": "Mapa de averías LUMA", "url": "https://miluma.lumapr.com/outages/outageMap"},
                                  {"nombre": "Genera PR", "url": "https://genera-pr.com/"},
                                  {"nombre": "Cloudflare Radar PR", "url": "https://radar.cloudflare.com/pr"}]}
