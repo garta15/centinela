@@ -288,9 +288,25 @@
   "01904f48c007": "2026-12-05T17:00:30+00:00",
   "11e4774c407b": "2026-12-05T17:40:22+00:00",
   "0b9a6e829ff4": "2026-12-05T18:00:29+00:00",
-  "9abc0dbfbfac": "2026-12-05T19:00:34+00:00"
+  "9abc0dbfbfac": "2026-12-05T19:00:34+00:00",
+  "ca6c7f49d2aa": "2026-12-05T20:00:31+00:00"
  },
  "historial": [
+  {
+   "id": "ca6c7f49d2aa",
+   "fuente": "Energía PR",
+   "categoria": "Energía PR",
+   "nivel": 4,
+   "nivel_txt": "CRÍTICO",
+   "titulo": "Electricidad en Puerto Rico: Posible apagón general de la isla",
+   "detalle": "“Podría pasar en cualquier otra instalación”: revelan las causas del apagón general de despedida de año en 2024",
+   "lat": null,
+   "lon": null,
+   "url": "https://miluma.lumapr.com/outages/outageMap",
+   "alcance": "familia",
+   "seccion": "pr",
+   "hora_utc": "2026-12-05T20:00:31+00:00"
+  },
   {
    "id": "9abc0dbfbfac",
    "fuente": "Energía PR",
@@ -3275,26 +3291,10 @@
    "alcance": "global",
    "seccion": "medidores",
    "hora_utc": "2026-12-01T03:00:29+00:00"
-  },
-  {
-   "id": "64663698af8f",
-   "fuente": "Medidor de prensa",
-   "categoria": "Medidor: Militar y naval en el Caribe",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "⚓ Militar y naval en el Caribe: índice 70/100 (14 en 3 h · 31 en 24 h)",
-   "detalle": "U.S. Military Kills 6 in Latest Caribbean Boat Strike - The New York Times",
-   "lat": null,
-   "lon": null,
-   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQM25vRTFBa2UzWkNLUUVpLVRrM0tiaE9nYk1lMVRhV0NSSHo1VjljRFlNODVlZUV5ZjhCZUVsVmJxZ0tJUkFyZDZ4ckUxMmVEOUtrcmNZWG1CSVJybElwYWZRYlF6bGNucWVqYWN3dkN3ZE4yWDFWcVFfLW1HOWdhN2ZoVE94Zw?oc=5",
-   "alcance": "global",
-   "seccion": "medidores",
-   "hora_utc": "2026-12-01T02:20:26+00:00"
   }
  ],
  "ultimo_nivel": 4,
  "mil_caribe": [
-  0,
   1,
   1,
   0,
@@ -3389,7 +3389,8 @@
   4,
   3,
   2,
-  2
+  2,
+  1
  ],
  "medidores_base": {
   "telecom": [
@@ -3481,11 +3482,11 @@
    "desc": "",
    "clase": "militar",
    "pais": "Países Bajos",
-   "lat": 17.5,
-   "lon": -64.79,
-   "alt": 41000,
-   "visto_utc": "2026-12-05T19:50+00:00",
-   "dist_pr_km": 206,
+   "lat": 16.8,
+   "lon": -65.95,
+   "alt": 40900,
+   "visto_utc": "2026-12-05T20:00+00:00",
+   "dist_pr_km": 172,
    "primera_vez_utc": "2026-12-05T19:15+00:00",
    "trazas": [
     {
@@ -3519,6 +3520,14 @@
      "rumbo": 237.81,
      "nudos": 424.2,
      "alt": 41000
+    },
+    {
+     "lat": 16.8,
+     "lon": -65.95,
+     "t": "2026-12-05T20:00+00:00",
+     "rumbo": 237.47,
+     "nudos": 425.8,
+     "alt": 40925
     }
    ]
   },
@@ -3896,14 +3905,6 @@
    "dist_pr_km": 1809,
    "primera_vez_utc": "2026-12-01T21:10+00:00",
    "trazas": [
-    {
-     "lat": 25.57,
-     "lon": -78.02,
-     "t": "2026-12-05T17:00+00:00",
-     "rumbo": 300.67,
-     "nudos": 168.6,
-     "alt": 21125
-    },
     {
      "lat": 25.97,
      "lon": -78.52,
@@ -6755,7 +6756,6 @@
   12,
   12,
   12,
-  12,
   11,
   12,
   12,
@@ -6859,6 +6859,7 @@
   7,
   7,
   7,
+  9,
   9,
   9,
   9,
@@ -14167,15 +14168,6 @@
    "pasos_48h": 9,
    "min_dia_90d": 55.8,
    "min_dia_48h": 58.0
-  },
-  "49393": {
-   "t": "2026-12-04T19:57+00:00",
-   "alt": 493,
-   "pasos_90d": 456,
-   "prom_dia": 5.07,
-   "pasos_48h": 10,
-   "min_dia_90d": 30.2,
-   "min_dia_48h": 30.0
   },
   "40001": {
    "t": "2026-12-04T20:02+00:00",
