@@ -284,9 +284,25 @@
   "90eda409ed03": "2026-12-05T15:00:26+00:00",
   "0b659a2f5ea4": "2026-12-05T15:30:29+00:00",
   "4e7a014e2e0e": "2026-12-05T16:00:30+00:00",
-  "564c84a476bd": "2026-12-05T16:00:30+00:00"
+  "564c84a476bd": "2026-12-05T16:00:30+00:00",
+  "01904f48c007": "2026-12-05T17:00:30+00:00"
  },
  "historial": [
+  {
+   "id": "01904f48c007",
+   "fuente": "Energía PR",
+   "categoria": "Energía PR",
+   "nivel": 4,
+   "nivel_txt": "CRÍTICO",
+   "titulo": "Electricidad en Puerto Rico: Posible apagón general de la isla",
+   "detalle": "“Podría pasar en cualquier otra instalación”: revelan las causas del apagón general de despedida de año en 2024",
+   "lat": null,
+   "lon": null,
+   "url": "https://miluma.lumapr.com/outages/outageMap",
+   "alcance": "familia",
+   "seccion": "pr",
+   "hora_utc": "2026-12-05T17:00:30+00:00"
+  },
   {
    "id": "564c84a476bd",
    "fuente": "Medidor de riesgo",
@@ -3271,26 +3287,10 @@
    "alcance": "global",
    "seccion": "medidores",
    "hora_utc": "2026-11-30T23:10:24+00:00"
-  },
-  {
-   "id": "3204e195ed1d",
-   "fuente": "Medidor de prensa",
-   "categoria": "Medidor: Suministros y puertos de PR",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "🚢 Suministros y puertos de PR: índice 70/100 (2 en 3 h · 10 en 24 h)",
-   "detalle": "Gestion-Combustible-Hero-2@ (1) - Periódico elDinero",
-   "lat": null,
-   "lon": null,
-   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNbWNtTVl4bGZjZHpuam80MFdYY0p4ZGl4TjRCMXlVNmlZdXZET2ZVeWJoR3FhMU5OdzhTMGNCcTBIQUMxNkEwcmZpeHJraVE3eEFsWEtiMERkdTR3c0lRNHFPLTFFZ1Z2RTlKTHF0eDdUQjhPNU1KOHFEOERDNGdmRGlFbmtRemRYWUlxSnlsZGRaN0U2eVR0d3JONEdIeEpDejZBck1JSTJTSms?oc=5",
-   "alcance": "global",
-   "seccion": "medidores",
-   "hora_utc": "2026-11-30T23:00:35+00:00"
   }
  ],
  "ultimo_nivel": 4,
  "mil_caribe": [
-  1,
   0,
   0,
   0,
@@ -3385,6 +3385,7 @@
   3,
   1,
   0,
+  1,
   1
  ],
  "medidores_base": {
@@ -3477,11 +3478,11 @@
    "desc": "",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 25.18,
-   "lon": -77.51,
-   "alt": 8825,
-   "visto_utc": "2026-12-05T16:50+00:00",
-   "dist_pr_km": 1367,
+   "lat": 25.57,
+   "lon": -78.02,
+   "alt": 21125,
+   "visto_utc": "2026-12-05T17:00+00:00",
+   "dist_pr_km": 1434,
    "primera_vez_utc": "2026-12-01T21:10+00:00",
    "trazas": [
     {
@@ -3491,6 +3492,14 @@
      "rumbo": 315.18,
      "nudos": 229.8,
      "alt": 8825
+    },
+    {
+     "lat": 25.57,
+     "lon": -78.02,
+     "t": "2026-12-05T17:00+00:00",
+     "rumbo": 300.67,
+     "nudos": 168.6,
+     "alt": 21125
     }
    ]
   },
@@ -4027,16 +4036,7 @@
    "visto_utc": "2026-12-05T14:00+00:00",
    "dist_pr_km": 1730,
    "primera_vez_utc": "2026-12-05T14:00+00:00",
-   "trazas": [
-    {
-     "lat": 9.5,
-     "lon": -79.88,
-     "t": "2026-12-05T14:00+00:00",
-     "rumbo": 227.99,
-     "nudos": 203.2,
-     "alt": 17625
-    }
-   ]
+   "trazas": []
   },
   {
    "hex": "ae0668",
@@ -6615,7 +6615,6 @@
   8,
   8,
   8,
-  8,
   10,
   11,
   11,
@@ -6743,6 +6742,7 @@
   7,
   7,
   7,
+  9,
   9,
   9,
   9,
@@ -14034,15 +14034,6 @@
    "min_dia_90d": 31.8,
    "min_dia_48h": 36.0
   },
-  "21783": {
-   "t": "2026-12-04T16:55+00:00",
-   "alt": 1399,
-   "pasos_90d": 361,
-   "prom_dia": 4.01,
-   "pasos_48h": 7,
-   "min_dia_90d": 51.7,
-   "min_dia_48h": 50.0
-  },
   "16631": {
    "t": "2026-12-04T17:01+00:00",
    "alt": 660,
@@ -18155,6 +18146,15 @@
    "pasos_48h": 4,
    "min_dia_90d": 7.3,
    "min_dia_48h": 8.0
+  },
+  "33446": {
+   "t": "2026-12-05T17:00+00:00",
+   "alt": 635,
+   "pasos_90d": 262,
+   "prom_dia": 2.91,
+   "pasos_48h": 6,
+   "min_dia_90d": 20.1,
+   "min_dia_48h": 19.0
   }
  }
 }
