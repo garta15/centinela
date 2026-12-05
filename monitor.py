@@ -549,7 +549,7 @@ MEDIDORES_DEF = [
     ("electrica", "⚡", "Red eléctrica",
      [('("power outage" OR blackout OR "grid attack" OR substation OR "power grid") ("United States" OR nationwide OR "Puerto Rico")', "en"),
       ('Puerto Rico (apagón OR "relevo de carga" OR LUMA OR Genera)', "es")]),
-    ("ataque", "🚀", "Ataque o amenaza militar a EE. UU.",
+    ("ataque", "🚀", "Ataque o amenaza militar",
      [('(missile OR ICBM OR nuclear OR NORAD OR "attack on the United States" OR "strike on US" OR "US forces") (Iran OR Russia OR China OR "North Korea")', "en")]),
     ("terror", "🛡️", "Terrorismo y seguridad interna",
      [('("terror plot" OR "dirty bomb" OR "terrorist attack" OR "Homeland Security" OR "NTAS bulletin" OR FBI) ("United States" OR Washington OR "New York")', "en")]),
