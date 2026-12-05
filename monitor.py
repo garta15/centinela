@@ -316,7 +316,7 @@ def f_defconlevel():
     # DEFCON 5→0, 4→0, 3→1, 2/1→2 (tope 2: es una estimación no oficial)
     n = {5: 0, 4: 0, 3: 1, 2: 2, 1: 2}[d["defcon"]]
     out = []
-    if n:
+    if False and n:      # se muestra solo en la sección "Más" del panel (no es oficial; no sube alertas)
         out.append(senal("Medidor DEFCON (OSINT, no oficial)", "Estimación DEFCON", n,
                          f"Estimación OSINT: DEFCON {d['defcon']}" + (f" · nuclear {d['nuclear']}" if d.get("nuclear") else ""),
                          (d.get("motivo") or "") + " — estimación de un sitio privado, no es el nivel oficial.",
@@ -642,22 +642,22 @@ def fuente_fiable(a):
     return any(d == f or d.endswith("." + f) for f in MEDIOS_FIABLES)
 # Cada medidor solo cuenta titulares que hablen de SU tema (evita noticias sueltas que no van con la métrica).
 TEMA_MEDIDOR = {k: re.compile(v, re.I) for k, v in {
-    "telecom": r"outage|internet|cell|phone|911|telecom|se[nñ]al|comunicaci|celular|red\b",
-    "ciber": r"cyber|ciber|hack|ransomware|breach|malware|data|datos|phishing",
-    "electrica": r"power|outage|blackout|grid|apag[oó]n|\bluz\b|LUMA|Genera|el[eé]ctric|electric|substation|subestaci",
-    "ataque": r"missile|strike|attack|nuclear|military|ataque|misil|militar|bomb|drone|dron|troops",
-    "terror": r"terror|bomb|plot|FBI|DHS|threat|amenaza|extremis|shooting|tiroteo",
-    "emergencia": r"emergenc|evacua|desastre|disaster|martial|FEMA|state of emergency",
-    "espacio": r"GPS|satellite|sat[eé]lite|solar storm|geomagnetic|Starlink|space|espacial",
-    "caribe": r"Caribbean|Caribe|Venezuela|Cuba|Navy|warship|Puerto Rico|militar|military|naval|Armada",
-    "suministros": r"puerto|port\b|ports\b|navier|shipping|escasez|shortage|combustible|gasolina|suministr|supply|carga|cargo|desabast",
-    "economia": r"econom|bank|banco|recession|recesi|inflation|inflaci|market|bolsa|default|quiebra|empleos|jobs|despid|deuda|debt",
-    "salud": r"health|salud|hospital|outbreak|brote|dengue|virus|epidem|CDC|enfermedad|medicament|pandem",
-    "agua": r"\bagua\b|water|AAA|embalse|sequ[ií]a|drought|racionamiento|acueducto",
+    "telecom": r"outage|sin internet|internet (outage|down|ca[ií]do)|cell (service|network)|phone service|servicio (celular|telef[oó]nico)|\b9-?1-?1\b|telecom|sin se[nñ]al|Liberty|\bClaro\b|T-Mobile|AT&T|Verizon|fibra [oó]ptica|cable submarino",
+    "ciber": r"cyber|ciber|hack|ransomware|data breach|filtraci[oó]n de datos|malware|phishing|brecha de seguridad",
+    "electrica": r"power outage|power grid|blackout|apag[oó]n|sin luz|relevos? de carga|\bLUMA\b|Genera PR|el[eé]ctric|electricity|substation|subestaci",
+    "ataque": r"missile|airstrike|air strike|strikes? on|attack|nuclear|ataque|misil|bombard|bombing|drone strike|dron(es)? ",
+    "terror": r"terror|bomb threat|amenaza de bomba|\bplot\b|complot|extremis|mass shooting|tiroteo|tirador",
+    "emergencia": r"state of emergency|estado de emergencia|evacua|disaster declaration|declaraci[oó]n de desastre|martial law|ley marcial|\bFEMA\b",
+    "espacio": r"\bGPS\b|satellite|sat[eé]lite|solar storm|tormenta solar|geomagnetic|geomagn[eé]tica|Starlink|space weather",
+    "caribe": r"(Caribbean|Caribe|Venezuela|Cuba|Puerto Rico|Vieques|Roosevelt Roads).{0,80}(Navy|warship|military|militar|naval|Armada|tropas|troops|buques?)|(Navy|warship|military|militar|naval|Armada|tropas|troops|buques?).{0,80}(Caribbean|Caribe|Venezuela|Cuba|Puerto Rico|Vieques|Roosevelt Roads)",
+    "suministros": r"puerto de san juan|muelles?|\bports?\b|navieras?|shipping|escasez|shortage|desabast|suministros?|supply chain|cadena de suministro|combustible|gasolina|contenedores",
+    "economia": r"econom|bank|banco|recession|recesi|inflation|inflaci|stock market|bolsa de valores|default|quiebra|despid|layoffs|deuda|debt",
+    "salud": r"health|salud|hospital|outbreak|brote|dengue|virus|epidem|\bCDC\b|enfermedad|pandem",
+    "agua": r"\bagua\b|water (outage|shortage|supply|service)|\bAAA\b|embalse|sequ[ií]a|drought|racionamiento|acueducto",
     "petroleo": r"\boil\b|petr[oó]le|gasolin|gas prices|fuel|combustib|OPEC|OPEP|refiner|di[eé]sel",
-    "transporte": r"flight|vuelo|airport|aeropuerto|rail|tren|traffic|tr[aá]nsito|carretera|\bAMA\b|lancha|transit|ferry|aerol[ií]nea|airline",
-    "guerra": r"\bwar\b|guerra|diplomat|mobiliz|movilizaci|NATO|OTAN|escalat|escalad|invasi",
-    "pr": r"Puerto Rico|boricua|\bPR\b|San Juan|Bayam[oó]n|Ponce|Carolina|Caguas|Mayag[uü]ez|Arecibo|polic[ií]a|Guardia",
+    "transporte": r"flights?|vuelos?|airport|aeropuerto|rail|tren|carretera|\bAMA\b|lancha|ferry|aerol[ií]nea|airline|tr[aá]nsito",
+    "guerra": r"\bwar\b|guerra|mobiliz|movilizaci|\bNATO\b|\bOTAN\b|escalat|escalad|invasi|ceasefire|alto el fuego",
+    "pr": r"Puerto Rico|boricua|San Juan|Bayam[oó]n|Ponce|Carolina|Caguas|Mayag[uü]ez|Arecibo|Vieques|Culebra|Polic[ií]a de PR|Negociado|NMEAD|Guardia Nacional",
 }.items()}
 NO_ACTUAL = re.compile(r"World War II|WWII|Segunda Guerra Mundial|Primera Guerra Mundial|World War I\b|anniversary|aniversario|veterans? (day|return)|USAJobs|WhatsApp Here", re.I)
 # Ámbito de cada medidor para los tres medidores de riesgo
@@ -710,11 +710,11 @@ def _agrupar_eventos(arts):
             if comun >= 3 or (comun >= 2 and comun / max(1, min(len(tk), len(e["tok"]))) >= 0.4):
                 e["tok"] |= tk; e["medios"].add(a.get("medio") or a.get("dominio") or "?")
                 e["oficial"] = e["oficial"] or es_oficial(a.get("dominio"))
-                e["textos"].append(a["titulo"]); break
+                e["textos"].append(a["titulo"]); e["ts"].append(a["t"]); break
         else:
             evs.append({"tok": set(tk), "t": a["t"], "titulo": a["titulo"].rsplit(" - ", 1)[0], "url": a["url"],
                         "dominio": a.get("dominio", ""), "medios": {a.get("medio") or a.get("dominio") or "?"},
-                        "oficial": es_oficial(a.get("dominio")), "textos": [a["titulo"]]})
+                        "oficial": es_oficial(a.get("dominio")), "textos": [a["titulo"]], "ts": [a["t"]]})
     return evs
 
 # Gravedad por lo que dice el titular. 3 = daño grave confirmado; 2 = daño o falla real; 1 = advertencia; 0 = informativo.
@@ -782,6 +782,28 @@ def _calificar_evento(e, clave):
     e["porque"] = " · ".join(por)
 
 
+def _cobertura(e):
+    """Cuántos medios distintos y cuánto tiempo seguido llevan publicando sobre la misma situación."""
+    ts = sorted(t for t in e["ts"] if (NOW - t).total_seconds() <= 12 * 3600)
+    # racha actual: publicaciones seguidas (pausas de 75 min o menos) que terminan en la más reciente
+    racha = 0.0
+    if ts:
+        ini = ts[-1]
+        for t in reversed(ts[:-1]):
+            if (ini - t).total_seconds() > 75 * 60: break
+            ini = t
+        racha = (ts[-1] - ini).total_seconds() / 3600
+    n = len(e["medios"]); of = e["oficial"]
+    ultima_h = (NOW - ts[-1]).total_seconds() / 3600 if ts else 99
+    if n >= 6 and (of or n >= 8) and racha >= 3 and ultima_h <= 1: niv = 4          # rojo: cobertura continua 3 h+
+    elif n >= 5 and racha >= 2 and ultima_h <= 1.5: niv = 3
+    elif n >= 3 and (racha >= 1 or of) and ultima_h <= 3: niv = 2
+    elif n >= 2 and ultima_h <= 12: niv = 1
+    else: niv = 0
+    e.update({"nivel_cob": niv, "racha_h": round(racha, 1), "n_medios": n})
+    e["porque"] = (f"{n} medio(s)" + (" + fuente oficial" if of else "") +
+                   (f" · publicando seguido {racha:.1f} h" if racha >= 0.5 else "") + f" · {e['donde']}")
+
 def f_medidores():
     """Medidores de RIESGO por tema: no cuentan cuántas noticias hay, sino qué tan grave, cercano, confirmado y nuevo es cada evento."""
     out = []
@@ -815,41 +837,37 @@ def f_medidores():
         eventos = _agrupar_eventos(arts)
         # 2) Cada evento se califica por lo que dice (gravedad), dónde pasa, si está confirmado y qué tan nuevo es.
         for e in eventos: _calificar_evento(e, clave)
-        eventos.sort(key=lambda e: -e["puntos"])
-        riesgos = [e for e in eventos if e["gravedad"] >= 2]
-        top = [e["puntos"] for e in riesgos[:3]]
-        indice = int(min(100, round(sum(top[:1]) + 0.5 * sum(top[1:3]))))
-        graves = [e for e in riesgos if e["gravedad"] >= 3 and e["cerca"] and e["confirmado"] and e["horas"] <= 24]
-        serios = [e for e in riesgos if e["cerca"] and e["horas"] <= 24]
-        if len(graves) >= 2: nivel = 3
-        elif graves: nivel = 2
-        elif serios or any(e["gravedad"] >= 3 for e in riesgos): nivel = 1
-        else: nivel = 0
-        nivel = min(nivel, 0 if indice < 15 else 1 if indice < 35 else 2 if indice < 60 else 3) if nivel < 3 else nivel
-        frase = [e for e in riesgos if e["frase_grave"] and len(e["medios"]) >= 3 and e["horas"] <= 3]
-        motivo = ""
-        if frase:
-            nivel = 3; indice = max(indice, 90)
-            motivo = f"{len(frase[0]['medios'])} medios distintos en 3 h: «{frase[0]['titulo'][:90]}»"
-        elif riesgos:
-            motivo = f"{len(riesgos)} evento(s) de riesgo · {sum(1 for e in eventos if e['gravedad'] < 2)} solo noticia(s)"
+        # 3) El medidor sube por COBERTURA: muchos noticieros y fuentes oficiales publicando sin parar sobre la misma
+        #    situación. Rojo solo si llevan 3 h o más publicando seguido (sin pausas de más de 75 min) y siguen ahora.
+        for e in eventos: _cobertura(e)
+        riesgos = [e for e in eventos if e["gravedad"] >= 2 and e["cerca"] and e["nivel_cob"] >= 1]
+        riesgos.sort(key=lambda e: (-e["nivel_cob"], -e["n_medios"], -e["racha_h"]))
+        nivel = max([e["nivel_cob"] for e in riesgos], default=0)
+        top = riesgos[0] if riesgos else None
+        if top:
+            puntaje = min(100, top["n_medios"] * 7 + top["racha_h"] * 12 + (10 if top["oficial"] else 0))
+            lo, hi = [(0, 19), (20, 39), (40, 59), (60, 79), (80, 100)][nivel]
+            indice = int(max(lo, min(hi, puntaje)))
+            motivo = (f"{top['n_medios']} medios" + (" + fuente oficial" if top["oficial"] else "") +
+                      f" publicando sobre lo mismo durante {top['racha_h']:.1f} h")
         else:
-            motivo = f"Sin eventos de riesgo · {len(eventos)} noticia(s) informativas"
+            indice = 0
+            motivo = "Ninguna situación con cobertura sostenida de varios noticieros"
         ev_json = lambda e: {"titulo": e["titulo"][:200], "url": e["url"], "hora_utc": e["t"].isoformat(timespec="minutes"),
                              "medios": sorted(e["medios"])[:6], "n_medios": len(e["medios"]), "oficial": e["oficial"],
-                             "gravedad": e["gravedad"], "puntos": round(e["puntos"], 1), "donde": e["donde"],
+                             "gravedad": e["gravedad"], "puntos": round(e["puntos"], 1), "donde": e["donde"], "nivel": e.get("nivel_cob", 0), "racha_h": e.get("racha_h", 0),
                              "confirmado": e["confirmado"], "porque": e["porque"]}
         MEDIDORES.append({"clave": clave, "icono": ico, "nombre": nombre, "indice": indice, "nivel": nivel,
                           "n3": n3, "n24": n24, "base": None, "medios3": 0, "motivo": motivo,
                           "eventos": [ev_json(e) for e in riesgos[:6]],
-                          "solo_noticias": [ev_json(e) for e in eventos if e["gravedad"] < 2][:5],
+                          "solo_noticias": [],
                           "titulares": [{"hora_utc": e["t"].isoformat(timespec="minutes"), "titulo": e["titulo"][:200],
                                          "url": e["url"], "dominio": e["dominio"], "oficial": e["oficial"]} for e in eventos[:5]]})
         for e in eventos[:3]:
             TITULARES.append({"hora_utc": e["t"].isoformat(timespec="minutes"), "titulo": e["titulo"][:200],
                               "url": e["url"], "seccion": clave, "tema": nombre})
-        if nivel >= 1:
-            out.append(senal("Medidor de riesgo", "Medidor: " + nombre, nivel,
+        if nivel >= 2:
+            out.append(senal("Medidor de riesgo", "Medidor: " + nombre, min(nivel, 3),
                              f"{ico} {nombre}: riesgo {indice}/100 ({len(riesgos)} evento(s) de riesgo)",
                              motivo + (" · " + riesgos[0]["titulo"][:160] if riesgos else ""), url=riesgos[0]["url"] if riesgos else "",
                              clave=f"med-{clave}-{nivel}-{NOW:%Y%m%d%H}", seccion="medidores"))
@@ -2671,7 +2689,7 @@ def evaluar(senales):
     medn = {m["clave"]: m["nivel"] for m in MEDIDORES}
     rmund = next((r["nivel"] for r in RIESGOS if r["clave"] == "mundial"), 0)
     dfc = DEFCON_EST.get("defcon") or 5
-    if medn.get("guerra", 0) >= 3 and (medn.get("ataque", 0) >= 3 or dfc <= 2) and rmund >= 3:
+    if medn.get("guerra", 0) >= 4 and (medn.get("ataque", 0) >= 4 or dfc <= 2) and rmund >= 3:
         nivel = 5
         motivo = "Riesgo global: guerra entre países sin vía diplomática, confirmada por varias fuentes a la vez."
     top = sorted(senales, key=lambda s: (-s["nivel"], s["fuente"]))
