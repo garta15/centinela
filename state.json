@@ -1,6 +1,5 @@
 {
  "enviadas": {
-  "c8720f748450": "2026-11-28T10:00:27+00:00",
   "687defc23c54": "2026-11-28T11:00:32+00:00",
   "554c4807dd18": "2026-11-28T12:00:27+00:00",
   "0a33c93a7fe0": "2026-11-28T13:10:20+00:00",
@@ -278,9 +277,25 @@
   "365a24862b06": "2026-12-05T06:10:47+00:00",
   "bcf9b0bef804": "2026-12-05T07:00:27+00:00",
   "15296be3152c": "2026-12-05T08:00:31+00:00",
-  "86fd2f330a4e": "2026-12-05T09:00:30+00:00"
+  "86fd2f330a4e": "2026-12-05T09:00:30+00:00",
+  "eaf2a082424e": "2026-12-05T10:00:32+00:00"
  },
  "historial": [
+  {
+   "id": "eaf2a082424e",
+   "fuente": "Energía PR",
+   "categoria": "Energía PR",
+   "nivel": 4,
+   "nivel_txt": "CRÍTICO",
+   "titulo": "Electricidad en Puerto Rico: Posible apagón general de la isla",
+   "detalle": "“Podría pasar en cualquier otra instalación”: revelan las causas del apagón general de despedida de año en 2024",
+   "lat": null,
+   "lon": null,
+   "url": "https://miluma.lumapr.com/outages/outageMap",
+   "alcance": "familia",
+   "seccion": "pr",
+   "hora_utc": "2026-12-05T10:00:32+00:00"
+  },
   {
    "id": "86fd2f330a4e",
    "fuente": "Energía PR",
@@ -3265,26 +3280,10 @@
    "alcance": "global",
    "seccion": "medidores",
    "hora_utc": "2026-11-30T20:30:25+00:00"
-  },
-  {
-   "id": "21cad7866bff",
-   "fuente": "Medidor de prensa",
-   "categoria": "Medidor: Terrorismo y seguridad interna",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "🛡️ Terrorismo y seguridad interna: índice 72/100 (9 en 3 h · 58 en 24 h)",
-   "detalle": "Fact Check Team: Federal cyber incidents raise questions about government security - WSBT",
-   "lat": null,
-   "lon": null,
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxONHNWSExhZDVKRlYxUkV3eUJLQ2tsUmhDVkxuTU1uZVdnejh4cGxndHQtbWRwVExfN3FuYkxsb2JJSllMcFBuUzFoSkQzWEUxbHZ1Wm5hZUtXT3Z0U1RvY05ZT0JNc19TZUhoU1hPbFlMalg3YlNIeWtITUpBZFZ6WUl0QVZTdlN6cGJOOVRHRUNldG1lRWt6RzVXVG1oNTdpNllNbG53c0VDZmZHTlh2MTNHNHhhZ3psNFl1cHdBMA?oc=5",
-   "alcance": "global",
-   "seccion": "medidores",
-   "hora_utc": "2026-11-30T20:20:27+00:00"
   }
  ],
  "ultimo_nivel": 4,
  "mil_caribe": [
-  2,
   3,
   2,
   2,
@@ -3352,6 +3351,7 @@
   0,
   0,
   1,
+  0,
   0,
   0,
   0,
@@ -6165,7 +6165,6 @@
   5,
   5,
   5,
-  5,
   7,
   7,
   7,
@@ -6249,6 +6248,7 @@
   8,
   8,
   8,
+  7,
   7,
   7,
   7,
@@ -13202,33 +13202,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "43711": {
-   "t": "2026-12-04T10:00+00:00",
-   "alt": 481,
-   "pasos_90d": 226,
-   "prom_dia": 2.51,
-   "pasos_48h": 6,
-   "min_dia_90d": 13.9,
-   "min_dia_48h": 14.0
-  },
-  "21014": {
-   "t": "2026-12-04T10:00+00:00",
-   "alt": 808,
-   "pasos_90d": 298,
-   "prom_dia": 3.31,
-   "pasos_48h": 8,
-   "min_dia_90d": 28.3,
-   "min_dia_48h": 33.5
-  },
-  "63600": {
-   "t": "2026-12-04T10:00+00:00",
-   "alt": 1057,
-   "pasos_90d": 333,
-   "prom_dia": 3.7,
-   "pasos_48h": 8,
-   "min_dia_90d": 37.9,
-   "min_dia_48h": 41.0
-  },
   "16625": {
    "t": "2026-12-04T10:10+00:00",
    "alt": 1493,
@@ -17278,6 +17251,33 @@
    "pasos_48h": 6,
    "min_dia_90d": 26.0,
    "min_dia_48h": 28.0
+  },
+  "63599": {
+   "t": "2026-12-05T10:00+00:00",
+   "alt": 1054,
+   "pasos_90d": 330,
+   "prom_dia": 3.67,
+   "pasos_48h": 7,
+   "min_dia_90d": 37.6,
+   "min_dia_48h": 37.5
+  },
+  "28479": {
+   "t": "2026-12-05T10:00+00:00",
+   "alt": 684,
+   "pasos_90d": 273,
+   "prom_dia": 3.03,
+   "pasos_48h": 5,
+   "min_dia_90d": 22.2,
+   "min_dia_48h": 19.5
+  },
+  "22036": {
+   "t": "2026-12-05T10:00+00:00",
+   "alt": 1434,
+   "pasos_90d": 352,
+   "prom_dia": 3.91,
+   "pasos_48h": 7,
+   "min_dia_90d": 52.4,
+   "min_dia_48h": 50.5
   }
  }
 }
