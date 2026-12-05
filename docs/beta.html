@@ -208,9 +208,10 @@ const COLPAIS=p=>!p||/descon|sin |^\?/i.test(p)?C.am:/^EE\. ?UU/.test(p)?C.az:C.
 const COLSAT=s=>s.categoria==="no_identificado"?C.am:/^EE\. ?UU/.test(s.pais||"")?C.az:C.ro;
 const COLBUQ=b=>{const m=String(b.mmsi||"");if(!/^\d{9}$/.test(m))return C.am;const d=+m.slice(0,3);return (d===338||(d>=366&&d<=369)||d===303)?C.az:(d>=201&&d<=775?C.ro:C.am)};
 const GRAVE=/hurac|tormenta tropical|terremoto|sismo de magnitud [5-9]|tsunami|terroris|atentado|ataque|bomba|explosi|amenaza|evacua|tirador|seguridad nacional|guerra|misil|estado de emergencia|apag[oó]n (general|total|masivo)|toda la isla|colaps|hurricane|earthquake|attack|terror|threat|missile|evacuat|state of emergency|blackout|islandwide|warship|buques? de guerra|despliegue militar/i;
+const PREOC=/militar|ej[eé]rcito|\bcaza\b|derrib|se estrell|naufrag|inunda|incendio forestal|crisis|tensi[oó]n|sanciones|protestas|disturbios|golpe de estado|enfrentamiento|bombarde|drones?\b|portaaviones|marina de guerra|navy|military|troops|tropas|crash|shot down|flood|wildfire|sanctions|unrest|coup/i;
 function gravedad(n){const t=n.titulo||"",a=n.areas||[];
   if(GRAVE.test(t)||a.includes("emergencia")||(a.includes("pr")&&/amenaza|evacua|bomba|terror|seguridad nacional/i.test(t)))return 2;
-  if(a.length||n.tipo==="mundo")return 1;return 0}
+  if(a.length||PREOC.test(t))return 1;return 0}
 const COLG=[C.calma,C.am,C.grave];
 const esUS=n=>n.precision==="estado";
 /* el gesto de pellizcar mueve el globo, nunca agranda la página (iPhone/Android) */
@@ -307,7 +308,23 @@ const ATLAS={"Venezuela":"Venezuela","Cuba":"Cuba","Haití":"Haiti","Haiti":"Hai
   "Egipto":"Egypt","Egypt":"Egypt","Reino Unido":"United Kingdom","United Kingdom":"United Kingdom","Londres":"United Kingdom","London":"United Kingdom","Francia":"France",
   "France":"France","Alemania":"Germany","Germany":"Germany","Polonia":"Poland","Poland":"Poland","Canadá":"Canada","Canada":"Canada","Brasil":"Brazil","Brazil":"Brazil",
   "Argentina":"Argentina","Chile":"Chile","Perú":"Peru","Ecuador":"Ecuador","Groenlandia":"Greenland","Greenland":"Greenland","Somalia":"Somalia","Sudán":"Sudan","Sudan":"Sudan",
-  "Nigeria":"Nigeria","Libia":"Libya","Libya":"Libya","Mar Rojo":"Yemen","Red Sea":"Yemen","Ormuz":"Iran","Hormuz":"Iran"};
+  "Nigeria":"Nigeria","Libia":"Libya","Libya":"Libya","Mar Rojo":"Yemen","Red Sea":"Yemen","Ormuz":"Iran","Hormuz":"Iran",
+  "Estados Unidos":"United States of America","España":"Spain","Italia":"Italy","Portugal":"Portugal","Grecia":"Greece","Suiza":"Switzerland",
+  "Países Bajos":"Netherlands","Bélgica":"Belgium","Suecia":"Sweden","Noruega":"Norway","Dinamarca":"Denmark","Irlanda":"Ireland","Austria":"Austria",
+  "Hungría":"Hungary","Rumania":"Romania","Jordania":"Jordan","Emiratos":"United Arab Emirates","Kuwait":"Kuwait","Cisjordania":"Palestine",
+  "Tailandia":"Thailand","Vietnam":"Vietnam","Indonesia":"Indonesia","Malasia":"Malaysia","Bangladés":"Bangladesh","Myanmar":"Myanmar",
+  "Camboya":"Cambodia","Nepal":"Nepal","Australia":"Australia","Nueva Zelanda":"New Zealand","Sudáfrica":"South Africa","Kenia":"Kenya",
+  "Etiopía":"Ethiopia","Marruecos":"Morocco","Argelia":"Algeria","Túnez":"Tunisia","Congo":"Dem. Rep. Congo","Mali":"Mali","Níger":"Niger",
+  "Bolivia":"Bolivia","Paraguay":"Paraguay","Uruguay":"Uruguay","Costa Rica":"Costa Rica","El Salvador":"El Salvador","Belice":"Belize",
+  "Bahamas":"Bahamas","Trinidad":"Trinidad and Tobago","Guyana":"Guyana","Surinam":"Suriname","Perú":"Peru","Canadá":"Canada","Brasil":"Brazil",
+  "Japón":"Japan","Turquía":"Turkey","Egipto":"Egypt","Polonia":"Poland","Alemania":"Germany","Rusia":"Russia","Ucrania":"Ukraine","Irán":"Iran",
+  "Siria":"Syria","Irak":"Iraq","Líbano":"Lebanon","Afganistán":"Afghanistan","Pakistán":"Pakistan","Filipinas":"Philippines","Taiwán":"Taiwan",
+  "Arabia Saudita":"Saudi Arabia","Groenlandia":"Greenland","Sudán":"Sudan","Haití":"Haiti","México":"Mexico","Panamá":"Panama","Islas Vírgenes":"U.S. Virgin Is."};
+/* Américas: aquí se ven también las noticias normales (verdes); en el resto del mundo solo las que preocupan */
+const AMERICAS=new Set(["Puerto Rico","United States of America","Canada","Mexico","Guatemala","Belize","Honduras","El Salvador","Nicaragua","Costa Rica",
+  "Panama","Cuba","Jamaica","Haiti","Dominican Rep.","Bahamas","Trinidad and Tobago","U.S. Virgin Is.","Colombia","Venezuela","Ecuador","Peru","Bolivia",
+  "Brazil","Paraguay","Uruguay","Argentina","Chile","Guyana","Suriname","Fr. S. Antarctic Lands","Greenland"]);
+const visible=n=>AMERICAS.has(paisDe(n))||gravedad(n)>=1;
 function paisDe(n){if(n.precision==="estado")return "United States of America";if(n.precision==="pais")return ATLAS[n.lugar]||n.lugar;return "Puerto Rico"}
 const PANEL={verde:"#2FBF71",amarillo:"#E9A825",rojo:"#E5484D"};
 /* rojo solo si algo muy grave afecta a todo el país y se nota en el silencio de los noticieros (o el nivel general es crítico) */
@@ -318,12 +335,12 @@ function nivelPais(nombre,x){const pr=nombre==="Puerto Rico";
   return x&&x.gv>=1?"amarillo":"verde"}
 let FL=0;
 function bordeColor(f){const nm=f.properties.name,base=f.properties.pr?"#4DA3FF":"#283349";if(!D)return base;
-  const mostrar=nm==="Puerto Rico"||nm==="United States of America"||(PAISGV[nm]&&PAISGV[nm].gv>=1);if(!mostrar)return base;
+  const mostrar=nm==="Puerto Rico"||(PAISGV[nm]&&(PAISGV[nm].gv>=1||AMERICAS.has(nm)));if(!mostrar)return base;
   const nv=nivelPais(nm,PAISGV[nm]),c=PANEL[nv],on=nv==="verde"?true:nv==="rojo"?FL%2===0:FL%4<2;return rgba(c,on?1:.35)}
 setInterval(()=>{if(document.hidden||!POLY.length||!D)return;FL++;const hay=Object.keys(PAISGV).some(k=>PAISGV[k].gv>=1)||nivelPais("Puerto Rico",PAISGV["Puerto Rico"])!=="verde";
   if(hay)G.polygonStrokeColor(bordeColor)},450);
 function bordesPaises(){const out=[];if(!POLY.length)return out;
-  const mostrar=new Set(["Puerto Rico","United States of America",...Object.keys(PAISGV).filter(k=>PAISGV[k].gv>=1)]);
+  const mostrar=new Set(["Puerto Rico",...Object.keys(PAISGV).filter(k=>PAISGV[k].gv>=1||AMERICAS.has(k))]);
   POLY.forEach(f=>{const nm=f.properties.name;if(!mostrar.has(nm))return;const nv=nivelPais(nm,PAISGV[nm]),c=PANEL[nv];
     const g=f.geometry,polys=g.type==="Polygon"?[g.coordinates]:g.coordinates;
     polys.forEach(pl=>{const ring=pl[0];if(ring.length<(nm==="Puerto Rico"?4:12))return;
@@ -331,7 +348,7 @@ function bordesPaises(){const out=[];if(!POLY.length)return out;
       out.push({p:pts,c,a:.5,w:.35,borde:true});
       out.push({p:pts,c,a:nv==="verde"?.75:.95,w:nv==="rojo"?.9:.65,borde:true,dl:nv==="rojo"?.25:.12,dg:nv==="rojo"?.25:.88,tm:nv==="rojo"?2500:nv==="amarillo"?6000:14000})})});
   return out}
-function paisesGV(geo){const o={};geo.forEach(n=>{const k=paisDe(n),g=gravedad(n);(o[k]=o[k]||{gv:0,items:[]});o[k].gv=Math.max(o[k].gv,g);o[k].items.push(n)});return o}
+function paisesGV(geo){const o={};geo.filter(visible).forEach(n=>{const k=paisDe(n),g=gravedad(n);(o[k]=o[k]||{gv:0,items:[]});o[k].gv=Math.max(o[k].gv,g);o[k].items.push(n)});return o}
 let PAISGV={},POLY=[];
 function colorPais(f){return f.properties.pr?"#1A2840":"#141a23"}
 let D=null,SATS=[],BASEP=[],PTS=[],ZF=1;
@@ -399,13 +416,13 @@ function noticiaTop(items){const C2={};items.forEach(n=>{const k=n.eco_id??n.tit
 function grupo(items){const g={};items.forEach(n=>{const k=n.precision==="noticiero"?"N:"+n.lugar:n.lugar+"|"+n.tipo;(g[k]=g[k]||{items:[],lat:0,lng:0}).items.push(n)});
   return Object.values(g).map(x=>{x.lat=x.items[0].lat;x.lng=x.items[0].lon;x.pre=x.items.some(n=>n.tipo==="mundo"||(n.areas||[]).length);x.n=x.items;return x})}
 
-function pintar(){if(!D)return;const m=D.mapa||{},geo=(D.geo||[]);
+function pintar(){if(!D)return;const m=D.mapa||{},geo=(D.geo||[]).filter(visible);
   const pts=[],rings=[],labels=[],arcs=[],paths=[];
   const prN=geo.filter(n=>n.tipo==="pr"),mun=geo.filter(n=>n.tipo==="mundo");
   const preoc=geo.filter(n=>n.tipo==="mundo"||(n.areas||[]).length);
   /* banderas solo para menciones cruzadas: medios de PR hablando de EE. UU. (bandera de EE. UU. en el estado)
      y medios de afuera hablando de PR (bandera de PR en el lugar aproximado de PR) */
-  const cruzUS=ON.noticias?prN.filter(n=>n.precision==="estado"):[], cruzPR=ON.alertas?mun.map(n=>({...n,lat:n.precision==="pueblo"?n.lat:PR.lat+((n.titulo.length%7)-3)*.03,lon:n.precision==="pueblo"?n.lon:PR.lng+((n.titulo.length%5)-2)*.05})):[];
+  const cruzUS=ON.noticias?prN.filter(n=>n.precision==="estado"||n.precision==="pais"):[], cruzPR=ON.alertas?mun.map(n=>({...n,lat:n.precision==="pueblo"?n.lat:PR.lat+((n.titulo.length%7)-3)*.03,lon:n.precision==="pueblo"?n.lon:PR.lng+((n.titulo.length%5)-2)*.05})):[];
   grupo(cruzUS.concat(cruzPR)).forEach(g=>{
       const gv=Math.max(...g.items.map(gravedad)),c=COLG[gv],n=g.items.length,us=g.items[0].tipo==="pr";
       const viva=g.items.some(x=>(x.eco_medios||0)>=3&&(x.eco_horas||0)>=2), edadMin=Math.min(...g.items.map(x=>(Date.now()-new Date(x.hora_utc))/60000));

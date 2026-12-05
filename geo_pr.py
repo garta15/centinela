@@ -65,7 +65,53 @@ PAISES = {
  "Brasil": (-15.8, -47.9), "Brazil": (-15.8, -47.9), "Argentina": (-34.6, -58.4), "Chile": (-33.45, -70.66), "Perú": (-12.05, -77.04),
  "Ecuador": (-0.18, -78.47), "Groenlandia": (64.2, -51.7), "Greenland": (64.2, -51.7), "Ormuz": (26.6, 56.3), "Hormuz": (26.6, 56.3),
  "Somalia": (2.05, 45.3), "Sudán": (15.5, 32.5), "Sudan": (15.5, 32.5), "Nigeria": (9.06, 7.5), "Libia": (32.9, 13.2), "Libya": (32.9, 13.2),
+ "Estados Unidos": (39.8, -98.6), "EE. UU.": (39.8, -98.6), "EE.UU.": (39.8, -98.6), "EEUU": (39.8, -98.6), "United States": (39.8, -98.6),
+ "Trump": (38.9, -77.04), "Congreso federal": (38.89, -77.01), "Capitolio": (38.89, -77.01), "Corte Suprema de Estados Unidos": (38.89, -77.0),
+ "FBI": (38.9, -77.02), "Fort Hood": (31.13, -97.78), "Nueva Orleans": (29.95, -90.07), "Chicago": (41.88, -87.63), "Los Ángeles": (34.05, -118.24),
+ "Los Angeles": (34.05, -118.24), "Boston": (42.36, -71.06), "Filadelfia": (39.95, -75.17), "Atlanta": (33.75, -84.39), "Houston": (29.76, -95.37),
+ "Dallas": (32.78, -96.8), "San Antonio": (29.42, -98.49), "Las Vegas": (36.17, -115.14), "Seattle": (47.61, -122.33), "San Francisco": (37.77, -122.42),
+ "Tampa": (27.95, -82.46), "Nueva York": (40.71, -74.0),
+ "Caracas": (10.5, -66.9), "La Habana": (23.1, -82.4), "Santo Domingo": (18.5, -69.9), "Puerto Príncipe": (18.6, -72.3), "Bogotá": (4.7, -74.1),
+ "Medellín": (6.25, -75.56), "Ciudad de México": (19.4, -99.1), "Guadalajara": (20.67, -103.35), "Monterrey": (25.69, -100.32), "Cancún": (21.16, -86.85),
+ "Buenos Aires": (-34.6, -58.4), "Lima": (-12.05, -77.04), "Quito": (-0.18, -78.47), "Santiago de Chile": (-33.45, -70.66), "Bolivia": (-16.5, -68.15),
+ "Paraguay": (-25.3, -57.6), "Uruguay": (-34.9, -56.2), "Costa Rica": (9.93, -84.08), "El Salvador": (13.7, -89.2), "Belice": (17.25, -88.77),
+ "Bahamas": (25.05, -77.35), "Barbados": (13.1, -59.6), "Trinidad": (10.65, -61.5), "Aruba": (12.52, -70.03), "Curazao": (12.12, -68.93),
+ "Guadalupe": (16.25, -61.55), "Martinica": (14.6, -61.07), "Dominica": (15.3, -61.38), "Antigua": (17.12, -61.85), "San Martín": (18.07, -63.05),
+ "Anguila": (18.22, -63.05), "Santa Lucía": (13.9, -60.98), "Granada": (12.05, -61.75), "Islas Caimán": (19.3, -81.38), "Guyana": (6.8, -58.16),
+ "Surinam": (5.85, -55.2),
+ "España": (40.42, -3.7), "Spain": (40.42, -3.7), "Madrid": (40.42, -3.7), "Barcelona": (41.39, 2.17), "Italia": (41.9, 12.5), "Italy": (41.9, 12.5),
+ "Roma": (41.9, 12.5), "Rome": (41.9, 12.5), "Vaticano": (41.9, 12.45), "Vatican": (41.9, 12.45), "Portugal": (38.72, -9.14), "París": (48.85, 2.35),
+ "Paris": (48.85, 2.35), "Berlín": (52.5, 13.4), "Moscú": (55.75, 37.6), "Kiev": (50.45, 30.5), "Grecia": (37.98, 23.73), "Suiza": (46.95, 7.45),
+ "Países Bajos": (52.37, 4.9), "Bélgica": (50.85, 4.35), "Suecia": (59.33, 18.07), "Noruega": (59.91, 10.75), "Dinamarca": (55.68, 12.57),
+ "Irlanda": (53.35, -6.26), "Escocia": (55.95, -3.19), "Austria": (48.2, 16.37), "Hungría": (47.5, 19.04), "Rumania": (44.43, 26.1),
+ "Jerusalén": (31.77, 35.21), "Teherán": (35.7, 51.4), "Cisjordania": (31.95, 35.3), "Jordania": (31.95, 35.93), "Emiratos": (24.45, 54.38),
+ "Dubái": (25.2, 55.27), "Kuwait": (29.37, 47.98), "Tokio": (35.68, 139.7), "Pekín": (39.9, 116.4), "Beijing": (39.9, 116.4), "Hong Kong": (22.32, 114.17),
+ "Tailandia": (13.75, 100.5), "Thailand": (13.75, 100.5), "Vietnam": (21.03, 105.85), "Indonesia": (-6.2, 106.85), "Malasia": (3.14, 101.69),
+ "Singapur": (1.35, 103.82), "Bangladés": (23.8, 90.4), "Myanmar": (16.84, 96.17), "Camboya": (11.56, 104.92), "Nepal": (27.7, 85.32),
+ "Australia": (-35.28, 149.13), "Nueva Zelanda": (-41.29, 174.78), "Sudáfrica": (-25.75, 28.19), "Kenia": (-1.29, 36.82), "Etiopía": (9.03, 38.74),
+ "Marruecos": (34.02, -6.83), "Argelia": (36.75, 3.06), "Túnez": (36.8, 10.18), "Congo": (-4.32, 15.31), "Mali": (12.64, -8.0), "Níger": (13.51, 2.11),
 }
+# ciudad o alias -> país (así el mapa colorea el país correcto)
+PAIS_DE = {"EE. UU.": "Estados Unidos", "EE.UU.": "Estados Unidos", "EEUU": "Estados Unidos", "United States": "Estados Unidos",
+  "Trump": "Estados Unidos", "Congreso federal": "Estados Unidos", "Capitolio": "Estados Unidos", "Corte Suprema de Estados Unidos": "Estados Unidos",
+  "FBI": "Estados Unidos", "Fort Hood": "Estados Unidos", "Nueva Orleans": "Estados Unidos", "Chicago": "Estados Unidos", "Los Ángeles": "Estados Unidos",
+  "Los Angeles": "Estados Unidos", "Boston": "Estados Unidos", "Filadelfia": "Estados Unidos", "Atlanta": "Estados Unidos", "Houston": "Estados Unidos",
+  "Dallas": "Estados Unidos", "San Antonio": "Estados Unidos", "Las Vegas": "Estados Unidos", "Seattle": "Estados Unidos", "San Francisco": "Estados Unidos",
+  "Tampa": "Estados Unidos", "Nueva York": "Estados Unidos",
+  "Caracas": "Venezuela", "La Habana": "Cuba", "Santo Domingo": "República Dominicana", "Dominican Republic": "República Dominicana",
+  "Puerto Príncipe": "Haití", "Haiti": "Haití", "Bogotá": "Colombia", "Medellín": "Colombia", "Ciudad de México": "México", "Guadalajara": "México",
+  "Monterrey": "México", "Cancún": "México", "Mexico": "México", "Buenos Aires": "Argentina", "Lima": "Perú", "Quito": "Ecuador",
+  "Santiago de Chile": "Chile", "Panama": "Panamá", "Virgin Islands": "Islas Vírgenes", "St. Thomas": "Islas Vírgenes", "St. Croix": "Islas Vírgenes",
+  "Spain": "España", "Madrid": "España", "Barcelona": "España", "Italy": "Italia", "Roma": "Italia", "Rome": "Italia", "Vaticano": "Italia",
+  "Vatican": "Italia", "París": "Francia", "Paris": "Francia", "France": "Francia", "Berlín": "Alemania", "Germany": "Alemania",
+  "Moscú": "Rusia", "Russia": "Rusia", "Kiev": "Ucrania", "Ukraine": "Ucrania", "Londres": "Reino Unido", "London": "Reino Unido",
+  "United Kingdom": "Reino Unido", "Escocia": "Reino Unido", "Jerusalén": "Israel", "Teherán": "Irán", "Iran": "Irán", "Dubái": "Emiratos",
+  "Tokio": "Japón", "Japan": "Japón", "Pekín": "China", "Beijing": "China", "Hong Kong": "China", "Thailand": "Tailandia",
+  "Lebanon": "Líbano", "Syria": "Siria", "Iraq": "Irak", "Taiwan": "Taiwán", "North Korea": "Corea del Norte", "South Korea": "Corea del Sur",
+  "Philippines": "Filipinas", "Pakistan": "Pakistán", "Afghanistan": "Afganistán", "Saudi Arabia": "Arabia Saudita", "Turkey": "Turquía",
+  "Egypt": "Egipto", "Poland": "Polonia", "Canada": "Canadá", "Brazil": "Brasil", "Greenland": "Groenlandia", "Sudan": "Sudán", "Libya": "Libia",
+  "Hormuz": "Ormuz", "Red Sea": "Mar Rojo"}
+EEUU_ALIAS = {k for k, v in PAIS_DE.items() if v == "Estados Unidos"} | {"Estados Unidos"}
 # sede aproximada de cada noticiero (cuando la noticia no dice dónde pasó)
 SEDES = {"El Nuevo Día": (18.403, -66.098), "Primera Hora": (18.400, -66.094), "Metro PR": (18.423, -66.058), "NotiCel": (18.414, -66.063),
          "El Vocero": (18.463, -66.088), "The Weekly Journal": (18.460, -66.083), "Telemundo PR": (18.388, -66.122),
@@ -93,12 +139,16 @@ def ubicar(texto, medio=None, preferir_pr=True):
     orden = [("pueblo", _RXM), ("barrio", _RXB), ("pais", _RXP), ("estado", _RXE)] if preferir_pr else \
             [("pais", _RXP), ("estado", _RXE), ("pueblo", _RXM), ("barrio", _RXB)]
     for tipo, rx in orden:
-        m = next((x for x in rx.finditer(t) if not (x.group(1) == "carolina" and t[x.end():x.end() + 9] in (" del nort", " del sur"))), None)
+        ms = [x for x in rx.finditer(t) if not (x.group(1) == "carolina" and t[x.end():x.end() + 9] in (" del nort", " del sur"))]
+        if tipo == "pais" and ms:   # si se menciona EE. UU. y otro país, la noticia es del otro país
+            otros = [x for x in ms if _NP[x.group(1)] not in EEUU_ALIAS]
+            ms = otros or ms
+        m = ms[0] if ms else None
         if not m: continue
         k = m.group(1)
         if tipo == "pueblo": nom = _NM[k]; return (*MUNICIPIOS[nom], nom, "pueblo")
         if tipo == "barrio": nom = _NB[k]; return (*MUNICIPIOS[nom], nom, "pueblo")
-        if tipo == "pais": nom = _NP[k]; return (*PAISES[nom], nom, "pais")
+        if tipo == "pais": nom = _NP[k]; return (*PAISES[nom], PAIS_DE.get(nom, nom), "pais")
         if tipo == "estado": nom = _NE[k]; return (*ESTADOS[nom], nom, "estado")
     if medio is not None:
         for k, v in SEDES.items():

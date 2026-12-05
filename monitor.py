@@ -176,17 +176,30 @@ def f_tsunami():
                          seccion="pr" if cerca else "eeuu"))
     return out
 
+# Puntos de PR para medir qué tan lejos está un sismo (oeste, norte, sur, este, islas)
+PR_PUNTOS = [(18.20, -67.14), (18.47, -66.10), (18.01, -66.61), (18.33, -65.65), (18.12, -65.44), (18.31, -65.30), (18.09, -67.94)]
+def _dist_pr_km(lat, lon):
+    import math
+    def d(a, b):
+        la1, lo1, la2, lo2 = map(math.radians, (a[0], a[1], b[0], b[1]))
+        h = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2
+        return 6371 * 2 * math.asin(math.sqrt(h))
+    return min(d((lat, lon), p) for p in PR_PUNTOS)
+def _afecta_pr(lat, lon, mag):
+    """Sismos de nuestra zona o que pueden afectarnos: cerca de PR, o grandes en el Caribe/Atlántico (posible tsunami)."""
+    km = _dist_pr_km(lat, lon); mag = mag or 0
+    return (km <= 100 or (mag >= 4.5 and km <= 400) or (mag >= 6.0 and km <= 1200)
+            or (mag >= 7.0 and 0 <= lat <= 45 and -95 <= lon <= -10))
+
 def f_sismos():
-    """USGS: sismos M4+ en la zona de PR (24 h) y M6+ en EE. UU. continental."""
+    """USGS: sismos de las últimas 24 h que pueden afectar a PR (cerca de la isla, o grandes en el Caribe/Atlántico)."""
     out = []
     ini = (NOW - timedelta(hours=24)).strftime("%Y-%m-%dT%H:%M:%S")
     q = "https://earthquake.usgs.gov/fdsnws/event/1/query"
-    pr = get(q, params={"format": "geojson", "starttime": ini, "minmagnitude": 5.5,
-                        "minlatitude": PR_CAJA[0], "maxlatitude": PR_CAJA[1],
-                        "minlongitude": PR_CAJA[2], "maxlongitude": PR_CAJA[3]}).json()["features"]
-    us = get("https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.geojson").json()["features"]
-    us = [f for f in us if (f["properties"].get("mag") or 0) >= 6.5 and
-          en_caja(f["geometry"]["coordinates"][1], f["geometry"]["coordinates"][0], (18, 72, -170, -60))]
+    feats = get(q, params={"format": "geojson", "starttime": ini, "minmagnitude": 4.5,
+                           "minlatitude": 0, "maxlatitude": 45, "minlongitude": -95, "maxlongitude": -10}).json()["features"]
+    pr = [f for f in feats if _afecta_pr(f["geometry"]["coordinates"][1], f["geometry"]["coordinates"][0], f["properties"].get("mag"))]
+    us = []
     for f, sec in [(f, "pr") for f in pr] + [(f, "eeuu") for f in us]:
         p = f["properties"]; lon, lat = f["geometry"]["coordinates"][:2]; m = p.get("mag") or 0
         n = 1 if m < 5.5 else 2 if m < 6.5 else 3 if m < 7.3 else 4
@@ -2397,17 +2410,29 @@ def _olas(grid):
 
 SISMOS_PR = []
 def f_temblores_pr():
-    """Temblores de magnitud 2 o más en los últimos 7 días alrededor de PR (USGS, incluye la Red Sísmica de PR)."""
+    """Temblores de los últimos 7 días que pueden afectar a PR: M2+ hasta 100 km de PR (incluye Mona, Vieques y Culebra), M4.5+ hasta 400 km,
+    M6+ hasta 1,200 km y M7+ en el Caribe/Atlántico (USGS, incluye la Red Sísmica de PR)."""
     ini = (NOW - timedelta(days=7)).strftime("%Y-%m-%dT%H:%M:%S")
-    d = get("https://earthquake.usgs.gov/fdsnws/event/1/query",
-            params={"format": "geojson", "starttime": ini, "minlatitude": 16.5, "maxlatitude": 20.5,
-                    "minlongitude": -69.5, "maxlongitude": -63.5, "minmagnitude": 2, "orderby": "time"}).json()
-    for f in d.get("features", [])[:120]:
+    q = "https://earthquake.usgs.gov/fdsnws/event/1/query"
+    cerca = get(q, params={"format": "geojson", "starttime": ini, "minlatitude": 16.0, "maxlatitude": 21.0,
+                           "minlongitude": -69.5, "maxlongitude": -63.0, "minmagnitude": 2, "orderby": "time"}).json().get("features", [])
+    try:
+        grandes = get(q, params={"format": "geojson", "starttime": ini, "minlatitude": 0, "maxlatitude": 45,
+                                 "minlongitude": -95, "maxlongitude": -10, "minmagnitude": 4.5, "orderby": "time"}).json().get("features", [])
+    except Exception: grandes = []
+    vistos, feats = set(), []
+    for f in cerca + grandes:
+        if f["id"] in vistos: continue
+        vistos.add(f["id"]); lo, la = f["geometry"]["coordinates"][:2]
+        if _afecta_pr(la, lo, f["properties"].get("mag")): feats.append(f)
+    feats.sort(key=lambda f: -f["properties"]["time"])
+    for f in feats[:120]:
         p, (lo, la, prof) = f["properties"], f["geometry"]["coordinates"]
         SISMOS_PR.append({"id": f["id"], "mag": round(p["mag"], 1) if p.get("mag") is not None else None, "tipo_mag": p.get("magType"),
                           "lugar": p.get("place") or "", "lat": round(la, 3), "lon": round(lo, 3), "prof_km": round(prof or 0, 1),
                           "hora_utc": datetime.fromtimestamp(p["time"] / 1000, timezone.utc).isoformat(timespec="minutes"),
-                          "sentido": p.get("felt"), "tsunami": p.get("tsunami"), "url": p.get("url")})
+                          "sentido": p.get("felt"), "tsunami": p.get("tsunami"), "url": p.get("url"),
+                          "dist_pr_km": round(_dist_pr_km(la, lo))})
     return []
 
 def f_clima():
