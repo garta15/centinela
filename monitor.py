@@ -2195,7 +2195,7 @@ def f_vuelos_patron():
 # Calidad del aire y polvo: Open-Meteo Air Quality (modelo Copernicus CAMS), igual que Sahara Alert PR.
 # Se actualiza una vez por hora (las corridas intermedias reusan lo guardado).
 MUNICIPIOS = [('72001', 'Adjuntas', 18.1778, -66.7511), ('72003', 'Aguada', 18.361, -67.1733), ('72005', 'Aguadilla', 18.4576, -67.1187), ('72007', 'Aguas Buenas', 18.2524, -66.1343), ('72009', 'Aibonito', 18.1321, -66.2583), ('72013', 'Arecibo', 18.4053, -66.6771), ('72015', 'Arroyo', 17.9903, -66.0573), ('72011', 'Añasco', 18.2898, -67.1227), ('72017', 'Barceloneta', 18.4464, -66.5634), ('72019', 'Barranquitas', 18.2019, -66.3075), ('72021', 'Bayamón', 18.3473, -66.1702), ('72023', 'Cabo Rojo', 18.0418, -67.154), ('72025', 'Caguas', 18.2186, -66.0537), ('72027', 'Camuy', 18.4208, -66.8641), ('72029', 'Canóvanas', 18.3196, -65.8844), ('72031', 'Carolina', 18.3778, -65.9618), ('72033', 'Cataño', 18.4388, -66.1403), ('72035', 'Cayey', 18.1087, -66.1437), ('72037', 'Ceiba', 18.2497, -65.6744), ('72039', 'Ciales', 18.2928, -66.5186), ('72041', 'Cidra', 18.1772, -66.1651), ('72043', 'Coamo', 18.0974, -66.3598), ('72045', 'Comerío', 18.2323, -66.2189), ('72047', 'Corozal', 18.3044, -66.3299), ('72049', 'Culebra', 18.3177, -65.2891), ('72051', 'Dorado', 18.4351, -66.2681), ('72053', 'Fajardo', 18.3158, -65.6765), ('72054', 'Florida', 18.3737, -66.5602), ('72057', 'Guayama', 18.0066, -66.1303), ('72059', 'Guayanilla', 18.04, -66.7979), ('72061', 'Guaynabo', 18.3457, -66.1146), ('72063', 'Gurabo', 18.264, -65.975), ('72055', 'Guánica', 17.9832, -66.9197), ('72065', 'Hatillo', 18.4099, -66.7994), ('72067', 'Hormigueros', 18.1337, -67.1117), ('72069', 'Humacao', 18.1411, -65.8124), ('72071', 'Isabela', 18.4519, -67.0025), ('72073', 'Jayuya', 18.2031, -66.5859), ('72075', 'Juana Díaz', 18.0502, -66.4965), ('72077', 'Juncos', 18.219, -65.9107), ('72079', 'Lajas', 18.0092, -67.0401), ('72081', 'Lares', 18.2647, -66.8626), ('72083', 'Las Marías', 18.2347, -66.9854), ('72085', 'Las Piedras', 18.1873, -65.8689), ('72087', 'Loíza', 18.4214, -65.8987), ('72089', 'Luquillo', 18.3463, -65.7266), ('72091', 'Manatí', 18.4203, -66.4916), ('72093', 'Maricao', 18.172, -66.9519), ('72095', 'Maunabo', 18.0175, -65.9172), ('72097', 'Mayagüez', 18.2069, -67.1105), ('72099', 'Moca', 18.3749, -67.0791), ('72101', 'Morovis', 18.3189, -66.4217), ('72103', 'Naguabo', 18.2283, -65.7618), ('72105', 'Naranjito', 18.2851, -66.2584), ('72107', 'Orocovis', 18.2151, -66.4417), ('72109', 'Patillas', 18.0282, -66.0084), ('72111', 'Peñuelas', 18.0645, -66.7285), ('72113', 'Ponce', 18.0604, -66.62), ('72115', 'Quebradillas', 18.4404, -66.9205), ('72117', 'Rincón', 18.336, -67.231), ('72119', 'Río Grande', 18.3492, -65.8062), ('72121', 'Sabana Grande', 18.0829, -66.9407), ('72123', 'Salinas', 18.012, -66.25), ('72125', 'San Germán', 18.1082, -67.0395), ('72127', 'San Juan', 18.3888, -66.0606), ('72129', 'San Lorenzo', 18.15, -65.9824), ('72131', 'San Sebastián', 18.3301, -66.9681), ('72133', 'Santa Isabel', 17.9945, -66.3928), ('72135', 'Toa Alta', 18.3601, -66.2452), ('72137', 'Toa Baja', 18.4285, -66.2008), ('72139', 'Trujillo Alto', 18.3276, -65.9947), ('72141', 'Utuado', 18.2657, -66.6959), ('72143', 'Vega Alta', 18.4097, -66.3394), ('72145', 'Vega Baja', 18.4253, -66.4004), ('72147', 'Vieques', 18.1226, -65.4391), ('72149', 'Villalba', 18.1267, -66.4769), ('72151', 'Yabucoa', 18.0709, -65.8992), ('72153', 'Yauco', 18.0897, -66.8588)]
-CARIBE_PUNTOS = [(la, lo) for la in (12, 16, 20, 24) for lo in (-84, -78, -72, -66, -60, -54, -48, -42)]
+CARIBE_PUNTOS = [(la, lo) for la in (10, 13, 16, 19, 22, 25) for lo in range(-84, -23, 5)]   # Caribe y Atlántico hasta cerca de África
 POLVO_UMBRALES = [("Mínimo", 10), ("Leve", 40), ("Moderado", 80), ("Denso", 150), ("Muy denso", 10 ** 9)]
 POLVO_EVENTO = 40          # µg/m³ en superficie: desde aquí se cuenta como evento de polvo (igual que Sahara Alert)
 CLIMA = {}
@@ -2257,6 +2257,12 @@ def _clima_pueblo(fips, lat, lon, grid):
     return {"temp_c": c((temp.get(ahora) or (None,))[0]), "sensacion_c": c((sens.get(ahora) or (None,))[0]),
             "min_noche_c": c(tmin), "max_hoy_c": c(tmax), "prob_lluvia_ahora": (pop.get(ahora) or (0,))[0],
             "lluvias_24h": ventanas[:4]}
+
+def _pron6(horas, dust, pasos=21):
+    """Polvo pronosticado cada 6 h desde la hora actual (0, 6, 12… hasta 120 h)."""
+    ahora = NOW.replace(minute=0, second=0, microsecond=0)
+    d = {datetime.fromisoformat(h).replace(tzinfo=timezone.utc): v for h, v in zip(horas, dust)}
+    return [None if d.get(ahora + timedelta(hours=6 * i)) is None else round(d[ahora + timedelta(hours=6 * i)]) for i in range(pasos)]
 
 def _episodio_polvo(horas, dust):
     """Desde ahora: si hay polvo de evento, hasta cuándo; si no, cuándo llega y cuánto dura (próximos 5 días)."""
@@ -2336,7 +2342,7 @@ def f_temblores_pr():
 def f_clima():
     """Clima por pueblo (NWS) y calidad del aire / polvo del Sahara (Open-Meteo CAMS) + puntos del Caribe."""
     cache = ESTADO_REF.get("clima_cache") or {}
-    if cache.get("t") and NOW.timestamp() - cache["t"] < 55 * 60 and "olas" in (cache.get("d") or {}):
+    if cache.get("t") and NOW.timestamp() - cache["t"] < 55 * 60 and "olas" in (cache.get("d") or {}) and (cache.get("d") or {}).get("pron_v") == 2:
         CLIMA.update(cache["d"]); return _senales_clima()
     grid = ESTADO_REF.setdefault("nws_grid", {})
     pueblos = {f: {"fips": f, "nombre": n, "lat": la, "lon": lo} for f, n, la, lo in MUNICIPIOS}
@@ -2358,7 +2364,8 @@ def f_clima():
             por_polvo = d is not None and (d >= POLVO_EVENTO or (pm10 and d >= 20 and d / pm10 >= 0.5))
             pueblos[m[0]].update({"aqi": a, "aqi_txt": _aqi_txt(a), "polvo": None if d is None else round(d), "pm10": pm10,
                                   "pm2_5": cur.get("pm2_5"), "polvo_nivel": _nivel_polvo(d), "por_polvo": bool(por_polvo),
-                                  "episodio_polvo": _episodio_polvo(hr.get("time", []), hr.get("dust", []))})
+                                  "episodio_polvo": _episodio_polvo(hr.get("time", []), hr.get("dust", [])),
+                                  "polvo_pron": _pron6(hr.get("time", []), hr.get("dust", []))})
         aq_ok = True
     except Exception as e:
         print("  ! calidad del aire", str(e)[:100])
@@ -2366,11 +2373,11 @@ def f_clima():
     try:
         aq = get("https://air-quality-api.open-meteo.com/v1/air-quality",
                  params={"latitude": ",".join(str(p[0]) for p in CARIBE_PUNTOS), "longitude": ",".join(str(p[1]) for p in CARIBE_PUNTOS),
-                         "current": "dust", "hourly": "dust", "forecast_days": 3, "timezone": "GMT"}).json()
+                         "current": "dust", "hourly": "dust", "forecast_days": 5, "timezone": "GMT"}).json()
         for (la, lo), r in zip(CARIBE_PUNTOS, aq):
             hd = (r.get("hourly") or {}).get("dust") or []
             caribe.append({"lat": la, "lon": lo, "polvo": (r.get("current") or {}).get("dust"),
-                           "polvo_24h": [None if x is None else round(x) for x in hd[:72:6]]})   # cada 6 h, 3 días
+                           "polvo_24h": _pron6((r.get("hourly") or {}).get("time", []), hd)})   # cada 6 h desde ahora, 5 días
     except Exception as e:
         print("  ! polvo Caribe", str(e)[:100])
     try: olas = _olas(grid)
@@ -2383,7 +2390,7 @@ def f_clima():
     prom = lambda k: round(sum(p[k] for p in lista if p.get(k) is not None) / max(1, sum(1 for p in lista if p.get(k) is not None)), 1)
     con_polvo = [p for p in lista if p.get("por_polvo")]
     llegan = [p["episodio_polvo"] for p in lista if p.get("episodio_polvo")]
-    CLIMA.update({"actualizado_utc": NOW.isoformat(timespec="minutes"), "pueblos": lista, "caribe": caribe, "olas": olas,
+    CLIMA.update({"actualizado_utc": NOW.isoformat(timespec="minutes"), "pron_v": 2, "pueblos": lista, "caribe": caribe, "olas": olas,
                   "resumen": {"temp_prom_c": prom("temp_c") if ok else None, "min_noche_prom_c": prom("min_noche_c") if ok else None,
                               "pueblos_con_lluvia_24h": sum(1 for p in lista if p.get("lluvias_24h")),
                               "polvo_prom": prom("polvo") if aq_ok else None, "polvo_nivel": _nivel_polvo(prom("polvo")) if aq_ok else None,
