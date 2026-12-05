@@ -154,7 +154,8 @@ body.nivel5,body.nivel5 #globo{background:#000!important}body.nivel5::before{con
   .num span{white-space:nowrap}
 }
 </style><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-</head><body><script>try{if(localStorage.getItem("apr_mapa")==="clasica"&&!location.search.includes("moderna"))localStorage.setItem("apr_mapa","moderna")}catch(e){}</script>
+</head><body><script>try{if((performance.getEntriesByType("navigation")[0]||{}).type==="reload"&&!/[?&]quedar/.test(location.search))location.replace("./?intro=1")}catch(e){}</script>
+<script>try{if(localStorage.getItem("apr_mapa")==="clasica"&&!location.search.includes("moderna"))localStorage.setItem("apr_mapa","moderna")}catch(e){}</script>
 <canvas id="estrellas" aria-hidden="true"></canvas>
 <div id="globo" aria-label="Globo con noticias y elementos de seguridad alrededor de Puerto Rico"></div>
 <div id="cargando">Cargando el globo…</div>

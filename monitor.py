@@ -2570,6 +2570,7 @@ FUENTES = [("Noticieros de Puerto Rico", f_noticieros_pr), ("Medidores de seguri
            ("Temblores cerca de PR (USGS)", f_temblores_pr)]
 
 
+REDIR_INICIO = '<script>try{if((performance.getEntriesByType("navigation")[0]||{}).type==="reload"&&!/[?&]quedar/.test(location.search))location.replace("./?intro=1")}catch(e){}</script>\n'
 # ------------------------------------------------------------------ evaluación
 RIESGOS = []
 def calcular_riesgos():
@@ -2760,7 +2761,7 @@ def escribir_salidas(nivel, resumen, senales, estado_fuentes, historial):
         tpl = open(os.path.join(BASE, "panel_cifrado.html"), encoding="utf-8").read()
         for archivo, vista in (("index.html", "panel"), ("mapa.html", "mapa"), ("clima.html", "clima")):
             open(os.path.join(DOCS, archivo), "w", encoding="utf-8").write(
-                tpl.replace("{{NOMBRE}}", html.escape(CFG["nombre_sistema"])).replace("{{VISTA}}", vista))
+                tpl.replace("{{NOMBRE}}", html.escape(CFG["nombre_sistema"])).replace("{{VISTA}}", vista).replace("{{REDIR}}", "" if vista == "panel" else REDIR_INICIO))
         return
 
     json.dump(status, open(os.path.join(DOCS, "status.json"), "w", encoding="utf-8"),
