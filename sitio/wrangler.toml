@@ -3,6 +3,11 @@ name = "alertapr"
 main = "src/index.js"
 compatibility_date = "2026-11-01"
 workers_dev = true
+# Tu dominio
+routes = [
+  { pattern = "alertapr.com", custom_domain = true },
+  { pattern = "www.alertapr.com", custom_domain = true },
+]
 
 [assets]
 directory = "../docs"
@@ -14,9 +19,3 @@ run_worker_first = ["/estado.json", "/pulso.json", "/feed.xml", "/archivo/*"]
 [[kv_namespaces]]
 binding = "DATOS"
 id = "REEMPLAZAR_KV_ID"
-
-# Tu dominio (cuando alertapr.com esté en Cloudflare)
-routes = [
-  { pattern = "alertapr.com", custom_domain = true },
-  { pattern = "www.alertapr.com", custom_domain = true },
-]
