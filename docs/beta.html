@@ -148,7 +148,7 @@ body.nivel5,body.nivel5 #globo{background:#000!important}body.nivel5::before{con
 @media (max-width:760px){
   .marca .msub{display:none}
   .arriba{top:calc(max(18px,env(safe-area-inset-top)) + 52px);left:12px;right:12px;justify-content:space-between;gap:6px}
-  .arriba .chip{padding:6px 11px;font-size:12px}.arriba .vsel{font-size:11.5px}.arriba .vsel a,.arriba .vsel b{padding:5px 9px}
+  .arriba .chip{padding:6px 9px;font-size:12px;white-space:nowrap}.arriba{gap:5px}.arriba .vsel{font-size:11.5px}.arriba .vsel a,.arriba .vsel b{padding:5px 9px}
   .num{top:calc(max(18px,env(safe-area-inset-top)) + 96px)!important}
   .rank{top:calc(max(18px,env(safe-area-inset-top)) + 172px)!important}
   .num span{white-space:nowrap}
@@ -162,7 +162,7 @@ body.nivel5,body.nivel5 #globo{background:#000!important}body.nivel5::before{con
 
 <div class="ui marca"><img src="radar.svg" alt="" class="mlogo"><div class="mwm" aria-label="Alerta PR, OSINT"><span class="ma">ALERTA</span><span class="mo">OSINT</span><span class="mpr">PR</span></div>
   <small class="msub">Mapa de noticias y riesgos</small></div>
-<div class="ui arriba"><span class="chip"><span class="m">Actualizado</span><b id="hace">—</b></span><a class="chip" href="index.html">Panel</a>
+<div class="ui arriba"><span class="chip"><span class="m">Actualizado</span><b id="hace">—</b></span><a class="chip tiempo" id="tiempo" href="clima.html" hidden aria-label="Ver el clima"></a><a class="chip" href="index.html">Panel</a>
   <span class="vsel" role="group" aria-label="Versión del mapa"><b aria-current="true">Moderna</b><a href="mapa.html" onclick="try{localStorage.setItem('apr_mapa','clasica')}catch(e){}">Clásica</a></span></div>
 
 <section class="feed" id="feed" aria-label="Noticias" hidden>
@@ -436,6 +436,7 @@ function pintar(){if(!D)return;const m=D.mapa||{},geo=(D.geo||[]);
     const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/900);el.textContent=Math.round(de+(v-de)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)};
   cnt("cNot",prN.length);cnt("cPre",preoc.length);cnt("cAv",(m.aviones||[]).length);cnt("cSat",(m.satelites||[]).length);
   document.getElementById("hace").textContent=hace(D.actualizado_utc);
+  pintarTiempo();
   if(!feed.hidden)pintarFeed();
 }
 function volar(lat,lng,alt){ctl.autoRotate=false;G.pointOfView({lat,lng,altitude:alt},reduce?0:1400)}
@@ -502,6 +503,23 @@ document.getElementById("ver").onclick=()=>{pintarFeed();feed.hidden=false;docum
 document.getElementById("fcerrar").onclick=()=>feed.hidden=true;
 document.getElementById("ffil").onclick=e=>{const b=e.target.closest("button");if(!b)return;FIL=b.dataset.f;document.querySelectorAll("#ffil button").forEach(x=>x.setAttribute("aria-pressed",x===b));pintarFeed()};
 const DATOS="";
+
+// Temperatura y condición del tiempo en PR (lleva a la sección del clima)
+const ICO_T={
+  sol:'<circle cx="12" cy="12" r="4.2" fill="#FFC94A"/><g stroke="#FFC94A" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g>',
+  luna:'<path d="M15.5 3.5a8.5 8.5 0 1 0 5 13.8A7 7 0 0 1 15.5 3.5z" fill="#CFE0FF"/>',
+  nube:'<path d="M7 18.5h10a3.8 3.8 0 0 0 .6-7.55A5.2 5.2 0 0 0 7.6 9.6 4.5 4.5 0 0 0 7 18.5z" fill="#C8D3E2"/>',
+  lluvia:'<path d="M7 14.5h10a3.6 3.6 0 0 0 .5-7.2A5 5 0 0 0 7.8 6 4.3 4.3 0 0 0 7 14.5z" fill="#AFC0D6"/><g stroke="#5DB2FF" stroke-width="1.8" stroke-linecap="round"><path d="M8.5 17l-1 3M12.5 17l-1 3M16.5 17l-1 3"/></g>',
+  rayo:'<path d="M7 13.5h10a3.6 3.6 0 0 0 .5-7.2A5 5 0 0 0 7.8 5 4.3 4.3 0 0 0 7 13.5z" fill="#9AA9BF"/><path d="M12.5 13l-3 5h2.6l-1.3 4 4.2-6h-2.7l1.4-3z" fill="#FFC94A"/>'};
+function iconoTiempo(c){if(!c)return ICO_T.nube;
+  if(c.tipo==="tormenta")return ICO_T.rayo; if(c.tipo==="lluvia")return ICO_T.lluvia; if(c.tipo==="nublado")return ICO_T.nube;
+  const astro=c.noche?ICO_T.luna:ICO_T.sol;
+  if(c.tipo==="despejado")return astro;
+  return `<g transform="translate(-3 -4) scale(.85)">${astro}</g><g transform="translate(3 3) scale(.8)">${ICO_T.nube}</g>`}
+function pintarTiempo(){const r=((D||{}).clima||{}).resumen||{},el=document.getElementById("tiempo");if(!el||r.temp_prom_c==null)return;
+  const f=Math.round(r.temp_prom_c*9/5+32),c=r.condicion;
+  el.innerHTML=`<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">${iconoTiempo(c)}</svg><b>${f}°F</b>`;
+  el.title=`${c?c.texto+" · ":""}${f}°F promedio en PR. Toca para ver el clima.`;el.hidden=false}
 async function cargar(){try{const r=await fetch(DATOS+"estado.json?t="+Date.now(),{cache:"no-store"});D=await r.json();document.body.classList.toggle("nivel5",D.nivel===5);pintar()}catch(e){console.error(e)}
   quitarCarga()}
 cargar();setInterval(cargar,300000);

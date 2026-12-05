@@ -2239,6 +2239,9 @@ def _clima_pueblo(fips, lat, lon, grid):
             if t + timedelta(hours=int(m.group(1)) if m else 12) > NOW: return v["value"], t
         return None, None
     tmin, tmin_t = intervalo(p.get("minTemperature")); tmax, _ = intervalo(p.get("maxTemperature"))
+    cielo = (_serie_horaria(p.get("skyCover")).get(ahora) or (None,))[0]
+    wx = (_serie_horaria(p.get("weather")).get(ahora) or (None,))[0] or []
+    tormenta = any((w or {}).get("weather") == "thunderstorms" for w in (wx if isinstance(wx, list) else []))
     # lluvias en las próximas 24 h: horas con 40 % o más de probabilidad, agrupadas en ventanas
     ventanas, act = [], None
     for h in range(24):
@@ -2256,6 +2259,7 @@ def _clima_pueblo(fips, lat, lon, grid):
     c = lambda x: None if x is None else round(x, 1)
     return {"temp_c": c((temp.get(ahora) or (None,))[0]), "sensacion_c": c((sens.get(ahora) or (None,))[0]),
             "min_noche_c": c(tmin), "max_hoy_c": c(tmax), "prob_lluvia_ahora": (pop.get(ahora) or (0,))[0],
+            "cielo_pct": cielo, "tormenta": tormenta,
             "lluvias_24h": ventanas[:4]}
 
 def _pron6(horas, dust, pasos=21):
@@ -2263,6 +2267,23 @@ def _pron6(horas, dust, pasos=21):
     ahora = NOW.replace(minute=0, second=0, microsecond=0)
     d = {datetime.fromisoformat(h).replace(tzinfo=timezone.utc): v for h, v in zip(horas, dust)}
     return [None if d.get(ahora + timedelta(hours=6 * i)) is None else round(d[ahora + timedelta(hours=6 * i)]) for i in range(pasos)]
+
+def _condicion(lista):
+    """Condición del tiempo en PR ahora (la que más pueblos tienen): soleado, parcial, nublado, lluvia o tormenta."""
+    from collections import Counter
+    hora = (NOW + timedelta(hours=-4)).hour
+    def una(p):
+        if p.get("tormenta"): return "tormenta"
+        if (p.get("prob_lluvia_ahora") or 0) >= 50: return "lluvia"
+        c = p.get("cielo_pct")
+        if c is None: return None
+        return "nublado" if c >= 75 else "parcial" if c >= 30 else "despejado"
+    v = Counter(x for x in map(una, lista) if x)
+    if not v: return None
+    tipo = "tormenta" if v["tormenta"] >= 8 else "lluvia" if v["lluvia"] >= 15 else v.most_common(1)[0][0]
+    if tipo in ("lluvia", "tormenta") and v[tipo] < 8: tipo = v.most_common(1)[0][0]
+    return {"tipo": tipo, "noche": not (6 <= hora < 18),
+            "texto": {"despejado": "Despejado", "parcial": "Parcialmente nublado", "nublado": "Nublado", "lluvia": "Lluvia", "tormenta": "Tormentas"}[tipo]}
 
 def _episodio_polvo(horas, dust):
     """Desde ahora: si hay polvo de evento, hasta cuándo; si no, cuándo llega y cuánto dura (próximos 5 días)."""
@@ -2342,7 +2363,7 @@ def f_temblores_pr():
 def f_clima():
     """Clima por pueblo (NWS) y calidad del aire / polvo del Sahara (Open-Meteo CAMS) + puntos del Caribe."""
     cache = ESTADO_REF.get("clima_cache") or {}
-    if cache.get("t") and NOW.timestamp() - cache["t"] < 55 * 60 and "olas" in (cache.get("d") or {}) and (cache.get("d") or {}).get("pron_v") == 2:
+    if cache.get("t") and NOW.timestamp() - cache["t"] < 55 * 60 and "olas" in (cache.get("d") or {}) and (cache.get("d") or {}).get("pron_v") == 3:
         CLIMA.update(cache["d"]); return _senales_clima()
     grid = ESTADO_REF.setdefault("nws_grid", {})
     pueblos = {f: {"fips": f, "nombre": n, "lat": la, "lon": lo} for f, n, la, lo in MUNICIPIOS}
@@ -2390,8 +2411,8 @@ def f_clima():
     prom = lambda k: round(sum(p[k] for p in lista if p.get(k) is not None) / max(1, sum(1 for p in lista if p.get(k) is not None)), 1)
     con_polvo = [p for p in lista if p.get("por_polvo")]
     llegan = [p["episodio_polvo"] for p in lista if p.get("episodio_polvo")]
-    CLIMA.update({"actualizado_utc": NOW.isoformat(timespec="minutes"), "pron_v": 2, "pueblos": lista, "caribe": caribe, "olas": olas,
-                  "resumen": {"temp_prom_c": prom("temp_c") if ok else None, "min_noche_prom_c": prom("min_noche_c") if ok else None,
+    CLIMA.update({"actualizado_utc": NOW.isoformat(timespec="minutes"), "pron_v": 3, "pueblos": lista, "caribe": caribe, "olas": olas,
+                  "resumen": {"temp_prom_c": prom("temp_c") if ok else None, "condicion": _condicion(lista), "min_noche_prom_c": prom("min_noche_c") if ok else None,
                               "pueblos_con_lluvia_24h": sum(1 for p in lista if p.get("lluvias_24h")),
                               "polvo_prom": prom("polvo") if aq_ok else None, "polvo_nivel": _nivel_polvo(prom("polvo")) if aq_ok else None,
                               "pueblos_con_polvo": len(con_polvo),
