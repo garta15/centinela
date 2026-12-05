@@ -47,6 +47,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--az);outline-offset:
 .hoja .x{position:absolute;right:10px;top:8px;width:40px;height:40px;border:0;background:none;color:var(--mut);font-size:22px;cursor:pointer}
 .pill{display:inline-block;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:600;color:#06080b;background:var(--c);margin:0 6px 6px 0}
 .met{color:var(--mut);font-size:13px;margin:6px 0}
+.dlav{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:10px 0;font-size:14px}.dlav dt{color:var(--mut)}.dlav dd{margin:0}
 .tag{display:inline-block;background:rgba(77,163,255,.16);color:#BFD8FF;border-radius:6px;padding:0 6px;font-size:12px;margin-right:4px}
 #cargando{position:fixed;inset:0;display:grid;place-items:center;z-index:20;color:var(--mut);background:var(--bg);transition:opacity .6s}
 .lnota{font-size:11px;color:var(--mut);margin-top:8px}
@@ -441,6 +442,15 @@ function pintar(){if(!D)return;const m=D.mapa||{},geo=(D.geo||[]);
 }
 function volar(lat,lng,alt){ctl.autoRotate=false;G.pointOfView({lat,lng,altitude:alt},reduce?0:1400)}
 const hoja=document.getElementById("hoja"),hc=document.getElementById("hc");
+function fechaAv(t){try{return new Date(t).toLocaleString("es-PR",{timeZone:"America/Puerto_Rico",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})}catch(e){return ""}}
+function hojaAvion(a,c){const tr=a.trazas||[],u=tr[tr.length-1]||{};
+  const filas=[["Tipo",esc(a.tipo||"")+(a.desc?" · "+esc(a.desc):"")],["País",esc(a.pais||"")],["Última vez",u.t?fechaAv(u.t)+" · "+hace(u.t):""],
+    ["Altitud",u.alt?esc(u.alt)+" ft":""],["Rumbo",u.rumbo!=null?Math.round(u.rumbo)+"°":""],["Velocidad",u.nudos?Math.round(u.nudos)+" nudos":""],
+    ["Distancia a PR",a.dist_pr_km!=null?a.dist_pr_km+" km":""],["Posiciones (3 h)",tr.length||""]].filter(f=>f[1]!=="");
+  abrir(`<h3 id="htit">✈ ${esc(a.callsign||a.hex)}</h3><span class="pill" style="--c:${c}">${a.clase==="no identificada"?"No identificado":c===C.az?"Militar de EE. UU.":"Militar extranjero"}</span>
+    <dl class="dlav">${filas.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>
+    <p class="met">La línea muestra su recorrido de las últimas 3 horas.</p>
+    ${a.hex?`<p><a href="https://globe.adsb.lol/?icao=${encodeURIComponent(a.hex)}" target="_blank" rel="noopener">Ver en ADS-B en vivo</a></p>`:""}`)}
 function abrir(h){hc.innerHTML=h;hoja.classList.add("on")}
 document.getElementById("hx").onclick=()=>{hoja.classList.remove("on");SATVIVO=null};
 addEventListener("keydown",e=>{if(e.key==="Escape")hoja.classList.remove("on")});
@@ -468,7 +478,7 @@ function hojaNoticia(items){const n0=items[0];
 function clic(p){if(p.tipo==="medio"){volar(p.m.sede[0],p.m.sede[1],MOVIL?.16:.1);return hojaMedio(p)}
   volar(p.lat,p.lng,Math.max(.12,Math.min(G.pointOfView().altitude,.6)));
   if(p.tipo==="grupo")return hojaNoticia(p.g.items);
-  if(p.tipo==="avion"){const a=p.a;return abrir(`<h3 id="htit">Avión ${esc(a.callsign||a.hex)}</h3><span class="pill" style="--c:${p.c}">${p.c===C.az?"Militar de EE. UU.":p.c===C.ro?"Militar extranjero":"No identificado"}</span><p class="met">${esc(a.pais||"")} · ${esc(a.tipo||"")} ${a.desc?"· "+esc(a.desc):""}</p>`)}
+  if(p.tipo==="avion")return hojaAvion(p.a,p.c);
   if(p.tipo==="barco"){const b=p.b;return abrir(`<h3 id="htit">${esc(b.nombre)}</h3><p class="met">${esc(b.clase||"")} · MMSI ${esc(b.mmsi||"")}</p>`)}
   if(p.tipo==="sat"){const s=p.s,v=s.vel_kms||velSat(s),q=posSat(s,0);SATVIVO=s;return abrir(`<h3 id="htit">Satélite ${esc(s.nombre)}</h3>${p.top?'<p class="met" style="color:#fff">Es el satélite que más veces ha pasado sobre Puerto Rico en las últimas 48 h.</p>':""}
     <div class="vivo"><div><span class="met">Altitud ahora</span><b id="altviva">${q?Math.round(q[2]).toLocaleString("es-PR")+" km":"—"}</b></div><div><span class="met">Posición</span><b id="posviva" style="font-size:15px">—</b></div><span class="dotvivo" aria-hidden="true"></span></div><span class="pill" style="--c:${p.c}">${p.c===C.az?"EE. UU.":p.c===C.ro?"Extranjero":"No identificado"}</span>
