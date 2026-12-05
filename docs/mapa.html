@@ -1002,7 +1002,9 @@ function pintar(d){window.__ESTADO=d;
       ||`<li class="det">Todavía no se ha registrado ninguno.</li>`;
   const bqs=(d.log_buques||[]).map(b=>`<li><div class="det">${fechaPR(b.fecha_utc)} · ${esc(b.fuente)}</div>
       <a href="${esc(safeUrl(b.url))}" target="_blank" rel="noopener">${emo(b.texto)}</a></li>`).join("")||`<li class="det">Sin reportes todavía.</li>`;
-  const tf=(d.tfrs||[]).map(t=>`<li>${t.nuevo?'<span class="fest" style="--c:#F07A2B">Nueva</span> ':""}<a href="${esc(safeUrl(t.url))}" target="_blank" rel="noopener">${esc(t.lugar||(t.nacional?"Todo EE. UU.":t.id))}</a>
+  const fTfr=t=>{const m=/(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(t.creado||"");return m?+m[3]*1e4+ +m[1]*100+ +m[2]:0};
+  const nTfr=t=>{const m=/(\d+)\/(\d+)/.exec(t.id||"");return m?+m[1]*1e5+ +m[2]:0};
+  const tf=[...(d.tfrs||[])].sort((a,b)=>fTfr(b)-fTfr(a)||nTfr(b)-nTfr(a)).map(t=>`<li>${t.nuevo?'<span class="fest" style="--c:#F07A2B">Nueva</span> ':""}<a href="${esc(safeUrl(t.url))}" target="_blank" rel="noopener">${esc(t.lugar||(t.nacional?"Todo EE. UU.":t.id))}</a>
       <div class="det">${esc(t.tipo)} · ${esc(t.estado)} · creada ${esc(t.creado)} · ${esc(t.id)}</div></li>`).join("")
       ||`<li class="det">Sin restricciones relevantes.</li>`;
   const ea=d.espacio_aereo||{};
