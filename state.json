@@ -291,9 +291,25 @@
   "ca6c7f49d2aa": "2026-12-05T20:00:31+00:00",
   "7a3830c49833": "2026-12-06T12:10:29+00:00",
   "7a63d936334b": "2026-12-06T13:00:39+00:00",
-  "df7b2fd5e8a7": "2026-12-06T14:00:36+00:00"
+  "df7b2fd5e8a7": "2026-12-06T14:00:36+00:00",
+  "6b1947824f3e": "2026-12-06T15:00:31+00:00"
  },
  "historial": [
+  {
+   "id": "6b1947824f3e",
+   "fuente": "IODA",
+   "categoria": "Interrupción internet",
+   "nivel": 3,
+   "nivel_txt": "ALTO",
+   "titulo": "Caída del proveedor AS396982 (GOOGLE-CLOUD-PLATFORM) (US): -80%",
+   "detalle": "Fuente de datos: merit-nt",
+   "lat": null,
+   "lon": null,
+   "url": "https://ioda.inetintel.cc.gatech.edu/asn/396982",
+   "alcance": "familia",
+   "seccion": "eeuu",
+   "hora_utc": "2026-12-06T15:00:31+00:00"
+  },
   {
    "id": "df7b2fd5e8a7",
    "fuente": "IODA",
@@ -3278,26 +3294,10 @@
    "alcance": "global",
    "seccion": "medidores",
    "hora_utc": "2026-12-01T05:00:31+00:00"
-  },
-  {
-   "id": "1405eb05791f",
-   "fuente": "Medidor de prensa",
-   "categoria": "Medidor: Satélites, GPS y espacio",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "🛰️ Satélites, GPS y espacio: índice 70/100 (2 en 3 h · 10 en 24 h)",
-   "detalle": "GPS Interference Map Shows Belarus, Latvia and Estonia With Degraded GPS Across 100% of Observed Airspace - Avi-Go",
-   "lat": null,
-   "lon": null,
-   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9ZNl9seWtWUkJzV1ZYanZvWHFHVE0tNGg2c0E0Zkt1dkNLdmhId3VXUTlkVDBXdlBhYUNYTnhiVzFJcVVoVG41WU85ZkhzV0x0UUh6eTNSQzdoT0hsbzl2LW8yWkh5WkwyVmxGaTRmdHRYVGc?oc=5",
-   "alcance": "global",
-   "seccion": "medidores",
-   "hora_utc": "2026-12-01T05:00:31+00:00"
   }
  ],
  "ultimo_nivel": 3,
  "mil_caribe": [
-  0,
   0,
   0,
   0,
@@ -3392,6 +3392,7 @@
   2,
   3,
   4,
+  3,
   3
  ],
  "medidores_base": {
@@ -3484,11 +3485,11 @@
    "desc": "",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 24.77,
-   "lon": -78.98,
-   "alt": 24575,
-   "visto_utc": "2026-12-06T14:50+00:00",
-   "dist_pr_km": 1473,
+   "lat": 25.21,
+   "lon": -79.85,
+   "alt": 6575,
+   "visto_utc": "2026-12-06T15:00+00:00",
+   "dist_pr_km": 1573,
    "primera_vez_utc": "2026-12-02T16:50+00:00",
    "trazas": [
     {
@@ -3522,6 +3523,14 @@
      "rumbo": 299.51,
      "nudos": 365.4,
      "alt": 24575
+    },
+    {
+     "lat": 25.21,
+     "lon": -79.85,
+     "t": "2026-12-06T15:00+00:00",
+     "rumbo": 299.44,
+     "nudos": 276.7,
+     "alt": 6575
     }
    ]
   },
@@ -3532,21 +3541,13 @@
    "desc": "",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 24.61,
-   "lon": -79.93,
+   "lat": 24.45,
+   "lon": -79.15,
    "alt": 25000,
-   "visto_utc": "2026-12-06T14:50+00:00",
-   "dist_pr_km": 1552,
+   "visto_utc": "2026-12-06T15:00+00:00",
+   "dist_pr_km": 1472,
    "primera_vez_utc": "2026-11-24T20:05+00:00",
    "trazas": [
-    {
-     "lat": 26.84,
-     "lon": -82.41,
-     "t": "2026-12-06T12:50+00:00",
-     "rumbo": 161.37,
-     "nudos": 281.8,
-     "alt": 23000
-    },
     {
      "lat": 26.01,
      "lon": -82.11,
@@ -3586,6 +3587,14 @@
      "rumbo": 99.87,
      "nudos": 256.8,
      "alt": 25000
+    },
+    {
+     "lat": 24.45,
+     "lon": -79.15,
+     "t": "2026-12-06T15:00+00:00",
+     "rumbo": 109.34,
+     "nudos": 259.7,
+     "alt": 25000
     }
    ]
   },
@@ -3596,11 +3605,11 @@
    "desc": "",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 27.67,
-   "lon": -83.27,
-   "alt": 20125,
-   "visto_utc": "2026-12-06T14:50+00:00",
-   "dist_pr_km": 2002,
+   "lat": 27.83,
+   "lon": -83.88,
+   "alt": 26000,
+   "visto_utc": "2026-12-06T15:00+00:00",
+   "dist_pr_km": 2063,
    "primera_vez_utc": "2026-12-05T22:40+00:00",
    "trazas": [
     {
@@ -3618,6 +3627,38 @@
      "rumbo": 285.73,
      "nudos": 180.8,
      "alt": 20125
+    },
+    {
+     "lat": 27.83,
+     "lon": -83.88,
+     "t": "2026-12-06T15:00+00:00",
+     "rumbo": 286.44,
+     "nudos": 236.7,
+     "alt": 26000
+    }
+   ]
+  },
+  {
+   "hex": "4003a9",
+   "callsign": "sin identificar",
+   "tipo": "?",
+   "desc": "",
+   "clase": "no identificada",
+   "pais": "Reino Unido",
+   "lat": 15.47,
+   "lon": -65.26,
+   "alt": 35000,
+   "visto_utc": "2026-12-06T15:00+00:00",
+   "dist_pr_km": 337,
+   "primera_vez_utc": "2026-12-06T15:00+00:00",
+   "trazas": [
+    {
+     "lat": 15.47,
+     "lon": -65.26,
+     "t": "2026-12-06T15:00+00:00",
+     "rumbo": null,
+     "nudos": null,
+     "alt": 35000
     }
    ]
   },
@@ -6536,7 +6577,6 @@
  },
  "tfr_base": [
   7,
-  7,
   9,
   9,
   9,
@@ -6678,6 +6718,7 @@
   3,
   3,
   3,
+  4,
   4
  ],
  "tfr_geo": {
@@ -10634,21 +10675,6 @@
    "texto": "!FDC 6/0495 ZMA FL..AIRSPACE MIAMI, FL..TEMPORARY FLIGHT RESTRICTIONS. DECEMBER 6-9, 2026 LOCAL. PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. ANY PERSON WHO KNOWINGLY OR WILLFULLY VIOLATES THE RULES CONCERNING OPS IN THIS AIRSPACE MAY BE SUBJECT TO CERTAIN CRIMINAL PENALTIES UNDER 49 USC 40103(B)(3). PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. \nPURSUANT TO 14 CFR 99.7, SPECIAL SECURITY INSTRUCTIONS (SSI), ALL UNMANNED ACFT SYSTEM (UAS) FLT OPS ARE PROHIBITED: WI AN AREA DEFINED AS 9NM RADIUS OF 254946N0801318W (VKZ326005.9) SFC-2000FT AGL EFFECTIVE 2612061300 UTC (0800 LOCAL 12/06/26) UNTIL 2612092200 UTC (1700 LOCAL 12/09/26) DLY 1300-2200 (0800-1700 LOCAL). EXC AS SPECIFIED BLW: A. UAS OPS MAY BE AUTH WI THE DEFINED SSI AIRSPACE IF IN COMPLIANCE WITH THE RQMNTS LISTED BLW: 1) UAS OPS IN DCT SUPPORT OF AN ACT NTL DEFENSE, HOMELAND SECURITY, LAW ENFORCEMENT, FIREFIGHTING, SAR, OR DISASTER RESPONSE MISSION; 2) UAS OPS IN SUPPORT OF EVENT OPS; 3) COMMERCIAL UAS OPS WITH A VALID STATEMENT OF WORK; 4",
    "altitud": ""
   },
-  "6/0879": {
-   "areas": [
-    {
-     "tipo": "circulo",
-     "centro": [
-      31.5775,
-      -110.34944444
-     ],
-     "radio_m": 14816.0
-    }
-   ],
-   "motivo": "Temporary flight restrictions for Special Security Reasons",
-   "texto": "!FDC 6/0879 ZAB AZ..AIRSPACE LIBBY AAF, AZ..TEMPORARY FLIGHT RESTRICTIONS. DECEMBER 6, 2026 LOCAL. PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. ANY PERSON WHO KNOWINGLY OR WILLFULLY VIOLATES THE RULES CONCERNING OPS IN THIS AIRSPACE MAY BE SUBJECT TO CERTAIN CRIMINAL PENALTIES UNDER 49 USC 40103(B)(3). PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. \nPURSUANT TO 14 CFR 99.7, SPECIAL SECURITY INSTRUCTIONS, ALL ACFT FLT OPS ARE PROHIBITED: WI AN AREA DEFINED AS 313405N1101136W (FHU086008.4) TO 313513N1103020W (FHU256007.7) THEN CLOCKWISE ON A 8 NM ARC CENTERED ON 313439N1102058W (FHU146000.8) TO THE POINT OF ORIGIN 9000FT MSL-17999FT MSL EFFECTIVE 2612061300 UTC (0600 LOCAL 12/06/26) UNTIL 2612070600 UTC (2300 LOCAL 12/06/26). EXC AS SPECIFIED BLW AND/OR UNLESS AUTH BY ATC: 1. ALL AIRCRAFT ENTERING OR EXITING THE TFR MUST BE ON A DISCRETE CODE ASSIGNED BY AN AIR TRAFFIC CONTROL (ATC) FACILITY. 2. AIRCRAFT MUST BE SQUAWKING THE DISCRETE CODE AT ALL TIMES WHILE IN THE TFR. 3. ALL AIRCRAFT ENTERING OR EXI",
-   "altitud": "From and including 9000 feet MSL  up to and including 17999 feet MSL"
-  },
   "6/1015": {
    "areas": [
     {
@@ -12708,42 +12734,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "36112": {
-   "t": "2026-12-05T15:00+00:00",
-   "alt": 19122,
-   "pasos_90d": 137,
-   "prom_dia": 1.52,
-   "pasos_48h": 5,
-   "min_dia_90d": 402.2,
-   "min_dia_48h": 430.0
-  },
-  "A1557": {
-   "t": "2026-12-05T15:00+00:00",
-   "alt": 364,
-   "pasos_90d": 294,
-   "prom_dia": 3.27,
-   "pasos_48h": 7,
-   "min_dia_90d": 15.4,
-   "min_dia_48h": 14.5
-  },
-  "65568": {
-   "t": "2026-12-05T15:00+00:00",
-   "alt": 952,
-   "pasos_90d": 302,
-   "prom_dia": 3.36,
-   "pasos_48h": 6,
-   "min_dia_90d": 32.6,
-   "min_dia_48h": 31.0
-  },
-  "65576": {
-   "t": "2026-12-05T15:00+00:00",
-   "alt": 962,
-   "pasos_90d": 309,
-   "prom_dia": 3.43,
-   "pasos_48h": 6,
-   "min_dia_90d": 33.5,
-   "min_dia_48h": 30.0
-  },
   "32955": {
    "t": "2026-12-05T15:10+00:00",
    "alt": 1505,
