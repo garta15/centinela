@@ -1,0 +1,39 @@
+name: Resumen semanal por correo
+
+# Viernes 5:16 pm de Puerto Rico = 21:16 UTC (Puerto Rico no cambia de hora).
+on:
+  schedule:
+    - cron: "16 21 * * 5"
+  workflow_dispatch:
+    inputs:
+      prueba:
+        description: "Enviar ahora (prueba)"
+        type: boolean
+        default: true
+
+concurrency:
+  group: resumen-semanal
+  cancel-in-progress: false
+
+jobs:
+  enviar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Armar y enviar el resumen
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          RESUMEN_PARA: ${{ secrets.RESUMEN_PARA }}
+        run: python3 resumen_semanal.py --enviar --vista resumen.html
+      - name: Guardar copia del correo enviado
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: resumen-semanal
+          path: resumen.html
+          retention-days: 30
