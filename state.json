@@ -289,9 +289,25 @@
   "0b9a6e829ff4": "2026-12-05T18:00:29+00:00",
   "9abc0dbfbfac": "2026-12-05T19:00:34+00:00",
   "ca6c7f49d2aa": "2026-12-05T20:00:31+00:00",
-  "7a3830c49833": "2026-12-06T12:10:29+00:00"
+  "7a3830c49833": "2026-12-06T12:10:29+00:00",
+  "7a63d936334b": "2026-12-06T13:00:39+00:00"
  },
  "historial": [
+  {
+   "id": "7a63d936334b",
+   "fuente": "IODA",
+   "categoria": "Interrupción internet",
+   "nivel": 3,
+   "nivel_txt": "ALTO",
+   "titulo": "Caída del proveedor AS396982 (GOOGLE-CLOUD-PLATFORM) (US): -77%",
+   "detalle": "Fuente de datos: merit-nt",
+   "lat": null,
+   "lon": null,
+   "url": "https://ioda.inetintel.cc.gatech.edu/asn/396982",
+   "alcance": "familia",
+   "seccion": "eeuu",
+   "hora_utc": "2026-12-06T13:00:39+00:00"
+  },
   {
    "id": "7a3830c49833",
    "fuente": "IODA",
@@ -3276,26 +3292,10 @@
    "alcance": "global",
    "seccion": "medidores",
    "hora_utc": "2026-12-01T04:50:23+00:00"
-  },
-  {
-   "id": "9f1bf624beca",
-   "fuente": "Medidor de prensa",
-   "categoria": "Medidor: Militar y naval en el Caribe",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "⚓ Militar y naval en el Caribe: índice 100/100 (45 en 3 h · 61 en 24 h)",
-   "detalle": "Six killed in latest US strike on vessel in Caribbean amid legal scrutiny - TRT World",
-   "lat": null,
-   "lon": null,
-   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9NTVE5MzU3QUthMGJ6MTh0Z2hMaHhZU0lPWUkwSHZXVW9yT3Q4SndrREVFNWpoYXEyYkRmdWdOckZxQks0YjNxcG1FUFl5ZGhXWkFfWTBHeTQ?oc=5",
-   "alcance": "global",
-   "seccion": "medidores",
-   "hora_utc": "2026-12-01T04:00:38+00:00"
   }
  ],
  "ultimo_nivel": 3,
  "mil_caribe": [
-  0,
   1,
   1,
   1,
@@ -3390,6 +3390,7 @@
   0,
   0,
   1,
+  1,
   1
  ],
  "medidores_base": {
@@ -3482,11 +3483,11 @@
    "desc": "",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 26.84,
-   "lon": -82.41,
+   "lat": 26.01,
+   "lon": -82.11,
    "alt": 23000,
-   "visto_utc": "2026-12-06T12:50+00:00",
-   "dist_pr_km": 1884,
+   "visto_utc": "2026-12-06T13:00+00:00",
+   "dist_pr_km": 1816,
    "primera_vez_utc": "2026-11-24T20:05+00:00",
    "trazas": [
     {
@@ -3503,6 +3504,14 @@
      "t": "2026-12-06T12:50+00:00",
      "rumbo": 161.37,
      "nudos": 281.8,
+     "alt": 23000
+    },
+    {
+     "lat": 26.01,
+     "lon": -82.11,
+     "t": "2026-12-06T13:00+00:00",
+     "rumbo": 161.5,
+     "nudos": 277.3,
      "alt": 23000
     }
    ]
@@ -3545,14 +3554,6 @@
    "dist_pr_km": 715,
    "primera_vez_utc": "2026-12-02T22:40+00:00",
    "trazas": [
-    {
-     "lat": 14.79,
-     "lon": -60.72,
-     "t": "2026-12-06T10:00+00:00",
-     "rumbo": 57.2,
-     "nudos": 107.1,
-     "alt": 2025
-    },
     {
      "lat": 14.63,
      "lon": -61.03,
@@ -6473,7 +6474,6 @@
   7,
   7,
   7,
-  7,
   9,
   9,
   9,
@@ -6527,6 +6527,7 @@
   9,
   9,
   9,
+  3,
   3,
   3,
   3,
@@ -12626,15 +12627,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "03129": {
-   "t": "2026-12-05T13:00+00:00",
-   "alt": 1188,
-   "pasos_90d": 343,
-   "prom_dia": 3.81,
-   "pasos_48h": 7,
-   "min_dia_90d": 44.4,
-   "min_dia_48h": 46.0
-  },
   "20736": {
    "t": "2026-12-05T13:10+00:00",
    "alt": 1426,
@@ -16783,6 +16775,33 @@
    "pasos_48h": 2,
    "min_dia_90d": 368.6,
    "min_dia_48h": 370.0
+  },
+  "48423": {
+   "t": "2026-12-06T13:00+00:00",
+   "alt": 560,
+   "pasos_90d": 511,
+   "prom_dia": 5.68,
+   "pasos_48h": 11,
+   "min_dia_90d": 36.8,
+   "min_dia_48h": 39.0
+  },
+  "23444": {
+   "t": "2026-12-06T13:00+00:00",
+   "alt": 1424,
+   "pasos_90d": 351,
+   "prom_dia": 3.9,
+   "pasos_48h": 7,
+   "min_dia_90d": 52.3,
+   "min_dia_48h": 49.5
+  },
+  "03129": {
+   "t": "2026-12-06T13:00+00:00",
+   "alt": 1195,
+   "pasos_90d": 343,
+   "prom_dia": 3.81,
+   "pasos_48h": 7,
+   "min_dia_90d": 44.9,
+   "min_dia_48h": 46.5
   }
  }
 }
