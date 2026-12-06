@@ -289,9 +289,25 @@
   "11e4774c407b": "2026-12-05T17:40:22+00:00",
   "0b9a6e829ff4": "2026-12-05T18:00:29+00:00",
   "9abc0dbfbfac": "2026-12-05T19:00:34+00:00",
-  "ca6c7f49d2aa": "2026-12-05T20:00:31+00:00"
+  "ca6c7f49d2aa": "2026-12-05T20:00:31+00:00",
+  "7a3830c49833": "2026-12-06T12:10:29+00:00"
  },
  "historial": [
+  {
+   "id": "7a3830c49833",
+   "fuente": "IODA",
+   "categoria": "Interrupción internet",
+   "nivel": 3,
+   "nivel_txt": "ALTO",
+   "titulo": "Caída del proveedor AS396982 (GOOGLE-CLOUD-PLATFORM) (US): -77%",
+   "detalle": "Fuente de datos: merit-nt",
+   "lat": null,
+   "lon": null,
+   "url": "https://ioda.inetintel.cc.gatech.edu/asn/396982",
+   "alcance": "familia",
+   "seccion": "eeuu",
+   "hora_utc": "2026-12-06T12:10:29+00:00"
+  },
   {
    "id": "ca6c7f49d2aa",
    "fuente": "Energía PR",
@@ -3276,26 +3292,10 @@
    "alcance": "global",
    "seccion": "medidores",
    "hora_utc": "2026-12-01T04:00:38+00:00"
-  },
-  {
-   "id": "ce71fc461e9a",
-   "fuente": "Medidor de prensa",
-   "categoria": "Medidor: Militar y naval en el Caribe",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "⚓ Militar y naval en el Caribe: índice 100/100 (26 en 3 h · 42 en 24 h)",
-   "detalle": "Trump weighing military operation against Cuba involving thousands of troops, including an air assault: Report | Hindustan Times - Hindustan Times",
-   "lat": null,
-   "lon": null,
-   "url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxQR2x5MGh5a0stNk4yOTc3Q213UlB3T3k0dFo2ZVFLMHlQcnRtaUdpWC15aTdPX1EzMkQySFlURFBEMmRvUHpZaVRfSFQ0bXBXQzUzYm5DbnJ5R2xPM0E3S3NyQVE5R0xhNlB5cXE2YXNXLS1iX3g5R3RZOUxmZE9tVjZmaG1HdG94X2lMSzBiZkRyWkZ0ck16aHhCR3dkNjVRbEI2SVQtS294SWFpU3VEaWo1eHZRc3ExakV5TXBBZE5OTnRrWi1lVDN1ZFBlck5kajNmVHN1QzJkdDdfYXByTnBzb1pLVFU4LWdaV2d4QlBmdzhLMW5lRk1TUWFVSVF6cU5UcGtlbFhSRVXSAZACQVVfeXFMTl9oT3FONGVhOENTMWcwQXc3RklCd1NDZTFhajlwZ3VqTXFRTWhfbFE5a1cwXzNadVJLZW1tazRHb2tnREtyWWlnSUR0VTBDUHpUSHdyVV9fa0k3Z2VKaVFUeU9xMk1UNHY2Qk1xN2xIcjJpZGN2dWR1RGEyVl9nNWp0TlZldzhGVmtQSHJrUEJySmFSeENkNktsMVA0T3BKQjFlbGxITlp3N21wY21qM2F4UWRFelNxbHZVLUR4OE1KbGlPZ2hzVC1zd1FacVU3NjdVZFV1QUhpNFhoakxvMGg2bUZWOVkyMzhKV1U2bjZBd19NTUhGbVk4WEVISHYyNExVQUJ2WE44NzQ4eVNqN0o?oc=5",
-   "alcance": "global",
-   "seccion": "medidores",
-   "hora_utc": "2026-12-01T03:00:29+00:00"
   }
  ],
- "ultimo_nivel": 1,
+ "ultimo_nivel": 3,
  "mil_caribe": [
-  2,
   1,
   1,
   2,
@@ -3390,6 +3390,7 @@
   0,
   0,
   1,
+  0,
   0
  ],
  "medidores_base": {
@@ -6469,7 +6470,6 @@
   7,
   7,
   7,
-  7,
   9,
   9,
   9,
@@ -6523,6 +6523,7 @@
   9,
   9,
   9,
+  3,
   3,
   3,
   3,
@@ -12610,15 +12611,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "58557": {
-   "t": "2026-12-05T12:10+00:00",
-   "alt": 506,
-   "pasos_90d": 470,
-   "prom_dia": 5.22,
-   "pasos_48h": 12,
-   "min_dia_90d": 31.3,
-   "min_dia_48h": 32.5
-  },
   "23620": {
    "t": "2026-12-05T12:20+00:00",
    "alt": 19169,
@@ -16767,6 +16759,24 @@
    "pasos_48h": 7,
    "min_dia_90d": 34.4,
    "min_dia_48h": 31.5
+  },
+  "58557": {
+   "t": "2026-12-06T12:10+00:00",
+   "alt": 496,
+   "pasos_90d": 460,
+   "prom_dia": 5.11,
+   "pasos_48h": 11,
+   "min_dia_90d": 30.5,
+   "min_dia_48h": 29.5
+  },
+  "29506": {
+   "t": "2026-12-06T12:10+00:00",
+   "alt": 563,
+   "pasos_90d": 273,
+   "prom_dia": 3.03,
+   "pasos_48h": 6,
+   "min_dia_90d": 17.9,
+   "min_dia_48h": 18.0
   }
  }
 }
