@@ -14,7 +14,7 @@ directory = "../docs"
 binding = "ASSETS"
 not_found_handling = "404-page"
 # Los datos que cambian cada 10 minutos no van en los archivos: los sirve el Worker desde KV.
-run_worker_first = ["/", "/*.html", "/index", "/mapa", "/beta", "/clima", "/fuentes", "/terminos", "/privacidad", "/estado.json", "/pulso.json", "/feed.xml", "/archivo/*"]
+run_worker_first = ["/", "/*.html", "/index", "/mapa", "/beta", "/clima", "/fuentes", "/terminos", "/privacidad", "/baja", "/alta", "/estado.json", "/pulso.json", "/feed.xml", "/archivo/*"]
 
 [[kv_namespaces]]
 binding = "DATOS"

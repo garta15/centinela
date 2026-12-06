@@ -7,9 +7,11 @@ elige lo más impactante y lo envía con Resend desde resumen@alertapr.com.
   python3 resumen_semanal.py --vista salida.html   # solo genera el HTML (no envía)
   python3 resumen_semanal.py --enviar              # envía a RESUMEN_PARA (secreto, correos separados por coma)
 
-Variables: RESEND_API_KEY, RESUMEN_PARA. Nada de esto se guarda en el repositorio.
+Variables: RESEND_API_KEY, RESUMEN_PARA, CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID (para el enlace de baja de un clic).
+Nada de esto se guarda en el repositorio.
 """
-import argparse, glob, html, json, os, re, sys
+import argparse, glob, hashlib, html, json, os, re, secrets, sys
+from urllib.parse import quote
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
@@ -184,11 +186,9 @@ def construir(hoy, historias, vivo, desde):
     rango = f"{_f(datetime.combine(desde, datetime.min.time()))} – {_f(hoy)}"
 
     # cabecera
-    cab = (f'<tr><td style="padding:30px 28px 8px"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>'
-           f'<td valign="middle"><img src="{SITIO}/icono-192.png" width="46" height="46" alt="Alerta PR" style="display:block;border-radius:12px;border:0"></td>'
-           f'<td valign="middle" style="padding-left:12px">'
-           f'<div style="font:800 17px/1 {FUENTE};color:{TEXTO};letter-spacing:.12em">ALERTA <span style="font-size:22px;letter-spacing:.02em">PR</span></div>'
-           f'<div style="font:600 10px/1 {FUENTE};color:{AZUL};letter-spacing:.42em;margin-top:5px">OSINT</div></td></tr></table></td></tr>'
+    cab = (f'<tr><td align="left" style="padding:26px 22px 4px"><a href="{SITIO}" target="_blank" style="text-decoration:none">'
+           f'<img src="{SITIO}/marca-email.png" width="166" height="50" alt="ALERTA OSINT PR" '
+           f'style="display:block;width:166px;height:50px;border:0;outline:none;color:{TEXTO};font:800 18px {FUENTE}"></a></td></tr>'
            f'<tr><td style="padding:22px 28px 0"><div style="font:800 30px/1.15 {FUENTE};color:{TEXTO}">Tu resumen de la semana</div>'
            f'<div style="font:400 15px/1.5 {FUENTE};color:{SUAVE};margin-top:8px">Lo más importante que pasó en Puerto Rico del {e(rango)}, '
            f'según lo que más medios confiables cubrieron.</div></td></tr>')
@@ -247,8 +247,9 @@ def construir(hoy, historias, vivo, desde):
            f'el contenido pertenece a sus autores. Ante una emergencia sigue siempre las instrucciones de '
            f'<a href="https://www.nmead.pr.gov/" style="color:{SUAVE}">NMEAD</a> y llama al '
            f'<a href="https://www.911.pr.gov/" style="color:{SUAVE}">9-1-1</a>.<br><br>'
-           f'Recibes este resumen cada viernes a las 5:16 pm. ¿Preguntas o quieres darte de baja? Escribe a '
-           f'<a href="mailto:{RESPONDER}?subject=Baja%20del%20resumen%20semanal" style="color:{AZUL};text-decoration:none">{RESPONDER}</a>.'
+           f'Recibes este resumen cada viernes a las 5:16 pm. '
+           f'<a href="__BAJA__" style="color:{AZUL};text-decoration:underline">Darme de baja con un clic</a>. '
+           f'¿Preguntas? Escribe a <a href="mailto:{RESPONDER}" style="color:{AZUL};text-decoration:none">{RESPONDER}</a>.'
            f'<br><a href="{SITIO}/terminos.html" style="color:{SUAVE}">Términos</a> · <a href="{SITIO}/privacidad.html" style="color:{SUAVE}">Privacidad</a> · '
            f'<a href="{SITIO}/fuentes.html" style="color:{SUAVE}">Fuentes</a></div></td></tr>')
 
@@ -268,8 +269,45 @@ def construir(hoy, historias, vivo, desde):
     texto = [asunto, "", "LO MÁS IMPACTANTE DE LA SEMANA", ""]
     for i, h in enumerate(historias, 1):
         texto += [f"{i}. {h['titulo']}", f"   {h['n_medios']} medios · Fuente: {h['medio']}", f"   {h['url']}", ""]
-    texto += ["Mira todo en vivo: " + SITIO, "", f"¿Darte de baja? Escribe a {RESPONDER}."]
+    texto += ["Mira todo en vivo: " + SITIO, "", "Darme de baja con un clic: __BAJA__"]
     return asunto, cuerpo_html, "\n".join(texto)
+
+
+# ---------------------------------------------------------------- suscripción (Cloudflare KV, el mismo del sitio)
+class KV:
+    """Guarda quién se dio de baja. Nunca guarda el correo: solo su huella (sha256) y un enlace secreto por persona."""
+    def __init__(self):
+        self.tk = os.environ.get("CLOUDFLARE_API_TOKEN", "").strip()
+        self.cuenta = os.environ.get("CLOUDFLARE_ACCOUNT_ID", "").strip()
+        if not (self.tk and self.cuenta):
+            sys.exit("Faltan CLOUDFLARE_API_TOKEN o CLOUDFLARE_ACCOUNT_ID para el enlace de baja.")
+        self.h = {"Authorization": f"Bearer {self.tk}"}
+        base = f"https://api.cloudflare.com/client/v4/accounts/{self.cuenta}/storage/kv/namespaces"
+        r = requests.get(base, headers=self.h, params={"per_page": 100}, timeout=30).json()
+        ns = next((n["id"] for n in r.get("result", []) if n.get("title") == "alertapr-datos"), None)
+        if not ns:
+            sys.exit("No encontré el espacio KV 'alertapr-datos' en Cloudflare.")
+        self.url = f"{base}/{ns}/values/"
+
+    def get(self, k):
+        r = requests.get(self.url + quote(k, safe=""), headers=self.h, timeout=30)
+        return r.text if r.status_code == 200 else None
+
+    def put(self, k, v):
+        r = requests.put(self.url + quote(k, safe=""), headers=self.h, data=v.encode(), timeout=30)
+        r.raise_for_status()
+
+
+def enlace_baja(kv, correo):
+    """Devuelve (dado_de_baja, url). Cada persona tiene un enlace propio que no cambia."""
+    h = hashlib.sha256(correo.strip().lower().encode()).hexdigest()
+    if kv.get("sus:baja:" + h):
+        return True, None
+    t = kv.get("sus:tokde:" + h)
+    if not t:
+        t = secrets.token_urlsafe(24)
+        kv.put("sus:tok:" + t, h); kv.put("sus:tokde:" + h, t)
+    return False, f"{SITIO}/baja?t={t}"
 
 
 def enviar(asunto, cuerpo_html, texto):
@@ -277,19 +315,24 @@ def enviar(asunto, cuerpo_html, texto):
     para = [x.strip() for x in os.environ.get("RESUMEN_PARA", "").split(",") if x.strip()]
     if not llave or not para:
         sys.exit("Faltan RESEND_API_KEY o RESUMEN_PARA (secretos de GitHub).")
-    ok = 0
+    kv = KV()
+    ok = bajas = 0
     for destino in para:   # uno por persona: nadie ve los correos de los demás
+        baja, url = enlace_baja(kv, destino)
+        if baja:
+            bajas += 1; continue
         r = requests.post("https://api.resend.com/emails", timeout=30,
                           headers={"Authorization": f"Bearer {llave}", "Content-Type": "application/json"},
                           json={"from": REMITE, "to": [destino], "reply_to": RESPONDER, "subject": asunto,
-                                "html": cuerpo_html, "text": texto,
-                                "headers": {"List-Unsubscribe": f"<mailto:{RESPONDER}?subject=Baja%20del%20resumen%20semanal>"}})
+                                "html": cuerpo_html.replace("__BAJA__", url), "text": texto.replace("__BAJA__", url),
+                                "headers": {"List-Unsubscribe": f"<{url}>, <mailto:{RESPONDER}?subject=Baja>",
+                                            "List-Unsubscribe-Post": "List-Unsubscribe=One-Click"}})
         if r.status_code >= 300:
             print(f"  ! envío falló ({r.status_code}): {r.text[:200]}")
         else:
             ok += 1
-    print(f"Resumen enviado a {ok} de {len(para)} destinatario(s).")
-    if ok == 0:
+    print(f"Resumen enviado a {ok} de {len(para)} destinatario(s); {bajas} se dieron de baja.")
+    if ok == 0 and bajas < len(para):
         sys.exit(1)
 
 
@@ -304,7 +347,7 @@ def main():
     asunto, cuerpo_html, texto = construir(hoy, historias, estado_vivo(), desde)
     print(asunto); [print(f"  {h['n_medios']} medios · {h['titulo'][:90]}") for h in historias]
     if a.vista:
-        open(a.vista, "w").write(cuerpo_html); print("Vista guardada en", a.vista)
+        open(a.vista, "w").write(cuerpo_html.replace("__BAJA__", SITIO + "/baja?t=ejemplo")); print("Vista guardada en", a.vista)
     if a.enviar:
         enviar(asunto, cuerpo_html, texto)
 

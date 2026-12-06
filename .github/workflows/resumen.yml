@@ -29,6 +29,8 @@ jobs:
         env:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           RESUMEN_PARA: ${{ secrets.RESUMEN_PARA }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: python3 resumen_semanal.py --enviar --vista resumen.html
       - name: Guardar copia del correo enviado
         if: always()
