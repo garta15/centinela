@@ -114,6 +114,13 @@ jobs:
           done
         continue-on-error: true
 
+      - name: Avisos en el navegador (solo lo importante para PR)
+        if: ${{ env.CLOUDFLARE_API_TOKEN != '' }}
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: python push_avisos.py
+        continue-on-error: true
+
       - name: Espejos del código (Codeberg / GitLab)
         run: |
           git fetch --unshallow --quiet || true

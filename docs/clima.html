@@ -356,7 +356,7 @@ path.polvo{filter:blur(12px)}
 #intro.alejar .iui,#intro.alejar .isaltar{transition:opacity .45s,transform .45s;opacity:0;transform:scale(.9)}
 @media (prefers-reduced-motion:reduce){#intro.escaneo,#intro.escaneo .iscan,#intro .ibt.prim{animation:none}#intro.alejar canvas{transition:none}}
 </style>
-<link rel="icon" type="image/svg+xml" href="favicon-v3.svg"><link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><script src="/instalar.js" defer></script>
+<link rel="icon" type="image/svg+xml" href="favicon-v3.svg"><link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><script src="/instalar.js" defer></script><script src="/avisos.js" defer></script>
 <style>
 .irintro{cursor:pointer;text-decoration:none;color:inherit;-webkit-tap-highlight-color:transparent;border-radius:12px}
 .irintro img{transition:filter .35s ease,transform .35s ease}
@@ -1098,6 +1098,7 @@ function pintar(d){window.__ESTADO=d;
       (nb?fila("netblocks","sinred","Cortes de internet en el mundo","Reportes de NetBlocks",null,`<ul class="lista">${nb}</ul>`):""))}
     ${grupo("Más",
       (d.defcon&&d.defcon.defcon?fila("defcon","alerta","Estimación DEFCON",`No oficial · ${d.defcon.nuclear?"riesgo nuclear "+d.defcon.nuclear+" · ":""}${Object.values(d.defcon.comandos||{}).filter(v=>v<5).length} comandos en alerta`,Math.max(0,Math.min(4,5-d.defcon.defcon)),defconHTML(d),"DEFCON "+d.defcon.defcon):"")+
+      fila("avisos","alerta","Avisos en este dispositivo","Solo alertas importantes para PR",null,`<div id="avisosCtl" class="det"></div><p class="det" style="margin-top:10px">Te avisamos únicamente con alertas oficiales para Puerto Rico (NWS, huracán, tsunami, apagón general confirmado), sismos de 4.5 o más cerca de la isla, o un riesgo global. En iPhone funcionan después de instalar Alerta PR en la pantalla de inicio.</p>`)+
       fila("historial","reloj","Historial de alertas","",null,`<ul class="lista">${hist}</ul>`)+
       fila("fuentes","base","Fuentes",fallas?`${fallas} sin responder ahora`:"Todas responden",null,`<ul class="cols">${fu}</ul><h3 style="margin-top:14px">Consulta manual</h3><ul class="cols">${man}</ul>`))}
     <p class="legal">Cada noticia pertenece a su medio y periodista; aquí solo se enlaza a la fuente original.<br><a href="fuentes.html">Fuentes y derechos de autor</a> · <a href="privacidad.html">Privacidad</a> · <a href="terminos.html">Términos</a></p>`;

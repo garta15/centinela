@@ -14,6 +14,8 @@ export default {
       url.hostname = CANON; url.protocol = "https:"; url.port = "";
       return Response.redirect(url.toString(), 301);
     }
+    // Avisos en el navegador (Web Push): clave pública, alta y baja de suscripciones
+    if (url.pathname.startsWith("/push/")) return push(url, req, env);
     // Darse de baja del resumen semanal con un solo clic (y volver a suscribirse si fue un error)
     if (url.pathname === "/baja" || url.pathname === "/alta") {
       if (url.hostname !== CANON) { url.hostname = CANON; return Response.redirect(url.toString(), 302); }
@@ -64,4 +66,39 @@ a.b2{display:block;margin-top:18px;color:#9FB2C8;font-size:14px}a:focus-visible{
 <body><main class="c"><img src="/radar.svg" alt=""><h1>${titulo}</h1><p>${texto}</p>
 <a class="b" href="/">Abrir Alerta PR</a>${extra}</main></body></html>`;
   return new Response(h, { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
+}
+
+// ---------------------------------------------------------------- avisos en el navegador
+const PUSH_HOSTS = /(^|\.)(fcm\.googleapis\.com|push\.services\.mozilla\.com|push\.apple\.com|notify\.windows\.com|push\.api\.chrome\.google\.com)$/;
+async function sha(t) {
+  const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("").slice(0, 40);
+}
+function js(o, status = 200) {
+  return new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
+}
+async function push(url, req, env) {
+  if (url.pathname === "/push/clave") {
+    const k = await env.DATOS.get("push:vapid_pub");
+    return k ? new Response(JSON.stringify({ clave: k }), { headers: { "content-type": "application/json", "cache-control": "public, max-age=3600" } })
+             : js({ error: "Los avisos se activan en unos minutos." }, 503);
+  }
+  if (req.method !== "POST") return js({ error: "Método no permitido" }, 405);
+  const origen = req.headers.get("origin") || "";
+  if (origen && !/^https:\/\/(www\.)?alertapr\.com$/.test(origen)) return js({ error: "Origen no permitido" }, 403);
+  let b;
+  try { b = await req.json(); } catch (e) { return js({ error: "JSON no válido" }, 400); }
+  const ep = String(b.endpoint || "");
+  let host = "";
+  try { const u = new URL(ep); if (u.protocol === "https:") host = u.hostname; } catch (e) {}
+  if (!host || !PUSH_HOSTS.test(host) || ep.length > 700) return js({ error: "Suscripción no válida" }, 400);
+  const clave = "push:sus:" + await sha(ep);
+  if (url.pathname === "/push/baja") { await env.DATOS.delete(clave); return js({ ok: true }); }
+  if (url.pathname === "/push/alta") {
+    const p = String(b.keys?.p256dh || ""), a = String(b.keys?.auth || "");
+    if (!/^[A-Za-z0-9_-]{60,120}$/.test(p) || !/^[A-Za-z0-9_-]{16,40}$/.test(a)) return js({ error: "Claves no válidas" }, 400);
+    await env.DATOS.put(clave, "1", { metadata: { e: ep, p, a, t: Date.now() } });
+    return js({ ok: true });
+  }
+  return js({ error: "No encontrado" }, 404);
 }
