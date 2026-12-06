@@ -292,9 +292,25 @@
   "77e321c275e2": "2026-12-06T16:00:31+00:00",
   "b473b4640fb2": "2026-12-06T18:12:05+00:00",
   "db50ae455d90": "2026-12-06T18:40:23+00:00",
-  "34e0efd19462": "2026-12-06T19:00:32+00:00"
+  "34e0efd19462": "2026-12-06T19:00:32+00:00",
+  "7b2bd01b8075": "2026-12-06T20:00:33+00:00"
  },
  "historial": [
+  {
+   "id": "7b2bd01b8075",
+   "fuente": "IODA",
+   "categoria": "Interrupción internet",
+   "nivel": 3,
+   "nivel_txt": "ALTO",
+   "titulo": "Caída del proveedor AS396982 (GOOGLE-CLOUD-PLATFORM) (US): -76%",
+   "detalle": "Fuente de datos: merit-nt",
+   "lat": null,
+   "lon": null,
+   "url": "https://ioda.inetintel.cc.gatech.edu/asn/396982",
+   "alcance": "familia",
+   "seccion": "eeuu",
+   "hora_utc": "2026-12-06T20:00:33+00:00"
+  },
   {
    "id": "34e0efd19462",
    "fuente": "IODA",
@@ -3279,26 +3295,10 @@
    "alcance": "global",
    "seccion": "medidores",
    "hora_utc": "2026-12-01T08:10:23+00:00"
-  },
-  {
-   "id": "80c1b241bce1",
-   "fuente": "Medidor de prensa",
-   "categoria": "Medidor: Militar y naval en el Caribe",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "⚓ Militar y naval en el Caribe: índice 80/100 (21 en 3 h · 86 en 24 h)",
-   "detalle": "US military kills six in latest strike on suspected drug boat in Caribbean - Free Press Kashmir",
-   "lat": null,
-   "lon": null,
-   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPUF9yaF9tMzBLZmFtNk5vdXQ3cEwtZlVTeXhublowWThFMmZNakw1YWZLU2VYZ04tM1FwS1FKR01KOGowa0tJaHViZ000aDVXb2xxZ1N1TzNrd0xEa0FTWUpLQV9Ca1doTkZBNXQza21Ra3RzX1puYmEzczlTUUZuQ1ZSV25WaER2eGpGX3Y3U3FtclRrY3F3aTVOQl80aFdzbzF3S3V0YTdSZGdqMlZsdFJseURCcTDSAbwBQVVfeXFMUDBWeDQzeUFWb1lwUmVDTkc1Q2VUZ2lacU53bnJ6LXNxV0J2b1ppMF9lbnZPSHhranB0a3BFbFdkakRLdGRjZDI0ZTNtelQ2bDUxZHBqd2tYdXVDbmJfd0luVjc4SE8zQjVfeHRiWVdKajJIbGhpYkt5NlhtV1R3cVg3OV9jbGZuMjFZQ1JwMGhhZldmeG80VXBnNVVrSXUzUUE4b1BIcndtQmh3dlY0d0otSzljb19YSmpfU0Y?oc=5",
-   "alcance": "global",
-   "seccion": "medidores",
-   "hora_utc": "2026-12-01T07:00:31+00:00"
   }
  ],
  "ultimo_nivel": 3,
  "mil_caribe": [
-  0,
   1,
   0,
   0,
@@ -3393,7 +3393,8 @@
   0,
   0,
   0,
-  2
+  2,
+  0
  ],
  "medidores_base": {
   "telecom": [
@@ -3779,16 +3780,7 @@
    "visto_utc": "2026-12-06T17:00+00:00",
    "dist_pr_km": 1761,
    "primera_vez_utc": "2026-12-02T16:50+00:00",
-   "trazas": [
-    {
-     "lat": 27.46,
-     "lon": -80.57,
-     "t": "2026-12-06T17:00+00:00",
-     "rumbo": 339.8,
-     "nudos": 298.3,
-     "alt": 39000
-    }
-   ]
+   "trazas": []
   },
   {
    "hex": "ae27f7",
@@ -6648,7 +6640,6 @@
   9,
   9,
   9,
-  9,
   8,
   8,
   8,
@@ -6774,6 +6765,7 @@
   4,
   4,
   4,
+  5,
   5,
   5,
   5,
@@ -17391,6 +17383,33 @@
    "pasos_48h": 7,
    "min_dia_90d": 23.4,
    "min_dia_48h": 24.0
+  },
+  "22035": {
+   "t": "2026-12-06T20:00+00:00",
+   "alt": 1421,
+   "pasos_90d": 352,
+   "prom_dia": 3.91,
+   "pasos_48h": 7,
+   "min_dia_90d": 52.0,
+   "min_dia_48h": 50.5
+  },
+  "24727": {
+   "t": "2026-12-06T20:00+00:00",
+   "alt": 1425,
+   "pasos_90d": 353,
+   "prom_dia": 3.92,
+   "pasos_48h": 8,
+   "min_dia_90d": 52.2,
+   "min_dia_48h": 51.5
+  },
+  "57731": {
+   "t": "2026-12-06T20:00+00:00",
+   "alt": 508,
+   "pasos_90d": 472,
+   "prom_dia": 5.24,
+   "pasos_48h": 10,
+   "min_dia_90d": 31.5,
+   "min_dia_48h": 30.0
   }
  }
 }
