@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
 """Alerta PR — avisos en el navegador (Web Push).
 
-Corre después del monitor (cada 10 min). Solo avisa cuando es importante para Puerto Rico:
-  • alerta oficial para PR en nivel Alto o Crítico (NWS, NHC, NTWC tsunami) o apagón general confirmado
-  • sismo de M4.5+ a 100 km o menos de PR, o con aviso de tsunami
-  • nivel 5 (Riesgo global)
+Corre después del monitor (cada 10 min):
+  • 6:00 am, 11:00 am y 9:00 pm (hora de PR): resumen con el nivel de alerta y cuántas noticias nuevas hubo
+  • entre resúmenes, solo si una noticia lleva 3 h o más en casi todos los noticieros de PR (una vez por noticia)
+  • emergencias que no pueden esperar: alerta oficial crítica para PR (huracán, tsunami, NWS), apagón general
+    confirmado, sismo de M4.5+ a 100 km o menos, y Riesgo global
 Cada aviso se envía una sola vez. Las suscripciones viven en Cloudflare KV (las guarda el sitio en /push/alta).
 Las claves VAPID se crean solas la primera vez y se guardan en KV: nunca pasan por el repositorio.
 
   python3 push_avisos.py            # decide y envía
   python3 push_avisos.py --simular  # dice qué enviaría, sin enviar ni guardar nada
 """
-import argparse, base64, json, os, sys, time
+import argparse, base64, hashlib, json, os, re, sys, time
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
@@ -26,7 +27,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 NIVTXT = ["Normal", "Atención", "Elevado", "Alto", "Crítico", "Riesgo global"]
 OFICIALES = ("NWS", "NHC", "NTWC")
 CONTACTO = "mailto:issues@alertapr.com"
-MAX_POR_CORRIDA = 3
+MAX_POR_CORRIDA = 2
 
 
 def b64u(b):
@@ -68,22 +69,83 @@ def _hora_pr(iso):
         return None
 
 
+HORAS_RESUMEN = (6, 11, 21)          # hora de Puerto Rico
+VENTANA_MIN = 50                      # el motor corre cada 10 min (a veces con retraso)
+MEDIOS_TODOS = 5                      # "en todos los medios": 5 noticieros de PR o más
+HORAS_SEGUIDAS = 3
+
+
+def _txt_hora(h):
+    return {0: "12:00 a. m.", 12: "12:00 p. m."}.get(h, f"{h % 12}:00 {'a. m.' if h < 12 else 'p. m.'}")
+
+
+def _tok(t):
+    return {w for w in re.findall(r"[a-záéíóúñü0-9]{4,}", (t or "").lower())}
+
+
+def _historias_pr(d):
+    """Agrupa las noticias de PR por historia (eco_id): medios, horas cubriéndola, última publicación."""
+    g = {}
+    for n in d.get("geo", []):
+        if n.get("tipo") != "pr":
+            continue
+        h = _hora_pr(n.get("hora_utc"))
+        k = n.get("eco_id", n.get("titulo"))
+        x = g.setdefault(k, {"titulo": n["titulo"], "medios": 0, "horas": 0, "ultima": h, "primera": h})
+        x["medios"] = max(x["medios"], n.get("eco_medios") or 1)
+        x["horas"] = max(x["horas"], n.get("eco_horas") or 0)
+        if h and (not x["ultima"] or h > x["ultima"]): x["ultima"] = h
+        if h and (not x["primera"] or h < x["primera"]): x["primera"] = h; x["titulo"] = n["titulo"]
+    return list(g.values())
+
+
 def decidir(d, est):
     """Devuelve la lista de avisos nuevos (id, payload)."""
-    ahora = datetime.now(timezone.utc)
+    ahora = datetime.now(timezone.utc); pr = ahora.astimezone(TZ)
     avisos = []
-    # 1) Alertas oficiales para PR
+    nivel = int(d.get("nivel") or 0)
+    historias = _historias_pr(d)
+
+    # 1) Resumen a las 6:00 am, 11:00 am y 9:00 pm: nivel de alerta y cuántas noticias nuevas
+    for i, H in enumerate(HORAS_RESUMEN):
+        inicio = pr.replace(hour=H, minute=0, second=0, microsecond=0)
+        if not (inicio <= pr < inicio + timedelta(minutes=VENTANA_MIN)):
+            continue
+        Hp = HORAS_RESUMEN[i - 1]
+        desde = inicio.replace(hour=Hp) - (timedelta(days=1) if Hp > H else timedelta(0))
+        nuevas = [h for h in historias if h["primera"] and h["primera"] >= desde]
+        top = max(nuevas, key=lambda h: (h["medios"], h["horas"]), default=None)
+        cuerpo = f"{len(nuevas)} noticia{'s' if len(nuevas) != 1 else ''} nueva{'s' if len(nuevas) != 1 else ''} desde las {_txt_hora(Hp)}".rstrip(".") + "."
+        if top and top["medios"] >= 3:
+            cuerpo += f" La más cubierta: {top['titulo']}"
+        avisos.append((f"r-{inicio:%Y%m%d}-{H}", {
+            "titulo": f"Alerta PR · Nivel {min(nivel, 5)}: {NIVTXT[min(nivel, 5)]}",
+            "cuerpo": cuerpo[:200], "url": "/", "tag": "resumen", "importante": False}))
+
+    # 2) Entre resúmenes: solo una noticia que lleva 3 h o más en casi todos los medios (una sola vez)
+    avisadas = [set(t) for t in est.get("historias", [])]
+    for h in sorted(historias, key=lambda h: -h["medios"]):
+        if h["medios"] < MEDIOS_TODOS or h["horas"] < HORAS_SEGUIDAS or not h["ultima"]:
+            continue
+        if ahora - h["ultima"].astimezone(timezone.utc) > timedelta(minutes=90):   # ya no se está publicando
+            continue
+        tk = _tok(h["titulo"])
+        if any(len(tk & a) / max(1, len(tk | a)) >= 0.3 for a in avisadas):
+            continue
+        avisadas.append(tk)
+        avisos.append(("h-" + hashlib.sha1(" ".join(sorted(tk)).encode()).hexdigest()[:12], {
+            "titulo": f"En todos los medios · {h['medios']} noticieros",
+            "cuerpo": h["titulo"][:200], "url": "/", "tag": "historia", "importante": False, "_tokens": sorted(tk)}))
+
+    # 3) Emergencias oficiales que no pueden esperar: aviso de huracán, tsunami o NWS crítico para PR,
+    #    apagón general confirmado, sismo de 4.5+ a 100 km o menos, y Riesgo global
     for s in d.get("senales", []):
-        if s.get("seccion") != "pr":
+        if s.get("seccion") != "pr" or s["nivel"] < 4:
             continue
-        oficial = s["fuente"].startswith(OFICIALES) and s["nivel"] >= 3
-        apagon = s["fuente"] == "Energía PR" and s["nivel"] >= 4
-        if not (oficial or apagon):
+        if not (s["fuente"].startswith(OFICIALES) or s["fuente"] == "Energía PR"):
             continue
-        avisos.append((f"s-{s['id']}", {
-            "titulo": f"{s['categoria']} · {NIVTXT[s['nivel']]}",
-            "cuerpo": s["titulo"][:180], "url": "/", "tag": f"s-{s['id']}", "importante": s["nivel"] >= 4}))
-    # 2) Sismos fuertes cerca de PR
+        avisos.append((f"s-{s['id']}", {"titulo": f"{s['categoria']} · {NIVTXT[s['nivel']]}", "cuerpo": s["titulo"][:180],
+                                        "url": "/", "tag": f"s-{s['id']}", "importante": True}))
     for t in d.get("temblores", []):
         h = _hora_pr(t.get("hora_utc"))
         if not h or ahora - h.astimezone(timezone.utc) > timedelta(hours=2):
@@ -94,9 +156,8 @@ def decidir(d, est):
         if t.get("tsunami"):
             cuerpo = "Hay aviso de tsunami. " + cuerpo
         avisos.append((f"t-{t['id']}", {"titulo": f"Sismo M{t['mag']:.1f} cerca de Puerto Rico", "cuerpo": cuerpo[:180],
-                                        "url": "/clima.html", "tag": f"t-{t['id']}", "importante": (t.get("mag") or 0) >= 6}))
-    # 3) Riesgo global
-    if int(d.get("nivel") or 0) >= 5:
+                                        "url": "/clima.html", "tag": f"t-{t['id']}", "importante": True}))
+    if nivel >= 5:
         avisos.append((f"n5-{ahora:%Y%m%d}", {"titulo": "Riesgo global", "cuerpo": (d.get("resumen") or "")[:180] or
                        "Alerta PR declaró el nivel máximo.", "url": "/", "tag": "nivel5", "importante": True}))
     vistos = set(est.get("vistos", []))
@@ -113,7 +174,8 @@ def main():
     if not est:   # primera vez: no avisar de lo que ya estaba pasando
         print(f"Primera corrida: {len(nuevos)} aviso(s) ya existentes quedan marcados como vistos.")
         if not a.simular:
-            kv.put("push:estado", json.dumps({"vistos": [i for i, _ in nuevos][-300:], "desde": time.time()}))
+            kv.put("push:estado", json.dumps({"vistos": [i for i, _ in nuevos][-300:], "desde": time.time(),
+                                              "historias": [p["_tokens"] for _, p in nuevos if p.get("_tokens")]}))
         return
     if not nuevos:
         print("Sin avisos nuevos."); return
@@ -123,9 +185,10 @@ def main():
     subs = suscripciones(kv)
     enviados = borrados = 0
     for _, p in nuevos[:MAX_POR_CORRIDA]:
+        datos = json.dumps({k: v for k, v in p.items() if not k.startswith("_")}, ensure_ascii=False)
         for clave, sub in subs:
             try:
-                webpush(sub, json.dumps(p, ensure_ascii=False), vapid_private_key=priv, vapid_claims={"sub": CONTACTO},
+                webpush(sub, datos, vapid_private_key=priv, vapid_claims={"sub": CONTACTO},
                         ttl=6 * 3600, headers={"Urgency": "high" if p.get("importante") else "normal"}, timeout=20)
                 enviados += 1
             except WebPushException as e:
@@ -138,7 +201,8 @@ def main():
             except Exception as e:
                 print("  ! envío:", str(e)[:120])
     vistos = (est.get("vistos", []) + [i for i, _ in nuevos])[-300:]
-    kv.put("push:estado", json.dumps({**est, "vistos": vistos, "ultimo": time.time()}))
+    historias = (est.get("historias", []) + [p["_tokens"] for _, p in nuevos if p.get("_tokens")])[-60:]
+    kv.put("push:estado", json.dumps({**est, "vistos": vistos, "historias": historias, "ultimo": time.time()}))
     print(f"{len(nuevos)} aviso(s) · {enviados} notificaciones enviadas a {len(subs)} dispositivo(s) · {borrados} suscripciones vencidas borradas.")
 
 

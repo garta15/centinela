@@ -23,7 +23,7 @@
     const { reg, sub } = await suscripcion(true);
     const r = await post("/push/alta", sub.toJSON()); if (!r.ok) throw new Error("alta");
     try { localStorage.setItem("apr_avisos_sync", Date.now()); } catch (e) {}
-    reg.showNotification("Avisos activados", { body: "Te avisaremos solo cuando sea importante para Puerto Rico.", icon: "/icono-192.png", tag: "apr-ok" });
+    reg.showNotification("Avisos activados", { body: "Recibirás un resumen a las 6 am, 11 am y 9 pm, y solo lo urgente entre esas horas.", icon: "/icono-192.png", tag: "apr-ok" });
     pintarCtl(); return "granted";
   }
   async function desactivar(){
@@ -82,7 +82,7 @@
     if (Notification.permission !== "default") return;
     const a = document.createElement("div"); a.id = "apr-av"; a.setAttribute("role", "dialog"); a.setAttribute("aria-label", "Avisos de Alerta PR");
     a.innerHTML = `<div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3B8CF6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div>
-      <div class="tx"><b>¿Te avisamos si pasa algo importante?</b><span>Solo alertas oficiales para Puerto Rico, sismos fuertes cerca de la isla o un riesgo mayor. Nada de noticias comunes.</span></div>
+      <div class="tx"><b>¿Te avisamos si pasa algo importante?</b><span>Un resumen a las 6 am, 11 am y 9 pm con el nivel de alerta. Fuera de esas horas, solo si una noticia domina todos los medios por 3 horas o hay una emergencia oficial.</span></div>
       <div class="bt"><button class="no">Ahora no</button><button class="si">Activar avisos</button></div>`;
     document.body.appendChild(a);
     requestAnimationFrame(() => requestAnimationFrame(() => a.classList.add("ver")));
