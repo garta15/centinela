@@ -1,6 +1,5 @@
 {
  "enviadas": {
-  "2f5a1ee4d9ac": "2026-11-30T18:00:36+00:00",
   "8282b4624e49": "2026-11-30T18:10:24+00:00",
   "4bc28157a15a": "2026-11-30T18:10:24+00:00",
   "76c475189967": "2026-11-30T18:20:28+00:00",
@@ -248,9 +247,25 @@
   "126c6bf5b368": "2026-12-07T14:00:39+00:00",
   "2eb56738f28e": "2026-12-07T15:00:50+00:00",
   "c2b89748cc57": "2026-12-07T16:30:33+00:00",
-  "aabcf797ca31": "2026-12-07T17:00:38+00:00"
+  "aabcf797ca31": "2026-12-07T17:00:38+00:00",
+  "51fa6925f185": "2026-12-07T18:00:38+00:00"
  },
  "historial": [
+  {
+   "id": "51fa6925f185",
+   "fuente": "ADS-B (adsb.lol)",
+   "categoria": "Militar Caribe",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "6 aeronave(s) militar(es) visibles sobre el Caribe (promedio 0)",
+   "detalle": "P-8 Poseidon (patrulla marítima)",
+   "lat": null,
+   "lon": null,
+   "url": "https://adsb.lol/?mil",
+   "alcance": "global",
+   "seccion": "militar",
+   "hora_utc": "2026-12-07T18:00:38+00:00"
+  },
   {
    "id": "aabcf797ca31",
    "fuente": "ADS-B (adsb.lol)",
@@ -3235,24 +3250,9 @@
    "alcance": "global",
    "seccion": "medidores",
    "hora_utc": "2026-12-01T21:00:33+00:00"
-  },
-  {
-   "id": "ed6223776dd1",
-   "fuente": "Medidor de prensa",
-   "categoria": "Medidor: Comunicaciones y telecom",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "📡 Comunicaciones y telecom: índice 73/100 (3 en 3 h · 7 en 24 h)",
-   "detalle": "Claro signs collective bargaining agreement with HIETEL",
-   "lat": null,
-   "lon": null,
-   "url": "https://www.elnuevodia.com/english/business/story/claro-signs-collective-bargaining-agreement-with-hietel/",
-   "alcance": "global",
-   "seccion": "medidores",
-   "hora_utc": "2026-12-01T20:50:32+00:00"
   }
  ],
- "ultimo_nivel": 1,
+ "ultimo_nivel": 2,
  "mil_caribe": [
   0,
   0,
@@ -3326,7 +3326,6 @@
   0,
   0,
   0,
-  0,
   3,
   2,
   3,
@@ -3349,7 +3348,8 @@
   6,
   5,
   4,
-  4
+  4,
+  6
  ],
  "medidores_base": {
   "telecom": [
@@ -3441,21 +3441,13 @@
    "desc": "",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 25.91,
-   "lon": -81.41,
-   "alt": 12525,
-   "visto_utc": "2026-12-07T17:50+00:00",
-   "dist_pr_km": 1748,
+   "lat": 25.59,
+   "lon": -80.77,
+   "alt": 3900,
+   "visto_utc": "2026-12-07T18:00+00:00",
+   "dist_pr_km": 1675,
    "primera_vez_utc": "2026-11-22T15:16+00:00",
    "trazas": [
-    {
-     "lat": 27.91,
-     "lon": -82.69,
-     "t": "2026-12-07T16:50+00:00",
-     "rumbo": null,
-     "nudos": 7.2,
-     "alt": "ground"
-    },
     {
      "lat": 27.91,
      "lon": -82.69,
@@ -3495,6 +3487,14 @@
      "rumbo": 97.26,
      "nudos": 269.2,
      "alt": 12525
+    },
+    {
+     "lat": 25.59,
+     "lon": -80.77,
+     "t": "2026-12-07T18:00+00:00",
+     "rumbo": 155.38,
+     "nudos": 211.2,
+     "alt": 3900
     }
    ]
   },
@@ -3505,21 +3505,13 @@
    "desc": "",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 25.91,
+   "lat": 25.8,
    "lon": -80.05,
    "alt": 100,
-   "visto_utc": "2026-12-07T17:50+00:00",
-   "dist_pr_km": 1627,
+   "visto_utc": "2026-12-07T18:00+00:00",
+   "dist_pr_km": 1622,
    "primera_vez_utc": "2026-11-22T15:16+00:00",
    "trazas": [
-    {
-     "lat": 25.49,
-     "lon": -80.38,
-     "t": "2026-12-07T15:40+00:00",
-     "rumbo": 49.64,
-     "nudos": 78.7,
-     "alt": 75
-    },
     {
      "lat": 25.78,
      "lon": -80.15,
@@ -3559,6 +3551,14 @@
      "rumbo": 329.18,
      "nudos": 66.4,
      "alt": 100
+    },
+    {
+     "lat": 25.8,
+     "lon": -80.05,
+     "t": "2026-12-07T18:00+00:00",
+     "rumbo": 173.66,
+     "nudos": 36.2,
+     "alt": 100
     }
    ]
   },
@@ -3569,11 +3569,11 @@
    "desc": "",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 26.71,
-   "lon": -80.26,
+   "lat": 25.97,
+   "lon": -79.45,
    "alt": 21000,
-   "visto_utc": "2026-12-07T17:50+00:00",
-   "dist_pr_km": 1691,
+   "visto_utc": "2026-12-07T18:00+00:00",
+   "dist_pr_km": 1579,
    "primera_vez_utc": "2026-12-07T17:40+00:00",
    "trazas": [
     {
@@ -3591,6 +3591,62 @@
      "rumbo": 135.24,
      "nudos": 339.4,
      "alt": 21000
+    },
+    {
+     "lat": 25.97,
+     "lon": -79.45,
+     "t": "2026-12-07T18:00+00:00",
+     "rumbo": 132.38,
+     "nudos": 339.8,
+     "alt": 21000
+    }
+   ]
+  },
+  {
+   "hex": "ae61d0",
+   "callsign": "BANDT12",
+   "tipo": "F5",
+   "desc": "",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 27.86,
+   "lon": -82.51,
+   "alt": "ground",
+   "visto_utc": "2026-12-07T18:00+00:00",
+   "dist_pr_km": 1947,
+   "primera_vez_utc": "2026-12-02T18:10+00:00",
+   "trazas": [
+    {
+     "lat": 27.86,
+     "lon": -82.51,
+     "t": "2026-12-07T18:00+00:00",
+     "rumbo": null,
+     "nudos": 2.8,
+     "alt": "ground"
+    }
+   ]
+  },
+  {
+   "hex": "ae5c6a",
+   "callsign": "169344",
+   "tipo": "P8",
+   "desc": "P-8 Poseidon (patrulla marítima)",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 27.93,
+   "lon": -82.13,
+   "alt": 8975,
+   "visto_utc": "2026-12-07T18:00+00:00",
+   "dist_pr_km": 1919,
+   "primera_vez_utc": "2026-12-07T18:00+00:00",
+   "trazas": [
+    {
+     "lat": 27.93,
+     "lon": -82.13,
+     "t": "2026-12-07T18:00+00:00",
+     "rumbo": 208.7,
+     "nudos": 264.5,
+     "alt": 8975
     }
    ]
   },
@@ -5065,21 +5121,6 @@
    "visto_utc": "2026-12-04T16:10+00:00",
    "dist_pr_km": 1944,
    "primera_vez_utc": "2026-12-04T15:50+00:00",
-   "trazas": []
-  },
-  {
-   "hex": "ae61d0",
-   "callsign": "BANDT12",
-   "tipo": "F5",
-   "desc": "",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 27.78,
-   "lon": -83.02,
-   "alt": 6300,
-   "visto_utc": "2026-12-04T16:01+00:00",
-   "dist_pr_km": 1986,
-   "primera_vez_utc": "2026-12-02T18:10+00:00",
    "trazas": []
   },
   {
@@ -7070,7 +7111,6 @@
   4,
   4,
   4,
-  4,
   5,
   5,
   5,
@@ -7196,6 +7236,7 @@
   2,
   2,
   2,
+  3,
   3,
   3,
   3,
@@ -18069,6 +18110,24 @@
    "pasos_48h": 10,
    "min_dia_90d": 30.9,
    "min_dia_48h": 30.5
+  },
+  "53943": {
+   "t": "2026-12-07T18:00+00:00",
+   "alt": 499,
+   "pasos_90d": 472,
+   "prom_dia": 5.24,
+   "pasos_48h": 10,
+   "min_dia_90d": 30.8,
+   "min_dia_48h": 30.5
+  },
+  "19904": {
+   "t": "2026-12-07T18:00+00:00",
+   "alt": 1437,
+   "pasos_90d": 361,
+   "prom_dia": 4.01,
+   "pasos_48h": 8,
+   "min_dia_90d": 54.8,
+   "min_dia_48h": 56.0
   }
  }
 }
