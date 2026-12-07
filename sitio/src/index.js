@@ -4,7 +4,7 @@ const CANON = "www.alertapr.com";
 const TIPOS = { json: "application/json; charset=utf-8", xml: "application/rss+xml; charset=utf-8" };
 
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const url = new URL(req.url);
     const clave = url.pathname.replace(/^\/+/, "");
     const esDato = /^(estado\.json|pulso\.json|feed\.xml|archivo\/\d{4}-\d{2}-\d{2}\.json)$/.test(clave);
@@ -22,15 +22,29 @@ export default {
       return suscripcion(url, req, env);
     }
     if (esDato) {
-      const cuerpo = await env.DATOS.get(clave, { type: "stream", cacheTtl: 60 });
+      // Caché de 60 s en el borde: así cada visita no gasta una lectura de KV
+      const cache = caches.default, llave = new Request(url.origin + "/" + clave);
+      const guardada = await cache.match(llave);
+      if (guardada) return guardada;
+      let cuerpo;
+      if (clave === "pulso.json") {
+        // El pulso viaja como metadato del estado: una sola escritura por corrida
+        const { value, metadata } = await env.DATOS.getWithMetadata("estado.json", { type: "stream", cacheTtl: 60 });
+        if (value) value.cancel();
+        cuerpo = metadata ? JSON.stringify(metadata) : await env.DATOS.get("pulso.json", { type: "stream", cacheTtl: 60 });
+      } else {
+        cuerpo = await env.DATOS.get(clave, { type: "stream", cacheTtl: 60 });
+      }
       if (!cuerpo) return new Response("Todavía no hay datos.", { status: 404 });
-      return new Response(cuerpo, {
+      const resp = new Response(cuerpo, {
         headers: {
           "content-type": TIPOS[clave.split(".").pop()] || "application/octet-stream",
           "cache-control": "public, max-age=60",
           "access-control-allow-origin": "*",
         },
       });
+      ctx.waitUntil(cache.put(llave, resp.clone()));
+      return resp;
     }
     const r = await env.ASSETS.fetch(req);
     if (url.hostname !== CANON) return r;

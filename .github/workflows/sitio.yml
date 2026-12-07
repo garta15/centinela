@@ -25,5 +25,8 @@ jobs:
           if [ -z "$ID" ]; then $W kv namespace create alertapr-datos >/dev/null; ID=$($W kv namespace list | python3 -c "import sys,json;print(next(n['id'] for n in json.load(sys.stdin) if n['title']=='alertapr-datos'))"); fi
           sed -i "s/REEMPLAZAR_KV_ID/$ID/" wrangler.toml
           # sube los datos actuales para que el sitio arranque con información
-          for f in estado.json pulso.json feed.xml; do $W kv key put --namespace-id "$ID" --remote "$f" --path "../docs/$f" >/dev/null; done
+          # Solo si KV está vacío (el motor ya lo mantiene al día; así no gastamos escrituras en cada despliegue)
+          if ! $W kv key get --namespace-id "$ID" --remote feed.xml >/dev/null 2>&1; then
+            for f in estado.json pulso.json feed.xml; do $W kv key put --namespace-id "$ID" --remote "$f" --path "../docs/$f" >/dev/null; done
+          fi
           $W deploy

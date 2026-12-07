@@ -108,10 +108,19 @@ jobs:
           W="npx --yes wrangler@4"
           ID=$($W kv namespace list 2>/dev/null | python3 -c "import sys,json;print(next((n['id'] for n in json.load(sys.stdin) if n['title']=='alertapr-datos'),''))")
           if [ -z "$ID" ]; then $W kv namespace create alertapr-datos >/dev/null; ID=$($W kv namespace list | python3 -c "import sys,json;print(next(n['id'] for n in json.load(sys.stdin) if n['title']=='alertapr-datos'))"); fi
-          HOY=$(TZ=America/Puerto_Rico date +%F)
-          for f in estado.json pulso.json feed.xml "archivo/$HOY.json"; do
-            [ -f "docs/$f" ] && $W kv key put --namespace-id "$ID" --remote "$f" --path "docs/$f" >/dev/null && echo "✓ $f"
-          done
+          HOY=$(TZ=America/Puerto_Rico date +%F); HORA=$(TZ=America/Puerto_Rico date +%H); MIN=$(date +%M)
+          # Límite gratis: 1,000 escrituras al día. Estado + pulso (como metadato) cada corrida (~144),
+          # feed cada 30 min (~48) y archivo del día cada hora (~24, y cada corrida en la última hora).
+          META=$(python3 -c "import json;d=json.load(open('docs/pulso.json'));s=json.dumps(d,separators=(',',':'));print(s if len(s)<1000 else '')")
+          if [ -n "$META" ]; then
+            $W kv key put --namespace-id "$ID" --remote estado.json --path docs/estado.json --metadata "$META" >/dev/null && echo "✓ estado + pulso"
+          else
+            for f in estado.json pulso.json; do $W kv key put --namespace-id "$ID" --remote "$f" --path "docs/$f" >/dev/null && echo "✓ $f"; done
+          fi
+          case "$MIN" in 0?|3?) $W kv key put --namespace-id "$ID" --remote feed.xml --path docs/feed.xml >/dev/null && echo "✓ feed.xml";; esac
+          if [ "${MIN:0:1}" = "0" ] || [ "$HORA" = "23" ]; then
+            [ -f "docs/archivo/$HOY.json" ] && $W kv key put --namespace-id "$ID" --remote "archivo/$HOY.json" --path "docs/archivo/$HOY.json" >/dev/null && echo "✓ archivo/$HOY.json"
+          fi
         continue-on-error: true
 
       - name: Avisos en el navegador (solo lo importante para PR)
