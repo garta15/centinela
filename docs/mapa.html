@@ -203,6 +203,12 @@ main{max-width:720px}
 @media (max-width:600px){.fila>summary,.mapbtn2{padding:12px}.fest{font-size:12px;padding:3px 8px}.ftx b{font-size:16px}}
 @media (prefers-reduced-motion:reduce){.fchev{transition:none}}
 body.vmapa main{max-width:1240px}
+.dron-ic{position:relative;width:26px;height:26px}.dron-ic .cuerpo{width:26px;height:26px;color:var(--c);filter:drop-shadow(0 0 3px #000)}
+.dron-ic .cuerpo svg{width:100%;height:100%;display:block}
+.dron-ic .alarma{position:absolute;top:-9px;right:-10px;width:15px;height:15px;border-radius:50%;background:var(--a);color:#111;font:900 11px/15px system-ui,sans-serif;text-align:center;
+  box-shadow:0 0 6px var(--a),0 0 14px var(--a);animation:alarma 1.3s ease-in-out infinite}
+@keyframes alarma{0%,100%{box-shadow:0 0 4px var(--a),0 0 8px var(--a);transform:scale(1)}50%{box-shadow:0 0 10px var(--a),0 0 22px var(--a);transform:scale(1.15)}}
+@media (prefers-reduced-motion:reduce){.dron-ic .alarma{animation:none}}
 </style><style>
 .i{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none}
 .fico{color:#fff}.fico .i{width:22px;height:22px}
@@ -635,18 +641,23 @@ function pintarMapa(d){
     L.marker([a.lat,a.lon],{icon:L.divIcon({className:"",html:`<div class="ico-tri" style="border-bottom-color:${c}"></div>`,iconSize:[18,16],iconAnchor:[9,8]})})
      .bindTooltip(a.arpt,{direction:"top"})
      .on("click",()=>abrirHoja(`<h3 id="hojaTit">${ic("aeropuerto")} Aeropuerto ${esc(a.arpt)}</h3><p><span class="pill" style="background:${c};color:#000">${a.nivel>=3?"Cerrado o vuelos detenidos":a.nivel>=1?"Demoras o incidente":"Sin novedades"}</span></p>`+a.problemas.map(p=>dl([["Situación",`<b>${esc(p.tipo)}</b>`],["Motivo",emo(p.motivo)],["Hasta",esc(p.fin)]])).join("")+`<p>${enlace("https://nasstatus.faa.gov/","Estado oficial FAA")}</p>`)).addTo(la);});
+  const DRON_SVG='<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.4c.9 0 1.35 1.1 1.35 2.7V17.6L12 19.6l-1.35-2V5.1c0-1.6.45-2.7 1.35-2.7z"/><path d="M1.3 9.7 12 8.5l10.7 1.2v1.1L12 10.3 1.3 10.8z"/><path d="M12 18.4 8 21.6M12 18.4l4 3.2" fill="none" stroke-width="1.8"/></svg>';
+/* Drones militares conocidos (MQ-4C Triton, MQ-9 Reaper, RQ-4 Global Hawk…) y aeronaves sin identificar */
+function tipoNave(a){if(/^(Q4|Q9|Q1|Q25|RQ4|MQ4|MQ9|MQ1|MQ25|RQ170|GLHK|HRON|HERM|TB2|BAYK)$/i.test(a.tipo||"")||/triton|reaper|global hawk|predator|gray eagle|sea guardian|uav|unmanned/i.test(a.desc||"")||/^(BLKCAT|TRITN|REAPR|FORTE|GHAWK)/i.test(a.callsign||""))return"dron";
+  return a.clase==="no identificada"?"noid":"avion"}
   // --- aeronaves (últimas 6 posiciones en 3 h + dirección) ---
   const lv=g("aviones");
-  (m.aviones||[]).forEach(a=>{const c=a.clase==="no identificada"?AMAR:COLPAIS(a.pais),tr=a.trazas||[];if(!tr.length)return;
+  (m.aviones||[]).forEach(a=>{const tn=tipoNave(a),c=tn==="dron"?"#E5484D":a.clase==="no identificada"?AMAR:COLPAIS(a.pais),tr=a.trazas||[];if(!tr.length)return;
     const pts=tr.map(p=>[p.lat,p.lon]),u=tr[tr.length-1];
     L.polyline(pts,{color:c,weight:2,opacity:.85}).addTo(lv);
     tr.slice(0,-1).forEach(p=>L.circleMarker([p.lat,p.lon],{radius:2.5,color:c,fillOpacity:1}).addTo(lv));
     if(u.rumbo!=null&&u.nudos)L.polyline([[u.lat,u.lon],destino(u.lat,u.lon,u.rumbo,u.nudos*1.852/3)],{color:c,weight:2,dashArray:"5 6",opacity:.9}).addTo(lv);
-    const ab=()=>abrirHoja(`<h3 id="hojaTit">${ic("avion")} ${esc(a.callsign)}</h3><p><span class="pill" style="background:${c};color:#000">${a.clase==="no identificada"?"No identificado":c===AZUL?"Militar de EE. UU.":"Militar extranjero"}</span> ${esc(a.pais)}</p>`+
+    const ab=()=>abrirHoja(`<h3 id="hojaTit">${ic("avion")} ${esc(a.callsign)}</h3><p><span class="pill" style="background:${c};color:#000">${tn==="dron"?"Dron militar":a.clase==="no identificada"?"No identificado":c===AZUL?"Militar de EE. UU.":"Militar extranjero"}</span> ${esc(a.pais)}</p>`+
       dl([["Tipo",esc(a.tipo)+(a.desc?" · "+esc(a.desc):"")],["Última vez",fechaPR(u.t)],["Altitud",u.alt?esc(u.alt)+" ft":""],["Rumbo",u.rumbo!=null?Math.round(u.rumbo)+"°":""],
           ["Velocidad",u.nudos?Math.round(u.nudos)+" nudos":""],["Distancia a PR",a.dist_pr_km+" km"],["Posiciones (3 h)",tr.length]])+
       `<p class="det">La línea discontinua es la dirección probable en los próximos 20 min, según su rumbo y velocidad.</p><p>${enlace("https://globe.adsb.lol/?icao="+encodeURIComponent(a.hex),"Ver en ADS-B en vivo")}</p>`);
-    L.marker([u.lat,u.lon],{icon:L.divIcon({className:"",html:`<div class="ico-avion" style="border-bottom-color:${c};transform:rotate(${u.rumbo||0}deg)"></div>`,iconSize:[14,16],iconAnchor:[7,8]})})
+    L.marker([u.lat,u.lon],{zIndexOffset:tn==="avion"?0:1000,icon:tn==="avion"?L.divIcon({className:"",html:`<div class="ico-avion" style="border-bottom-color:${c};transform:rotate(${u.rumbo||0}deg)"></div>`,iconSize:[14,16],iconAnchor:[7,8]})
+      :L.divIcon({className:"",html:`<div class="dron-ic" style="--c:${tn==="dron"?"#FFD9DA":"#FFF1B8"};--a:${tn==="dron"?"#E5484D":"#F5C518"}"><div class="cuerpo" style="transform:rotate(${u.rumbo||0}deg)">${DRON_SVG}</div><b class="alarma">!</b></div>`,iconSize:[26,26],iconAnchor:[13,13]})})
      .bindTooltip(a.callsign,{direction:"top"}).on("click",ab).addTo(lv);});
   // --- buques (AIS) ---
   const lb=g("buques");
@@ -1006,6 +1017,22 @@ function pintar(d){window.__ESTADO=d;
       cuerpo=`<p class="det">${m.n3} en 3 h · ${m.n24} en 24 h · ${emo(m.motivo||tend)}</p><ul class="lista">${tl}</ul>`}
     MEDS[m.clave]=`<h3 id="hojaTit">${ic(EIC[m.icono]||"medidor")} ${emo(m.nombre)}</h3><div class="hmed">${gauge(pct,c)}<div>${est(m.nivel)}<p class="det" style="margin:6px 0 0">${m.embalses||m.empresas?"":"Sube solo cuando muchos noticieros y fuentes oficiales publican sin parar sobre la misma situación"}</p></div></div>${cuerpo}`;
     return mini(pct,c,ic(EIC[m.icono]||"medidor"),esc(CORTO[m.clave]||emo(m.nombre)),m.nivel,`verMed('${m.clave}')`)}).join("");
+  // Los 7 termómetros: cada uno junta varios análisis. Al abrirlo: 3 de PR y 5 de EE. UU. y el mundo (más si es extremo).
+  const GIC={servicios:"rayo",seguridad:"banderapr",abasto:"caja",salud:"alerta",economia:"medidor",tecnologia:"ciberataque",militar:"ancla"};
+  const GCORTO={servicios:"Servicios esenciales",seguridad:"Seguridad PR",abasto:"Abastecimiento",salud:"Salud",economia:"Economía",tecnologia:"Tecnología y ciber",militar:"Militar y aéreo"};
+  const CB2=["Poca cobertura","Varios medios","Muchos medios","Cobertura amplia","Cobertura continua"];
+  const nota=x=>`<li><span class="pill" style="background:${COL[x.nivel||0]};color:#06121F">${CB2[x.nivel||0]}</span> <a href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener">${esc(x.titulo)}</a>
+    <div class="det">${x.oficial?'<span class="tag">Fuente oficial</span> ':""}${esc((x.medios||[]).slice(0,3).join(", "))}${(x.n_medios||0)>3?` y ${x.n_medios-3} más`:""}${x.donde?" · "+esc(x.donde):""} · ${hace(x.hora_utc)}</div></li>`;
+  const grp=(d.grupos||[]).map(g=>{const pct=Math.max(0,Math.min(100,g.indice)),c=COL[g.nivel];
+    const lista=(t,xs,vacio)=>`<div class="bloque"><h3>${t}</h3>${xs.length?`<ul class="lista">${xs.map(nota).join("")}</ul>`:`<p class="det">${vacio}</p>`}</div>`;
+    const inf=(g.informativo||[]).length?`<div class="bloque"><h3>Datos informativos</h3><p class="det">No son noticias: restricciones de vuelo de la FAA y naves militares detectadas cerca de PR.</p><ul class="lista">${g.informativo.map(i=>`<li>${ic(i.tipo==="tfr"?"aeropuerto":i.tipo==="avion"?"avion":"barco")} <a href="${esc(safeUrl(i.url))}" target="_blank" rel="noopener">${esc(i.titulo)}</a><div class="det">${esc(i.detalle||"")}${i.hora_utc?" · "+hace(i.hora_utc):""}</div></li>`).join("")}</ul></div>`:"";
+    const comp=`<div class="bloque"><h3>Lo que mide</h3><p class="det">Toca uno para ver su detalle.</p><ul class="lista">${(g.componentes||[]).map(m=>`<li class="sig" style="cursor:pointer" onclick="verMed('${m.clave}')"><span class="dot" style="background:${COL[m.nivel]}"></span><div>${emo(m.nombre)}<div class="det">${esc(m.motivo)}</div></div></li>`).join("")}</ul></div>`;
+    MEDS["g-"+g.clave]=`<h3 id="hojaTit">${ic(GIC[g.clave]||"medidor")} ${esc(g.nombre)}</h3><div class="hmed">${gauge(pct,c)}<div>${est(g.nivel)}<p class="det" style="margin:6px 0 0">${esc(g.pregunta)}</p><p class="det" style="margin:4px 0 0">${esc(g.motivo)}.</p></div></div>`
+      +(g.extremo?`<p class="det" style="color:${c};font-weight:700">Situación en desarrollo: se muestran más noticias, las más recientes primero.</p>`:"")
+      +lista("En Puerto Rico",g.noticias_pr||[],"Nada importante en Puerto Rico ahora.")
+      +lista(g.clave==="militar"?"Caribe, EE. UU. y el mundo":"EE. UU. y el mundo",g.noticias_resto||[],"Nada importante fuera de Puerto Rico ahora.")
+      +inf+comp;
+    return mini(pct,c,ic(GIC[g.clave]||"medidor"),esc(GCORTO[g.clave]||g.nombre),g.nivel,`verMed('g-${g.clave}')`)}).join("");
   const pts=(d.puertos||[]).map(p=>{const rep=(p.reportes||[]).map(r=>{const [h,f]=fuenteDe(r.titulo);
       return `<li><a href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener">${esc(h)}</a><div class="det">${esc(f)} · ${fechaPR(r.hora_utc)}</div></li>`}).join("");
     return `<div class="card puerto" style="border-left:6px solid ${COL[p.nivel]}"><div class="mtit">${emo(p.nombre)}</div>
@@ -1077,7 +1104,7 @@ function pintar(d){window.__ESTADO=d;
     <section class="termo" id="termometro"><h2>${ic("medidor")} Termómetro de riesgos</h2>
       <p class="det">Toca un medidor para ver sus detalles. Los medidores no cuentan cuántas noticias hay: miden el riesgo de cada <b>evento</b>. La misma noticia repetida por muchos medios cuenta una sola vez. Cada evento se califica por lo que pasó (daño grave, falla real, solo advertencia o informativa), dónde pasó (PR, Caribe, EE. UU. u otro país), si lo confirman varios medios o una agencia oficial, y qué tan nuevo es. Lo que es solo noticia no sube el medidor.</p>
       <p class="det">Solo se cuentan noticieros conocidos de Puerto Rico y EE. UU. y fuentes oficiales de gobierno (.gov, .mil, pr.gov).</p>
-      ${riesgos3(d)}<h3 class="medsub">Por tema</h3><div class="medall">${med}</div></section>
+      ${riesgos3(d)}<h3 class="medsub">Por tema</h3><div class="medall">${grp||med}</div></section>
     ${grupo("En Puerto Rico",
       fila("energia","rayo","Electricidad",esc(prE.estado||"Sin datos"),prE.nivel||0,energiaHTML(d))+
       fila("interrupciones","globo","Internet y aplicaciones",`${itsPR.length?itsPR.length+" problema(s) que pueden afectar a PR":"Sin problemas que afecten a PR"}`,mx(itsPR.map(x=>x.nivel)),

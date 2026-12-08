@@ -154,6 +154,12 @@ body.nivel5,body.nivel5 #globo{background:#000!important}body.nivel5::before{con
   .rank{top:calc(max(18px,env(safe-area-inset-top)) + 172px)!important}
   .num span{white-space:nowrap}
 }
+.mk.dronmk .b{background:transparent!important;border:0!important;box-shadow:none!important}.dron-ic{position:relative;width:26px;height:26px}.dron-ic .cuerpo{width:26px;height:26px;color:var(--c);filter:drop-shadow(0 0 3px #000)}
+.dron-ic .cuerpo svg{width:100%;height:100%;display:block}
+.dron-ic .alarma{position:absolute;top:-9px;right:-10px;width:15px;height:15px;border-radius:50%;background:var(--a);color:#111;font:900 11px/15px system-ui,sans-serif;text-align:center;
+  box-shadow:0 0 6px var(--a),0 0 14px var(--a);animation:alarma 1.3s ease-in-out infinite}
+@keyframes alarma{0%,100%{box-shadow:0 0 4px var(--a),0 0 8px var(--a);transform:scale(1)}50%{box-shadow:0 0 10px var(--a),0 0 22px var(--a);transform:scale(1.15)}}
+@media (prefers-reduced-motion:reduce){.dron-ic .alarma{animation:none}}
 </style><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 .irintro{cursor:pointer;text-decoration:none;color:inherit;-webkit-tap-highlight-color:transparent;border-radius:12px}
@@ -268,6 +274,8 @@ function elem(p){if(p.tipo==="medio")return elemMedio(p);const d=document.create
   if(p.fade)d.style.setProperty("--f",p.fade.toFixed(2));if(p.fade)d.classList.add("viejo");
   if(p.gv===0||p.calma)d.classList.add("calma");if(p.top)d.classList.add("top");
   if(p.tipo==="sat"){d.innerHTML=`<b class="b">${svgI(k,2)}</b><span class="alt" style="--dy:-18px"></span>${p.top?'<span class="tops">Más pasa por PR</span>':""}`;p.el=d;altSat(p);return d}
+  if(p.tipo==="avion"&&p.tn&&p.tn!=="avion"){d.classList.add("dronmk");
+    d.innerHTML=`<b class="b"><span class="dron-ic" style="--c:${p.tn==="dron"?"#FFD9DA":"#FFF1B8"};--a:${p.tn==="dron"?"#E5484D":"#F5C518"}"><span class="cuerpo" style="display:block;transform:rotate(${p.rumbo}deg)">${DRON_SVG}</span><b class="alarma">!</b></span></b>`;return d}
   d.innerHTML=`<b class="b">${svgI(k,2)}</b>${p.txt?`<span style="--dy:${p.dy||0}px">${esc(p.txt)}</span>`:""}`;return d}
 function elemMedio(p){const d=document.createElement("div");d.className="md"+(p.dest?" dest":"")+(p.gv===0?" calma":"");d.style.setProperty("--c",p.c);d.style.pointerEvents="auto";
   const L=Math.hypot(p.dx,p.dy),A=Math.atan2(p.dy,p.dx)*180/Math.PI;
@@ -443,8 +451,8 @@ function pintar(){if(!D)return;const m=D.mapa||{},geo=(D.geo||[]).filter(visible
     arcs.push({a,b,c:c2,d:d2,col:rgba(col,al*.22),w:eco?.42:.32,dl:eco?.16:.1,dg:1.6,ig,tm,g});
     arcs.push({a,b,c:c2,d:d2,col:rgba(eco?"#FFFFFF":col,al),w:eco?.1:.08,dl:eco?.07:.04,dg:1.66,ig:(ig+.03)%1,tm,g});
   });
-  if(ON.aviones)(m.aviones||[]).forEach(a=>{const c=a.clase==="no identificada"?C.am:COLPAIS(a.pais),tr=a.trazas||[];if(!tr.length)return;const u=tr[tr.length-1];
-    pts.push({lat:u.lat,lng:u.lon,c,alt:.02,etq:`${a.callsign||a.hex} · ${a.pais||""}`,tipo:"avion",a});
+  if(ON.aviones)(m.aviones||[]).forEach(a=>{const tn=tipoNave(a),c=tn==="dron"?"#E5484D":a.clase==="no identificada"?C.am:COLPAIS(a.pais),tr=a.trazas||[];if(!tr.length)return;const u=tr[tr.length-1];
+    pts.push({lat:u.lat,lng:u.lon,c,alt:.02,etq:`${tn==="dron"?"Dron militar":tn==="noid"?"No identificado":""} ${a.callsign||a.hex} · ${a.pais||""}`.trim(),tipo:"avion",a,tn,rumbo:u.rumbo||0});
     if(tr.length>1)paths.push({p:tr.map(t=>[t.lat,t.lon,.02]),c,a:.9,w:.5})});
   if(ON.barcos)(m.buques||[]).forEach(b=>{const c=COLBUQ(b),tr=b.trazas||[];if(!tr.length)return;const u=tr[tr.length-1];
     pts.push({lat:u.lat,lng:u.lon,c,alt:.004,etq:b.nombre,tipo:"barco",b});if(tr.length>1)paths.push({p:tr.map(t=>[t.lat,t.lon,.006]),c})});
@@ -470,12 +478,16 @@ function pintar(){if(!D)return;const m=D.mapa||{},geo=(D.geo||[]).filter(visible
 }
 function volar(lat,lng,alt){ctl.autoRotate=false;G.pointOfView({lat,lng,altitude:alt},reduce?0:1400)}
 const hoja=document.getElementById("hoja"),hc=document.getElementById("hc");
+const DRON_SVG='<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.4c.9 0 1.35 1.1 1.35 2.7V17.6L12 19.6l-1.35-2V5.1c0-1.6.45-2.7 1.35-2.7z"/><path d="M1.3 9.7 12 8.5l10.7 1.2v1.1L12 10.3 1.3 10.8z"/><path d="M12 18.4 8 21.6M12 18.4l4 3.2" fill="none" stroke-width="1.8"/></svg>';
+/* Drones militares conocidos (MQ-4C Triton, MQ-9 Reaper, RQ-4 Global Hawk…) y aeronaves sin identificar */
+function tipoNave(a){if(/^(Q4|Q9|Q1|Q25|RQ4|MQ4|MQ9|MQ1|MQ25|RQ170|GLHK|HRON|HERM|TB2|BAYK)$/i.test(a.tipo||"")||/triton|reaper|global hawk|predator|gray eagle|sea guardian|uav|unmanned/i.test(a.desc||"")||/^(BLKCAT|TRITN|REAPR|FORTE|GHAWK)/i.test(a.callsign||""))return"dron";
+  return a.clase==="no identificada"?"noid":"avion"}
 function fechaAv(t){try{return new Date(t).toLocaleString("es-PR",{timeZone:"America/Puerto_Rico",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})}catch(e){return ""}}
 function hojaAvion(a,c){const tr=a.trazas||[],u=tr[tr.length-1]||{};
   const filas=[["Tipo",esc(a.tipo||"")+(a.desc?" · "+esc(a.desc):"")],["País",esc(a.pais||"")],["Última vez",u.t?fechaAv(u.t)+" · "+hace(u.t):""],
     ["Altitud",u.alt?esc(u.alt)+" ft":""],["Rumbo",u.rumbo!=null?Math.round(u.rumbo)+"°":""],["Velocidad",u.nudos?Math.round(u.nudos)+" nudos":""],
     ["Distancia a PR",a.dist_pr_km!=null?a.dist_pr_km+" km":""],["Posiciones (3 h)",tr.length||""]].filter(f=>f[1]!=="");
-  abrir(`<h3 id="htit">✈ ${esc(a.callsign||a.hex)}</h3><span class="pill" style="--c:${c}">${a.clase==="no identificada"?"No identificado":c===C.az?"Militar de EE. UU.":"Militar extranjero"}</span>
+  abrir(`<h3 id="htit">✈ ${esc(a.callsign||a.hex)}</h3><span class="pill" style="--c:${c}">${tipoNave(a)==="dron"?"Dron militar":a.clase==="no identificada"?"No identificado":c===C.az?"Militar de EE. UU.":"Militar extranjero"}</span>
     <dl class="dlav">${filas.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>
     <p class="met">La línea muestra su recorrido de las últimas 3 horas.</p>
     ${a.hex?`<p><a href="https://globe.adsb.lol/?icao=${encodeURIComponent(a.hex)}" target="_blank" rel="noopener">Ver en ADS-B en vivo</a></p>`:""}<p class="met">Datos: adsb.lol y <a href="https://adsb.fi" target="_blank" rel="noopener">adsb.fi</a>.</p>`)}

@@ -645,6 +645,13 @@ GOBIERNO_FIABLE = {
     "fortaleza.pr.gov", "salud.pr.gov", "policia.pr.gov", "manejodeemergencias.pr.gov", "acueductos.pr.gov",
     "aee.pr.gov", "jrsp.pr.gov", "daco.pr.gov", "dtop.pr.gov", "guardianacional.pr.gov", "seguridad.pr.gov",
 }
+PR_DOMINIOS = ("elnuevodia.com", "primerahora.com", "noticel.com", "elvocero.com", "metro.pr", "wapa.tv", "telemundopr.com",
+               "newsismybusiness.com", "periodismoinvestigativo.com", "theweeklyjournal.com", "notiuno.com", "radioisla.tv",
+               "esnoticiapr.com", "noticentro.tv", "kp43.com", "elsoldepr.com", "sincomillas.com", "caribbeanbusiness.com", ".pr.gov")
+def de_pr(a):
+    d = (a.get("dominio") or "").lower()
+    return "areas" in a or any(d == x or d.endswith(x) or d.endswith("." + x.lstrip(".")) for x in PR_DOMINIOS)
+
 def es_oficial(d):
     d = (d or "").lower()
     return d in GOBIERNO_FIABLE
@@ -672,7 +679,7 @@ TEMA_MEDIDOR = {k: re.compile(v, re.I) for k, v in {
     "guerra": r"\bwar\b|guerra|mobiliz|movilizaci|\bNATO\b|\bOTAN\b|escalat|escalad|invasi|ceasefire|alto el fuego",
     "pr": r"Puerto Rico|boricua|San Juan|Bayam[oó]n|Ponce|Carolina|Caguas|Mayag[uü]ez|Arecibo|Vieques|Culebra|Polic[ií]a de PR|Negociado|NMEAD|Guardia Nacional",
 }.items()}
-NO_ACTUAL = re.compile(r"World War II|WWII|Segunda Guerra Mundial|Primera Guerra Mundial|World War I\b|anniversary|aniversario|veterans? (day|return)|USAJobs|WhatsApp Here", re.I)
+NO_ACTUAL = re.compile(r"World War II|WWII|second world war|code talkers|Segunda Guerra Mundial|Primera Guerra Mundial|World War I\b|anniversary|aniversario|veterans? (day|return)|USAJobs|WhatsApp Here", re.I)
 # Ámbito de cada medidor para los tres medidores de riesgo
 AMBITO = {"social": ["pr", "agua", "salud", "suministros", "embalses", "electrica"],
           "nacional": ["telecom", "ciber", "terror", "emergencia", "economia", "transporte", "nube"],
@@ -723,11 +730,11 @@ def _agrupar_eventos(arts):
             if comun >= 3 or (comun >= 2 and comun / max(1, min(len(tk), len(e["tok"]))) >= 0.4):
                 e["tok"] |= tk; e["medios"].add(a.get("medio") or a.get("dominio") or "?")
                 e["oficial"] = e["oficial"] or es_oficial(a.get("dominio"))
-                e["textos"].append(a["titulo"]); e["ts"].append(a["t"]); break
+                e["textos"].append(a["titulo"]); e["ts"].append(a["t"]); e["de_pr"] = e["de_pr"] or de_pr(a); break
         else:
             evs.append({"tok": set(tk), "t": a["t"], "titulo": a["titulo"].rsplit(" - ", 1)[0], "url": a["url"],
                         "dominio": a.get("dominio", ""), "medios": {a.get("medio") or a.get("dominio") or "?"},
-                        "oficial": es_oficial(a.get("dominio")), "textos": [a["titulo"]], "ts": [a["t"]]})
+                        "oficial": es_oficial(a.get("dominio")), "textos": [a["titulo"]], "ts": [a["t"]], "de_pr": de_pr(a)})
     return evs
 
 # Gravedad por lo que dice el titular. 3 = daño grave confirmado; 2 = daño o falla real; 1 = advertencia; 0 = informativo.
@@ -773,6 +780,7 @@ def _calificar_evento(e, clave):
     elif GRAV1.search(txt): g = 1
     else: g = 0
     pr, car = bool(CERCA_PR.search(txt)), bool(CERCA_CARIBE.search(txt))
+    if e.get("de_pr") and not OTRO_PAIS.search(e["titulo"]): pr = True      # publicada por un medio de PR sobre aquí
     us = bool(CERCA_EEUU.search(txt)) and (not OTRO_PAIS.search(e["titulo"]) or bool(EEUU_FUERTE.search(txt)))
     donde = "Puerto Rico" if pr else "Caribe" if car else "EE. UU." if us else "Otro país"
     lugar = 1.5 if pr else 1.2 if car else 1.0 if us else (0.8 if clave in AMBITO_MUNDIAL else 0.4)
@@ -816,6 +824,12 @@ def _cobertura(e):
     e.update({"nivel_cob": niv, "racha_h": round(racha, 1), "n_medios": n})
     e["porque"] = (f"{n} medio(s)" + (" + fuente oficial" if of else "") +
                    (f" · publicando seguido {racha:.1f} h" if racha >= 0.5 else "") + f" · {e['donde']}")
+
+def _importancia(e):
+    """Qué tan importante es una noticia: cobertura, cantidad de medios, gravedad, fuente oficial y qué tan nueva."""
+    horas = e["horas"] if "horas" in e else 0
+    return (e.get("nivel_cob", e.get("nivel", 0)) * 100 + min(e.get("n_medios", len(e.get("medios", []))), 10) * 8
+            + e.get("gravedad", 0) * 15 + (10 if e.get("oficial") else 0) - min(horas, 48) * 0.5)
 
 def f_medidores():
     """Medidores de RIESGO por tema: no cuentan cuántas noticias hay, sino qué tan grave, cercano, confirmado y nuevo es cada evento."""
@@ -873,6 +887,8 @@ def f_medidores():
         MEDIDORES.append({"clave": clave, "icono": ico, "nombre": nombre, "indice": indice, "nivel": nivel,
                           "n3": n3, "n24": n24, "base": None, "medios3": 0, "motivo": motivo,
                           "eventos": [ev_json(e) for e in riesgos[:6]],
+                          "candidatas": [ev_json(e) for e in sorted([e for e in eventos if e["gravedad"] >= 2],
+                                         key=_importancia, reverse=True)[:12]],
                           "solo_noticias": [],
                           "titulares": [{"hora_utc": e["t"].isoformat(timespec="minutes"), "titulo": e["titulo"][:200],
                                          "url": e["url"], "dominio": e["dominio"], "oficial": e["oficial"]} for e in eventos[:5]]})
@@ -2682,6 +2698,98 @@ FUENTES = [("Noticieros de Puerto Rico", f_noticieros_pr), ("Medidores de seguri
 
 REDIR_INICIO = '<script>try{if((performance.getEntriesByType("navigation")[0]||{}).type==="reload"&&!/[?&]quedar/.test(location.search))location.replace("./?intro=1")}catch(e){}</script>\n'
 # ------------------------------------------------------------------ evaluación
+# ------------------------------------------------------------------ los 7 termómetros del panel
+GRUPOS_DEF = [
+    ("servicios", "💡", "Servicios esenciales", "¿Tengo luz, agua y señal?", ["electrica", "agua", "embalses", "telecom"]),
+    ("seguridad", "🇵🇷", "Seguridad en Puerto Rico", "¿Hay peligro o una emergencia declarada?", ["pr", "terror", "emergencia"]),
+    ("abasto", "🚢", "Abastecimiento", "¿Llegan comida y gasolina, salen los vuelos?", ["suministros", "petroleo", "transporte"]),
+    ("salud", "🏥", "Salud", "¿Hay brotes o problemas en hospitales?", ["salud"]),
+    ("economia", "💵", "Economía", "¿Hay problemas con bancos y precios?", ["economia"]),
+    ("tecnologia", "💻", "Tecnología y ciber", "¿Funcionan apps, bancos en línea y GPS?", ["ciber", "nube", "espacio"]),
+    ("militar", "⚓", "Militar y espacio aéreo", "¿Hay actividad militar que nos toque?", ["caribe", "ataque", "guerra"]),
+]
+# Casos personales que no miden el tema (sí cuentan en Seguridad en PR)
+_PERSONAL = re.compile(r"herid[oa]s? de bala|baleado|asalto|robo\b|hostigamiento|demanda\b|demandan|despido|tap[oó]n|"
+                       r"choque|accidente de tr[aá]nsito|arrestan|acusan|sentencia|tribunal|juicio|qu[eé] hacer|consejos", re.I)
+_TAPON = re.compile(r"tap[oó]n|choque|accidente de tr[aá]nsito", re.I)
+_PR_LUGAR = re.compile(r"\bPR\b|Puerto Rico|San Juan|Ceiba|Vieques|Culebra|Aguadilla|Ponce|Mayag", re.I)
+
+def _parecida(a, b):
+    ta, tb = _tok(a), _tok(b)
+    return len(ta & tb) / max(1, len(ta | tb)) >= 0.4
+
+_EN_ES = {"Monday": "lunes", "Tuesday": "martes", "Wednesday": "miércoles", "Thursday": "jueves", "Friday": "viernes",
+          "Saturday": "sábado", "Sunday": "domingo", "January": "enero", "February": "febrero", "March": "marzo",
+          "April": "abril", "May": "mayo", "June": "junio", "July": "julio", "August": "agosto", "September": "septiembre",
+          "October": "octubre", "November": "noviembre", "December": "diciembre", "through": "hasta", "Local": "hora local"}
+def _es_fecha(t):
+    t = re.sub(r"\b(" + "|".join(_EN_ES) + r")\b", lambda m: _EN_ES[m.group(1)], t)
+    return re.sub(r"(\w+) (\d{1,2}), (\d{4})", r"\2 de \1 de \3", t)
+
+def _info_militar():
+    """Datos informativos (no noticias): restricciones de vuelo nuevas sobre PR, aviones y buques militares cerca."""
+    info, nivel = [], 0
+    for t in TFRS:
+        if t.get("pr") and t.get("nuevo"):
+            info.append({"tipo": "tfr", "titulo": f"Restricción de vuelo nueva de la FAA: {_es_fecha(t['lugar'])}",
+                         "detalle": f"{t['tipo'].title()} · creada {t['creado']}", "url": t["url"]})
+            if t.get("tipo") in ("SECURITY", "VIP", "SPECIAL"): nivel = max(nivel, 1)
+    cerca = [a for a in ESTADO_REF.get("log_aviones", []) if (a.get("dist_pr_km") or 9999) <= 500 and a.get("trazas")
+             and a.get("visto_utc", "") >= (NOW - timedelta(hours=3)).isoformat(timespec="minutes")]
+    vistos = set()
+    for a in cerca:
+        if a["hex"] in vistos: continue
+        vistos.add(a["hex"])
+        info.append({"tipo": "avion", "titulo": f"Avión {'sin identificar' if a.get('clase') == 'no identificada' else 'militar'}"
+                     f" {a.get('callsign') or a['hex']} ({a.get('tipo') or '?'}, {a.get('pais') or '?'})",
+                     "detalle": f"A {a.get('dist_pr_km')} km de PR", "hora_utc": (a.get("trazas") or [{}])[-1].get("t", ""),
+                     "url": f"https://globe.adsb.lol/?icao={a['hex']}"})
+    muy_cerca = [a for a in cerca if (a.get("dist_pr_km") or 9999) <= 300]
+    if len(muy_cerca) >= 3 or any(a.get("clase") == "no identificada" for a in muy_cerca):
+        nivel = max(nivel, 1)
+    if any(i["tipo"] == "tfr" for i in info) and muy_cerca:
+        nivel = 2                                   # restricción nueva + aviones militares cerca: Elevado (nunca rojo por sí solo)
+    for b in list(ESTADO_REF.get("log_buques_ais", {}).values())[:10]:
+        info.append({"tipo": "buque", "titulo": f"Buque {b.get('nombre') or b.get('mmsi', '')}",
+                     "detalle": b.get("tipo", "") or "", "url": b.get("url", "")})
+    return info[:12], nivel
+
+def agrupar_medidores():
+    medd = {m["clave"]: m for m in MEDIDORES}
+    out = []
+    for clave, ico, nombre, pregunta, miembros in GRUPOS_DEF:
+        ms = [medd[k] for k in miembros if k in medd]
+        nivel = max([m["nivel"] for m in ms], default=0)
+        indice = max([m["indice"] for m in ms], default=0)
+        info, niv_info = _info_militar() if clave == "militar" else ([], 0)
+        if niv_info > nivel:
+            nivel = niv_info; indice = max(indice, [0, 25, 45][niv_info])
+        # noticias: juntar las de todos los análisis del grupo, sin repetir la misma historia
+        todas = []
+        for m in ms:
+            for x in m.get("candidatas", []) or m.get("eventos", []):
+                if (clave != "seguridad" and _PERSONAL.search(x["titulo"])) or (clave == "seguridad" and _TAPON.search(x["titulo"])):
+                    continue
+                if not any(_parecida(x["titulo"], y["titulo"]) for y in todas):
+                    todas.append({**x, "tema": m["nombre"]})
+        for x in todas:
+            x["horas"] = max(0, (NOW - datetime.fromisoformat(x["hora_utc"])).total_seconds() / 3600)
+        todas.sort(key=_importancia, reverse=True)
+        extremo = nivel >= 3                         # casos raros: más noticias en desarrollo
+        n_pr, n_resto = (6, 10) if extremo else (3, 5)
+        pr = [x for x in todas if x.get("donde") == "Puerto Rico" or (x.get("donde") == "Caribe" and clave != "militar")][:n_pr]
+        resto = [x for x in todas if x not in pr][:n_resto]
+        if extremo:                                  # en desarrollo: lo más reciente primero
+            pr.sort(key=lambda x: x["hora_utc"], reverse=True); resto.sort(key=lambda x: x["hora_utc"], reverse=True)
+        peor = max(ms, key=lambda m: (m["nivel"], m["indice"]), default=None)
+        motivo = (peor["motivo"] if peor and peor["nivel"] else "") or ("Hay datos informativos para revisar" if niv_info else
+                  "Nada con cobertura sostenida de varios noticieros")
+        out.append({"clave": clave, "icono": ico, "nombre": nombre, "pregunta": pregunta, "nivel": nivel, "indice": indice,
+                    "motivo": motivo, "extremo": extremo, "noticias_pr": pr, "noticias_resto": resto, "informativo": info,
+                    "componentes": [{"clave": m["clave"], "nombre": m["nombre"], "nivel": m["nivel"], "indice": m["indice"],
+                                     "motivo": m["motivo"]} for m in ms]})
+    return out
+
 RIESGOS = []
 def calcular_riesgos():
     """Tres medidores de resumen: riesgo social (vida diaria en PR), nacional (EE. UU.) y mundial."""
@@ -2815,6 +2923,7 @@ def escribir_salidas(nivel, resumen, senales, estado_fuentes, historial):
         "geo": _geo_seguro(senales),
         "aviones_militares": AVIONES[:60],
         "medidores": MEDIDORES,
+        "grupos": agrupar_medidores(),
         "riesgos": RIESGOS,
         "embalses": EMBALSES,
         "vuelos_patron": VUELOS_PATRON,
