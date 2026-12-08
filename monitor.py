@@ -2970,6 +2970,7 @@ def escribir_salidas(nivel, resumen, senales, estado_fuentes, historial):
         # ---- MODO CIFRADO: lo público no revela nada personal ----
         status["historial"] = historial[:40]
         status["consulta_manual"] = CFG.get("consulta_manual", [])
+        status["diseno"] = fecha_diseno(open(os.path.join(BASE, "panel_cifrado.html"), encoding="utf-8").read())
         json.dump(status, open(os.path.join(DOCS, "estado.json"), "w"), ensure_ascii=False)   # público: solo datos públicos
         try: archivar_dia(status)
         except Exception as e: print("  ! archivo diario", e)

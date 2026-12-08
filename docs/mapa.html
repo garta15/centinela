@@ -410,7 +410,7 @@ function introOpciones(){if(INTRO_OP||INTRO_FIN)return;INTRO_OP=true;
     const n=d.nivel||0,b=document.getElementById("ibPanel");b.style.setProperty("--g",COL[n]);
     document.getElementById("ibNivel").textContent=`Nivel ${n} · ${FR[n]}`};pintar()}
 // abajo: cuándo se actualizó el diseño, escrito como en una terminal
-   const DISENO={"hash": "be22c05", "fecha": "2026-12-08T11:41+00:00"};
+   let DISENO={"hash": "be22c05", "fecha": "2026-12-08T11:36+00:00"};
    function escribirVersion(){const el=document.getElementById("iver");if(!el||!DISENO.fecha)return;
      const en=window.APR_LANG==="en",f=new Date(DISENO.fecha),p=x=>String(x).padStart(2,"0");
      const pr=new Date(f.toLocaleString("en-US",{timeZone:"America/Puerto_Rico"}));
@@ -466,8 +466,8 @@ function poblar(){sats=Array.from({length:5},()=>{const s=nuevoSat();s.p=Math.ra
   temps=prio.map((n,i)=>{const c=IGEO.cent.find(x=>x[0]===n);if(!c)return null;const v=T[n]??Math.round(rnd(79,88));return{n,lat:c[1],lon:c[2],v,t:4300+i*90}}).filter(Boolean);
 }
 // datos reales cuando hay conexión (temperaturas por pueblo y temblores de los últimos días)
-async function cargarDatos(){try{if(window.__ESTADO){const d=window.__ESTADO;const T={};((d.clima||{}).pueblos||[]).forEach(p=>{if(p.temp_c!=null)T[p.nombre]=Math.round(p.temp_c*9/5+32)});datos.temps=T;datos.sismos=(d.temblores||[]).filter(s=>s.mag>=2.5).slice(0,7);return}const ac=new AbortController();setTimeout(()=>ac.abort(),2500);
-  const d=await (await fetch("estado.json?t="+Date.now(),{signal:ac.signal})).json();
+async function cargarDatos(){try{if(window.__ESTADO){const d=window.__ESTADO;if(d.diseno&&d.diseno.fecha)DISENO=d.diseno;const T={};((d.clima||{}).pueblos||[]).forEach(p=>{if(p.temp_c!=null)T[p.nombre]=Math.round(p.temp_c*9/5+32)});datos.temps=T;datos.sismos=(d.temblores||[]).filter(s=>s.mag>=2.5).slice(0,7);return}const ac=new AbortController();setTimeout(()=>ac.abort(),2500);
+  const d=await (await fetch("estado.json?t="+Date.now(),{signal:ac.signal})).json();if(d.diseno&&d.diseno.fecha)DISENO=d.diseno;
   const T={};((d.clima||{}).pueblos||[]).forEach(p=>{if(p.temp_c!=null)T[p.nombre]=Math.round(p.temp_c*9/5+32)});datos.temps=T;
   datos.sismos=(d.temblores||[]).filter(s=>s.mag>=2.5).slice(0,7);}catch(e){}}
 const MENSAJES=[[0,"Encendiendo el radar…"],[1300,"Escuchando satélites…"],[2500,"Rastreando aviones y barcos…"],[3700,"Leyendo sismos…"],[4500,"Midiendo temperaturas por pueblo…"],[6200,"Listo"]];
