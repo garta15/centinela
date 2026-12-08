@@ -3268,7 +3268,6 @@
   0,
   0,
   0,
-  0,
   3,
   2,
   3,
@@ -3328,7 +3327,8 @@
   5,
   3,
   0,
-  0
+  0,
+  1
  ],
  "medidores_base": {
   "telecom": [
@@ -3414,6 +3414,54 @@
  },
  "log_aviones": [
   {
+   "hex": "ae04c0",
+   "callsign": "PIRAT04",
+   "tipo": "K35R",
+   "desc": "KC-135 (reabastecimiento)",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 26.0,
+   "lon": -80.14,
+   "alt": 21025,
+   "visto_utc": "2026-12-08T00:30+00:00",
+   "dist_pr_km": 1641,
+   "primera_vez_utc": "2026-11-24T16:51+00:00",
+   "trazas": [
+    {
+     "lat": 27.48,
+     "lon": -82.54,
+     "t": "2026-12-07T23:40+00:00",
+     "rumbo": 165.0,
+     "nudos": 289.0,
+     "alt": 9725
+    },
+    {
+     "lat": 26.81,
+     "lon": -81.99,
+     "t": "2026-12-07T23:48+00:00",
+     "rumbo": 164.0,
+     "nudos": 392.0,
+     "alt": 21050
+    },
+    {
+     "lat": 25.54,
+     "lon": -81.66,
+     "t": "2026-12-08T00:00+00:00",
+     "rumbo": 168.0,
+     "nudos": 377.0,
+     "alt": 21025
+    },
+    {
+     "lat": 26.0,
+     "lon": -80.14,
+     "t": "2026-12-08T00:30+00:00",
+     "rumbo": 3.69,
+     "nudos": 384.0,
+     "alt": 21025
+    }
+   ]
+  },
+  {
    "hex": "ae269f",
    "callsign": "C6573",
    "tipo": "AS65",
@@ -3474,46 +3522,6 @@
      "rumbo": 12.69,
      "nudos": 113.8,
      "alt": 350
-    }
-   ]
-  },
-  {
-   "hex": "ae04c0",
-   "callsign": "PIRAT04",
-   "tipo": "K35R",
-   "desc": "KC-135 (reabastecimiento)",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 25.54,
-   "lon": -81.66,
-   "alt": 21025,
-   "visto_utc": "2026-12-08T00:00+00:00",
-   "dist_pr_km": 1754,
-   "primera_vez_utc": "2026-11-24T16:51+00:00",
-   "trazas": [
-    {
-     "lat": 27.48,
-     "lon": -82.54,
-     "t": "2026-12-07T23:40+00:00",
-     "rumbo": 165.0,
-     "nudos": 289.0,
-     "alt": 9725
-    },
-    {
-     "lat": 26.81,
-     "lon": -81.99,
-     "t": "2026-12-07T23:48+00:00",
-     "rumbo": 164.0,
-     "nudos": 392.0,
-     "alt": 21050
-    },
-    {
-     "lat": 25.54,
-     "lon": -81.66,
-     "t": "2026-12-08T00:00+00:00",
-     "rumbo": 168.0,
-     "nudos": 377.0,
-     "alt": 21025
     }
    ]
   },
@@ -3851,14 +3859,6 @@
    "dist_pr_km": 581,
    "primera_vez_utc": "2026-11-25T20:10+00:00",
    "trazas": [
-    {
-     "lat": 15.98,
-     "lon": -61.36,
-     "t": "2026-12-07T21:30+00:00",
-     "rumbo": 327.95,
-     "nudos": 126.2,
-     "alt": 1000
-    },
     {
      "lat": 16.24,
      "lon": -61.52,
@@ -6949,7 +6949,6 @@
   3,
   3,
   3,
-  3,
   2,
   2,
   2,
@@ -7054,6 +7053,7 @@
   6,
   6,
   6,
+  5,
   5,
   5,
   5
@@ -15052,6 +15052,118 @@
    "motivo": "Temporary flight restrictions for Special Security Reasons",
    "texto": "!FDC 6/1671 ZMA FL..AIRSPACE MIAMI, FL..TEMPORARY FLIGHT RESTRICTIONS. DECEMBER 12-16, 2026 LOCAL. THIS NOTAM REPLACES NOTAM 6/1301 CHANGE IN ACTIVE TIMES. . PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. ANY OF THE FOLLOWING ADDITIONAL ACTIONS MAY ALSO BE TAKEN AGAINST A PILOT WHO DOES NOT COMPLY WITH THE RQMNTS OR ANY SPECIAL INSTRUCTIONS OR PROC ANNOUNCED IN THIS NOTAM:\nA) THE FAA MAY TAKE ADMINISTRATIVE ACTION, INCLUDING IMPOSING CIVIL PENALTIES AND THE SUSPENSION OR REVOCATION OF AIRMEN CERTIFICATES; OR \nB) THE UNITED STATES GOVERNMENT MAY PURSUE CRIMINAL CHARGES, INCLUDING CHARGES UNDER 49 USC SECTION 46307; OR \nC) THE UNITED STATES GOVERNMENT MAY USE DEADLY FORCE AGAINST THE AIRBORNE ACFT, IF IT IS DETERMINED THAT THE ACFT POSES AN IMMINENT SECURITY THREAT. \nPURSUANT TO 14 CFR 99.7, SPECIAL SECURITY INSTRUCTIONS (SSI), ALL UNMANNED ACFT SYSTEM (UAS) FLT OPS ARE PROHIBITED: WI AN AREA DEFINED AS 9NM RADIUS OF 254946N0801318W (VKZ326005.9) SFC-2000FT",
    "altitud": ""
+  },
+  "6/1677": {
+   "areas": [
+    {
+     "tipo": "poligono",
+     "puntos": [
+      [
+       38.06194444,
+       -122.05333333
+      ],
+      [
+       38.06277778,
+       -121.98305556
+      ],
+      [
+       38.03611111,
+       -121.9825
+      ],
+      [
+       38.03527778,
+       -122.05277778
+      ],
+      [
+       38.06194444,
+       -122.05333333
+      ],
+      [
+       38.06194444,
+       -122.05333333
+      ],
+      [
+       38.06194444,
+       -122.05333333
+      ],
+      [
+       38.06194444,
+       -122.05333333
+      ],
+      [
+       38.06194444,
+       -122.05333333
+      ],
+      [
+       38.06277778,
+       -121.98305556
+      ],
+      [
+       38.06277778,
+       -121.98305556
+      ],
+      [
+       38.06277778,
+       -121.98305556
+      ],
+      [
+       38.06277778,
+       -121.98305556
+      ],
+      [
+       38.03611111,
+       -121.9825
+      ],
+      [
+       38.03611111,
+       -121.9825
+      ],
+      [
+       38.03611111,
+       -121.9825
+      ],
+      [
+       38.03611111,
+       -121.9825
+      ],
+      [
+       38.03527778,
+       -122.05277778
+      ],
+      [
+       38.03527778,
+       -122.05277778
+      ],
+      [
+       38.03527778,
+       -122.05277778
+      ],
+      [
+       38.03527778,
+       -122.05277778
+      ],
+      [
+       38.06194444,
+       -122.05333333
+      ],
+      [
+       38.06194444,
+       -122.05333333
+      ],
+      [
+       38.06194444,
+       -122.05333333
+      ],
+      [
+       38.06194444,
+       -122.05333333
+      ]
+     ]
+    }
+   ],
+   "motivo": "Temporary flight restrictions for Special Security Reasons",
+   "texto": "!FDC 6/1677 ZOA CA..AIRSPACE CONCORD, CA..TEMPORARY FLIGHT RESTRICTION. DECEMBER 10 , 2026-JANUARY 18 2027 LOCAL. PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. ANY OF THE FOLLOWING ADDITIONAL ACTIONS MAY ALSO BE TAKEN AGAINST A PILOT WHO DOES NOT COMPLY WITH THE RQMNTS OR ANY SPECIAL INSTRUCTIONS OR PROC ANNOUNCED IN THIS NOTAM:\nA) THE FAA MAY TAKE ADMINISTRATIVE ACTION, INCLUDING IMPOSING CIVIL PENALTIES AND THE SUSPENSION OR REVOCATION OF AIRMEN CERTIFICATES; OR \nB) THE UNITED STATES GOVERNMENT MAY PURSUE CRIMINAL CHARGES, INCLUDING CHARGES UNDER 49 USC SECTION 46307; OR \nC) THE UNITED STATES GOVERNMENT MAY USE DEADLY FORCE AGAINST THE AIRBORNE ACFT, IF IT IS DETERMINED THAT THE ACFT POSES AN IMMINENT SECURITY THREAT. \nPURSUANT TO 14 CFR 99.7, SPECIAL SECURITY INSTRUCTIONS, ALL ACFT FLT OPS ARE PROHIBITED: WI AN AREA DEFINED AS 380343N1220312W (CCR322001.1) TO 380346N1215859W (CCR053003.1) TO 380210N1215857W (CCR083003) TO 380207N1220310W (CCR195000.7)",
+   "altitud": "From the surface  up to and including 1499 feet AGL"
   }
  },
  "tle_cache": {
@@ -15128,15 +15240,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "65578": {
-   "t": "2026-12-07T00:30+00:00",
-   "alt": 965,
-   "pasos_90d": 311,
-   "prom_dia": 3.46,
-   "pasos_48h": 8,
-   "min_dia_90d": 33.6,
-   "min_dia_48h": 34.0
-  },
   "21105": {
    "t": "2026-12-07T00:40+00:00",
    "alt": 1412,
@@ -19078,6 +19181,33 @@
    "pasos_48h": 6,
    "min_dia_90d": 33.5,
    "min_dia_48h": 31.0
+  },
+  "55861": {
+   "t": "2026-12-08T00:30+00:00",
+   "alt": 365,
+   "pasos_90d": 192,
+   "prom_dia": 2.13,
+   "pasos_48h": 4,
+   "min_dia_90d": 9.7,
+   "min_dia_48h": 9.5
+  },
+  "65585": {
+   "t": "2026-12-08T00:30+00:00",
+   "alt": 969,
+   "pasos_90d": 317,
+   "prom_dia": 3.52,
+   "pasos_48h": 8,
+   "min_dia_90d": 34.8,
+   "min_dia_48h": 36.0
+  },
+  "65581": {
+   "t": "2026-12-08T00:30+00:00",
+   "alt": 967,
+   "pasos_90d": 312,
+   "prom_dia": 3.47,
+   "pasos_48h": 8,
+   "min_dia_90d": 33.8,
+   "min_dia_48h": 37.0
   }
  }
 }
