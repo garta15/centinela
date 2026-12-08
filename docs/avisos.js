@@ -22,7 +22,7 @@
     if (perm !== "granted") { try { localStorage.setItem(CLAVE_NO, Date.now()); } catch (e) {} return perm; }
     const { reg, sub } = await suscripcion(true);
     const r = await post("/push/alta", sub.toJSON()); if (!r.ok) throw new Error("alta");
-    try { localStorage.setItem("apr_avisos_sync", Date.now()); } catch (e) {}
+    try { localStorage.setItem("apr_avisos_ep", sub.endpoint); } catch (e) {}
     reg.showNotification("Avisos activados", { body: "Recibirás un resumen a las 6 am, 11 am y 9 pm, y solo lo urgente entre esas horas.", icon: "/icono-192.png", tag: "apr-ok" });
     pintarCtl(); return "granted";
   }
@@ -39,10 +39,11 @@
   }
   window.aprAvisos = { activar, desactivar, estado };
 
-  // Mantener la suscripción al día (una vez al día) si ya están activados
+  // Mantener la suscripción al día si ya están activados
   if (ok && Notification.permission === "granted") addEventListener("load", async () => {
-    try { const t = +localStorage.getItem("apr_avisos_sync") || 0; if (Date.now() - t < 864e5) return;
-      const { sub } = await suscripcion(false); if (sub && (await post("/push/alta", sub.toJSON())).ok) localStorage.setItem("apr_avisos_sync", Date.now()); } catch (e) {}
+    // Solo se vuelve a guardar si el navegador cambió la suscripción (así no gastamos escrituras de KV cada día)
+    try { const { sub } = await suscripcion(false); if (!sub || localStorage.getItem("apr_avisos_ep") === sub.endpoint) return;
+      if ((await post("/push/alta", sub.toJSON())).ok) localStorage.setItem("apr_avisos_ep", sub.endpoint); } catch (e) {}
   });
 
   // Control dentro del panel (sección "Más"): <div id="avisosCtl"></div>
