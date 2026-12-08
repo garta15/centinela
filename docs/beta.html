@@ -478,7 +478,7 @@ function hojaAvion(a,c){const tr=a.trazas||[],u=tr[tr.length-1]||{};
   abrir(`<h3 id="htit">✈ ${esc(a.callsign||a.hex)}</h3><span class="pill" style="--c:${c}">${a.clase==="no identificada"?"No identificado":c===C.az?"Militar de EE. UU.":"Militar extranjero"}</span>
     <dl class="dlav">${filas.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>
     <p class="met">La línea muestra su recorrido de las últimas 3 horas.</p>
-    ${a.hex?`<p><a href="https://globe.adsb.lol/?icao=${encodeURIComponent(a.hex)}" target="_blank" rel="noopener">Ver en ADS-B en vivo</a></p>`:""}<p class="met">Datos: adsb.lol, <a href="https://adsb.fi" target="_blank" rel="noopener">adsb.fi</a> y airplanes.live.</p>`)}
+    ${a.hex?`<p><a href="https://globe.adsb.lol/?icao=${encodeURIComponent(a.hex)}" target="_blank" rel="noopener">Ver en ADS-B en vivo</a></p>`:""}<p class="met">Datos: adsb.lol y <a href="https://adsb.fi" target="_blank" rel="noopener">adsb.fi</a>.</p>`)}
 function abrir(h){hc.innerHTML=h;hoja.classList.add("on")}
 document.getElementById("hx").onclick=()=>{hoja.classList.remove("on");SATVIVO=null};
 addEventListener("keydown",e=>{if(e.key==="Escape")hoja.classList.remove("on")});

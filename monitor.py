@@ -908,10 +908,9 @@ def f_aeronaves_pr():
     """Registro de aeronaves MILITARES (de cualquier país) y NO IDENTIFICADAS cerca de PR / Caribe."""
     out, nuevas = [], []
     log = ESTADO_REF.setdefault("log_aviones", [])
-    # Tres redes abiertas de ADS-B: cada una tiene antenas distintas, juntas ven mucho más del Caribe
-    FUENTES_MIL = ["https://api.adsb.lol/v2/mil", "https://opendata.adsb.fi/api/v2/mil", "https://api.airplanes.live/v2/mil"]
-    FUENTES_PR = ["https://api.adsb.lol/v2/point/18.2/-66.5/250", "https://opendata.adsb.fi/api/v2/lat/18.2/lon/-66.5/dist/250",
-                  "https://api.airplanes.live/v2/point/18.2/-66.5/250"]
+    # Dos redes abiertas de ADS-B: cada una tiene antenas distintas, juntas ven mucho más del Caribe
+    FUENTES_MIL = ["https://api.adsb.lol/v2/mil", "https://opendata.adsb.fi/api/v2/mil"]
+    FUENTES_PR = ["https://api.adsb.lol/v2/point/18.2/-66.5/250", "https://opendata.adsb.fi/api/v2/lat/18.2/lon/-66.5/dist/250"]
     vistos_hex = {}
     def _tomar(a, clase):
         hx = (a.get("hex") or "").lower()
