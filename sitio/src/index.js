@@ -1,6 +1,7 @@
 // Alerta PR — sirve los datos en vivo (guardados en Cloudflare KV por el monitor cada 10 minutos).
 // También manda alertapr.com y http:// a https://www.alertapr.com. Logos y mapas los sirve Cloudflare directo.
 const CANON = "www.alertapr.com";
+const GITHUB = "https://raw.githubusercontent.com/garta15/centinela/main/docs/";
 const TIPOS = { json: "application/json; charset=utf-8", xml: "application/rss+xml; charset=utf-8" };
 
 export default {
@@ -26,15 +27,13 @@ export default {
       const cache = caches.default, llave = new Request(url.origin + "/" + clave);
       const guardada = await cache.match(llave);
       if (guardada) return guardada;
-      let cuerpo;
-      if (clave === "pulso.json") {
-        // El pulso viaja como metadato del estado: una sola escritura por corrida
-        const { value, metadata } = await env.DATOS.getWithMetadata("estado.json", { type: "stream", cacheTtl: 60 });
-        if (value) value.cancel();
-        cuerpo = metadata ? JSON.stringify(metadata) : await env.DATOS.get("pulso.json", { type: "stream", cacheTtl: 60 });
-      } else {
-        cuerpo = await env.DATOS.get(clave, { type: "stream", cacheTtl: 60 });
-      }
+      // Los datos los guarda el motor en GitHub cada 10 minutos: se leen de ahí (no gastan escrituras de KV).
+      let cuerpo = null;
+      try {
+        const r = await fetch(GITHUB + clave, { cf: { cacheTtl: 60, cacheEverything: true } });
+        if (r.ok) cuerpo = r.body;
+      } catch (e) {}
+      if (!cuerpo) cuerpo = await env.DATOS.get(clave, { type: "stream", cacheTtl: 60 });   // respaldo: última copia en KV
       if (!cuerpo) return new Response("Todavía no hay datos.", { status: 404 });
       const resp = new Response(cuerpo, {
         headers: {

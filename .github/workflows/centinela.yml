@@ -68,11 +68,18 @@ jobs:
           PAISES_FAMILIA: ${{ secrets.PAISES_FAMILIA }}
         run: python monitor.py
 
-      - name: Guardar resultados (GitHub Pages sirve /docs)
+      - name: Avisos en el navegador (solo lo importante para PR)
+        if: ${{ env.CLOUDFLARE_API_TOKEN != '' }}
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: python push_avisos.py
+        continue-on-error: true
+
+      - name: Guardar resultados (alertapr.com los lee de aquí)
         run: |
           git config user.name  "centinela-bot"
           git config user.email "centinela-bot@users.noreply.github.com"
-          git add -A docs state.json
+          git add -A docs state.json avisos_estado.json
           git diff --cached --quiet || git commit -m "estado $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3; do
             git push && exit 0
@@ -98,36 +105,6 @@ jobs:
             lftp -u "$user","$pass" "$host" -e "set ssl:verify-certificate yes; set net:timeout 20; set net:max-retries 2; mirror -R --delete docs $path; quit" \
               && echo "✓ $host" || echo "✗ $host"
           done
-        continue-on-error: true
-
-      - name: Datos en vivo a Cloudflare (alertapr.com)
-        if: ${{ env.CLOUDFLARE_API_TOKEN != '' }}
-        env:
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: |
-          W="npx --yes wrangler@4"
-          ID=$($W kv namespace list 2>/dev/null | python3 -c "import sys,json;print(next((n['id'] for n in json.load(sys.stdin) if n['title']=='alertapr-datos'),''))")
-          if [ -z "$ID" ]; then $W kv namespace create alertapr-datos >/dev/null; ID=$($W kv namespace list | python3 -c "import sys,json;print(next(n['id'] for n in json.load(sys.stdin) if n['title']=='alertapr-datos'))"); fi
-          HOY=$(TZ=America/Puerto_Rico date +%F); HORA=$(TZ=America/Puerto_Rico date +%H); MIN=$(date +%M)
-          # Límite gratis: 1,000 escrituras al día. Estado + pulso (como metadato) cada corrida (~144),
-          # feed cada 30 min (~48) y archivo del día cada hora (~24, y cada corrida en la última hora).
-          META=$(python3 -c "import json;d=json.load(open('docs/pulso.json'));s=json.dumps(d,separators=(',',':'));print(s if len(s)<1000 else '')")
-          if [ -n "$META" ]; then
-            $W kv key put --namespace-id "$ID" --remote estado.json --path docs/estado.json --metadata "$META" >/dev/null && echo "✓ estado + pulso"
-          else
-            for f in estado.json pulso.json; do $W kv key put --namespace-id "$ID" --remote "$f" --path "docs/$f" >/dev/null && echo "✓ $f"; done
-          fi
-          case "$MIN" in 0?|3?) $W kv key put --namespace-id "$ID" --remote feed.xml --path docs/feed.xml >/dev/null && echo "✓ feed.xml";; esac
-          if [ "${MIN:0:1}" = "0" ] || [ "$HORA" = "23" ]; then
-            [ -f "docs/archivo/$HOY.json" ] && $W kv key put --namespace-id "$ID" --remote "archivo/$HOY.json" --path "docs/archivo/$HOY.json" >/dev/null && echo "✓ archivo/$HOY.json"
-          fi
-        continue-on-error: true
-
-      - name: Avisos en el navegador (solo lo importante para PR)
-        if: ${{ env.CLOUDFLARE_API_TOKEN != '' }}
-        env:
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: python push_avisos.py
         continue-on-error: true
 
       - name: Espejos del código (Codeberg / GitLab)

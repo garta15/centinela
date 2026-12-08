@@ -6,7 +6,8 @@ Corre después del monitor (cada 10 min):
   • entre resúmenes, solo si una noticia lleva 3 h o más en casi todos los noticieros de PR (una vez por noticia)
   • emergencias que no pueden esperar: alerta oficial crítica para PR (huracán, tsunami, NWS), apagón general
     confirmado, sismo de M4.5+ a 100 km o menos, y Riesgo global
-Cada aviso se envía una sola vez. Las suscripciones viven en Cloudflare KV (las guarda el sitio en /push/alta).
+Cada aviso se envía una sola vez (registro en avisos_estado.json, en el proyecto). Las suscripciones viven
+en Cloudflare KV (las guarda el sitio en /push/alta): una escritura por persona nueva.
 Las claves VAPID se crean solas la primera vez y se guardan en KV: nunca pasan por el repositorio.
 
   python3 push_avisos.py            # decide y envía
@@ -28,6 +29,12 @@ NIVTXT = ["Normal", "Atención", "Elevado", "Alto", "Crítico", "Riesgo global"]
 OFICIALES = ("NWS", "NHC", "NTWC")
 CONTACTO = "mailto:issues@alertapr.com"
 MAX_POR_CORRIDA = 2
+# Qué avisos ya salieron: se guarda en el proyecto de GitHub (no gasta escrituras de KV)
+ESTADO_AV = os.path.join(AQUI, "avisos_estado.json")
+
+
+def guardar(est):
+    json.dump(est, open(ESTADO_AV, "w"), ensure_ascii=False, separators=(",", ":"))
 
 
 def b64u(b):
@@ -169,13 +176,13 @@ def main():
     d = json.load(open(os.path.join(AQUI, "docs", "estado.json")))
     kv = KV()
     priv = claves_vapid(kv, crear=not a.simular)
-    est = json.loads(kv.get("push:estado") or "{}")
+    est = json.load(open(ESTADO_AV)) if os.path.exists(ESTADO_AV) else {}
     nuevos = decidir(d, est)
     if not est:   # primera vez: no avisar de lo que ya estaba pasando
         print(f"Primera corrida: {len(nuevos)} aviso(s) ya existentes quedan marcados como vistos.")
         if not a.simular:
-            kv.put("push:estado", json.dumps({"vistos": [i for i, _ in nuevos][-300:], "desde": time.time(),
-                                              "historias": [p["_tokens"] for _, p in nuevos if p.get("_tokens")]}))
+            guardar({"vistos": [i for i, _ in nuevos][-300:], "desde": time.time(),
+                     "historias": [p["_tokens"] for _, p in nuevos if p.get("_tokens")]})
         return
     if not nuevos:
         print("Sin avisos nuevos."); return
@@ -202,7 +209,7 @@ def main():
                 print("  ! envío:", str(e)[:120])
     vistos = (est.get("vistos", []) + [i for i, _ in nuevos])[-300:]
     historias = (est.get("historias", []) + [p["_tokens"] for _, p in nuevos if p.get("_tokens")])[-60:]
-    kv.put("push:estado", json.dumps({**est, "vistos": vistos, "historias": historias, "ultimo": time.time()}))
+    guardar({**est, "vistos": vistos, "historias": historias, "ultimo": time.time()})
     print(f"{len(nuevos)} aviso(s) · {enviados} notificaciones enviadas a {len(subs)} dispositivo(s) · {borrados} suscripciones vencidas borradas.")
 
 
