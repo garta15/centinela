@@ -5,7 +5,7 @@
 <meta name="referrer" content="no-referrer">
 <title>{{NOMBRE}}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <meta name="theme-color" content="#0A1626">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
@@ -343,6 +343,19 @@ path.polvo{filter:blur(12px)}
 #intro .icarga{transition:opacity .5s}#intro .icarga.fuera{opacity:0;height:0;overflow:hidden}
 #intro .iop{display:flex;flex-direction:column;align-items:stretch;gap:12px;width:min(320px,80vw);pointer-events:auto;opacity:0;transform:translateY(12px);transition:opacity .7s,transform .7s}
 #intro .iop.on{opacity:1;transform:none}
+#intro .ilang{--g:#3EE0C8;position:absolute;top:max(16px,env(safe-area-inset-top));right:16px;z-index:2;display:flex;gap:2px;padding:3px;border-radius:999px;
+  background:rgba(9,22,40,.72);border:1px solid color-mix(in srgb,var(--g) 60%,transparent);backdrop-filter:blur(6px);
+  box-shadow:0 0 12px color-mix(in srgb,var(--g) 40%,transparent);opacity:0;transition:opacity .7s;pointer-events:none;animation:ilate 2.6s ease-in-out infinite}
+#intro .ilang.on{opacity:1;pointer-events:auto}
+#intro .ilang button{all:unset;cursor:pointer;font:500 11px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.1em;color:#9FB4CC;padding:6px 10px;border-radius:999px}
+#intro .ilang button[aria-pressed="true"]{background:color-mix(in srgb,var(--g) 20%,transparent);color:var(--g);text-shadow:0 0 8px var(--g)}
+#intro .ilang button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#intro .iver{font:500 9.5px/1.4 "IBM Plex Mono",ui-monospace,monospace;color:#3EE0C8;opacity:.78;letter-spacing:0;max-width:92vw;overflow:hidden;text-overflow:clip;min-height:15px;margin-top:6px;
+  text-shadow:0 0 6px rgba(62,224,200,.55);white-space:nowrap}
+#intro .iver .cur{display:inline-block;width:6px;height:11px;background:#3EE0C8;vertical-align:-1px;margin-left:2px;box-shadow:0 0 6px #3EE0C8;animation:icur 1s steps(1) infinite}
+@keyframes icur{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){#intro .ilang{animation:none}#intro .iver .cur{animation:none}}
+
 #intro .ibt{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;min-height:0;margin:0;padding:13px 16px;border-radius:16px;cursor:pointer;
   font:600 16px "IBM Plex Sans",sans-serif;color:#E8EEF6;background:rgba(9,22,40,.7);border:1px solid rgba(62,224,200,.3);box-shadow:none;backdrop-filter:blur(6px)}
 #intro .ibt small{font:500 11.5px "IBM Plex Sans";color:#9FB4CC}
@@ -362,7 +375,7 @@ path.polvo{filter:blur(12px)}
 #intro.alejar .iui,#intro.alejar .isaltar{transition:opacity .45s,transform .45s;opacity:0;transform:scale(.9)}
 @media (prefers-reduced-motion:reduce){#intro.escaneo,#intro.escaneo .iscan,#intro .ibt.prim{animation:none}#intro.alejar canvas{transition:none}}
 </style>
-<link rel="icon" type="image/svg+xml" href="favicon-v3.svg"><link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><script src="/instalar.js" defer></script><script src="/avisos.js" defer></script>
+<link rel="icon" type="image/svg+xml" href="favicon-v3.svg"><link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="apple-touch-icon.png"><script src="/i18n.js"></script><link rel="manifest" href="/manifest.webmanifest"><script src="/instalar.js" defer></script><script src="/avisos.js" defer></script>
 <style>
 .irintro{cursor:pointer;text-decoration:none;color:inherit;-webkit-tap-highlight-color:transparent;border-radius:12px}
 .irintro img{transition:filter .35s ease,transform .35s ease}
@@ -376,11 +389,11 @@ path.polvo{filter:blur(12px)}
 function reducirIr(){try{return matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return false}}</script>
 </head><body>{{REDIR}}
 <div id="intro" hidden role="img" aria-label="Introducción: radar sobre Puerto Rico">
-  <canvas id="ic"></canvas><button class="isaltar" type="button" onclick="introOpciones()">Saltar</button>
+  <canvas id="ic"></canvas><button class="isaltar" type="button" onclick="introOpciones()">Saltar</button><div class="ilang" id="ilang" role="group" aria-label="Idioma / Language" data-noi18n><button type="button" data-l="es" onclick="aprIdioma('es')">ES</button><button type="button" data-l="en" onclick="aprIdioma('en')">EN</button></div>
   <div class="iui"><div class="imarca" id="imarca"><span class="iwm"><span class="iwm-a">ALERTA</span><span class="iwm-o">OSINT</span><span class="iwm-pr">PR</span></span></div>
     <div class="icarga" id="icarga"><div class="iest" id="iest">Encendiendo el radar…</div><div class="ibarra"><i id="ifill"></i><b id="ipunta"></b></div></div>
     <div class="iop" id="iop" hidden><button type="button" class="ibt prim" id="ibPanel" onclick="entrarPanel()"><span>Panel de noticias</span><small id="ibNivel">Nivel de alerta</small></button>
-      <button type="button" class="ibt" onclick="entrarMapa()"><span>Ver el mapa</span><small>Moderno, en 3D</small></button></div></div>
+      <button type="button" class="ibt" onclick="entrarMapa()"><span>Ver el mapa</span><small>Moderno, en 3D</small></button></div><div class="iver" id="iver" data-noi18n aria-hidden="true"></div></div>
   <div class="iscan" id="iscan"></div></div>
 <script>
 // Pantalla de inicio: sale al abrir el panel (una vez por visita). Al terminar la carga ofrece entrar al panel o al mapa.
@@ -390,10 +403,22 @@ function introOpciones(){if(INTRO_OP||INTRO_FIN)return;INTRO_OP=true;
   document.getElementById("icarga").classList.add("fuera");document.getElementById("imarca").style.opacity=1;
   const op=document.getElementById("iop");op.hidden=false;requestAnimationFrame(()=>op.classList.add("on"));
   document.querySelector("#intro .isaltar").remove();
+     const lg=document.getElementById("ilang");lg.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===(window.APR_LANG||"es")));
+     setTimeout(()=>lg.classList.add("on"),400);setTimeout(escribirVersion,900);
   const pintar=()=>{const d=window.__ESTADO;if(!d){setTimeout(pintar,500);return}
     const n=d.nivel||0,b=document.getElementById("ibPanel");b.style.setProperty("--g",COL[n]);
     document.getElementById("ibNivel").textContent=`Nivel ${n} · ${FR[n]}`};pintar()}
-// panel: barrido de escaneo con brillo que revela el panel
+// abajo: cuándo se actualizó el diseño, escrito como en una terminal
+   const DISENO={{DISENO}};
+   function escribirVersion(){const el=document.getElementById("iver");if(!el||!DISENO.fecha)return;
+     const en=window.APR_LANG==="en",f=new Date(DISENO.fecha),p=x=>String(x).padStart(2,"0");
+     const pr=new Date(f.toLocaleString("en-US",{timeZone:"America/Puerto_Rico"}));
+     const fecha=en?`${p(pr.getMonth()+1)}/${p(pr.getDate())}/${pr.getFullYear()}`:`${p(pr.getDate())}/${p(pr.getMonth()+1)}/${pr.getFullYear()}`;
+     const txt=`> ${en?"design updated":"diseño actualizado"} ${fecha} ${p(pr.getHours())}:${p(pr.getMinutes())} AST · build ${DISENO.hash||""}`;
+     const e=t=>t.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"})[c]);
+     if(matchMedia("(prefers-reduced-motion: reduce)").matches){el.innerHTML=e(txt)+'<span class="cur"></span>';return}
+     let i=0;(function paso(){el.innerHTML=e(txt.slice(0,i))+'<span class="cur"></span>';if(i++<txt.length)setTimeout(paso,i<3?120:28+Math.random()*40)})()}
+   // panel: barrido de escaneo con brillo que revela el panel
 function entrarPanel(){const el=document.getElementById("intro");if(!el)return;el.classList.add("escaneo");setTimeout(cerrarIntro,1250)}
 // mapa: la escena se aleja, se apaga la marca y aparece el mapa
 function entrarMapa(){const el=document.getElementById("intro");if(!el)return;el.classList.add("alejar");setTimeout(()=>{location.href=mapaPref()},950)}

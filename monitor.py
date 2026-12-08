@@ -2907,6 +2907,19 @@ def archivar_dia(status):
     for f in sorted(os.listdir(carpeta))[:-35]:
         if f.endswith(".json"): os.remove(os.path.join(carpeta, f))
 
+def fecha_diseno(tpl):
+    """Cuándo cambió el diseño por última vez: si la huella de los archivos de diseño cambia, se guarda la hora."""
+    h = hashlib.sha1(tpl.encode())
+    for f in ("beta.html", "i18n.js", "instalar.js", "avisos.js", "sw.js", "manifest.webmanifest"):
+        try: h.update(open(os.path.join(DOCS, f), "rb").read())
+        except OSError: pass
+    huella = h.hexdigest()[:7]
+    d = ESTADO_REF.get("diseno") or {}
+    if d.get("hash") != huella:
+        d = {"hash": huella, "fecha": NOW.isoformat(timespec="minutes")}
+        ESTADO_REF["diseno"] = d
+    return d
+
 def escribir_salidas(nivel, resumen, senales, estado_fuentes, historial):
     os.makedirs(DOCS, exist_ok=True)
     url = CFG.get("url_panel", "")
@@ -2978,9 +2991,11 @@ def escribir_salidas(nivel, resumen, senales, estado_fuentes, historial):
 </channel></rss>"""
         open(os.path.join(DOCS, "feed.xml"), "w", encoding="utf-8").write(rss)
         tpl = open(os.path.join(BASE, "panel_cifrado.html"), encoding="utf-8").read()
+        diseno = json.dumps(fecha_diseno(tpl))
         for archivo, vista in (("index.html", "panel"), ("mapa.html", "mapa"), ("clima.html", "clima")):
             open(os.path.join(DOCS, archivo), "w", encoding="utf-8").write(
-                tpl.replace("{{NOMBRE}}", html.escape(CFG["nombre_sistema"])).replace("{{VISTA}}", vista).replace("{{REDIR}}", "" if vista == "panel" else REDIR_INICIO))
+                tpl.replace("{{NOMBRE}}", html.escape(CFG["nombre_sistema"])).replace("{{VISTA}}", vista).replace("{{REDIR}}", "" if vista == "panel" else REDIR_INICIO)
+                .replace("{{DISENO}}", diseno))
         return
 
     json.dump(status, open(os.path.join(DOCS, "status.json"), "w", encoding="utf-8"),
@@ -3181,6 +3196,7 @@ def main():
     estado["sat_pasos"] = ESTADO_REF.get("sat_pasos", {})
 
     escribir_salidas(nivel, resumen, senales, fuentes, estado["historial"])
+    estado["diseno"] = ESTADO_REF.get("diseno", {})
     json.dump(estado, open(STATE_FILE, "w"), ensure_ascii=False, indent=1)
     print(f"\nNIVEL: {EMOJI[nivel]} {NIVELES[nivel]} — {resumen}")
 
