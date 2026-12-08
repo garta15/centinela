@@ -908,20 +908,35 @@ def f_aeronaves_pr():
     """Registro de aeronaves MILITARES (de cualquier país) y NO IDENTIFICADAS cerca de PR / Caribe."""
     out, nuevas = [], []
     log = ESTADO_REF.setdefault("log_aviones", [])
-    vistas = []
-    try:
-        for a in get("https://api.adsb.lol/v2/mil").json().get("ac", []):
-            if en_caja(a.get("lat"), a.get("lon"), CARIBE): vistas.append((a, "militar"))
-    except Exception as e:
-        print("  ! adsb mil", e)
-    try:
-        for a in get("https://api.adsb.lol/v2/point/18.2/-66.5/250").json().get("ac", []):
-            sin_id = not (a.get("flight") or "").strip() and not a.get("r")
-            mil = bool((a.get("dbFlags") or 0) & 1)
-            if (sin_id or mil) and a.get("lat") is not None:
-                vistas.append((a, "militar" if mil else "no identificada"))
-    except Exception as e:
-        print("  ! adsb punto", e)
+    # Tres redes abiertas de ADS-B: cada una tiene antenas distintas, juntas ven mucho más del Caribe
+    FUENTES_MIL = ["https://api.adsb.lol/v2/mil", "https://opendata.adsb.fi/api/v2/mil", "https://api.airplanes.live/v2/mil"]
+    FUENTES_PR = ["https://api.adsb.lol/v2/point/18.2/-66.5/250", "https://opendata.adsb.fi/api/v2/lat/18.2/lon/-66.5/dist/250",
+                  "https://api.airplanes.live/v2/point/18.2/-66.5/250"]
+    vistos_hex = {}
+    def _tomar(a, clase):
+        hx = (a.get("hex") or "").lower()
+        if not hx or a.get("lat") is None: return
+        prev = vistos_hex.get(hx)
+        if prev is None or (a.get("seen_pos") or 99) < (prev[0].get("seen_pos") or 99) or (clase == "militar" and prev[1] != "militar"):
+            vistos_hex[hx] = (a, clase if prev is None or clase == "militar" else prev[1])
+    for url in FUENTES_MIL:
+        try:
+            for a in get(url).json().get("ac", []) or []:
+                if en_caja(a.get("lat"), a.get("lon"), CARIBE): _tomar(a, "militar")
+        except Exception as e:
+            print("  ! adsb mil", url.split("/")[2], str(e)[:60])
+    for url in FUENTES_PR:
+        try:
+            for a in get(url).json().get("ac", []) or []:
+                cs = (a.get("flight") or "").strip()
+                mil = bool((a.get("dbFlags") or 0) & 1) or (a.get("t") or "") in TIPOS_CLAVE
+                # sin nombre de vuelo ni matrícula, o con código anónimo (~): no se puede saber quién es
+                sin_id = (not cs and not a.get("r")) or str(a.get("hex", "")).startswith("~")
+                if mil or sin_id: _tomar(a, "militar" if mil else "no identificada")
+        except Exception as e:
+            print("  ! adsb punto", url.split("/")[2], str(e)[:60])
+    vistas = list(vistos_hex.values())
+    print(f"  aeronaves militares/no identificadas vistas: {len(vistas)}")
     ahora = NOW.isoformat(timespec="minutes")
     for a, clase in vistas:
         hx = a.get("hex", "?")
@@ -2817,7 +2832,7 @@ def escribir_salidas(nivel, resumen, senales, estado_fuentes, historial):
         "defcon": DEFCON_EST,
         "riesgo_familiar": evaluar_riesgo_familiar(senales),
         "mapa": {
-            "aviones": [x for x in ESTADO_REF.get("log_aviones", []) if x.get("trazas")][:60],
+            "aviones": list({x["hex"]: x for x in reversed(ESTADO_REF.get("log_aviones", [])) if x.get("trazas")}.values())[::-1][:60],
             "buques": list(ESTADO_REF.get("log_buques_ais", {}).values())[:60],
             "satelites": SATELITES,
             "tfr": TFR_MAPA,
