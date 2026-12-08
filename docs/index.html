@@ -391,7 +391,7 @@ function reducirIr(){try{return matchMedia("(prefers-reduced-motion: reduce)").m
 <div id="intro" hidden role="img" aria-label="Introducción: radar sobre Puerto Rico">
   <canvas id="ic"></canvas><button class="isaltar" type="button" onclick="introOpciones()">Saltar</button><div class="ilang" id="ilang" role="group" aria-label="Idioma / Language" data-noi18n><button type="button" data-l="es" onclick="aprIdioma('es')">ES</button><button type="button" data-l="en" onclick="aprIdioma('en')">EN</button></div>
   <div class="iui"><div class="imarca" id="imarca"><span class="iwm"><span class="iwm-a">ALERTA</span><span class="iwm-o">OSINT</span><span class="iwm-pr">PR</span></span></div>
-    <div class="icarga" id="icarga"><div class="iest" id="iest">Encendiendo el radar…</div><div class="ibarra"><i id="ifill"></i><b id="ipunta"></b></div></div>
+    <div class="icarga" id="icarga"><div class="iest" id="iest" data-noi18n>Encendiendo el radar…</div><div class="ibarra"><i id="ifill"></i><b id="ipunta"></b></div></div>
     <div class="iop" id="iop" hidden><button type="button" class="ibt prim" id="ibPanel" onclick="entrarPanel()"><span>Panel de noticias</span><small id="ibNivel">Nivel de alerta</small></button>
       <button type="button" class="ibt" onclick="entrarMapa()"><span>Ver el mapa</span><small>Moderno, en 3D</small></button></div><div class="iver" id="iver" data-noi18n aria-hidden="true"></div></div>
   <div class="iscan" id="iscan"></div></div>
@@ -409,7 +409,7 @@ function introOpciones(){if(INTRO_OP||INTRO_FIN)return;INTRO_OP=true;
     const n=d.nivel||0,b=document.getElementById("ibPanel");b.style.setProperty("--g",COL[n]);
     document.getElementById("ibNivel").textContent=`Nivel ${n} · ${FR[n]}`};pintar()}
 // abajo: cuándo se actualizó el diseño, escrito como en una terminal
-   let DISENO={"hash": "5df4b5d", "fecha": "2026-12-08T11:52+00:00"};
+   let DISENO={"hash": "5df4b5d", "fecha": "2026-12-08T11:46+00:00"};
    function escribirVersion(){const el=document.getElementById("iver");if(!el||!DISENO.fecha)return;
      const en=window.APR_LANG==="en",f=new Date(DISENO.fecha),p=x=>String(x).padStart(2,"0");
      const pr=new Date(f.toLocaleString("en-US",{timeZone:"America/Puerto_Rico"}));
@@ -469,7 +469,7 @@ async function cargarDatos(){try{if(window.__ESTADO){const d=window.__ESTADO;if(
   const d=await (await fetch("estado.json?t="+Date.now(),{signal:ac.signal})).json();if(d.diseno&&d.diseno.fecha)DISENO=d.diseno;
   const T={};((d.clima||{}).pueblos||[]).forEach(p=>{if(p.temp_c!=null)T[p.nombre]=Math.round(p.temp_c*9/5+32)});datos.temps=T;
   datos.sismos=(d.temblores||[]).filter(s=>s.mag>=2.5).slice(0,7);}catch(e){}}
-const MENSAJES=[[0,"Encendiendo el radar…"],[1300,"Escuchando satélites…"],[2500,"Rastreando aviones y barcos…"],[3700,"Leyendo sismos…"],[4500,"Midiendo temperaturas por pueblo…"],[6200,"Listo"]];
+const MENSAJES=[[0,"Encendiendo el radar…","Powering up the radar…"],[1300,"Escuchando satélites…","Listening to satellites…"],[2500,"Rastreando aviones y barcos…","Tracking aircraft and ships…"],[3700,"Leyendo sismos…","Reading earthquakes…"],[4500,"Midiendo temperaturas por pueblo…","Measuring temperatures by town…"],[6200,"Listo","Ready"]];
 function cuadro(ahora){if(INTRO_FIN||!document.getElementById("ic"))return;const t=ahora-t0,k=Math.min(1,t/DUR);
   ctx.clearRect(0,0,W,H);
   const g=ctx.createRadialGradient(W/2,H*.44,0,W/2,H*.44,Math.max(W,H)*.75);g.addColorStop(0,"#0D2240");g.addColorStop(1,"#040912");ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
@@ -525,7 +525,7 @@ function cuadro(ahora){if(INTRO_FIN||!document.getElementById("ic"))return;const
     ctx.globalAlpha=Math.min(1,dt/500);ctx.shadowColor="#000";ctx.shadowBlur=5;ctx.fillStyle="#fff";ctx.fillText(p.v+"°",x,y);ctx.shadowBlur=0;ctx.globalAlpha=1});
   // carga
   document.getElementById("ifill").style.width=(k*100)+"%";document.getElementById("ipunta").style.left=(k*100)+"%";
-  const m=MENSAJES.filter(x=>x[0]<=t).pop();document.getElementById("iest").textContent=m?m[1]:"";
+  const m=MENSAJES.filter(x=>x[0]<=t).pop(),ie=document.getElementById("iest"),tx=m?(window.APR_LANG==="en"?m[2]:m[1]):"";if(ie.textContent!==tx)ie.textContent=tx;
   if(t>5000)document.getElementById("imarca").style.opacity=1;
   if(t>DUR+300)introOpciones();
   if(!INTRO_FIN)requestAnimationFrame(cuadro);
