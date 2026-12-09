@@ -970,7 +970,17 @@ def f_aeronaves_pr():
         if not tr or tr[-1]["t"] != ahora: tr.append(punto)
     lim3 = (NOW - timedelta(hours=3)).isoformat()
     for x in log:
-        x["trazas"] = [p for p in x.get("trazas", []) if p["t"] >= lim3][-6:]
+        if _es_dron(x) or x.get("clase") == "no identificada":
+            # drones y no identificados: estela completa mientras el transpondedor siga encendido
+            # (un hueco de más de 45 min sin señal cuenta como apagado y empieza estela nueva)
+            tr = x.get("trazas", []); ini = 0
+            for i in range(1, len(tr)):
+                if (datetime.fromisoformat(tr[i]["t"]) - datetime.fromisoformat(tr[i-1]["t"])).total_seconds() > 45 * 60: ini = i
+            tr = tr[ini:]
+            if tr and (NOW - datetime.fromisoformat(tr[-1]["t"])).total_seconds() > 3 * 3600: tr = []
+            x["trazas"] = tr[-150:]
+        else:
+            x["trazas"] = [p for p in x.get("trazas", []) if p["t"] >= lim3][-6:]
     log.sort(key=lambda x: x["visto_utc"], reverse=True); del log[200:]
     raras = [x for x in nuevas if x["pais"] not in ("EE. UU.",) or x["clase"] == "no identificada"]
     n = 0
@@ -2725,6 +2735,12 @@ _EN_ES = {"Monday": "lunes", "Tuesday": "martes", "Wednesday": "miércoles", "Th
 def _es_fecha(t):
     t = re.sub(r"\b(" + "|".join(_EN_ES) + r")\b", lambda m: _EN_ES[m.group(1)], t)
     return re.sub(r"(\w+) (\d{1,2}), (\d{4})", r"\2 de \1 de \3", t)
+
+_RX_DRON_TIPO = re.compile(r"^(Q4|Q9|Q1|Q25|RQ4|MQ4|MQ9|MQ1|MQ25|RQ170|GLHK|HRON|HERM|TB2|BAYK)$", re.I)
+_RX_DRON_DESC = re.compile(r"triton|reaper|global hawk|predator|gray eagle|sea guardian|uav|unmanned", re.I)
+_RX_DRON_CS = re.compile(r"^(BLKCAT|TRITN|REAPR|FORTE|GHAWK)", re.I)
+def _es_dron(x):
+    return bool(_RX_DRON_TIPO.match(x.get("tipo") or "") or _RX_DRON_DESC.search(x.get("desc") or "") or _RX_DRON_CS.match(x.get("callsign") or ""))
 
 def _info_militar():
     """Datos informativos (no noticias): restricciones de vuelo nuevas sobre PR, aviones y buques militares cerca."""

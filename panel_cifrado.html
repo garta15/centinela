@@ -203,12 +203,13 @@ main{max-width:720px}
 @media (max-width:600px){.fila>summary,.mapbtn2{padding:12px}.fest{font-size:12px;padding:3px 8px}.ftx b{font-size:16px}}
 @media (prefers-reduced-motion:reduce){.fchev{transition:none}}
 body.vmapa main{max-width:1240px}
-.dron-ic{position:relative;width:26px;height:26px}.dron-ic .cuerpo{width:26px;height:26px;color:var(--c);filter:drop-shadow(0 0 3px #000)}
+.dron-ic{position:relative;width:34px;height:34px}.dron-ic .cuerpo{width:34px;height:34px;color:var(--c);filter:drop-shadow(0 0 2px #000) drop-shadow(0 0 6px var(--a))}
 .dron-ic .cuerpo svg{width:100%;height:100%;display:block}
-.dron-ic .alarma{position:absolute;top:-9px;right:-10px;width:15px;height:15px;border-radius:50%;background:var(--a);color:#111;font:900 11px/15px system-ui,sans-serif;text-align:center;
+.dron-ic .alarma{position:absolute;top:-6px;right:-8px;width:15px;height:15px;border-radius:50%;background:var(--a);color:#111;font:900 11px/15px system-ui,sans-serif;text-align:center;
   box-shadow:0 0 6px var(--a),0 0 14px var(--a);animation:alarma 1.3s ease-in-out infinite}
 @keyframes alarma{0%,100%{box-shadow:0 0 4px var(--a),0 0 8px var(--a);transform:scale(1)}50%{box-shadow:0 0 10px var(--a),0 0 22px var(--a);transform:scale(1.15)}}
-@media (prefers-reduced-motion:reduce){.dron-ic .alarma{animation:none}}
+.estela-dron{animation:estela 1.2s linear infinite}@keyframes estela{to{stroke-dashoffset:-14}}
+@media (prefers-reduced-motion:reduce){.dron-ic .alarma,.estela-dron{animation:none}}
 </style><style>
 .i{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none}
 .fico{color:#fff}.fico .i{width:22px;height:22px}
@@ -672,7 +673,7 @@ function pintarMapa(d){
     L.marker([a.lat,a.lon],{icon:L.divIcon({className:"",html:`<div class="ico-tri" style="border-bottom-color:${c}"></div>`,iconSize:[18,16],iconAnchor:[9,8]})})
      .bindTooltip(a.arpt,{direction:"top"})
      .on("click",()=>abrirHoja(`<h3 id="hojaTit">${ic("aeropuerto")} Aeropuerto ${esc(a.arpt)}</h3><p><span class="pill" style="background:${c};color:#000">${a.nivel>=3?"Cerrado o vuelos detenidos":a.nivel>=1?"Demoras o incidente":"Sin novedades"}</span></p>`+a.problemas.map(p=>dl([["Situación",`<b>${esc(p.tipo)}</b>`],["Motivo",emo(p.motivo)],["Hasta",esc(p.fin)]])).join("")+`<p>${enlace("https://nasstatus.faa.gov/","Estado oficial FAA")}</p>`)).addTo(la);});
-  const DRON_SVG='<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.4c.9 0 1.35 1.1 1.35 2.7V17.6L12 19.6l-1.35-2V5.1c0-1.6.45-2.7 1.35-2.7z"/><path d="M1.3 9.7 12 8.5l10.7 1.2v1.1L12 10.3 1.3 10.8z"/><path d="M12 18.4 8 21.6M12 18.4l4 3.2" fill="none" stroke-width="1.8"/></svg>';
+  const DRON_SVG='<svg viewBox="0 0 48 48" aria-hidden="true"><g fill="currentColor" stroke="rgba(0,0,0,.75)" stroke-width=".7" stroke-linejoin="round"><path d="M23.2 17.2 4 19.4c-1.6.2-2.4.7-2.3 1.4l.1.5 21.4.6zM24.8 17.2 44 19.4c1.6.2 2.4.7 2.3 1.4l-.1.5-21.4.6z"/><path d="M23.3 36.4 16.6 43c-.4.4-.2 1 .4 1l6.8-5.2zM24.7 36.4 31.4 43c.4.4.2 1-.4 1l-6.8-5.2z"/><path d="M24 2.6c2.4 0 3.5 2.6 3.5 6 0 2.6-.9 4.2-1.3 6.4l-.5 24-1.7 2.6-1.7-2.6-.5-24c-.4-2.2-1.3-3.8-1.3-6.4 0-3.4 1.1-6 3.5-6z"/><ellipse cx="24" cy="31.5" rx="2.9" ry="4.6"/></g></svg>';
 /* Drones militares conocidos (MQ-4C Triton, MQ-9 Reaper, RQ-4 Global Hawk…) y aeronaves sin identificar */
 function tipoNave(a){if(/^(Q4|Q9|Q1|Q25|RQ4|MQ4|MQ9|MQ1|MQ25|RQ170|GLHK|HRON|HERM|TB2|BAYK)$/i.test(a.tipo||"")||/triton|reaper|global hawk|predator|gray eagle|sea guardian|uav|unmanned/i.test(a.desc||"")||/^(BLKCAT|TRITN|REAPR|FORTE|GHAWK)/i.test(a.callsign||""))return"dron";
   return a.clase==="no identificada"?"noid":"avion"}
@@ -680,15 +681,16 @@ function tipoNave(a){if(/^(Q4|Q9|Q1|Q25|RQ4|MQ4|MQ9|MQ1|MQ25|RQ170|GLHK|HRON|HER
   const lv=g("aviones");
   (m.aviones||[]).forEach(a=>{const tn=tipoNave(a),c=tn==="dron"?"#E5484D":a.clase==="no identificada"?AMAR:COLPAIS(a.pais),tr=a.trazas||[];if(!tr.length)return;
     const pts=tr.map(p=>[p.lat,p.lon]),u=tr[tr.length-1];
-    L.polyline(pts,{color:c,weight:2,opacity:.85}).addTo(lv);
-    tr.slice(0,-1).forEach(p=>L.circleMarker([p.lat,p.lon],{radius:2.5,color:c,fillOpacity:1}).addTo(lv));
+    if(tn!=="avion"){L.polyline(pts,{color:c,weight:7,opacity:.25,lineCap:"round"}).addTo(lv);L.polyline(pts,{color:tn==="dron"?"#FFB3B5":"#FFE27A",weight:2.2,opacity:.95,dashArray:"2 5",className:"estela-dron"}).addTo(lv)}
+    else{L.polyline(pts,{color:c,weight:2,opacity:.85}).addTo(lv);
+    tr.slice(0,-1).forEach(p=>L.circleMarker([p.lat,p.lon],{radius:2.5,color:c,fillOpacity:1}).addTo(lv))}
     if(u.rumbo!=null&&u.nudos)L.polyline([[u.lat,u.lon],destino(u.lat,u.lon,u.rumbo,u.nudos*1.852/3)],{color:c,weight:2,dashArray:"5 6",opacity:.9}).addTo(lv);
     const ab=()=>abrirHoja(`<h3 id="hojaTit">${ic("avion")} ${esc(a.callsign)}</h3><p><span class="pill" style="background:${c};color:#000">${tn==="dron"?"Dron militar":a.clase==="no identificada"?"No identificado":c===AZUL?"Militar de EE. UU.":"Militar extranjero"}</span> ${esc(a.pais)}</p>`+
       dl([["Tipo",esc(a.tipo)+(a.desc?" · "+esc(a.desc):"")],["Última vez",fechaPR(u.t)],["Altitud",u.alt?esc(u.alt)+" ft":""],["Rumbo",u.rumbo!=null?Math.round(u.rumbo)+"°":""],
-          ["Velocidad",u.nudos?Math.round(u.nudos)+" nudos":""],["Distancia a PR",a.dist_pr_km+" km"],["Posiciones (3 h)",tr.length]])+
-      `<p class="det">La línea discontinua es la dirección probable en los próximos 20 min, según su rumbo y velocidad.</p><p>${enlace("https://globe.adsb.lol/?icao="+encodeURIComponent(a.hex),"Ver en ADS-B en vivo")}</p>`);
+          ["Velocidad",u.nudos?Math.round(u.nudos)+" nudos":""],["Distancia a PR",a.dist_pr_km+" km"],[tn==="avion"?"Posiciones (3 h)":"Estela",tn==="avion"?tr.length:`${tr.length} posiciones desde ${fechaPR(tr[0].t)}`]])+
+      `<p class="det">${tn!=="avion"?"La estela brillante es su recorrido desde que se encendió su transpondedor. ":""}La línea discontinua es la dirección probable en los próximos 20 min, según su rumbo y velocidad.</p><p>${enlace("https://globe.adsb.lol/?icao="+encodeURIComponent(a.hex),"Ver en ADS-B en vivo")}</p>`);
     L.marker([u.lat,u.lon],{zIndexOffset:tn==="avion"?0:1000,icon:tn==="avion"?L.divIcon({className:"",html:`<div class="ico-avion" style="border-bottom-color:${c};transform:rotate(${u.rumbo||0}deg)"></div>`,iconSize:[14,16],iconAnchor:[7,8]})
-      :L.divIcon({className:"",html:`<div class="dron-ic" style="--c:${tn==="dron"?"#FFD9DA":"#FFF1B8"};--a:${tn==="dron"?"#E5484D":"#F5C518"}"><div class="cuerpo" style="transform:rotate(${u.rumbo||0}deg)">${DRON_SVG}</div><b class="alarma">!</b></div>`,iconSize:[26,26],iconAnchor:[13,13]})})
+      :L.divIcon({className:"",html:`<div class="dron-ic" style="--c:${tn==="dron"?"#FFD9DA":"#FFF1B8"};--a:${tn==="dron"?"#E5484D":"#F5C518"}"><div class="cuerpo" style="transform:rotate(${u.rumbo||0}deg)">${DRON_SVG}</div><b class="alarma">!</b></div>`,iconSize:[34,34],iconAnchor:[17,17]})})
      .bindTooltip(a.callsign,{direction:"top"}).on("click",ab).addTo(lv);});
   // --- buques (AIS) ---
   const lb=g("buques");
