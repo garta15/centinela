@@ -1,6 +1,5 @@
 {
  "enviadas": {
-  "f920f530bcb1": "2026-12-02T05:00:29+00:00",
   "cfc0a4a002c9": "2026-12-02T06:50:25+00:00",
   "9560b2231284": "2026-12-02T07:00:35+00:00",
   "cf2bac46cbeb": "2026-12-02T07:00:35+00:00",
@@ -202,9 +201,25 @@
   "66bdb3450527": "2026-12-09T02:20:28+00:00",
   "67d80ebf751b": "2026-12-09T03:00:37+00:00",
   "91bb42cd42fd": "2026-12-09T03:00:37+00:00",
-  "091a186bb99a": "2026-12-09T04:00:32+00:00"
+  "091a186bb99a": "2026-12-09T04:00:32+00:00",
+  "9ef9740cd1cb": "2026-12-09T05:00:37+00:00"
  },
  "historial": [
+  {
+   "id": "9ef9740cd1cb",
+   "fuente": "Páginas de estado",
+   "categoria": "Interrupción servicios",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "☁️ Gigantes de la tecnología: índice 97/100 · 14 de 44 con problemas: Apple, Microsoft 365, Outlook y Teams, Google",
+   "detalle": "Apple (iCloud, iMessage, App Store): Caída grave; Microsoft 365, Outlook y Teams: Problemas importantes; Google (Gmail, YouTube, Drive): Problemas menores; Cloudflare: Problemas menores; Akamai: Problemas menores",
+   "lat": null,
+   "lon": null,
+   "url": "https://www.apple.com/support/systemstatus/",
+   "alcance": "global",
+   "seccion": "medidores",
+   "hora_utc": "2026-12-09T05:00:37+00:00"
+  },
   {
    "id": "091a186bb99a",
    "fuente": "Páginas de estado",
@@ -3189,26 +3204,10 @@
    "alcance": "global",
    "seccion": "medidores",
    "hora_utc": "2026-12-02T07:00:35+00:00"
-  },
-  {
-   "id": "cf2bac46cbeb",
-   "fuente": "IODA",
-   "categoria": "Interrupción internet",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "Caída del proveedor AS53764 (DMWIRELESS) (PR): -30%",
-   "detalle": "Fuente de datos: ping-slash24",
-   "lat": null,
-   "lon": null,
-   "url": "https://ioda.inetintel.cc.gatech.edu/asn/53764",
-   "alcance": "familia",
-   "seccion": "pr",
-   "hora_utc": "2026-12-02T07:00:35+00:00"
   }
  ],
  "ultimo_nivel": 2,
  "mil_caribe": [
-  2,
   1,
   0,
   0,
@@ -3301,6 +3300,7 @@
   0,
   0,
   1,
+  0,
   0,
   0,
   0
@@ -3546,14 +3546,6 @@
    "dist_pr_km": 1650,
    "primera_vez_utc": "2026-12-08T16:20+00:00",
    "trazas": [
-    {
-     "lat": 25.7,
-     "lon": -79.31,
-     "t": "2026-12-09T02:00+00:00",
-     "rumbo": 96.99,
-     "nudos": 106.8,
-     "alt": 575
-    },
     {
      "lat": 25.7,
      "lon": -79.2,
@@ -6986,7 +6978,7 @@
   8,
   8,
   8,
-  8,
+  3,
   3,
   3,
   3,
@@ -19708,6 +19700,24 @@
    "pasos_48h": 0,
    "min_dia_90d": 803.2,
    "min_dia_48h": 1440.0
+  },
+  "33446": {
+   "t": "2026-12-09T05:00+00:00",
+   "alt": 634,
+   "pasos_90d": 261,
+   "prom_dia": 2.9,
+   "pasos_48h": 5,
+   "min_dia_90d": 20.0,
+   "min_dia_48h": 18.5
+  },
+  "21782": {
+   "t": "2026-12-09T05:00+00:00",
+   "alt": 1420,
+   "pasos_90d": 351,
+   "prom_dia": 3.9,
+   "pasos_48h": 7,
+   "min_dia_90d": 51.9,
+   "min_dia_48h": 50.5
   }
  },
  "diseno": {
