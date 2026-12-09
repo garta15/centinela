@@ -238,7 +238,7 @@ body.vmapa main{max-width:1240px}
 .an-p b{display:block;font-size:15px;font-weight:600}.an-p small{display:block;color:var(--mut);font-size:13px;line-height:1.4}
 .plan{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px 14px;border:1px dashed #2B5A8C;border-radius:14px;color:var(--fg);text-decoration:none;font-size:14px}
 .plan b{font-weight:600}.plan small{display:block;color:var(--mut);font-size:12.5px}.plan .pp{margin-left:auto;white-space:nowrap;font-weight:600;color:#9CC8F5}
-.legal{margin:26px 0 8px;font-size:12px;color:var(--mut);text-align:center}.legal a{color:var(--mut)}
+.legal{margin:26px 0 8px;font-size:12px;color:var(--mut);text-align:center}.legal a{color:var(--mut)}.legal .firma{display:inline-block;margin-top:8px;font-size:11px;letter-spacing:.02em}.legal .firma a{color:#3EE0C8;text-decoration:none}.legal .firma a:hover{text-shadow:0 0 8px rgba(62,224,200,.7)}
 
 /* nivel 5: la página entera pasa a negro */
 body.nivel5{--bg:#000;--card:#0B0B0B;--carta:#060606;--line:#2C2C2C;background:#000!important;background-image:none!important}
@@ -351,7 +351,9 @@ path.polvo{filter:blur(12px)}
 #intro .ilang button[aria-pressed="true"]{background:color-mix(in srgb,var(--g) 20%,transparent);color:var(--g);text-shadow:0 0 8px var(--g)}
 #intro .ilang button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 #intro .iver{font:500 9.5px/1.4 "IBM Plex Mono",ui-monospace,monospace;color:#3EE0C8;opacity:.78;letter-spacing:0;max-width:92vw;overflow:hidden;text-overflow:clip;min-height:15px;margin-top:6px;
-  text-shadow:0 0 6px rgba(62,224,200,.55);white-space:nowrap}
+  text-shadow:0 0 6px rgba(62,224,200,.55);white-space:nowrap;pointer-events:auto;text-align:left}
+#intro .iver a{color:#7FF3E1;text-decoration:underline;text-decoration-color:rgba(127,243,225,.45);text-underline-offset:2px;transition:color .2s,text-shadow .2s}
+#intro .iver a:hover,#intro .iver a:focus-visible{color:#fff;text-shadow:0 0 8px #3EE0C8;outline:none}
 #intro .iver .cur{display:inline-block;width:6px;height:11px;background:#3EE0C8;vertical-align:-1px;margin-left:2px;box-shadow:0 0 6px #3EE0C8;animation:icur 1s steps(1) infinite}
 @keyframes icur{50%{opacity:0}}
 @media (prefers-reduced-motion:reduce){#intro .ilang{animation:none}#intro .iver .cur{animation:none}}
@@ -394,7 +396,7 @@ function reducirIr(){try{return matchMedia("(prefers-reduced-motion: reduce)").m
   <div class="iui"><div class="imarca" id="imarca"><span class="iwm"><span class="iwm-a">ALERTA</span><span class="iwm-o">OSINT</span><span class="iwm-pr">PR</span></span></div>
     <div class="icarga" id="icarga"><div class="iest" id="iest" data-noi18n>Encendiendo el radar…</div><div class="ibarra"><i id="ifill"></i><b id="ipunta"></b></div></div>
     <div class="iop" id="iop" hidden><button type="button" class="ibt prim" id="ibPanel" onclick="entrarPanel()"><span>Panel de noticias</span><small id="ibNivel">Nivel de alerta</small></button>
-      <button type="button" class="ibt" onclick="entrarMapa()"><span>Ver el mapa</span><small>Moderno, en 3D</small></button></div><div class="iver" id="iver" data-noi18n aria-hidden="true"></div></div>
+      <button type="button" class="ibt" onclick="entrarMapa()"><span>Ver el mapa</span><small>Moderno, en 3D</small></button></div><div class="iver" id="iver" data-noi18n></div></div>
   <div class="iscan" id="iscan"></div></div>
 <script>
 // Pantalla de inicio: sale al abrir el panel (una vez por visita). Al terminar la carga ofrece entrar al panel o al mapa.
@@ -410,15 +412,20 @@ function introOpciones(){if(INTRO_OP||INTRO_FIN)return;INTRO_OP=true;
     const n=d.nivel||0,b=document.getElementById("ibPanel");b.style.setProperty("--g",COL[n]);
     document.getElementById("ibNivel").textContent=`Nivel ${n} · ${FR[n]}`};pintar()}
 // abajo: cuándo se actualizó el diseño, escrito como en una terminal
-   let DISENO={"hash": "53cfd40", "fecha": "2026-12-08T12:32+00:00"};
+   let DISENO={"hash": "5df4b5d", "fecha": "2026-12-08T11:46+00:00"};
    function escribirVersion(){const el=document.getElementById("iver");if(!el||!DISENO.fecha)return;
      const en=window.APR_LANG==="en",f=new Date(DISENO.fecha),p=x=>String(x).padStart(2,"0");
      const pr=new Date(f.toLocaleString("en-US",{timeZone:"America/Puerto_Rico"}));
      const fecha=en?`${p(pr.getMonth()+1)}/${p(pr.getDate())}/${pr.getFullYear()}`:`${p(pr.getDate())}/${p(pr.getMonth()+1)}/${pr.getFullYear()}`;
      const txt=`> ${en?"design updated":"diseño actualizado"} ${fecha} ${p(pr.getHours())}:${p(pr.getMinutes())} AST · build ${DISENO.hash||""}`;
      const e=t=>t.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"})[c]);
-     if(matchMedia("(prefers-reduced-motion: reduce)").matches){el.innerHTML=e(txt)+'<span class="cur"></span>';return}
-     let i=0;(function paso(){el.innerHTML=e(txt.slice(0,i))+'<span class="cur"></span>';if(i++<txt.length)setTimeout(paso,i<3?120:28+Math.random()*40)})()}
+     // segunda línea: design by, con enlace a WD3 (pestaña nueva)
+     const L2="> design by: ",FIRMA="WD3 LLC",total=txt.length+L2.length+FIRMA.length;
+     const pinta=n=>{let h=e(txt.slice(0,n));const r=n-txt.length;
+       if(r>0){h+="<br>"+e(L2.slice(0,r));const f=r-L2.length;if(f>0)h+='<a href="https://www.wd3.dev" target="_blank" rel="noopener" onclick="event.stopPropagation()">'+e(FIRMA.slice(0,f))+"</a>"}
+       el.innerHTML=h+'<span class="cur"></span>'};
+     if(matchMedia("(prefers-reduced-motion: reduce)").matches){pinta(total);return}
+     let i=0;(function paso(){pinta(i);if(i++<total)setTimeout(paso,i<3?120:(i===txt.length+1?260:28+Math.random()*40))})()}
    // panel: barrido de escaneo con brillo que revela el panel
 function entrarPanel(){const el=document.getElementById("intro");if(!el)return;el.classList.add("escaneo");setTimeout(cerrarIntro,1250)}
 // mapa: la escena se aleja, se apaga la marca y aparece el mapa
@@ -637,7 +644,7 @@ function pintarMapa(d){
   if(!MAPA){MAPA=L.map("mapa",{zoomControl:false,worldCopyJump:true,attributionControl:true}).setView([19.2,-67.5],window.innerWidth<600?6:5);
     L.control.zoom({position:"bottomright"}).addTo(MAPA);
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:12,className:"oscuro",referrerPolicy:"strict-origin-when-cross-origin",
-      attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(MAPA);
+      attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Design by <a href="https://www.wd3.dev" target="_blank" rel="noopener">WD3 LLC</a>'}).addTo(MAPA);
     L.circle([18.22,-66.59],{radius:250000,color:"#4da3ff",weight:1,dashArray:"4 6",fill:false,interactive:false}).addTo(MAPA);
   }
   Object.values(CAPAS).forEach(c=>MAPA.removeLayer(c)); CAPAS={};
@@ -895,7 +902,7 @@ async function pintarClima(d){
   if(!CMAPA){CMAPA=L.map("cmapa",{zoomControl:false,minZoom:3,maxZoom:12,maxBounds:[[-5,-105],[38,-5]]});
     L.control.zoom({position:"topright"}).addTo(CMAPA);
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:12,className:"oscuro",referrerPolicy:"strict-origin-when-cross-origin",
-      attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(CMAPA);
+      attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Design by <a href="https://www.wd3.dev" target="_blank" rel="noopener">WD3 LLC</a>'}).addTo(CMAPA);
     CMAPA.setView([18.22,-66.45],window.innerWidth<700?8:9);}
   // polvo del Sahara: manchas de arena con brillo en el mar, por cada paso del pronóstico (cada 6 h)
   const capaPolvo=L.layerGroup().addTo(CMAPA);
@@ -1153,7 +1160,7 @@ function pintar(d){window.__ESTADO=d;
       fila("avisos","alerta","Avisos en este dispositivo","6 am, 11 am y 9 pm, y solo lo urgente entre medio",null,`<div id="avisosCtl" class="det"></div><p class="det" style="margin-top:10px">Recibes un resumen a las 6:00 am, 11:00 am y 9:00 pm con el nivel de alerta y cuántas noticias nuevas hubo. Entre esas horas solo te avisamos una vez si una noticia lleva 3 horas o más en casi todos los noticieros de PR, o si hay una emergencia oficial (huracán, tsunami, apagón general confirmado o sismo de 4.5 o más cerca de la isla). En iPhone funcionan después de instalar Alerta PR en la pantalla de inicio.</p>`)+
       fila("historial","reloj","Historial de alertas","",null,`<ul class="lista">${hist}</ul>`)+
       fila("fuentes","base","Fuentes",fallas?`${fallas} sin responder ahora`:"Todas responden",null,`<ul class="cols">${fu}</ul><h3 style="margin-top:14px">Consulta manual</h3><ul class="cols">${man}</ul>`))}
-    <p class="legal">Cada noticia pertenece a su medio y periodista; aquí solo se enlaza a la fuente original.<br><a href="fuentes.html">Fuentes y derechos de autor</a> · <a href="privacidad.html">Privacidad</a> · <a href="terminos.html">Términos</a></p>`;
+    <p class="legal">Cada noticia pertenece a su medio y periodista; aquí solo se enlaza a la fuente original.<br><a href="fuentes.html">Fuentes y derechos de autor</a> · <a href="privacidad.html">Privacidad</a> · <a href="terminos.html">Términos</a><br><span class="firma">Design by <a href="https://www.wd3.dev" target="_blank" rel="noopener">WD3 LLC</a></span></p>`;
   document.body.classList.toggle("nivel5",n===5);
   document.getElementById("login").hidden=true; app.hidden=false;
 

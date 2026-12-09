@@ -12,6 +12,7 @@
 html,body{touch-action:none;overscroll-behavior:none;-webkit-text-size-adjust:100%;-webkit-user-select:none;user-select:none}
 #globo,#globo *,.mk{touch-action:none}
 .items,.hoja,.capas{touch-action:pan-x pan-y}.hoja,.items{-webkit-user-select:text;user-select:text}html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:15px/1.45 "IBM Plex Sans",system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+.firma{position:fixed;left:50%;transform:translateX(-50%);bottom:max(4px,env(safe-area-inset-bottom));z-index:6;font-size:10px;letter-spacing:.02em;color:var(--mut);opacity:.75;white-space:nowrap;pointer-events:auto}.firma a{color:#3EE0C8;text-decoration:none}.firma a:hover{text-shadow:0 0 8px rgba(62,224,200,.7)}
 #estrellas{position:fixed;inset:0;z-index:0}#globo{position:fixed;inset:0;z-index:1}
 .ui{position:fixed;z-index:5}
 a{color:#BFD8FF}
@@ -194,6 +195,7 @@ function reducirIr(){try{return matchMedia("(prefers-reduced-motion: reduce)").m
 
 <section class="ui rank" id="rank" aria-label="Ranking de noticieros"><button class="rk-h" id="rkH"><span>Noticieros más al día</span><small>validación con otras fuentes</small></button><ol id="rkL"></ol></section>
 <div class="ui capas" id="capas"></div>
+<div class="ui firma" data-noi18n>Design by <a href="https://www.wd3.dev" target="_blank" rel="noopener">WD3 LLC</a></div>
 <div class="ui zoom"><button id="zout" aria-label="Alejar">−</button><button id="zin" aria-label="Acercar">+</button><button class="pr" id="zpr" aria-label="Acercar a Puerto Rico">PR</button><button class="pr" id="ver">Noticias</button></div>
 <div class="ui hoja" id="hoja" role="dialog" aria-modal="false" aria-labelledby="htit"><button class="x" id="hx" aria-label="Cerrar">×</button><div id="hc"></div></div>
 
