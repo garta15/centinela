@@ -5,7 +5,7 @@ name: sitio
 on:
   push:
     branches: [main]
-    paths: ["panel_cifrado.html", "docs/*.html", "docs/*.css", "docs/*.svg", "docs/*.png", "docs/*.js", "docs/*.webmanifest", "docs/vendor/**", "docs/.assetsignore", "sitio/**", ".github/workflows/sitio.yml"]
+    paths: ["panel_cifrado.html", "docs/*.html", "docs/*.css", "docs/*.svg", "docs/*.png", "docs/*.js", "docs/*.webmanifest", "docs/*.geojson", "docs/vendor/**", "docs/.assetsignore", "sitio/**", ".github/workflows/sitio.yml"]
   workflow_dispatch:
 concurrency: sitio
 jobs:

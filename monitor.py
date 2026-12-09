@@ -157,7 +157,7 @@ def f_huracanes():
 def f_tsunami():
     """Centro Nacional de Alerta de Tsunamis (cubre PR e Islas Vírgenes)."""
     out = []
-    ns = {"a": "http://www.w3.org/2005/Atom"}
+    ns = {"a": "http://www.w3.org/2005/Atom", "geo": "http://www.w3.org/2003/01/geo/wgs84_pos#"}
     x = ET.fromstring(get("https://www.tsunami.gov/events/xml/PAAQAtom.xml").content)
     for e in x.findall("a:entry", ns):
         t = e.findtext("a:title", "", ns); s = (e.findtext("a:summary", "", ns) or "")
@@ -170,10 +170,18 @@ def f_tsunami():
         n = 4 if "Warning" in txt else 3 if "Advisory" in txt else 2 if "Watch" in txt else 0
         if not n: continue
         cerca = any(k in txt for k in ("Puerto Rico", "Virgin Islands", "Caribbean"))
-        out.append(senal("NTWC Tsunami", "Tsunami", n if cerca else max(1, n - 2), t[:140],
-                         re.sub("<[^>]+>", " ", s)[:250], url="https://www.tsunami.gov/",
-                         clave=f"tsu-{t}-{upd}", alcance="familia" if cerca else "global",
-                         seccion="pr" if cerca else "eeuu"))
+        try:
+            la, lo = float(e.findtext("geo:lat", "", ns)), float(e.findtext("geo:long", "", ns))
+        except ValueError:
+            la = lo = None
+        sg = senal("NTWC Tsunami", "Tsunami", n if cerca else max(1, n - 2), t[:140],
+                   re.sub("<[^>]+>", " ", s)[:250], lat=la, lon=lo, url="https://www.tsunami.gov/",
+                   clave=f"tsu-{t}-{upd}", alcance="familia" if cerca else "global",
+                   seccion="pr" if cerca else "eeuu")
+        mg = re.search(r"Magnitude:\s*</strong>\s*([\d.]+)", s) or re.search(r"Magnitude:\s*([\d.]+)", re.sub("<[^>]+>", " ", s))
+        sg["mag"] = float(mg.group(1)) if mg else None
+        sg["lugar"] = t[:140]
+        out.append(sg)
     return out
 
 # Puntos de PR para medir qué tan lejos está un sismo (oeste, norte, sur, este, islas)

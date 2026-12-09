@@ -13,6 +13,23 @@ html,body{touch-action:none;overscroll-behavior:none;-webkit-text-size-adjust:10
 #globo,#globo *,.mk{touch-action:none}
 .items,.hoja,.capas{touch-action:pan-x pan-y}.hoja,.items{-webkit-user-select:text;user-select:text}html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:15px/1.45 "IBM Plex Sans",system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
 .firma{position:fixed;left:50%;transform:translateX(-50%);bottom:max(4px,env(safe-area-inset-bottom));z-index:6;font-size:10px;letter-spacing:.02em;color:var(--mut);opacity:.75;white-space:nowrap;pointer-events:auto}.firma a{color:#3EE0C8;text-decoration:none}.firma a:hover{text-shadow:0 0 8px rgba(62,224,200,.7)}
+.tsu{top:calc(max(18px,env(safe-area-inset-top)) + 64px);right:18px;width:330px;z-index:9;background:rgba(24,8,11,.93);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid #E5484D;border-radius:14px;padding:12px 14px 11px;box-shadow:0 0 0 1px rgba(229,72,77,.25),0 0 26px rgba(229,72,77,.35);pointer-events:auto;color:var(--tx)}
+.tsu h3{margin:0 0 4px;font:700 15px/1.2 "IBM Plex Sans",sans-serif;color:#FF8A8D;display:flex;gap:8px;align-items:center}
+.tsu h3 i{width:9px;height:9px;border-radius:50%;background:#E5484D;box-shadow:0 0 10px #E5484D;animation:alarma 1.3s ease-in-out infinite;--a:#E5484D}
+.tsu p{margin:0 0 8px;font-size:13px;line-height:1.4}.tsu .epi{font-size:12px;color:var(--mut);margin:0 0 9px}
+.tsu .btsu{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;padding:10px 12px;border-radius:10px;border:1px solid #F5C518;background:rgba(245,197,24,.12);color:#FFE27A;
+  font:600 13.5px "IBM Plex Sans",sans-serif;cursor:pointer;box-shadow:0 0 14px rgba(245,197,24,.25)}
+.tsu .btsu[aria-pressed=true]{background:#F5C518;color:#111;box-shadow:0 0 18px rgba(245,197,24,.55)}
+.tsu .ley{display:flex;gap:12px;flex-wrap:wrap;margin:9px 0 0;font-size:11.5px;color:var(--mut)}.tsu .ley b{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.tsu .fte{margin:6px 0 0;font-size:10.5px;color:var(--mut)}.tsu .fte a{color:var(--mut)}
+.mk.epi .b{display:none}.epi-ic{position:absolute;left:-13px;top:-13px;width:26px;height:26px;border-radius:50%;border:2px solid #fff;background:#E5484D;box-shadow:0 0 0 3px rgba(229,72,77,.45),0 0 18px #E5484D}
+.epi-ic::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff}
+.mk.epi span.et{left:18px;top:-11px;background:rgba(24,8,11,.9);border:1px solid #E5484D;color:#fff;font-weight:600}
+@media (max-width:760px){.tsu{left:12px;right:12px;width:auto;top:calc(max(18px,env(safe-area-inset-top)) + 96px);padding:9px 12px 8px}
+  .tsu h3{font-size:14px;margin:0 0 2px}.tsu p{font-size:12px;margin:0 0 5px;line-height:1.3}.tsu .epi{font-size:11px;margin:0 0 6px}
+  .tsu .btsu{padding:7px 10px;font-size:12.5px}.tsu .ley{margin:6px 0 0;font-size:10.5px;gap:9px}.tsu .fte{margin:4px 0 0;font-size:10px}}
+body.contsu .rank{display:none}
 #estrellas{position:fixed;inset:0;z-index:0}#globo{position:fixed;inset:0;z-index:1}
 .ui{position:fixed;z-index:5}
 a{color:#BFD8FF}
@@ -194,11 +211,13 @@ function reducirIr(){try{return matchMedia("(prefers-reduced-motion: reduce)").m
   <div><b id="cAv">0</b><span>Aviones<span class="largo"> militares</span></span></div><div><b id="cSat">0</b><span>Satélites</span></div></div>
 
 <section class="ui rank" id="rank" aria-label="Ranking de noticieros"><button class="rk-h" id="rkH"><span>Noticieros más al día</span><small>validación con otras fuentes</small></button><ol id="rkL"></ol></section>
+<section class="ui tsu" id="tsu" data-noi18n hidden aria-live="assertive"></section>
 <div class="ui capas" id="capas"></div>
 <div class="ui firma" data-noi18n>Design by <a href="https://www.wd3.dev" target="_blank" rel="noopener">WD3 LLC</a></div>
 <div class="ui zoom"><button id="zout" aria-label="Alejar">−</button><button id="zin" aria-label="Acercar">+</button><button class="pr" id="zpr" aria-label="Acercar a Puerto Rico">PR</button><button class="pr" id="ver">Noticias</button></div>
 <div class="ui hoja" id="hoja" role="dialog" aria-modal="false" aria-labelledby="htit"><button class="x" id="hx" aria-label="Cerrar">×</button><div id="hc"></div></div>
 
+<script src="/tsunami.js"></script>
 <script src="vendor/globe.gl.min.js"></script>
 <script src="vendor/topojson-client.min.js"></script>
 <script>
@@ -275,6 +294,7 @@ function elem(p){if(p.tipo==="medio")return elemMedio(p);const d=document.create
   d.setAttribute("aria-label",p.etq);d.title=p.etq;const k={grupo:p.us?"banderaus":"banderapr",sat:"satelite",avion:"avion",barco:"barco",puerto:"caja",tfr:"radar",arpt:"aeropuerto"}[p.tipo];
   if(p.fade)d.style.setProperty("--f",p.fade.toFixed(2));if(p.fade)d.classList.add("viejo");
   if(p.gv===0||p.calma)d.classList.add("calma");if(p.top)d.classList.add("top");
+  if(p.tipo==="epi"){d.innerHTML=`<i class="epi-ic"></i><span class="et">${esc(p.etq)}</span>`;return d}
   if(p.tipo==="sat"){d.innerHTML=`<b class="b">${svgI(k,2)}</b><span class="alt" style="--dy:-18px"></span>${p.top?'<span class="tops">Más pasa por PR</span>':""}`;p.el=d;altSat(p);return d}
   if(p.tipo==="avion"&&p.tn&&p.tn!=="avion"){d.classList.add("dronmk");
     d.innerHTML=`<b class="b"><i class="dron-ic" style="--c:${p.tn==="dron"?"#FFD9DA":"#FFF1B8"};--a:${p.tn==="dron"?"#E5484D":"#F5C518"}"><i class="cuerpo" style="transform:rotate(${p.rumbo}deg)">${DRON_SVG}</i><b class="alarma">!</b></i></b>`;return d}
@@ -304,7 +324,7 @@ G.renderer().domElement.addEventListener("pointerdown",()=>ctl.autoRotate=false)
 function tam(){G.width(innerWidth).height(innerHeight)}addEventListener("resize",tam);tam();
 
 fetch(MOVIL?"vendor/countries-110m.json":"vendor/countries-50m.json").then(r=>r.json()).then(w=>{const f=topojson.feature(w,w.objects.countries).features;
-  f.forEach(x=>x.properties.pr=x.properties.name==="Puerto Rico");POLY=f;G.polygonsData(f).polygonCapColor(colorPais);if(D)pintar()});
+  f.forEach(x=>x.properties.pr=x.properties.name==="Puerto Rico");POLY=f;ponerPoligonos();if(D)pintar()});
 G.onPolygonClick(f=>{if(Date.now()-(window._tapMk||0)<600)return;const x=PAISGV[f.properties.name];if(!x)return;abrir(`<h3 id="htit">${esc(f.properties.name==="United States of America"?"Estados Unidos":f.properties.name)} <span class="met">· ${x.items.length} noticia${x.items.length>1?"s":""}</span></h3>`+
   [...x.items].sort((a,b)=>gravedad(b)-gravedad(a)||new Date(b.hora_utc)-new Date(a.hora_utc)).slice(0,15).map(n=>filaNoticia(n,true)).join(""))});
 
@@ -360,7 +380,30 @@ function bordesPaises(){const out=[];if(!POLY.length)return out;
   return out}
 function paisesGV(geo){const o={};geo.filter(visible).forEach(n=>{const k=paisDe(n),g=gravedad(n);(o[k]=o[k]||{gv:0,items:[]});o[k].gv=Math.max(o[k].gv,g);o[k].items.push(n)});return o}
 let PAISGV={},POLY=[];
-function colorPais(f){return f.properties.pr?"#1A2840":"#141a23"}
+function colorPais(f){const t=f.properties.tsu;if(t)return t==="evac"?"rgba(245,197,24,.5)":"rgba(56,139,253,.8)";return f.properties.pr?"#1A2840":"#141a23"}
+let TSU=null,TSUON=false,TSUF=[],TSUVOLO=false;
+function ponerPoligonos(){G.polygonsData(TSUON?POLY.concat(TSUF):POLY).polygonCapColor(colorPais)
+  .polygonAltitude(f=>f.properties.tsu==="evac"?.0076:f.properties.tsu==="inund"?.0082:f.properties.pr?.007:.004)}
+function tsuAlternar(on){TSUON=on;const b=document.querySelector("#tsu .btsu");if(b)b.setAttribute("aria-pressed",on);
+  if(!on){ponerPoligonos();return}
+  aprTsunamiZonas().then(z=>{TSUF=z.evac.concat(z.inund);ponerPoligonos();
+    if(!TSUVOLO){TSUVOLO=true;ctl.autoRotate=false;const e=TSU&&TSU.epi;let la=18.22,lo=-66.45,al=MOVIL?.3:.2;
+      if(e){const d=Math.hypot(e.lat-18.22,(e.lon+66.45)*.95);la=(18.22+e.lat)/2;lo=(-66.45+e.lon)/2;al=Math.min(2,Math.max(al,d*(MOVIL?.19:.12)))}
+      if(MOVIL)la+=al*1.6;G.pointOfView({lat:la,lng:lo,altitude:al},1600)}}).catch(()=>{})}
+function tsuPanel(){const el=document.getElementById("tsu"),forz=/[?&]tsunami=1/.test(location.search);TSU=aprTsunami(D);
+  if(!TSU&&!forz){el.hidden=true;document.body.classList.remove("contsu");if(TSUON)tsuAlternar(false);return}
+  const T=TSU||{tipo:TSUT.zonas,que:TSUT.zonasq,epi:null};
+  const e=T.epi;el.hidden=false;document.body.classList.add("contsu");
+  el.innerHTML=`<h3><i></i>${esc(T.tipo)}</h3><p>${esc(T.que)}</p>`+
+    (e?`<p class="epi">${T.origen==="epicentro"?TSUT.epi:TSUT.ori}${e.mag?` · M${Number(e.mag).toFixed(1)}`:""} · ${esc(e.lugar||"")}${e.hora?` · ${hace(e.hora)}`:""}</p>`:"")+
+    `<button class="btsu" aria-pressed="${TSUON}">🌊 ${TSUT.btn}</button>
+     <div class="ley"><span><b style="background:#F5C518"></b>${TSUT.evac}</span><span><b style="background:#388BFD"></b>${TSUT.inund}</span>${e?'<span><b style="background:#E5484D;border-radius:50%"></b>'+(T.origen==="epicentro"?TSUT.epi:TSUT.ori2)+"</span>":""}</div>
+     <p class="fte">${TSUT.mapas} <a href="${APR_TSU_MAPAS}" target="_blank" rel="noopener">${TSUT.rspr}</a>${TSU?` · <a href="${esc(TSU.url)}" target="_blank" rel="noopener">tsunami.gov</a>`:""}</p>`;
+  el.querySelector(".btsu").onclick=()=>tsuAlternar(!TSUON);
+  if(!TSUVOLO&&!TSUON)tsuAlternar(true)}
+function tsuPuntos(pts,rings){if(!TSU||!TSU.epi)return;const e=TSU.epi;
+  pts.push({lat:e.lat,lng:e.lon,c:"#E5484D",alt:.012,tipo:"epi",etq:`${TSU.origen==="epicentro"?TSUT.epi:TSUT.ori2}${e.mag?" M"+Number(e.mag).toFixed(1):""}`,e});
+  rings.push({lat:e.lat,lng:e.lon,c:"#E5484D",rr:6,v:2.2,per:900})}
 let D=null,SATS=[],BASEP=[],PTS=[],ZF=1;
 /* satélites: posición en este momento, interpolada sobre su trayectoria calculada (minutos relativos a la última actualización) */
 function minAhora(){return D?(Date.now()-new Date(D.actualizado_utc))/60000:0}
@@ -470,6 +513,7 @@ function pintar(){if(!D)return;const m=D.mapa||{},geo=(D.geo||[]).filter(visible
   if(ON.aeropuertos)ARPS.forEach(a=>{const c=a.nivel>=3?C.ro:a.nivel>=1?C.am:C.ve;pts.push({lat:a.lat,lng:a.lon,c,alt:.004,etq:`Aeropuerto ${a.arpt}`,tipo:"arpt",a,calma:!a.nivel})});
   const ofs=pts.filter(p=>p.txt&&p.g&&p.g.items[0].precision==="noticiero").sort((a,b)=>b.lat-a.lat);
   ofs.forEach((p,i)=>p.dy=(i-(ofs.length-1)/2)*22);
+  tsuPanel();tsuPuntos(pts,rings);
   G.htmlElementsData(pts).pathsData(BASEP.concat(trazasSat())).ringsData(rings).arcsData(arcs);
   pintarRanking(prN);
   const cnt=(id,v)=>{const el=document.getElementById(id),de=+el.textContent||0;if(reduce||de===v){el.textContent=v;return}
