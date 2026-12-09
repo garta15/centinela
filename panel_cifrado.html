@@ -773,12 +773,18 @@ function mapaHTML(d,alto){return `    <h2 class="maptit">${ic("mapa")} Mapa de P
     ${(d.mapa?.buques||[]).length?"":'<p class="det">Ahora mismo no hay buques militares o de gobierno transmitiendo su posición cerca.</p>'}
 `;}
 const FR=["Normal","Atención","Elevado","Alto","Crítico","Riesgo global"];
-const QUE=["Todo tranquilo. No hay que hacer nada.",
-  "Hay algo que vigilar, pero pueden seguir su día normal.",
-  "Hay señales que merecen atención. Tengan el teléfono cargado y estén pendientes.",
-  "Situación seria. Repasen el plan familiar y confirmen dónde está cada uno.",
-  "Emergencia. Sigan el plan familiar ahora y las instrucciones oficiales.",
-  "Riesgo global: guerra abierta entre países sin vía diplomática. Quédense juntos, sigan el plan familiar completo y solo las instrucciones oficiales."];
+const QUE=window.APR_LANG==="en"?["All calm. Go about your day as usual.",
+  "There's something to keep an eye on. No action needed.",
+  "Keep your phone charged and stay alert.",
+  "Serious situation. Check your supplies and coordinate with your family.",
+  "Emergency. Follow official instructions now.",
+  "Serious armed conflict between countries. Stay with your family and follow only official instructions."]
+ :["Todo tranquilo. Sigue tu día normal.",
+  "Hay algo que vigilar. No hace falta hacer nada.",
+  "Ten el celular cargado y mantente pendiente.",
+  "Situación seria. Revisa tus suministros y ponte de acuerdo con tu familia.",
+  "Emergencia. Sigue las instrucciones oficiales ahora.",
+  "Conflicto armado grave entre países. Quédate con tu familia y sigue solo las instrucciones oficiales."];
 function est(n,txt){return n==null?"":`<span class="fest" style="--c:${COL[n]}">${txt||FR[n]}</span>`}
 function fila(id,ico,tit,sub,n,cuerpo,txt){return `<details class="fila plegable" data-id="${id}" ${abierto(id,false)?"open":""}>
   <summary><span class="fico">${ic(ico)}</span><span class="ftx"><b>${tit}</b><small>${sub||""}</small></span>${est(n,txt)}<span class="fchev" aria-hidden="true"></span></summary>
@@ -957,7 +963,8 @@ const OFIC={NMEAD:"https://www.nmead.pr.gov/",FEMA:"https://www.fema.gov/es","91
 function oficiales(h){return h.replace(/\b(NMEAD|FEMA)\b|(?<![\d-])(9-?1-?1)(?![\d-])/g,(m,a,b)=>{const k=a||"911";return `<a href="${OFIC[k]}" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">${m}</a>`})}
 function riesgoHTML(d){const r=d.riesgo_familiar;if(!r)return"";
   const filas=r.categorias.map(k=>`<li><span class="dot" style="background:${COL[k.nivel]}"></span><span>${emo(k.nombre)}</span>${est(k.nivel)}</li>`).join("");
-  const pl=r.planes.map(p=>`<details class="plan"><summary><span>${emo(p.titulo)}</span>${p.motivos.length?`<small>${esc(p.motivos[0])}</small>`:""}</summary><ol>${p.pasos.map(x=>`<li>${oficiales(esc(x))}</li>`).join("")}</ol></details>`).join("");
+  const EN=window.APR_LANG==="en";
+  const pl=r.planes.map(p=>`<details class="plan"><summary><span${EN&&p.titulo_en?" data-noi18n":""}>${emo(EN&&p.titulo_en?p.titulo_en:p.titulo)}</span>${p.motivos.length?`<small>${esc(p.motivos[0])}</small>`:""}</summary><ol${EN&&p.pasos_en?" data-noi18n":""}>${(EN&&p.pasos_en?p.pasos_en:p.pasos).map(x=>`<li>${oficiales(esc(x))}</li>`).join("")}</ol></details>`).join("");
   return `<section class="rf2"><div class="rf-top"><div><h2>${ic("escudo")} Índice de riesgo</h2><p class="det">Comunicaciones, energía, suministros, seguridad y desastres en PR</p></div>
     <div class="rf-num" style="--c:${COL[r.color]}"><b>${r.indice}</b><span>de 100 · ${esc(r.etiqueta.toLowerCase())}</span></div></div>
     <ul class="cats">${filas}</ul><div class="planes"><div class="ptit">Qué hacer</div>${pl}</div>

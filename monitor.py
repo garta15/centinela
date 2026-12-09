@@ -2103,42 +2103,81 @@ PUERTOS_COORD = {"sanjuan": (18.435, -66.095), "jax": (30.40, -81.52), "everglad
 # ------------------------------------------------------------------ riesgo familiar y plan básico
 PLANES = {
  "base": ("🧭 Plan base (siempre)", [
-   "Tener el protocolo familiar impreso y en una Nota sin conexión.",
-   "Teléfonos cargados y una batería externa llena por persona.",
-   "Agua: 1 galón por persona por día, para al menos 7 días.",
-   "Comida que no necesite nevera para 7 días, y abridor manual.",
-   "Medicamentos para 30 días y copia de recetas.",
-   "Efectivo en billetes pequeños; tanque del carro sobre la mitad.",
-   "Radio de baterías o de manivela (AM/FM) para noticias oficiales."]),
+   "Celulares cargados y una batería externa llena.",
+   "Agua para al menos 7 días: 1 galón por persona al día.",
+   "Comida que no necesite nevera, y un abridor manual.",
+   "Medicamentos para varias semanas y una foto de las recetas.",
+   "Algo de efectivo en billetes pequeños.",
+   "Linterna, baterías y un radio AM/FM de baterías.",
+   "Acordar con tu familia cómo se van a comunicar y dónde se encuentran si no hay señal."]),
  "comunicaciones": ("📡 Caída de comunicaciones", [
-   "Enviar ahora tu ubicación con el Atajo «Alerta Familiar».",
-   "Si no hay datos, usar SMS; los mensajes cortos pasan cuando las llamadas no.",
-   "Seguir las ventanas de contacto del protocolo (a la hora en punto, cada 3 h).",
-   "Si no hay contacto en el plazo acordado, ir al punto de encuentro 1.",
-   "Usar radio FRS/GMRS si la familia la tiene (GMRS requiere licencia de la FCC)."]),
+   "Usa mensajes de texto (SMS): pasan cuando las llamadas no.",
+   "Mantén las llamadas cortas para no saturar la red.",
+   "Ahorra batería: baja el brillo y cierra las aplicaciones que no uses.",
+   "Escucha la radio AM/FM para enterarte de lo que pasa.",
+   "Si no logras comunicarte, sigue lo que acordó tu familia."]),
  "energia": ("⚡ Apagón eléctrico", [
-   "Mantener nevera y congelador cerrados (la comida aguanta ~4 h / ~48 h).",
-   "Planta eléctrica SOLO al aire libre, lejos de puertas y ventanas (monóxido de carbono).",
-   "Desconectar equipos sensibles para evitar daños cuando vuelva la luz.",
-   "Priorizar la carga de teléfonos y de equipos médicos.",
-   "Escuchar la radio AM/FM para avisos de LUMA y del gobierno."]),
- "suministros": ("🚢 Crisis de suministros", [
-   "Revisar inventario de agua, comida y medicinas; completar lo que falte con calma.",
-   "Llenar el tanque del carro y cilindros de gas si es seguro hacerlo.",
-   "Comprar lo necesario sin acaparar; coordinar compras entre la familia.",
-   "Tener efectivo: los sistemas de pago pueden fallar.",
-   "Seguir solo fuentes oficiales para evitar rumores."]),
- "seguridad": ("🛡️ Amenaza de seguridad nacional", [
-   "Seguir solo instrucciones oficiales: alertas WEA del celular, NMEAD, FEMA y radio.",
-   "Si piden refugiarse: «entra, quédate adentro y mantente informado».",
-   "Mantener a la familia junta o en contacto con el Atajo «Confirmo».",
-   "Evitar zonas militares, aeropuertos y lugares con restricciones aéreas.",
-   "Tener la mochila de emergencia lista junto a la puerta."]),
- "desastre": ("🌊 Desastre natural (huracán, tsunami, terremoto)", [
-   "Tsunami: si vives en zona de desalojo, sube a terreno alto o tierra adentro de inmediato.",
-   "Huracán: asegurar la casa, agua y comida para 14 días, y seguir avisos de NMEAD.",
-   "Terremoto: agáchate, cúbrete y agárrate; luego sal con cuidado y revisa gas y luz.",
-   "Avisar a la familia con «Confirmo» en cuanto sea seguro."]),
+   "Mantén la nevera y el congelador cerrados.",
+   "Planta eléctrica solo afuera, lejos de puertas y ventanas.",
+   "Desconecta los equipos delicados hasta que vuelva la luz.",
+   "Usa linternas, no velas.",
+   "Carga primero los celulares y los equipos médicos."]),
+ "suministros": ("🚢 Escasez de suministros", [
+   "Revisa qué tienes de agua, comida y medicinas.",
+   "Compra solo lo necesario, sin acaparar.",
+   "Llena el tanque del carro si es seguro.",
+   "Ten algo de efectivo por si fallan los pagos con tarjeta.",
+   "Cree solo en fuentes oficiales, no en rumores."]),
+ "seguridad": ("🛡️ Amenaza de seguridad", [
+   "Sigue solo las instrucciones oficiales: alertas del celular, NMEAD, FEMA y la radio.",
+   "Si piden refugiarse: entra, quédate adentro y mantente informado.",
+   "Mantente en contacto con tu familia.",
+   "Aléjate de zonas militares y de áreas restringidas.",
+   "Ten una mochila de emergencia lista."]),
+ "desastre": ("🌊 Desastre natural", [
+   "Tsunami: si estás en la costa y sientes un temblor fuerte o hay aviso, sube a terreno alto de inmediato, sin esperar.",
+   "Huracán: asegura la casa, prepara agua y comida para 14 días y sigue los avisos de NMEAD.",
+   "Terremoto: agáchate, cúbrete y agárrate; luego sal con cuidado y revisa si hay olor a gas.",
+   "Cuando estés seguro, avisa a tu familia."]),
+}
+PLANES_EN = {
+ "base": ("🧭 Basic plan (always)", [
+   "Phones charged and a full power bank.",
+   "Water for at least 7 days: 1 gallon per person per day.",
+   "Food that doesn't need a fridge, and a manual can opener.",
+   "Medicine for several weeks and a photo of your prescriptions.",
+   "Some cash in small bills.",
+   "Flashlight, batteries and a battery-powered AM/FM radio.",
+   "Agree with your family on how you'll communicate and where to meet if there's no signal."]),
+ "comunicaciones": ("📡 Communications outage", [
+   "Use text messages (SMS): they get through when calls don't.",
+   "Keep calls short so the network doesn't get overloaded.",
+   "Save battery: lower the brightness and close apps you're not using.",
+   "Listen to AM/FM radio to find out what's going on.",
+   "If you can't reach anyone, follow what your family agreed on."]),
+ "energia": ("⚡ Power outage", [
+   "Keep the fridge and freezer closed.",
+   "Generators only outside, away from doors and windows.",
+   "Unplug sensitive devices until the power comes back.",
+   "Use flashlights, not candles.",
+   "Charge phones and medical equipment first."]),
+ "suministros": ("🚢 Supply shortage", [
+   "Check what water, food and medicine you have.",
+   "Buy only what you need, without hoarding.",
+   "Fill up the car's tank if it's safe.",
+   "Keep some cash in case card payments fail.",
+   "Trust only official sources, not rumors."]),
+ "seguridad": ("🛡️ Security threat", [
+   "Follow only official instructions: phone alerts, NMEAD, FEMA and the radio.",
+   "If told to shelter: get inside, stay inside and stay informed.",
+   "Stay in touch with your family.",
+   "Keep away from military zones and restricted areas.",
+   "Have an emergency backpack ready."]),
+ "desastre": ("🌊 Natural disaster", [
+   "Tsunami: if you're on the coast and feel a strong quake or there's a warning, go to high ground right away, without waiting.",
+   "Hurricane: secure your home, have water and food for 14 days and follow NMEAD alerts.",
+   "Earthquake: drop, cover and hold on; then leave carefully and check for a gas smell.",
+   "Once you're safe, let your family know."]),
 }
 
 def evaluar_riesgo_familiar(senales):
@@ -2173,8 +2212,8 @@ def evaluar_riesgo_familiar(senales):
     elif mx >= 2 or indice >= 35: etiqueta, color = "MODERADO", 2
     else: etiqueta, color = "BAJO", 0
     activos = [k for k, v in sorted(cats.items(), key=lambda kv: -kv[1]) if v >= 2]
-    planes = [{"clave": k, "titulo": PLANES[k][0], "pasos": PLANES[k][1], "motivos": motivos[k][:3]} for k in activos]
-    planes.append({"clave": "base", "titulo": PLANES["base"][0], "pasos": PLANES["base"][1], "motivos": []})
+    planes = [{"clave": k, "titulo": PLANES[k][0], "pasos": PLANES[k][1], "titulo_en": PLANES_EN[k][0], "pasos_en": PLANES_EN[k][1],
+               "motivos": motivos[k][:3]} for k in activos + ["base"]]
     nombres = {"comunicaciones": "Comunicaciones", "energia": "Energía", "suministros": "Suministros",
                "seguridad": "Seguridad nacional", "desastre": "Desastre natural"}
     return {"indice": indice, "etiqueta": etiqueta, "color": color,
