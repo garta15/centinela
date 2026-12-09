@@ -2221,7 +2221,7 @@ def evaluar_riesgo_familiar(senales):
     else: etiqueta, color = "BAJO", 0
     activos = [k for k, v in sorted(cats.items(), key=lambda kv: -kv[1]) if v >= 2]
     planes = [{"clave": k, "titulo": PLANES[k][0], "pasos": PLANES[k][1], "titulo_en": PLANES_EN[k][0], "pasos_en": PLANES_EN[k][1],
-               "motivos": motivos[k][:3]} for k in activos + ["base"]]
+               "motivos": motivos.get(k, [])[:3]} for k in activos + ["base"]]
     nombres = {"comunicaciones": "Comunicaciones", "energia": "Energía", "suministros": "Suministros",
                "seguridad": "Seguridad nacional", "desastre": "Desastre natural"}
     return {"indice": indice, "etiqueta": etiqueta, "color": color,
