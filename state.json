@@ -203,9 +203,25 @@
   "91bb42cd42fd": "2026-12-09T03:00:37+00:00",
   "091a186bb99a": "2026-12-09T04:00:32+00:00",
   "9ef9740cd1cb": "2026-12-09T05:00:37+00:00",
-  "388339e8d56a": "2026-12-09T06:00:39+00:00"
+  "388339e8d56a": "2026-12-09T06:00:39+00:00",
+  "b33761e16220": "2026-12-09T06:10:29+00:00"
  },
  "historial": [
+  {
+   "id": "b33761e16220",
+   "fuente": "IODA",
+   "categoria": "Interrupción internet",
+   "nivel": 3,
+   "nivel_txt": "ALTO",
+   "titulo": "Caída del proveedor AS6222 (CENTURYLINK-LEGACY-EMBARQ-CLTN) (US): -100%",
+   "detalle": "Fuente de datos: bgp",
+   "lat": null,
+   "lon": null,
+   "url": "https://ioda.inetintel.cc.gatech.edu/asn/6222",
+   "alcance": "familia",
+   "seccion": "eeuu",
+   "hora_utc": "2026-12-09T06:10:29+00:00"
+  },
   {
    "id": "388339e8d56a",
    "fuente": "Páginas de estado",
@@ -3190,26 +3206,10 @@
    "alcance": "global",
    "seccion": "medidores",
    "hora_utc": "2026-12-02T08:00:31+00:00"
-  },
-  {
-   "id": "fdcd92372ed3",
-   "fuente": "Medidor de prensa",
-   "categoria": "Medidor: Terrorismo y seguridad interna",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "🛡️ Terrorismo y seguridad interna: índice 72/100 (7 en 3 h · 41 en 24 h)",
-   "detalle": "FBI Data Shows Sharp Rise in Anti-Sikh Hate Crimes - Wisevoter",
-   "lat": null,
-   "lon": null,
-   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPOXRNOEVBaHJtbmVRR0lzckdhM0pTUmdjREpmT3dnT1VNblNub093bE9YVU93UC1xQWNudmtlblA0VVpCd1NiMUJ6TXhTWXR3d21TcDZTdmJDdHoyOElPeUdrMlY2R3lzdXBGNzFjX284QzlvdnZ0MG5uZ09lWWViNXV3SXZRd3RRYXJacXJNdksxdw?oc=5",
-   "alcance": "global",
-   "seccion": "medidores",
-   "hora_utc": "2026-12-02T07:20:25+00:00"
   }
  ],
- "ultimo_nivel": 2,
+ "ultimo_nivel": 3,
  "mil_caribe": [
-  2,
   3,
   2,
   3,
@@ -3295,6 +3295,7 @@
   0,
   0,
   1,
+  0,
   0,
   0,
   0,
@@ -6865,7 +6866,7 @@
   8,
   8,
   8,
-  8,
+  3,
   3,
   3,
   3,
@@ -15504,24 +15505,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "26566": {
-   "t": "2026-12-08T06:10+00:00",
-   "alt": 19098,
-   "pasos_90d": 125,
-   "prom_dia": 1.39,
-   "pasos_48h": 4,
-   "min_dia_90d": 397.7,
-   "min_dia_48h": 385.0
-  },
-  "22690": {
-   "t": "2026-12-08T06:10+00:00",
-   "alt": 1422,
-   "pasos_90d": 348,
-   "prom_dia": 3.87,
-   "pasos_48h": 7,
-   "min_dia_90d": 51.9,
-   "min_dia_48h": 50.5
-  },
   "63920": {
    "t": "2026-12-08T06:20+00:00",
    "alt": 864,
@@ -19589,6 +19572,15 @@
    "pasos_48h": 2,
    "min_dia_90d": 431.6,
    "min_dia_48h": 285.0
+  },
+  "51511": {
+   "t": "2026-12-09T06:10+00:00",
+   "alt": 2007,
+   "pasos_90d": 408,
+   "prom_dia": 4.53,
+   "pasos_48h": 9,
+   "min_dia_90d": 82.8,
+   "min_dia_48h": 89.5
   }
  },
  "diseno": {
