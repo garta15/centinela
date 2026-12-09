@@ -3210,7 +3210,6 @@
  "mil_caribe": [
   0,
   0,
-  0,
   1,
   2,
   1,
@@ -3303,7 +3302,8 @@
   0,
   0,
   0,
-  0
+  0,
+  1
  ],
  "medidores_base": {
   "telecom": [
@@ -3388,6 +3388,30 @@
   ]
  },
  "log_aviones": [
+  {
+   "hex": "ae7811",
+   "callsign": "BLKCAT5",
+   "tipo": "Q4",
+   "desc": "RQ-4 Global Hawk",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 27.97,
+   "lon": -83.52,
+   "alt": 49000,
+   "visto_utc": "2026-12-09T04:20+00:00",
+   "dist_pr_km": 2039,
+   "primera_vez_utc": "2026-12-08T19:10+00:00",
+   "trazas": [
+    {
+     "lat": 27.97,
+     "lon": -83.52,
+     "t": "2026-12-09T04:20+00:00",
+     "rumbo": 70.0,
+     "nudos": 353.0,
+     "alt": 49000
+    }
+   ]
+  },
   {
    "hex": "0aca03",
    "callsign": "LEGACY2",
@@ -3682,14 +3706,6 @@
    "dist_pr_km": 1629,
    "primera_vez_utc": "2026-11-22T15:16+00:00",
    "trazas": [
-    {
-     "lat": 25.93,
-     "lon": -80.07,
-     "t": "2026-12-09T01:20+00:00",
-     "rumbo": 112.62,
-     "nudos": 13.0,
-     "alt": 0
-    },
     {
      "lat": 25.92,
      "lon": -80.05,
@@ -4148,21 +4164,6 @@
    "visto_utc": "2026-12-08T19:10+00:00",
    "dist_pr_km": 1978,
    "primera_vez_utc": "2026-11-19T19:27+00:00",
-   "trazas": []
-  },
-  {
-   "hex": "ae7811",
-   "callsign": "BLKCAT5",
-   "tipo": "Q4",
-   "desc": "RQ-4 Global Hawk",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 27.97,
-   "lon": -83.51,
-   "alt": 46975,
-   "visto_utc": "2026-12-08T19:10+00:00",
-   "dist_pr_km": 2039,
-   "primera_vez_utc": "2026-12-08T19:10+00:00",
    "trazas": []
   },
   {
@@ -7016,7 +7017,7 @@
   8,
   8,
   8,
-  8,
+  3,
   3,
   3,
   3,
@@ -15634,7 +15635,7 @@
   }
  },
  "defcon_cache": {
-  "t": "2026-12-09T03:20+00:00",
+  "t": "2026-12-09T04:20+00:00",
   "d": {
    "defcon": 3,
    "codigo": "Round House",
@@ -15657,25 +15658,16 @@
    },
    "motivo": "U.S.-Iran Ceasefire, Blockade & Nuclear Standoff",
    "ult_24h": {
-    "Militar": 39,
-    "Ciber": 24,
+    "Militar": 40,
+    "Ciber": 26,
     "Diplomático": 4
    },
    "cambio": "Dec 9, 2026",
-   "leido_utc": "2026-12-09T03:20+00:00"
+   "leido_utc": "2026-12-09T04:20+00:00"
   }
  },
  "med_ver": 4,
  "sat_pasos": {
-  "24677": {
-   "t": "2026-12-08T04:20+00:00",
-   "alt": 1015,
-   "pasos_90d": 314,
-   "prom_dia": 3.49,
-   "pasos_48h": 7,
-   "min_dia_90d": 35.5,
-   "min_dia_48h": 34.0
-  },
   "55978": {
    "t": "2026-12-08T04:30+00:00",
    "alt": 503,
@@ -19734,6 +19726,15 @@
    "pasos_48h": 11,
    "min_dia_90d": 36.6,
    "min_dia_48h": 37.5
+  },
+  "54752": {
+   "t": "2026-12-09T04:20+00:00",
+   "alt": 500,
+   "pasos_90d": 452,
+   "prom_dia": 5.02,
+   "pasos_48h": 11,
+   "min_dia_90d": 29.5,
+   "min_dia_48h": 32.0
   }
  },
  "diseno": {
