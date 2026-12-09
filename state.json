@@ -1,7 +1,5 @@
 {
  "enviadas": {
-  "11f91b60f099": "2026-12-02T23:00:33+00:00",
-  "9a8fcc465f65": "2026-12-02T23:00:33+00:00",
   "a7ffebc0801e": "2026-12-03T00:00:32+00:00",
   "873b79c06829": "2026-12-03T01:00:34+00:00",
   "f3237e53c6c5": "2026-12-03T02:00:32+00:00",
@@ -163,9 +161,25 @@
   "bbbd8f588c8f": "2026-12-09T14:30:31+00:00",
   "deb31caf6b3d": "2026-12-09T21:52:45+00:00",
   "b4fdbe03dc0b": "2026-12-09T22:00:39+00:00",
-  "c1ce9f3ac101": "2026-12-09T22:20:43+00:00"
+  "c1ce9f3ac101": "2026-12-09T22:20:43+00:00",
+  "a68a08f81c4c": "2026-12-09T23:00:35+00:00"
  },
  "historial": [
+  {
+   "id": "a68a08f81c4c",
+   "fuente": "FAA TFR (oficial)",
+   "categoria": "Restricción aérea",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "Aumento inusual de restricciones de seguridad: 12 nuevas en 48 h (normal ≈4)",
+   "detalle": "",
+   "lat": null,
+   "lon": null,
+   "url": "https://tfr.faa.gov/",
+   "alcance": "global",
+   "seccion": "eeuu",
+   "hora_utc": "2026-12-09T23:00:35+00:00"
+  },
   {
    "id": "c1ce9f3ac101",
    "fuente": "Downdetector (prensa)",
@@ -3150,26 +3164,10 @@
    "alcance": "global",
    "seccion": "medidores",
    "hora_utc": "2026-12-02T12:20:22+00:00"
-  },
-  {
-   "id": "1d9628e02455",
-   "fuente": "EIA (oficial)",
-   "categoria": "Energía EE. UU.",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "Demanda eléctrica en Suroeste -27.8% bajo lo pronosticado",
-   "detalle": "Una caída fuerte de la demanda real frente a la esperada puede indicar apagones amplios.",
-   "lat": null,
-   "lon": null,
-   "url": "https://www.eia.gov/electricity/gridmonitor/",
-   "alcance": "global",
-   "seccion": "eeuu",
-   "hora_utc": "2026-12-02T11:00:35+00:00"
   }
  ],
  "ultimo_nivel": 2,
  "mil_caribe": [
-  2,
   3,
   4,
   2,
@@ -3264,7 +3262,8 @@
   4,
   4,
   5,
-  3
+  3,
+  4
  ],
  "medidores_base": {
   "telecom": [
@@ -3356,21 +3355,13 @@
    "desc": "",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 26.35,
-   "lon": -79.92,
+   "lat": 26.22,
+   "lon": -79.97,
    "alt": 925,
-   "visto_utc": "2026-12-09T22:50+00:00",
-   "dist_pr_km": 1641,
+   "visto_utc": "2026-12-09T23:00+00:00",
+   "dist_pr_km": 1638,
    "primera_vez_utc": "2026-12-01T17:20+00:00",
    "trazas": [
-    {
-     "lat": 27.29,
-     "lon": -80.27,
-     "t": "2026-12-09T22:00+00:00",
-     "rumbo": 293.81,
-     "nudos": 185.8,
-     "alt": 1925
-    },
     {
      "lat": 27.19,
      "lon": -80.19,
@@ -3410,6 +3401,14 @@
      "rumbo": 147.41,
      "nudos": 144.8,
      "alt": 925
+    },
+    {
+     "lat": 26.22,
+     "lon": -79.97,
+     "t": "2026-12-09T23:00+00:00",
+     "rumbo": 179.6,
+     "nudos": 142.0,
+     "alt": 925
     }
    ]
   },
@@ -3422,9 +3421,9 @@
    "pais": "EE. UU.",
    "lat": 27.82,
    "lon": -82.92,
-   "alt": 925,
-   "visto_utc": "2026-12-09T22:50+00:00",
-   "dist_pr_km": 1979,
+   "alt": 900,
+   "visto_utc": "2026-12-09T23:00+00:00",
+   "dist_pr_km": 1980,
    "primera_vez_utc": "2026-11-24T17:08+00:00",
    "trazas": [
     {
@@ -3450,6 +3449,14 @@
      "rumbo": 3.16,
      "nudos": 181.3,
      "alt": 925
+    },
+    {
+     "lat": 27.82,
+     "lon": -82.92,
+     "t": "2026-12-09T23:00+00:00",
+     "rumbo": 224.02,
+     "nudos": 165.5,
+     "alt": 900
     }
    ]
   },
@@ -3460,11 +3467,11 @@
    "desc": "",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 27.97,
-   "lon": -82.84,
-   "alt": 325,
-   "visto_utc": "2026-12-09T22:50+00:00",
-   "dist_pr_km": 1981,
+   "lat": 27.99,
+   "lon": -82.86,
+   "alt": 175,
+   "visto_utc": "2026-12-09T23:00+00:00",
+   "dist_pr_km": 1983,
    "primera_vez_utc": "2026-11-18T13:44+00:00",
    "trazas": [
     {
@@ -3482,6 +3489,38 @@
      "rumbo": 160.75,
      "nudos": 66.7,
      "alt": 325
+    },
+    {
+     "lat": 27.99,
+     "lon": -82.86,
+     "t": "2026-12-09T23:00+00:00",
+     "rumbo": 199.23,
+     "nudos": 45.5,
+     "alt": 175
+    }
+   ]
+  },
+  {
+   "hex": "ae749e",
+   "callsign": "170479",
+   "tipo": "P8",
+   "desc": "P-8 Poseidon (patrulla marítima)",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 27.86,
+   "lon": -82.51,
+   "alt": -75,
+   "visto_utc": "2026-12-09T23:00+00:00",
+   "dist_pr_km": 1947,
+   "primera_vez_utc": "2026-12-01T16:00+00:00",
+   "trazas": [
+    {
+     "lat": 27.86,
+     "lon": -82.51,
+     "t": "2026-12-09T23:00+00:00",
+     "rumbo": 220.72,
+     "nudos": 151.7,
+     "alt": -75
     }
    ]
   },
@@ -6094,21 +6133,6 @@
    "trazas": []
   },
   {
-   "hex": "ae749e",
-   "callsign": "170479",
-   "tipo": "P8",
-   "desc": "P-8 Poseidon (patrulla marítima)",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 27.98,
-   "lon": -83.5,
-   "alt": 20525,
-   "visto_utc": "2026-12-01T16:00+00:00",
-   "dist_pr_km": 2038,
-   "primera_vez_utc": "2026-12-01T16:00+00:00",
-   "trazas": []
-  },
-  {
    "hex": "ae093d",
    "callsign": "FORGE31",
    "tipo": "C560",
@@ -6957,7 +6981,6 @@
   8,
   8,
   8,
-  8,
   3,
   3,
   3,
@@ -7052,6 +7075,7 @@
   5,
   11,
   11,
+  12,
   12,
   12,
   12,
@@ -22431,7 +22455,7 @@
  },
  "log_buques_ais": {},
  "defcon_cache": {
-  "t": "2026-12-09T21:52+00:00",
+  "t": "2026-12-09T23:00+00:00",
   "d": {
    "defcon": 3,
    "codigo": "Round House",
@@ -22454,44 +22478,17 @@
    },
    "motivo": "U.S.-Iran Ceasefire, Blockade & Nuclear Standoff",
    "ult_24h": {
-    "Militar": 28,
+    "Militar": 27,
     "Ciber": 37,
     "Terrorismo": 4,
     "Diplomático": 4
    },
    "cambio": "Dec 9, 2026",
-   "leido_utc": "2026-12-09T21:52+00:00"
+   "leido_utc": "2026-12-09T23:00+00:00"
   }
  },
  "med_ver": 4,
  "sat_pasos": {
-  "28413": {
-   "t": "2026-12-08T23:00+00:00",
-   "alt": 515,
-   "pasos_90d": 235,
-   "prom_dia": 2.61,
-   "pasos_48h": 4,
-   "min_dia_90d": 15.2,
-   "min_dia_48h": 13.5
-  },
-  "03229": {
-   "t": "2026-12-08T23:00+00:00",
-   "alt": 649,
-   "pasos_90d": 266,
-   "prom_dia": 2.96,
-   "pasos_48h": 7,
-   "min_dia_90d": 21.3,
-   "min_dia_48h": 23.5
-  },
-  "63430": {
-   "t": "2026-12-08T23:00+00:00",
-   "alt": 503,
-   "pasos_90d": 284,
-   "prom_dia": 3.16,
-   "pasos_48h": 5,
-   "min_dia_90d": 18.8,
-   "min_dia_48h": 19.0
-  },
   "45461": {
    "t": "2026-12-08T23:10+00:00",
    "alt": 563,
@@ -25542,6 +25539,24 @@
    "pasos_48h": 9,
    "min_dia_90d": 51.1,
    "min_dia_48h": 51.0
+  },
+  "41038": {
+   "t": "2026-12-09T23:00+00:00",
+   "alt": 628,
+   "pasos_90d": 259,
+   "prom_dia": 2.88,
+   "pasos_48h": 7,
+   "min_dia_90d": 19.9,
+   "min_dia_48h": 21.5
+  },
+  "28908": {
+   "t": "2026-12-09T23:00+00:00",
+   "alt": 1458,
+   "pasos_90d": 354,
+   "prom_dia": 3.93,
+   "pasos_48h": 8,
+   "min_dia_90d": 53.5,
+   "min_dia_48h": 53.5
   }
  },
  "diseno": {
