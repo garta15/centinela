@@ -3199,7 +3199,6 @@
  "ultimo_nivel": 2,
  "mil_caribe": [
   4,
-  4,
   2,
   1,
   1,
@@ -3252,6 +3251,7 @@
   0,
   0,
   1,
+  0,
   0,
   0,
   0,
@@ -3385,11 +3385,11 @@
    "desc": "",
    "clase": "militar",
    "pais": "otro",
-   "lat": 18.53,
-   "lon": -69.78,
-   "alt": 1200,
-   "visto_utc": "2026-12-09T11:20+00:00",
-   "dist_pr_km": 338,
+   "lat": 18.52,
+   "lon": -69.79,
+   "alt": 1450,
+   "visto_utc": "2026-12-09T11:30+00:00",
+   "dist_pr_km": 339,
    "primera_vez_utc": "2026-12-09T11:10+00:00",
    "trazas": [
     {
@@ -3407,6 +3407,14 @@
      "rumbo": 218.66,
      "nudos": 153.7,
      "alt": 1200
+    },
+    {
+     "lat": 18.52,
+     "lon": -69.79,
+     "t": "2026-12-09T11:30+00:00",
+     "rumbo": 203.63,
+     "nudos": 157.2,
+     "alt": 1450
     }
    ]
   },
@@ -6727,7 +6735,8 @@
   "6/1752": "2026-12-08T03:10+00:00",
   "6/1756": "2026-12-08T03:40+00:00",
   "6/1898": "2026-12-08T20:50+00:00",
-  "6/2036": "2026-12-09T02:10+00:00"
+  "6/2036": "2026-12-09T02:10+00:00",
+  "6/2054": "2026-12-09T11:30+00:00"
  },
  "tfr_base": [
   8,
@@ -6804,7 +6813,6 @@
   8,
   8,
   8,
-  8,
   3,
   3,
   3,
@@ -6873,7 +6881,8 @@
   3,
   3,
   3,
-  3
+  3,
+  4
  ],
  "tfr_geo": {
   "6/6925": {
@@ -15385,6 +15394,182 @@
    "motivo": "Temporary flight restrictions",
    "texto": "!FDC 6/2036 ZAN AK..AIRSPACE 36 ZAN AIRSPACEANCHORAGE, AK..TEMPORARY FLIGHT RESTRICTION. PURSUANT TO 14 CFR SECTION 91.137(A)(1), TEMPORARY FLIGHT RESTRICTIONS ARE IN EFFECT WI AN AREA DEFINED AS 605726N1490709W (TED099028) TO 605842N1490456W (TED096028) TO 605740N1490249W (TED097029) TO 605634N1490541W (TED100029) TO THE POINT OF ORIGIN SFC-6000FT MSL EFFECTIVE 2612091600 UTC UNTIL 2612091900 UTC. ONLY RELIEF ACFT OPS ARE AUTH IN THE AIRSPACE THE ANCHORAGE /ZAN/ ARTCC, TEL 907-269-1103, 907-802-7900, IS THE CDN FAC. 2612091600-2612091900",
    "altitud": "From the surface  up to and including 6000 feet MSL"
+  },
+  "6/2054": {
+   "areas": [
+    {
+     "tipo": "poligono",
+     "puntos": [
+      [
+       41.49391456,
+       -74.59166667
+      ],
+      [
+       41.49315398,
+       -74.580113
+      ],
+      [
+       41.4908954,
+       -74.56891116
+      ],
+      [
+       41.48720761,
+       -74.55840223
+      ],
+      [
+       41.48220287,
+       -74.54890602
+      ],
+      [
+       41.47603354,
+       -74.54071134
+      ],
+      [
+       41.46888736,
+       -74.53406719
+      ],
+      [
+       41.46098176,
+       -74.52917516
+      ],
+      [
+       41.45255715,
+       -74.52618338
+      ],
+      [
+       41.44386968,
+       -74.52518206
+      ],
+      [
+       41.43518335,
+       -74.52620084
+      ],
+      [
+       41.42676205,
+       -74.52920798
+      ],
+      [
+       41.41886149,
+       -74.53411141
+      ],
+      [
+       41.41172151,
+       -74.54076163
+      ],
+      [
+       41.40555878,
+       -74.54895631
+      ],
+      [
+       41.40056024,
+       -74.55844645
+      ],
+      [
+       41.3968775,
+       -74.56894399
+      ],
+      [
+       41.39462222,
+       -74.58013046
+      ],
+      [
+       41.39386279,
+       -74.59166667
+      ],
+      [
+       41.39462222,
+       -74.60320288
+      ],
+      [
+       41.3968775,
+       -74.61438935
+      ],
+      [
+       41.40056024,
+       -74.62488689
+      ],
+      [
+       41.40555878,
+       -74.63437703
+      ],
+      [
+       41.41172151,
+       -74.64257171
+      ],
+      [
+       41.41886149,
+       -74.64922193
+      ],
+      [
+       41.42676205,
+       -74.65412536
+      ],
+      [
+       41.43518335,
+       -74.6571325
+      ],
+      [
+       41.44386968,
+       -74.65815128
+      ],
+      [
+       41.45255715,
+       -74.65714996
+      ],
+      [
+       41.46098176,
+       -74.65415818
+      ],
+      [
+       41.46888736,
+       -74.64926615
+      ],
+      [
+       41.47603354,
+       -74.642622
+      ],
+      [
+       41.48220287,
+       -74.63442732
+      ],
+      [
+       41.48720761,
+       -74.62493111
+      ],
+      [
+       41.4908954,
+       -74.61442218
+      ],
+      [
+       41.49315398,
+       -74.60322034
+      ],
+      [
+       41.49391456,
+       -74.59166667
+      ],
+      [
+       41.44388889,
+       -74.59166667
+      ],
+      [
+       41.44388889,
+       -74.59166667
+      ],
+      [
+       41.40968661,
+       -74.59159425
+      ],
+      [
+       41.40968661,
+       -74.59159425
+      ]
+     ]
+    }
+   ],
+   "motivo": "Temporary flight restrictions for Special Security Reasons",
+   "texto": "!FDC 6/2054 ZNY NY..AIRSPACE MYERS GROVE, NY..TEMPORARY FLIGHT RESTRICTIONS. PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. ANY OF THE FOLLOWING ADDITIONAL ACTIONS MAY ALSO BE TAKEN AGAINST A PILOT WHO DOES NOT COMPLY WITH THE RQMNTS OR ANY SPECIAL INSTRUCTIONS OR PROC ANNOUNCED IN THIS NOTAM:\nA) THE FAA MAY TAKE ADMINISTRATIVE ACTION, INCLUDING IMPOSING CIVIL PENALTIES AND THE SUSPENSION OR REVOCATION OF AIRMEN CERTIFICATES; OR \nB) THE UNITED STATES GOVERNMENT MAY PURSUE CRIMINAL CHARGES, INCLUDING CHARGES UNDER 49 USC SECTION 46307; OR \nC) THE UNITED STATES GOVERNMENT MAY USE DEADLY FORCE AGAINST THE AIRBORNE ACFT, IF IT IS DETERMINED THAT THE ACFT POSES AN IMMINENT SECURITY THREAT. \nPURSUANT TO 14 CFR 99.7, SPECIAL SECURITY INSTRUCTIONS, ALL ACFT FLT OPS ARE PROHIBITED: WI AN AREA DEFINED AS 3NM RADIUS OF 412638N0743530W (HUO011002.1) SFC-1000FT AGL EFFECTIVE IMMEDIATELY UNTIL 2612100100 UTC (2000 LOCAL 12/09/26). EXC AS SPECIFIED BLW: A. UAS OPS MAY B",
+   "altitud": ""
   }
  },
  "tle_cache": {
@@ -15461,33 +15646,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "42946": {
-   "t": "2026-12-08T11:30+00:00",
-   "alt": 561,
-   "pasos_90d": 515,
-   "prom_dia": 5.72,
-   "pasos_48h": 12,
-   "min_dia_90d": 36.7,
-   "min_dia_48h": 38.0
-  },
-  "21301": {
-   "t": "2026-12-08T11:30+00:00",
-   "alt": 1431,
-   "pasos_90d": 350,
-   "prom_dia": 3.89,
-   "pasos_48h": 7,
-   "min_dia_90d": 52.3,
-   "min_dia_48h": 51.0
-  },
-  "48425": {
-   "t": "2026-12-08T11:30+00:00",
-   "alt": 565,
-   "pasos_90d": 519,
-   "prom_dia": 5.77,
-   "pasos_48h": 12,
-   "min_dia_90d": 37.3,
-   "min_dia_48h": 38.5
-  },
   "21103": {
    "t": "2026-12-08T11:41+00:00",
    "alt": 1478,
@@ -19474,6 +19632,33 @@
    "pasos_48h": 11,
    "min_dia_90d": 59.4,
    "min_dia_48h": 68.0
+  },
+  "48425": {
+   "t": "2026-12-09T11:30+00:00",
+   "alt": 563,
+   "pasos_90d": 518,
+   "prom_dia": 5.76,
+   "pasos_48h": 11,
+   "min_dia_90d": 36.9,
+   "min_dia_48h": 38.5
+  },
+  "42946": {
+   "t": "2026-12-09T11:30+00:00",
+   "alt": 560,
+   "pasos_90d": 511,
+   "prom_dia": 5.68,
+   "pasos_48h": 11,
+   "min_dia_90d": 36.5,
+   "min_dia_48h": 36.5
+  },
+  "40143": {
+   "t": "2026-12-09T11:30+00:00",
+   "alt": 498,
+   "pasos_90d": 228,
+   "prom_dia": 2.53,
+   "pasos_48h": 6,
+   "min_dia_90d": 14.6,
+   "min_dia_48h": 15.0
   }
  },
  "diseno": {
