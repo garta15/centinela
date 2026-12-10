@@ -3114,7 +3114,6 @@
  "ultimo_nivel": 2,
  "mil_caribe": [
   1,
-  1,
   2,
   1,
   0,
@@ -3208,7 +3207,8 @@
   2,
   3,
   3,
-  2
+  2,
+  0
  ],
  "medidores_base": {
   "telecom": [
@@ -3587,14 +3587,6 @@
    "dist_pr_km": 449,
    "primera_vez_utc": "2026-12-05T15:30+00:00",
    "trazas": [
-    {
-     "lat": 18.46,
-     "lon": -69.98,
-     "t": "2026-12-10T19:40+00:00",
-     "rumbo": 84.61,
-     "nudos": 53.2,
-     "alt": 525
-    },
     {
      "lat": 18.45,
      "lon": -69.97,
@@ -4092,14 +4084,6 @@
    "primera_vez_utc": "2026-12-10T19:30+00:00",
    "trazas": [
     {
-     "lat": 27.23,
-     "lon": -80.64,
-     "t": "2026-12-10T19:40+00:00",
-     "rumbo": 206.78,
-     "nudos": 241.9,
-     "alt": 4050
-    },
-    {
      "lat": 26.49,
      "lon": -80.61,
      "t": "2026-12-10T19:50+00:00",
@@ -4131,14 +4115,6 @@
    "dist_pr_km": 352,
    "primera_vez_utc": "2026-12-08T17:10+00:00",
    "trazas": [
-    {
-     "lat": 18.19,
-     "lon": -70.53,
-     "t": "2026-12-10T19:40+00:00",
-     "rumbo": 69.26,
-     "nudos": 110.1,
-     "alt": 5400
-    },
     {
      "lat": 18.31,
      "lon": -70.22,
@@ -4172,14 +4148,6 @@
    "primera_vez_utc": "2026-12-10T19:40+00:00",
    "trazas": [
     {
-     "lat": 27.42,
-     "lon": -80.61,
-     "t": "2026-12-10T19:40+00:00",
-     "rumbo": 194.38,
-     "nudos": 245.7,
-     "alt": 4025
-    },
-    {
      "lat": 26.68,
      "lon": -80.67,
      "t": "2026-12-10T19:50+00:00",
@@ -4210,16 +4178,7 @@
    "visto_utc": "2026-12-10T19:40+00:00",
    "dist_pr_km": 2283,
    "primera_vez_utc": "2026-11-25T19:40+00:00",
-   "trazas": [
-    {
-     "lat": 13.69,
-     "lon": -87.44,
-     "t": "2026-12-10T19:40+00:00",
-     "rumbo": null,
-     "nudos": null,
-     "alt": 17275
-    }
-   ]
+   "trazas": []
   },
   {
    "hex": "0b1440",
@@ -4234,16 +4193,7 @@
    "visto_utc": "2026-12-10T19:40+00:00",
    "dist_pr_km": 2485,
    "primera_vez_utc": "2026-12-10T19:40+00:00",
-   "trazas": [
-    {
-     "lat": 14.91,
-     "lon": -89.67,
-     "t": "2026-12-10T19:40+00:00",
-     "rumbo": 263.39,
-     "nudos": 138.9,
-     "alt": 6950
-    }
-   ]
+   "trazas": []
   },
   {
    "hex": "ae26a5",
@@ -7246,7 +7196,8 @@
   "6/2089": "2026-12-09T21:52+00:00",
   "6/2225": "2026-12-09T22:10+00:00",
   "6/2404": "2026-12-10T14:00+00:00",
-  "6/2436": "2026-12-10T18:40+00:00"
+  "6/2436": "2026-12-10T18:40+00:00",
+  "6/2525": "2026-12-10T22:40+00:00"
  },
  "tfr_base": [
   12,
@@ -7258,7 +7209,6 @@
   12,
   12,
   12,
-  12,
   10,
   10,
   10,
@@ -7370,6 +7320,7 @@
   10,
   10,
   10,
+  11,
   11,
   11,
   11,
@@ -21724,6 +21675,182 @@
    "motivo": "Temporary flight restrictions for Special Security Reasons",
    "texto": "!FDC 6/2436 ZLC ID..AIRSPACE IDAHO FALLS, ID..TEMPORARY FLIGHT RESTRICTIONS. DECEMBER 14-18, 2026 LOCAL. PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. ANY OF THE FOLLOWING ADDITIONAL ACTIONS MAY ALSO BE TAKEN AGAINST A PILOT WHO DOES NOT COMPLY WITH THE RQMNTS OR ANY SPECIAL INSTRUCTIONS OR PROC ANNOUNCED IN THIS NOTAM:\nA) THE FAA MAY TAKE ADMINISTRATIVE ACTION, INCLUDING IMPOSING CIVIL PENALTIES AND THE SUSPENSION OR REVOCATION OF AIRMEN CERTIFICATES; OR \nB) THE UNITED STATES GOVERNMENT MAY PURSUE CRIMINAL CHARGES, INCLUDING CHARGES UNDER 49 USC SECTION 46307; OR \nC) THE UNITED STATES GOVERNMENT MAY USE DEADLY FORCE AGAINST THE AIRBORNE ACFT, IF IT IS DETERMINED THAT THE ACFT POSES AN IMMINENT SECURITY THREAT. \nPURSUANT TO 14 CFR 99.7, SPECIAL SECURITY INSTRUCTIONS, ALL ACFT FLT OPS ARE PROHIBITED: WI AN AREA DEFINED AS 435500N1124500W (DBS231025.6) TO 435500N1123900W (DBS227021.7) TO 433300N1125000W (IDA258033.6) TO 433500N1125600W (IDA261038.1) TO THE",
    "altitud": "From the surface  up to and including 8000 feet MSL"
+  },
+  "6/2525": {
+   "areas": [
+    {
+     "tipo": "poligono",
+     "puntos": [
+      [
+       46.44165479,
+       -97.40833333
+      ],
+      [
+       46.44114825,
+       -97.39996337
+      ],
+      [
+       46.43964407,
+       -97.39184818
+      ],
+      [
+       46.43718803,
+       -97.38423474
+      ],
+      [
+       46.43385487,
+       -97.37735466
+      ],
+      [
+       46.42974602,
+       -97.37141716
+      ],
+      [
+       46.42498647,
+       -97.36660265
+      ],
+      [
+       46.419721,
+       -97.36305725
+      ],
+      [
+       46.41410972,
+       -97.36088838
+      ],
+      [
+       46.40832319,
+       -97.36016156
+      ],
+      [
+       46.40253727,
+       -97.36089842
+      ],
+      [
+       46.39692772,
+       -97.3630761
+      ],
+      [
+       46.39166493,
+       -97.36662805
+      ],
+      [
+       46.38690866,
+       -97.37144605
+      ],
+      [
+       46.3828033,
+       -97.37738355
+      ],
+      [
+       46.37947342,
+       -97.38426014
+      ],
+      [
+       46.37702005,
+       -97.39186704
+      ],
+      [
+       46.37551761,
+       -97.3999734
+      ],
+      [
+       46.37501169,
+       -97.40833333
+      ],
+      [
+       46.37551761,
+       -97.41669326
+      ],
+      [
+       46.37702005,
+       -97.42479963
+      ],
+      [
+       46.37947342,
+       -97.43240653
+      ],
+      [
+       46.3828033,
+       -97.43928312
+      ],
+      [
+       46.38690866,
+       -97.44522062
+      ],
+      [
+       46.39166493,
+       -97.45003861
+      ],
+      [
+       46.39692772,
+       -97.45359057
+      ],
+      [
+       46.40253727,
+       -97.45576825
+      ],
+      [
+       46.40832319,
+       -97.4565051
+      ],
+      [
+       46.41410972,
+       -97.45577828
+      ],
+      [
+       46.419721,
+       -97.45360942
+      ],
+      [
+       46.42498647,
+       -97.45006402
+      ],
+      [
+       46.42974602,
+       -97.4452495
+      ],
+      [
+       46.43385487,
+       -97.439312
+      ],
+      [
+       46.43718803,
+       -97.43243193
+      ],
+      [
+       46.43964407,
+       -97.42481848
+      ],
+      [
+       46.44114825,
+       -97.41670329
+      ],
+      [
+       46.44165479,
+       -97.40833333
+      ],
+      [
+       46.40833333,
+       -97.40833333
+      ],
+      [
+       46.40833333,
+       -97.40833333
+      ],
+      [
+       46.28935194,
+       -96.15681111
+      ],
+      [
+       46.28935194,
+       -96.15681111
+      ]
+     ]
+    }
+   ],
+   "motivo": "Temporary flight restrictions",
+   "texto": "!FDC 6/2525 ZMP ND..AIRSPACE 12NM SE LISBON, ND..TEMPORARY FLIGHT RESTRICTION. PURSUANT TO 14 CFR SECTION 91.137(A)(1), TEMPORARY FLIGHT RESTRICTIONS ARE IN EFFECT WI AN AREA DEFINED AS 2NM RADIUS OF 462430N0972430W (FFM273052.4) SFC-2500FT MSL EFFECTIVE 2612111400 UTC UNTIL 2612130100 UTC DLY 1400-0100. MILES CITY INTERAGENCY DISPATCH, TEL 406-233-2900, /FREQ 121.275 IS IN CHARGE OF THE OPS. THE MINNEAPOLIS /ZMP/ ARTCC, TEL 651-463-5580, IS THE CDN FAC. 2612111400-2612130100",
+   "altitud": ""
   }
  },
  "tle_cache": {
@@ -21799,42 +21926,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "37180": {
-   "t": "2026-12-09T22:40+00:00",
-   "alt": 559,
-   "pasos_90d": 247,
-   "prom_dia": 2.74,
-   "pasos_48h": 6,
-   "min_dia_90d": 17.2,
-   "min_dia_48h": 18.0
-  },
-  "39012": {
-   "t": "2026-12-09T22:40+00:00",
-   "alt": 958,
-   "pasos_90d": 331,
-   "prom_dia": 3.68,
-   "pasos_48h": 8,
-   "min_dia_90d": 37.3,
-   "min_dia_48h": 40.5
-  },
-  "41099": {
-   "t": "2026-12-09T22:40+00:00",
-   "alt": 652,
-   "pasos_90d": 266,
-   "prom_dia": 2.96,
-   "pasos_48h": 6,
-   "min_dia_90d": 20.9,
-   "min_dia_48h": 19.5
-  },
-  "39013": {
-   "t": "2026-12-09T22:40+00:00",
-   "alt": 984,
-   "pasos_90d": 337,
-   "prom_dia": 3.74,
-   "pasos_48h": 8,
-   "min_dia_90d": 38.4,
-   "min_dia_48h": 41.0
-  },
   "37179": {
    "t": "2026-12-09T22:50+00:00",
    "alt": 524,
@@ -26028,6 +26119,51 @@
    "pasos_48h": 14,
    "min_dia_90d": 280.2,
    "min_dia_48h": 287.5
+  },
+  "23736": {
+   "t": "2026-12-10T22:40+00:00",
+   "alt": 19118,
+   "pasos_90d": 125,
+   "prom_dia": 1.39,
+   "pasos_48h": 4,
+   "min_dia_90d": 395.6,
+   "min_dia_48h": 380.0
+  },
+  "33433": {
+   "t": "2026-12-10T22:40+00:00",
+   "alt": 807,
+   "pasos_90d": 288,
+   "prom_dia": 3.2,
+   "pasos_48h": 8,
+   "min_dia_90d": 27.2,
+   "min_dia_48h": 31.5
+  },
+  "39239": {
+   "t": "2026-12-10T22:40+00:00",
+   "alt": 1203,
+   "pasos_90d": 381,
+   "prom_dia": 4.23,
+   "pasos_48h": 9,
+   "min_dia_90d": 49.0,
+   "min_dia_48h": 48.0
+  },
+  "57890": {
+   "t": "2026-12-10T22:40+00:00",
+   "alt": 521,
+   "pasos_90d": 484,
+   "prom_dia": 5.38,
+   "pasos_48h": 12,
+   "min_dia_90d": 32.9,
+   "min_dia_48h": 39.0
+  },
+  "53524": {
+   "t": "2026-12-10T22:40+00:00",
+   "alt": 453,
+   "pasos_90d": 427,
+   "prom_dia": 4.74,
+   "pasos_48h": 10,
+   "min_dia_90d": 26.7,
+   "min_dia_48h": 29.0
   }
  },
  "diseno": {
