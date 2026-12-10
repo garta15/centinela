@@ -116,9 +116,25 @@
   "0ad531183ff9": "2026-12-10T15:01:06+00:00",
   "bc09fff26292": "2026-12-10T16:10:30+00:00",
   "d22fb6028f8d": "2026-12-10T17:20:31+00:00",
-  "353c181a9d3d": "2026-12-10T18:10:31+00:00"
+  "353c181a9d3d": "2026-12-10T18:10:31+00:00",
+  "c1f37bbb1915": "2026-12-10T19:50:41+00:00"
  },
  "historial": [
+  {
+   "id": "c1f37bbb1915",
+   "fuente": "ADS-B (adsb.lol)",
+   "categoria": "Militar Caribe",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "6 aeronave(s) militar(es) visibles sobre el Caribe (promedio 1)",
+   "detalle": "V-22 Osprey",
+   "lat": null,
+   "lon": null,
+   "url": "https://adsb.lol/?mil",
+   "alcance": "global",
+   "seccion": "militar",
+   "hora_utc": "2026-12-10T19:50:41+00:00"
+  },
   {
    "id": "353c181a9d3d",
    "fuente": "ADS-B (adsb.lol)",
@@ -3103,26 +3119,10 @@
    "alcance": "global",
    "seccion": "medidores",
    "hora_utc": "2026-12-02T17:00:39+00:00"
-  },
-  {
-   "id": "04fbe03262b3",
-   "fuente": "Medidor de prensa",
-   "categoria": "Medidor: Comunicaciones y telecom",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "📡 Comunicaciones y telecom: índice 81/100 (3 en 3 h · 9 en 24 h)",
-   "detalle": "Encuentran vehículo en llamas en carretera de Yabucoa",
-   "lat": null,
-   "lon": null,
-   "url": "https://esnoticiapr.com/encuentran-vehiculo-en-llamas-en-carretera-de-yabucoa/",
-   "alcance": "global",
-   "seccion": "medidores",
-   "hora_utc": "2026-12-02T16:20:37+00:00"
   }
  ],
- "ultimo_nivel": 1,
+ "ultimo_nivel": 2,
  "mil_caribe": [
-  1,
   1,
   1,
   1,
@@ -3217,7 +3217,8 @@
   5,
   4,
   3,
-  3
+  3,
+  6
  ],
  "medidores_base": {
   "telecom": [
@@ -3303,6 +3304,270 @@
  },
  "log_aviones": [
   {
+   "hex": "ae2919",
+   "callsign": "C6042",
+   "tipo": "H60",
+   "desc": "",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 26.73,
+   "lon": -81.2,
+   "alt": 4000,
+   "visto_utc": "2026-12-10T19:50+00:00",
+   "dist_pr_km": 1772,
+   "primera_vez_utc": "2026-12-10T18:50+00:00",
+   "trazas": [
+    {
+     "lat": 25.91,
+     "lon": -79.75,
+     "t": "2026-12-10T19:00+00:00",
+     "rumbo": 297.0,
+     "nudos": 119.0,
+     "alt": 4000
+    },
+    {
+     "lat": 25.98,
+     "lon": -80.04,
+     "t": "2026-12-10T19:10+00:00",
+     "rumbo": 274.36,
+     "nudos": 118.3,
+     "alt": 4000
+    },
+    {
+     "lat": 26.01,
+     "lon": -80.43,
+     "t": "2026-12-10T19:20+00:00",
+     "rumbo": 272.49,
+     "nudos": 115.1,
+     "alt": 4000
+    },
+    {
+     "lat": 26.2,
+     "lon": -80.68,
+     "t": "2026-12-10T19:30+00:00",
+     "rumbo": 331.25,
+     "nudos": 128.9,
+     "alt": 4000
+    },
+    {
+     "lat": 26.48,
+     "lon": -80.91,
+     "t": "2026-12-10T19:40+00:00",
+     "rumbo": 322.29,
+     "nudos": 122.6,
+     "alt": 4000
+    },
+    {
+     "lat": 26.73,
+     "lon": -81.2,
+     "t": "2026-12-10T19:50+00:00",
+     "rumbo": 310.4,
+     "nudos": 123.4,
+     "alt": 4000
+    }
+   ]
+  },
+  {
+   "hex": "ae53f5",
+   "callsign": "NH32",
+   "tipo": "V22",
+   "desc": "V-22 Osprey",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 26.49,
+   "lon": -80.61,
+   "alt": 3000,
+   "visto_utc": "2026-12-10T19:50+00:00",
+   "dist_pr_km": 1709,
+   "primera_vez_utc": "2026-12-10T19:30+00:00",
+   "trazas": [
+    {
+     "lat": 27.91,
+     "lon": -80.6,
+     "t": "2026-12-10T19:30+00:00",
+     "rumbo": 171.29,
+     "nudos": 250.9,
+     "alt": 4000
+    },
+    {
+     "lat": 27.23,
+     "lon": -80.64,
+     "t": "2026-12-10T19:40+00:00",
+     "rumbo": 206.78,
+     "nudos": 241.9,
+     "alt": 4050
+    },
+    {
+     "lat": 26.49,
+     "lon": -80.61,
+     "t": "2026-12-10T19:50+00:00",
+     "rumbo": 163.99,
+     "nudos": 253.8,
+     "alt": 3000
+    }
+   ]
+  },
+  {
+   "hex": "0c4056",
+   "callsign": "FAD7509",
+   "tipo": "TUCR",
+   "desc": "",
+   "clase": "militar",
+   "pais": "Rep. Dominicana",
+   "lat": 18.31,
+   "lon": -70.22,
+   "alt": 5475,
+   "visto_utc": "2026-12-10T19:50+00:00",
+   "dist_pr_km": 383,
+   "primera_vez_utc": "2026-12-08T17:10+00:00",
+   "trazas": [
+    {
+     "lat": 18.49,
+     "lon": -69.77,
+     "t": "2026-12-10T17:10+00:00",
+     "rumbo": 209.82,
+     "nudos": 94.5,
+     "alt": 700
+    },
+    {
+     "lat": 18.34,
+     "lon": -70.12,
+     "t": "2026-12-10T17:20+00:00",
+     "rumbo": 254.93,
+     "nudos": 134.6,
+     "alt": 4425
+    },
+    {
+     "lat": 18.35,
+     "lon": -70.51,
+     "t": "2026-12-10T17:30+00:00",
+     "rumbo": 290.14,
+     "nudos": 127.8,
+     "alt": 4425
+    },
+    {
+     "lat": 18.19,
+     "lon": -70.53,
+     "t": "2026-12-10T19:40+00:00",
+     "rumbo": 69.26,
+     "nudos": 110.1,
+     "alt": 5400
+    },
+    {
+     "lat": 18.31,
+     "lon": -70.22,
+     "t": "2026-12-10T19:50+00:00",
+     "rumbo": 66.94,
+     "nudos": 109.8,
+     "alt": 5475
+    }
+   ]
+  },
+  {
+   "hex": "ae53f6",
+   "callsign": "NH32",
+   "tipo": "V22",
+   "desc": "V-22 Osprey",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 26.68,
+   "lon": -80.67,
+   "alt": 3000,
+   "visto_utc": "2026-12-10T19:50+00:00",
+   "dist_pr_km": 1724,
+   "primera_vez_utc": "2026-12-10T19:40+00:00",
+   "trazas": [
+    {
+     "lat": 27.42,
+     "lon": -80.61,
+     "t": "2026-12-10T19:40+00:00",
+     "rumbo": 194.38,
+     "nudos": 245.7,
+     "alt": 4025
+    },
+    {
+     "lat": 26.68,
+     "lon": -80.67,
+     "t": "2026-12-10T19:50+00:00",
+     "rumbo": 162.88,
+     "nudos": 261.6,
+     "alt": 3000
+    }
+   ]
+  },
+  {
+   "hex": "ae0e39",
+   "callsign": "G26645",
+   "tipo": "H60",
+   "desc": "",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 27.42,
+   "lon": -82.67,
+   "alt": 700,
+   "visto_utc": "2026-12-10T19:50+00:00",
+   "dist_pr_km": 1937,
+   "primera_vez_utc": "2026-12-10T19:50+00:00",
+   "trazas": [
+    {
+     "lat": 27.42,
+     "lon": -82.67,
+     "t": "2026-12-10T19:50+00:00",
+     "rumbo": 132.38,
+     "nudos": 108.3,
+     "alt": 700
+    }
+   ]
+  },
+  {
+   "hex": "ae53f8",
+   "callsign": "NH33",
+   "tipo": "V22",
+   "desc": "V-22 Osprey",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 27.3,
+   "lon": -80.65,
+   "alt": 4025,
+   "visto_utc": "2026-12-10T19:50+00:00",
+   "dist_pr_km": 1758,
+   "primera_vez_utc": "2026-12-10T19:50+00:00",
+   "trazas": [
+    {
+     "lat": 27.3,
+     "lon": -80.65,
+     "t": "2026-12-10T19:50+00:00",
+     "rumbo": 194.34,
+     "nudos": 230.2,
+     "alt": 4025
+    }
+   ]
+  },
+  {
+   "hex": "ae53ee",
+   "callsign": "NH34",
+   "tipo": "V22",
+   "desc": "V-22 Osprey",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 27.59,
+   "lon": -80.63,
+   "alt": 4025,
+   "visto_utc": "2026-12-10T19:50+00:00",
+   "dist_pr_km": 1773,
+   "primera_vez_utc": "2026-12-10T19:50+00:00",
+   "trazas": [
+    {
+     "lat": 27.59,
+     "lon": -80.63,
+     "t": "2026-12-10T19:50+00:00",
+     "rumbo": 188.26,
+     "nudos": 243.5,
+     "alt": 4025
+    }
+   ]
+  },
+  {
    "hex": "ae68b8",
    "callsign": "11-3097",
    "tipo": "D328",
@@ -3367,150 +3632,6 @@
    ]
   },
   {
-   "hex": "ae2919",
-   "callsign": "C6042",
-   "tipo": "H60",
-   "desc": "",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 26.48,
-   "lon": -80.91,
-   "alt": 4000,
-   "visto_utc": "2026-12-10T19:40+00:00",
-   "dist_pr_km": 1733,
-   "primera_vez_utc": "2026-12-10T18:50+00:00",
-   "trazas": [
-    {
-     "lat": 25.75,
-     "lon": -79.37,
-     "t": "2026-12-10T18:50+00:00",
-     "rumbo": 292.54,
-     "nudos": 114.8,
-     "alt": 3900
-    },
-    {
-     "lat": 25.91,
-     "lon": -79.75,
-     "t": "2026-12-10T19:00+00:00",
-     "rumbo": 297.0,
-     "nudos": 119.0,
-     "alt": 4000
-    },
-    {
-     "lat": 25.98,
-     "lon": -80.04,
-     "t": "2026-12-10T19:10+00:00",
-     "rumbo": 274.36,
-     "nudos": 118.3,
-     "alt": 4000
-    },
-    {
-     "lat": 26.01,
-     "lon": -80.43,
-     "t": "2026-12-10T19:20+00:00",
-     "rumbo": 272.49,
-     "nudos": 115.1,
-     "alt": 4000
-    },
-    {
-     "lat": 26.2,
-     "lon": -80.68,
-     "t": "2026-12-10T19:30+00:00",
-     "rumbo": 331.25,
-     "nudos": 128.9,
-     "alt": 4000
-    },
-    {
-     "lat": 26.48,
-     "lon": -80.91,
-     "t": "2026-12-10T19:40+00:00",
-     "rumbo": 322.29,
-     "nudos": 122.6,
-     "alt": 4000
-    }
-   ]
-  },
-  {
-   "hex": "ae53f5",
-   "callsign": "NH32",
-   "tipo": "V22",
-   "desc": "V-22 Osprey",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 27.23,
-   "lon": -80.64,
-   "alt": 4050,
-   "visto_utc": "2026-12-10T19:40+00:00",
-   "dist_pr_km": 1753,
-   "primera_vez_utc": "2026-12-10T19:30+00:00",
-   "trazas": [
-    {
-     "lat": 27.91,
-     "lon": -80.6,
-     "t": "2026-12-10T19:30+00:00",
-     "rumbo": 171.29,
-     "nudos": 250.9,
-     "alt": 4000
-    },
-    {
-     "lat": 27.23,
-     "lon": -80.64,
-     "t": "2026-12-10T19:40+00:00",
-     "rumbo": 206.78,
-     "nudos": 241.9,
-     "alt": 4050
-    }
-   ]
-  },
-  {
-   "hex": "0c4056",
-   "callsign": "FAD7509",
-   "tipo": "TUCR",
-   "desc": "",
-   "clase": "militar",
-   "pais": "Rep. Dominicana",
-   "lat": 18.19,
-   "lon": -70.53,
-   "alt": 5400,
-   "visto_utc": "2026-12-10T19:40+00:00",
-   "dist_pr_km": 416,
-   "primera_vez_utc": "2026-12-08T17:10+00:00",
-   "trazas": [
-    {
-     "lat": 18.49,
-     "lon": -69.77,
-     "t": "2026-12-10T17:10+00:00",
-     "rumbo": 209.82,
-     "nudos": 94.5,
-     "alt": 700
-    },
-    {
-     "lat": 18.34,
-     "lon": -70.12,
-     "t": "2026-12-10T17:20+00:00",
-     "rumbo": 254.93,
-     "nudos": 134.6,
-     "alt": 4425
-    },
-    {
-     "lat": 18.35,
-     "lon": -70.51,
-     "t": "2026-12-10T17:30+00:00",
-     "rumbo": 290.14,
-     "nudos": 127.8,
-     "alt": 4425
-    },
-    {
-     "lat": 18.19,
-     "lon": -70.53,
-     "t": "2026-12-10T19:40+00:00",
-     "rumbo": 69.26,
-     "nudos": 110.1,
-     "alt": 5400
-    }
-   ]
-  },
-  {
    "hex": "0c405c",
    "callsign": "FAD3080",
    "tipo": "A169",
@@ -3531,30 +3652,6 @@
      "rumbo": 84.61,
      "nudos": 53.2,
      "alt": 525
-    }
-   ]
-  },
-  {
-   "hex": "ae53f6",
-   "callsign": "NH32",
-   "tipo": "V22",
-   "desc": "V-22 Osprey",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 27.42,
-   "lon": -80.61,
-   "alt": 4025,
-   "visto_utc": "2026-12-10T19:40+00:00",
-   "dist_pr_km": 1762,
-   "primera_vez_utc": "2026-12-10T19:40+00:00",
-   "trazas": [
-    {
-     "lat": 27.42,
-     "lon": -80.61,
-     "t": "2026-12-10T19:40+00:00",
-     "rumbo": 194.38,
-     "nudos": 245.7,
-     "alt": 4025
     }
    ]
   },
@@ -3772,14 +3869,6 @@
    "dist_pr_km": 1954,
    "primera_vez_utc": "2026-11-24T16:16+00:00",
    "trazas": [
-    {
-     "lat": 27.91,
-     "lon": -82.69,
-     "t": "2026-12-10T16:50+00:00",
-     "rumbo": null,
-     "nudos": 6.2,
-     "alt": "ground"
-    },
     {
      "lat": 27.99,
      "lon": -82.81,
@@ -4229,14 +4318,6 @@
    "primera_vez_utc": "2026-12-10T16:10+00:00",
    "trazas": [
     {
-     "lat": 25.53,
-     "lon": -80.21,
-     "t": "2026-12-10T16:50+00:00",
-     "rumbo": 14.56,
-     "nudos": 187.0,
-     "alt": 1925
-    },
-    {
      "lat": 25.43,
      "lon": -80.33,
      "t": "2026-12-10T17:20+00:00",
@@ -4333,14 +4414,6 @@
    "primera_vez_utc": "2026-12-08T15:10+00:00",
    "trazas": [
     {
-     "lat": 26.83,
-     "lon": -83.22,
-     "t": "2026-12-10T16:50+00:00",
-     "rumbo": null,
-     "nudos": null,
-     "alt": 27000
-    },
-    {
      "lat": 26.52,
      "lon": -82.77,
      "t": "2026-12-10T17:00+00:00",
@@ -4388,14 +4461,6 @@
    "dist_pr_km": 1711,
    "primera_vez_utc": "2026-11-24T17:16+00:00",
    "trazas": [
-    {
-     "lat": 26.94,
-     "lon": -80.34,
-     "t": "2026-12-10T16:50+00:00",
-     "rumbo": 269.24,
-     "nudos": 75.0,
-     "alt": 975
-    },
     {
      "lat": 27.07,
      "lon": -80.54,
@@ -7020,51 +7085,6 @@
    "dist_pr_km": 230,
    "primera_vez_utc": "2026-11-25T08:10+00:00",
    "trazas": []
-  },
-  {
-   "hex": "e401ac",
-   "callsign": "PRHBY",
-   "tipo": "E550",
-   "desc": "",
-   "clase": "militar",
-   "pais": "Brasil",
-   "lat": 27.71,
-   "lon": -79.74,
-   "alt": 13875,
-   "visto_utc": "2026-12-01T00:20+00:00",
-   "dist_pr_km": 1708,
-   "primera_vez_utc": "2026-11-30T22:40+00:00",
-   "trazas": []
-  },
-  {
-   "hex": "ae220d",
-   "callsign": "SHARK71",
-   "tipo": "C30J",
-   "desc": "",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 27.77,
-   "lon": -80.68,
-   "alt": 26000,
-   "visto_utc": "2026-11-30T22:50+00:00",
-   "dist_pr_km": 1789,
-   "primera_vez_utc": "2026-11-30T17:00+00:00",
-   "trazas": []
-  },
-  {
-   "hex": "ae67d2",
-   "callsign": "sin identificar",
-   "tipo": "?",
-   "desc": "",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 26.96,
-   "lon": -80.47,
-   "alt": 28000,
-   "visto_utc": "2026-11-30T21:40+00:00",
-   "dist_pr_km": 1723,
-   "primera_vez_utc": "2026-11-30T21:40+00:00",
-   "trazas": []
   }
  ],
  "log_buques": [
@@ -7421,7 +7441,6 @@
   4,
   4,
   4,
-  4,
   5,
   5,
   5,
@@ -7552,6 +7571,7 @@
   10,
   10,
   10,
+  11,
   11,
   11,
   11,
@@ -26359,6 +26379,15 @@
    "pasos_48h": 7,
    "min_dia_90d": 51.9,
    "min_dia_48h": 51.0
+  },
+  "40878": {
+   "t": "2026-12-10T19:50+00:00",
+   "alt": 1212,
+   "pasos_90d": 351,
+   "prom_dia": 3.9,
+   "pasos_48h": 8,
+   "min_dia_90d": 44.2,
+   "min_dia_48h": 41.0
   }
  },
  "diseno": {
