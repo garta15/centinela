@@ -3,13 +3,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="index,follow">
 <meta name="referrer" content="no-referrer">
-<title>Alerta PR</title>
+<title>Clima por pueblo en Puerto Rico | Alerta PR</title>
+<meta name="description" content="Temperatura, lluvia, viento y polvo del Sahara por pueblo en Puerto Rico, con avisos del Servicio Nacional de Meteorología.">
+<link rel="canonical" href="https://www.alertapr.com/clima.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Alerta PR"><meta property="og:locale" content="es_PR">
+<meta property="og:title" content="Clima por pueblo en Puerto Rico | Alerta PR"><meta property="og:description" content="Temperatura, lluvia, viento y polvo del Sahara por pueblo en Puerto Rico, con avisos del Servicio Nacional de Meteorología."><meta property="og:url" content="https://www.alertapr.com/clima.html">
+<meta property="og:image" content="https://www.alertapr.com/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Alerta PR: clima y riesgos en Puerto Rico en tiempo real">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Clima por pueblo en Puerto Rico | Alerta PR"><meta name="twitter:description" content="Temperatura, lluvia, viento y polvo del Sahara por pueblo en Puerto Rico, con avisos del Servicio Nacional de Meteorología."><meta name="twitter:image" content="https://www.alertapr.com/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <meta name="theme-color" content="#0A1626">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<link rel="stylesheet" href="/vendor/leaflet/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
+<script src="/vendor/leaflet/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
 <style>
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 :root{color-scheme:light dark;--bg:#0f1115;--fg:#e8e8ea;--mut:#9aa0a6;--card:#181b22;--line:#2a2f3a}
 @media (prefers-color-scheme:light){:root{--bg:#f6f7f9;--fg:#15171c;--mut:#5f6368;--card:#fff;--line:#e3e5e8}}
 *{box-sizing:border-box}body{margin:0;font:16px/1.45 -apple-system,system-ui,sans-serif;background:var(--bg);color:var(--fg)}
@@ -245,7 +252,7 @@ body.vmapa main{max-width:1240px}
 .tsu2 p{margin:0 0 8px;line-height:1.45}.tsu2-b{display:flex;justify-content:center;gap:8px;margin:10px 0 6px;padding:12px;border-radius:12px;background:#F5C518;color:#111;font-weight:700;text-decoration:none;box-shadow:0 0 18px rgba(245,197,24,.45)}
 .tsu2-f a{color:inherit}
 @media (prefers-reduced-motion:reduce){.tsu2-h i{animation:none}}
-.legal{margin:26px 0 8px;font-size:12px;color:var(--mut);text-align:center}.legal a{color:var(--mut)}.legal .firma{display:inline-block;margin-top:8px;font-size:11px;letter-spacing:.02em}.legal .firma a{color:#3EE0C8;text-decoration:none}.legal .firma a:hover{text-shadow:0 0 8px rgba(62,224,200,.7)}
+.legal{margin:26px 0 8px;font-size:12px;color:var(--mut);text-align:center}.legal a{color:var(--mut)}.legal p{margin:0 0 4px}.legal nav{display:inline}.legal .firma{display:inline-block;margin-top:8px;font-size:11px;letter-spacing:.02em}.legal .firma a{color:#3EE0C8;text-decoration:none}.legal .firma a:hover{text-shadow:0 0 8px rgba(62,224,200,.7)}
 
 /* nivel 5: la página entera pasa a negro */
 body.nivel5{--bg:#000;--card:#0B0B0B;--carta:#060606;--line:#2C2C2C;background:#000!important;background-image:none!important}
@@ -398,6 +405,8 @@ path.polvo{filter:blur(12px)}
 function reducirIr(){try{return matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return false}}</script>
 </head><body><script>try{if((performance.getEntriesByType("navigation")[0]||{}).type==="reload"&&!/[?&]quedar/.test(location.search))location.replace("./?intro=1")}catch(e){}</script>
 
+<h1 class="sr-only">Clima por pueblo en Puerto Rico</h1>
+<noscript><p style="padding:20px;max-width:640px">Alerta PR vigila en tiempo real el clima, los temblores, la luz, el agua, el espacio aéreo y las noticias que afectan a Puerto Rico. Activa JavaScript para ver el panel y el mapa.</p></noscript>
 <div id="intro" hidden role="img" aria-label="Introducción: radar sobre Puerto Rico">
   <canvas id="ic"></canvas><button class="isaltar" type="button" onclick="introOpciones()">Saltar</button><div class="ilang" id="ilang" role="group" aria-label="Idioma / Language" data-noi18n><button type="button" data-l="es" onclick="aprIdioma('es')">ES</button><button type="button" data-l="en" onclick="aprIdioma('en')">EN</button></div>
   <div class="iui"><div class="imarca" id="imarca"><span class="iwm"><span class="iwm-a">ALERTA</span><span class="iwm-o">OSINT</span><span class="iwm-pr">PR</span></span></div>
@@ -734,7 +743,7 @@ function tipoNave(a){if(/^(Q4|Q9|Q1|Q25|RQ4|MQ4|MQ9|MQ1|MQ25|RQ170|GLHK|HRON|HER
     const rum=(Math.atan2((u[1]-a0[1])*Math.cos(u[0]*Math.PI/180),u[0]-a0[0])*180/Math.PI+360)%360;
     const vivo=Date.now()-new Date(x.fin_utc).getTime()<25*60e3;
     L.marker(u,{icon:L.divIcon({className:"",html:`<div class="ico-avion${vivo?" vivo":""}" style="border-bottom-color:#fff;transform:rotate(${rum}deg)"></div>`,iconSize:[14,16],iconAnchor:[7,8]})})
-     .bindTooltip(`${x.registro}${vivo?" · volando ahora":" · "+fechaPR(x.fin_utc)}`,{direction:"top"}).on("click",ab).addTo(lsi);});
+     .bindTooltip(`${esc(x.registro)}${vivo?" · volando ahora":" · "+fechaPR(x.fin_utc)}`,{direction:"top"}).on("click",ab).addTo(lsi);});
   if(location.hash==="#siembra"&&vp.mas_largo&&(vp.mas_largo.puntos||[]).length)setTimeout(()=>MAPA.fitBounds(vp.mas_largo.puntos,{padding:[30,30]}),300);
   else if(location.hash==="#siembra"&&vp.ultimo&&(vp.ultimo.puntos||[]).length)setTimeout(()=>MAPA.fitBounds(vp.ultimo.puntos,{padding:[30,30]}),300);
   // --- satélites ---
@@ -1003,7 +1012,7 @@ function defconHTML(d){const x=d.defcon||{};if(!x.defcon)return"";
   const c24=Object.entries(x.ult_24h||{}).map(([k,v])=>`<span class="chip2">${esc(k)} <b>${v}</b></span>`).join("");
   return `<p class="det">Escala al revés: <b>5</b> es normal y <b>1</b> es lo máximo. El nivel oficial es secreto; esto es la estimación de un sitio privado con fuentes abiertas.</p>
     <ol class="escalera dc">${esc5}</ol>
-    <p style="margin:12px 0 4px"><b>DEFCON ${x.defcon}</b>${x.codigo?` <span class="det">(${esc(x.codigo)})</span>`:""}${x.nuclear?` · Riesgo nuclear <b>${x.nuclear}</b>`:""}</p>
+    <p style="margin:12px 0 4px"><b>DEFCON ${esc(x.defcon)}</b>${x.codigo?` <span class="det">(${esc(x.codigo)})</span>`:""}${x.nuclear?` · Riesgo nuclear <b>${esc(x.nuclear)}</b>`:""}</p>
     ${x.motivo?`<p class="det">Motivo principal (en inglés): ${emo(x.motivo)}</p>`:""}
     ${pr.length?`<div class="bloque"><h3>Comandos más relevantes para Puerto Rico</h3><ul class="lista">${pr.map(fila2).join("")}</ul></div>`:""}
     ${resto.length?`<details class="plan"><summary>Otros ${resto.length} comandos</summary><ul class="lista">${resto.map(fila2).join("")}</ul></details>`:""}
@@ -1155,7 +1164,7 @@ function pintar(d){window.__ESTADO=d;
   const nuevasTfr=(d.tfrs||[]).filter(t=>t.nuevo).length;
   const fallas=Object.values(d.fuentes||{}).filter(v=>!v.ok).length;
   const ultAv=(d.log_aviones||[])[0], ultBq=(d.log_buques||[])[0];
-  app.innerHTML=`<header class="cab"><a class="marca irintro" href="./?intro=1" onclick="irIntro(event,this)" title="Ir al inicio"><img src="radar.svg" class="logo" alt="" width="34" height="34"><span class="wm" aria-label="Alerta PR, OSINT"><span class="wm-a">ALERTA</span><span class="wm-o">OSINT</span><span class="wm-pr">PR</span></span></a>
+  app.innerHTML=`<header class="cab"><a class="marca irintro" href="./?intro=1" onclick="irIntro(event,this)" title="Ir al inicio"><img src="radar.svg" class="logo" alt="Alerta PR" width="34" height="34"><span class="wm" aria-label="Alerta PR, OSINT"><span class="wm-a">ALERTA</span><span class="wm-o">OSINT</span><span class="wm-pr">PR</span></span></a>
       <div class="det">Actualizado ${hace(d.actualizado_utc)}</div></header>
     <section class="hero2" style="--c:${COL[n]}"><div class="hz">Nivel de amenaza en Puerto Rico</div>
       <div class="nivel">${FR[n]}</div><div class="nnum">Nivel ${n} de 5</div><ol class="escalera" aria-label="Escala de amenaza">${esc5}</ol>
@@ -1192,7 +1201,7 @@ function pintar(d){window.__ESTADO=d;
       fila("avisos","alerta","Avisos en este dispositivo","6 am, 11 am y 9 pm, y solo lo urgente entre medio",null,`<div id="avisosCtl" class="det"></div><p class="det" style="margin-top:10px">Recibes un resumen a las 6:00 am, 11:00 am y 9:00 pm con el nivel de alerta y cuántas noticias nuevas hubo. Entre esas horas solo te avisamos una vez si una noticia lleva 3 horas o más en casi todos los noticieros de PR, o si hay una emergencia oficial (huracán, tsunami, apagón general confirmado o sismo de 4.5 o más cerca de la isla). En iPhone funcionan después de instalar Alerta PR en la pantalla de inicio.</p>`)+
       fila("historial","reloj","Historial de alertas","",null,`<ul class="lista">${hist}</ul>`)+
       fila("fuentes","base","Fuentes",fallas?`${fallas} sin responder ahora`:"Todas responden",null,`<ul class="cols">${fu}</ul><h3 style="margin-top:14px">Consulta manual</h3><ul class="cols">${man}</ul>`))}
-    <p class="legal">Cada noticia pertenece a su medio y periodista; aquí solo se enlaza a la fuente original.<br><a href="fuentes.html">Fuentes y derechos de autor</a> · <a href="privacidad.html">Privacidad</a> · <a href="terminos.html">Términos</a><br><span class="firma">Design by <a href="https://www.wd3.dev" target="_blank" rel="noopener">WD3 LLC</a></span></p>`;
+    <footer class="legal"><p>Cada noticia pertenece a su medio y periodista; aquí solo se enlaza a la fuente original.</p><nav aria-label="Enlaces del sitio"><a href="fuentes.html">Fuentes y derechos de autor</a> · <a href="privacidad.html">Privacidad</a> · <a href="terminos.html">Términos</a></nav><br><span class="firma">Design by <a href="https://www.wd3.dev" target="_blank" rel="noopener">WD3 LLC</a></span></footer>`;
   document.body.classList.toggle("nivel5",n===5);
   document.getElementById("login").hidden=true; app.hidden=false;
 

@@ -2,11 +2,15 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="color-scheme" content="dark"><meta name="theme-color" content="#07090C">
-<title>Mapa · Alerta PR</title>
+<title>Mapa 3D en vivo de Puerto Rico y el mundo | Alerta PR</title>
+<meta name="description" content="Globo 3D en vivo con temblores, aviones, barcos, satélites, zonas restringidas y alertas que afectan a Puerto Rico, EE. UU. y el mundo.">
+<link rel="canonical" href="https://www.alertapr.com/beta.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Alerta PR"><meta property="og:locale" content="es_PR"><meta property="og:title" content="Mapa 3D en vivo de Puerto Rico y el mundo | Alerta PR"><meta property="og:description" content="Globo 3D en vivo con temblores, aviones, barcos, satélites, zonas restringidas y alertas que afectan a Puerto Rico, EE. UU. y el mundo."><meta property="og:url" content="https://www.alertapr.com/beta.html"><meta property="og:image" content="https://www.alertapr.com/og.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="favicon-v3.svg"><link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="apple-touch-icon.png"><script src="/i18n.js"></script><link rel="manifest" href="/manifest.webmanifest"><script src="/instalar.js" defer></script><script src="/avisos.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 :root{--bg:#07090C;--tx:#EEF1F6;--mut:#8B97A8;--line:rgba(120,150,190,.18);--glass:rgba(14,19,27,.72);--az:#4DA3FF;--am:#FFB020;--ro:#FF4D4D;--ve:#22C55E;--na:#FF8C1A;--ama:#FFD34D}
 *{box-sizing:border-box}
 html,body{touch-action:none;overscroll-behavior:none;-webkit-text-size-adjust:100%;-webkit-user-select:none;user-select:none}
@@ -190,7 +194,7 @@ body.nivel5,body.nivel5 #globo{background:#000!important}body.nivel5::before{con
 @media (prefers-reduced-motion:reduce){.irintro img{transition:none}.irintro.on img{transform:none}}
 </style><script>function irIntro(e,el){e.preventDefault();el.classList.add("on");setTimeout(()=>{location.href="./?intro=1"},reducirIr()?0:550)}
 function reducirIr(){try{return matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return false}}</script>
-</head><body><script>try{if((performance.getEntriesByType("navigation")[0]||{}).type==="reload"&&!/[?&]quedar/.test(location.search))location.replace("./?intro=1")}catch(e){}</script>
+</head><body><h1 class="sr-only">Mapa 3D en vivo de Puerto Rico y el mundo</h1><script>try{if((performance.getEntriesByType("navigation")[0]||{}).type==="reload"&&!/[?&]quedar/.test(location.search))location.replace("./?intro=1")}catch(e){}</script>
 <script>try{if(localStorage.getItem("apr_mapa")==="clasica"&&!location.search.includes("moderna"))localStorage.setItem("apr_mapa","moderna")}catch(e){}</script>
 <canvas id="estrellas" aria-hidden="true"></canvas>
 <div id="globo" aria-label="Globo con noticias y elementos de seguridad alrededor de Puerto Rico"></div>
@@ -545,7 +549,7 @@ function pasosHTML(x){if(!x)return"";const N=["Normal","Algo alto","Alto","Anorm
   return `<div style="border-top:1px solid var(--line);margin-top:10px;padding-top:10px">
     <p style="margin:0 0 6px">En los últimos 3 meses pasó sobre Puerto Rico unas <b>${String(x.prom_dia).replace(".",",")} veces al día</b> en promedio (${x.pasos_90d} pasos). En las últimas 48 h: <b>${x.pasos_48h} pasos</b>, unos ${Math.round(x.min_dia_48h)} min al día a la vista.</p>
     <div style="display:flex;gap:4px;margin:8px 0 4px">${N.map((t,i)=>`<div style="flex:1;text-align:center;font-size:12px;padding:5px 2px;border-radius:6px;${i===x.nivel?`background:${K[i]};color:#fff;font-weight:600`:`background:rgba(255,255,255,.06);color:var(--mut)`}">${t}</div>`).join("")}</div>
-    <p class="met">Comparado con otros satélites de órbita parecida (${x.orbita}): ${String(x.veces_lo_normal).replace(".",",")} veces lo normal. Calculado con su órbita actual; si cambió de órbita en estos meses, el promedio es aproximado.</p></div>`}
+    <p class="met">Comparado con otros satélites de órbita parecida (${esc(x.orbita)}): ${String(x.veces_lo_normal).replace(".",",")} veces lo normal. Calculado con su órbita actual; si cambió de órbita en estos meses, el promedio es aproximado.</p></div>`}
 function filaNoticia(n,abierta){const gv=gravedad(n),c=COLG[gv];
   return `<div style="border-top:1px solid var(--line);padding:10px 0"><span class="pill" style="--c:${c}">${["En calma","De cuidado","Grave"][gv]}</span><span class="pill" style="--c:${n.validacion==="alta"?C.ve:n.validacion==="media"?C.am:"#6B7787"}">Validación ${n.validacion||"baja"}</span>${n.primero&&(n.eco_medios||0)>=2?`<span class="pill" style="--c:#fff">Lo publicó primero</span>`:""}
     <div><a href="${esc(url(n.url))}" target="_blank" rel="noopener">${esc(limpio(n.titulo))} ↗</a></div>
@@ -575,7 +579,7 @@ function clic(p){if(p.tipo==="medio"){volar(p.m.sede[0],p.m.sede[1],MOVIL?.16:.1
   if(p.tipo==="puerto"){const x=p.p;return abrir(`<h3 id="htit">${esc(limpio(x.nombre))}</h3><span class="pill" style="--c:${p.c}">${esc(x.estado)}</span><p class="met">${esc(x.rol||"")}</p>`)}
   if(p.tipo==="tfr"){const t=p.t;return abrir(`<h3 id="htit">Zona aérea restringida ${esc(t.id)}</h3><span class="pill" style="--c:${p.c}">${t.nueva?"Nueva (últimas 48 h)":"Lleva más de 48 h"}</span><p class="met">${esc(t.lugar)} · ${esc(limpio(t.motivo||""))}</p><a href="${esc(url(t.url))}" target="_blank" rel="noopener">Ver en la FAA ↗</a>`)}
   if(p.tipo==="arpt"){const a=p.a,nn=noticiasArpt(a.arpt),est=a.nivel>=3?"Cerrado o vuelos detenidos":a.nivel>=1?"Demoras o incidente":"Sin novedades";
-    return abrir(`<h3 id="htit">Aeropuerto ${esc(a.arpt)} <span class="met">· ${esc((ARPT_NOM[a.arpt]||"").split("|")[0].replace(/\\/g,""))}</span></h3><span class="pill" style="--c:${p.c}">${est}</span>
+    return abrir(`<h3 id="htit">Aeropuerto ${a.arpt} <span class="met">· ${esc((ARPT_NOM[a.arpt]||"").split("|")[0].replace(/\\/g,""))}</span></h3><span class="pill" style="--c:${p.c}">${est}</span>
       ${(a.problemas||[]).map(x=>`<p style="margin:8px 0 2px"><b>${esc(x.tipo)}</b>${x.fin?` · hasta ${esc(x.fin)}`:""}</p><p class="met" style="margin:0">${esc(x.motivo||"")}</p>`).join("")||'<p class="met">La FAA no reporta cierres, demoras ni vuelos detenidos.</p>'}
       ${nn.length?`<h3 style="margin-top:14px;font-size:15px">Noticias relacionadas</h3>`+nn.slice(0,6).map(n=>filaNoticia(n,true)).join(""):(a.nivel>=1?'<p class="met">No hay noticias que mencionen este aeropuerto todavía.</p>':"")}`)}
 }
@@ -591,7 +595,7 @@ function pintarFeed(){if(!D)return;const geo=D.geo||[];
   if(FIL==="graves")L=L.filter(n=>gravedad(n)===2);if(FIL==="cuidado")L=L.filter(n=>gravedad(n)===1);if(FIL==="validadas")L=L.filter(n=>n.validacion==="alta"||n.validacion==="media");
   document.getElementById("fcount").textContent=`${L.length} en las últimas 24 h · desliza para ver una a una`;
   document.getElementById("flist").innerHTML=L.map((n,i)=>{const gv=gravedad(n),c=COLG[gv];return `<article class="fc" style="--c:${c}">
-    <div class="fm"><span class="pill" style="--c:${c}">${["En calma","De cuidado","Grave"][gv]}</span>${n.validacion?`<span class="pill" style="--c:${n.validacion==="alta"?C.ve:n.validacion==="media"?C.am:"#6B7787"}">Validación ${n.validacion}</span>`:""}${n.primero&&(n.eco_medios||0)>=2?`<span class="pill" style="--c:#fff">Lo publicó primero</span>`:""}</div>
+    <div class="fm"><span class="pill" style="--c:${c}">${["En calma","De cuidado","Grave"][gv]}</span>${n.validacion?`<span class="pill" style="--c:${n.validacion==="alta"?C.ve:n.validacion==="media"?C.am:"#6B7787"}">Validación ${esc(n.validacion)}</span>`:""}${n.primero&&(n.eco_medios||0)>=2?`<span class="pill" style="--c:#fff">Lo publicó primero</span>`:""}</div>
     <h3>${esc(limpio(n.titulo))}</h3>${n.resumen?`<p>${esc(limpio(n.resumen))}</p>`:""}
     <div class="met">Fuente: <b>${esc(n.medio||"")}</b>${n.autor?" · Por "+esc(n.autor):""} · ${hora(n.hora_utc)}${n.precision!=="noticiero"?" · "+esc(n.lugar):""}${(n.eco_medios||0)>=2?` · la publicaron ${n.eco_medios} medios`:""}${n.externas?` · ${n.externas} fuente${n.externas>1?"s":""} externa${n.externas>1?"s":""}`:""}</div>
     <a class="fa" href="${esc(url(n.url))}" target="_blank" rel="noopener">Leer la noticia completa en ${esc(n.medio||"el medio")} ↗</a></article>`}).join("")||'<p class="met" style="padding:20px">No hay noticias con ese filtro.</p>';}

@@ -2,10 +2,40 @@
 // También manda alertapr.com y http:// a https://www.alertapr.com. Logos y mapas los sirve Cloudflare directo.
 const CANON = "www.alertapr.com";
 const GITHUB = "https://raw.githubusercontent.com/garta15/centinela/main/docs/";
+// Cabeceras de seguridad para todas las respuestas
+const CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; " +
+  "font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https:; worker-src 'self' blob:; " +
+  "manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests";
+const SEGURIDAD = {
+  "strict-transport-security": "max-age=31536000; includeSubDomains",
+  "content-security-policy": CSP,
+  "x-content-type-options": "nosniff",
+  "x-frame-options": "DENY",
+  "referrer-policy": "strict-origin-when-cross-origin",
+  "permissions-policy": "camera=(), microphone=(), geolocation=(self), payment=(), usb=(), interest-cohort=()",
+  "cross-origin-opener-policy": "same-origin",
+};
+const SECURITY_TXT = `Contact: mailto:issues@alertapr.com
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: es, en
+Canonical: https://www.alertapr.com/.well-known/security.txt
+Policy: https://www.alertapr.com/terminos.html
+`;
+function conSeguridad(r) {
+  const h = new Response(r.body, r);
+  for (const [k, v] of Object.entries(SEGURIDAD)) h.headers.set(k, v);
+  return h;
+}
 const TIPOS = { json: "application/json; charset=utf-8", xml: "application/rss+xml; charset=utf-8" };
 
 export default {
   async fetch(req, env, ctx) {
+    return conSeguridad(await atender(req, env, ctx));
+  },
+};
+
+async function atender(req, env, ctx) {
+  {
     const url = new URL(req.url);
     const clave = url.pathname.replace(/^\/+/, "");
     const esDato = /^(estado\.json|pulso\.json|feed\.xml|archivo\/\d{4}-\d{2}-\d{2}\.json)$/.test(clave);
@@ -15,6 +45,8 @@ export default {
       url.hostname = CANON; url.protocol = "https:"; url.port = "";
       return Response.redirect(url.toString(), 301);
     }
+    if (url.pathname === "/.well-known/security.txt" || url.pathname === "/security.txt")
+      return new Response(SECURITY_TXT, { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=86400" } });
     // Avisos en el navegador (Web Push): clave pública, alta y baja de suscripciones
     if (url.pathname.startsWith("/push/")) return push(url, req, env);
     // Darse de baja del resumen semanal con un solo clic (y volver a suscribirse si fue un error)
@@ -45,13 +77,9 @@ export default {
       ctx.waitUntil(cache.put(llave, resp.clone()));
       return resp;
     }
-    const r = await env.ASSETS.fetch(req);
-    if (url.hostname !== CANON) return r;
-    const h = new Response(r.body, r);
-    h.headers.set("strict-transport-security", "max-age=31536000; includeSubDomains");
-    return h;
-  },
-};
+    return env.ASSETS.fetch(req);
+  }
+}
 
 async function suscripcion(url, req, env) {
   const t = (url.searchParams.get("t") || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 64);

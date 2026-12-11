@@ -2970,6 +2970,27 @@ def archivar_dia(status):
     for f in sorted(os.listdir(carpeta))[:-35]:
         if f.endswith(".json"): os.remove(os.path.join(carpeta, f))
 
+SITIO = "https://www.alertapr.com"
+META_VISTA = {   # título, descripción, h1, ruta
+    "panel": ("Clima y riesgos en Puerto Rico | Alerta PR",
+              "Alerta PR vigila en tiempo real el clima, temblores, apagones, agua, espacio aéreo y noticias que afectan a Puerto Rico, con un nivel de riesgo claro y qué hacer.",
+              "Alerta PR: clima y riesgos en Puerto Rico en tiempo real", "/"),
+    "mapa": ("Mapa en vivo de riesgos en Puerto Rico | Alerta PR",
+             "Mapa en vivo de Puerto Rico con temblores, aviones, barcos, satélites, zonas restringidas, aeropuertos y alertas oficiales.",
+             "Mapa en vivo de riesgos en Puerto Rico", "/mapa.html"),
+    "clima": ("Clima por pueblo en Puerto Rico | Alerta PR",
+              "Temperatura, lluvia, viento y polvo del Sahara por pueblo en Puerto Rico, con avisos del Servicio Nacional de Meteorología.",
+              "Clima por pueblo en Puerto Rico", "/clima.html"),
+}
+def meta_vista(v):
+    t, d, _, ruta = META_VISTA[v]; t, d = html.escape(t), html.escape(d); u = SITIO + ruta
+    return (f'<title>{t}</title>\n<meta name="description" content="{d}">\n<link rel="canonical" href="{u}">\n'
+            f'<meta property="og:type" content="website"><meta property="og:site_name" content="Alerta PR"><meta property="og:locale" content="es_PR">\n'
+            f'<meta property="og:title" content="{t}"><meta property="og:description" content="{d}"><meta property="og:url" content="{u}">\n'
+            f'<meta property="og:image" content="{SITIO}/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+            f'<meta property="og:image:alt" content="Alerta PR: clima y riesgos en Puerto Rico en tiempo real">\n'
+            f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{t}"><meta name="twitter:description" content="{d}"><meta name="twitter:image" content="{SITIO}/og.jpg">')
+
 def fecha_diseno(tpl):
     """Cuándo cambió el diseño por última vez: si la huella de los archivos de diseño cambia, se guarda la hora."""
     h = hashlib.sha1(tpl.encode())
@@ -3058,7 +3079,8 @@ def escribir_salidas(nivel, resumen, senales, estado_fuentes, historial):
         diseno = json.dumps(fecha_diseno(tpl))
         for archivo, vista in (("index.html", "panel"), ("mapa.html", "mapa"), ("clima.html", "clima")):
             open(os.path.join(DOCS, archivo), "w", encoding="utf-8").write(
-                tpl.replace("{{NOMBRE}}", html.escape(CFG["nombre_sistema"])).replace("{{VISTA}}", vista).replace("{{REDIR}}", "" if vista == "panel" else REDIR_INICIO)
+                tpl.replace("{{META}}", meta_vista(vista)).replace("{{H1}}", META_VISTA[vista][2])
+                   .replace("{{NOMBRE}}", html.escape(CFG["nombre_sistema"])).replace("{{VISTA}}", vista).replace("{{REDIR}}", "" if vista == "panel" else REDIR_INICIO)
                 .replace("{{DISENO}}", diseno))
         return
 
