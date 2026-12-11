@@ -251,6 +251,10 @@ body.vmapa main{max-width:1240px}
 @keyframes tsupul{50%{box-shadow:0 0 18px #E5484D,0 0 30px #E5484D}}
 .tsu2 p{margin:0 0 8px;line-height:1.45}.tsu2-b{display:flex;justify-content:center;gap:8px;margin:10px 0 6px;padding:12px;border-radius:12px;background:#F5C518;color:#111;font-weight:700;text-decoration:none;box-shadow:0 0 18px rgba(245,197,24,.45)}
 .tsu2-f a{color:inherit}
+.tsu-ubi{max-width:260px;background:rgba(10,14,20,.9);border:1px solid #4DA3FF;border-radius:12px;padding:9px 10px;color:#EEF1F6;font:13px/1.35 "IBM Plex Sans",sans-serif;box-shadow:0 0 14px rgba(77,163,255,.3)}
+.tsu-ubi button{margin:0;padding:8px 10px;min-height:0;border-radius:9px;background:#4DA3FF;color:#06101C;font-weight:700;font-size:13px}
+.tsu-ubi .r{margin:7px 0 0;padding:7px 8px;border-radius:8px;font-weight:600;font-size:12px}.tsu-ubi .r.rojo{background:rgba(229,72,77,.25);border:1px solid #E5484D}.tsu-ubi .r.verde{background:rgba(34,197,94,.18);border:1px solid #22C55E}.tsu-ubi .r.gris{background:rgba(139,151,168,.18)}
+.tsu-ubi .a{margin:6px 0 0;font-size:10.5px;color:#9AA6B6}
 @media (prefers-reduced-motion:reduce){.tsu2-h i{animation:none}}
 .legal{margin:26px 0 8px;font-size:12px;color:var(--mut);text-align:center}.legal a{color:var(--mut)}.legal p{margin:0 0 4px}.legal nav{display:inline}.legal .firma{display:inline-block;margin-top:8px;font-size:11px;letter-spacing:.02em}.legal .firma a{color:#3EE0C8;text-decoration:none}.legal .firma a:hover{text-shadow:0 0 8px rgba(62,224,200,.7)}
 
@@ -672,6 +676,17 @@ function pintarMapa(d){
       L.geoJSON({type:"FeatureCollection",features:z.evac},{style:{color:"#F5C518",weight:1,fillColor:"#F5C518",fillOpacity:.35},
         onEachFeature:(f,l)=>l.bindTooltip(TSUT.evac+(f.properties.m?" · "+f.properties.m:""))}).addTo(lz);
       L.geoJSON({type:"FeatureCollection",features:z.inund},{style:{stroke:false,fillColor:"#388BFD",fillOpacity:.6},interactive:false}).addTo(lz);
+      if(!window._tsuCtl){const C=L.control({position:"bottomleft"});C.onAdd=()=>{const dv=L.DomUtil.create("div","tsu-ubi");
+          dv.innerHTML=`<button type="button">${esc(TSU_UBI.btn)}</button><p class="r" hidden></p><p class="a">🔒 ${esc(TSU_UBI.aviso)}</p>`;
+          L.DomEvent.disableClickPropagation(dv);const b=dv.querySelector("button"),rp=dv.querySelector(".r");
+          b.onclick=()=>{b.disabled=true;b.textContent=TSU_UBI.buscando;
+            aprTsunamiUbicar().then(r=>{const x=aprTsunamiResultado(r);rp.className="r "+x.c;rp.textContent=x.t;rp.hidden=false;
+              if(window._tsuYo)MAPA.removeLayer(window._tsuYo);
+              window._tsuYo=L.circleMarker([r.lat,r.lon],{radius:9,color:"#fff",weight:3,fillColor:"#4DA3FF",fillOpacity:1}).bindTooltip(window.APR_LANG==="en"?"You are here":"Estás aquí",{permanent:true,direction:"right"}).addTo(MAPA);
+              MAPA.setView([r.lat,r.lon],14)})
+            .catch(()=>{rp.className="r gris";rp.textContent=TSU_UBI.error;rp.hidden=false})
+            .finally(()=>{b.disabled=false;b.textContent=TSU_UBI.btn})};
+          return dv};C.addTo(MAPA);window._tsuCtl=C}
       if(!window._tsuVolo){window._tsuVolo=1;const b=[[17.88,-67.28],[18.52,-65.22]];if(TS&&TS.epi)b.push([TS.epi.lat,TS.epi.lon]);MAPA.fitBounds(b,{padding:[18,18]})}}).catch(()=>{});
     if(TS&&TS.epi){const e=TS.epi,et=(TS.origen==="epicentro"?TSUT.epi:TSUT.ori2)+(e.mag?" M"+Number(e.mag).toFixed(1):"");
       L.circleMarker([e.lat,e.lon],{radius:11,color:"#fff",weight:2,fillColor:"#E5484D",fillOpacity:1}).bindTooltip(et,{permanent:true,direction:"right"}).addTo(lz);

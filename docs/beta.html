@@ -27,10 +27,16 @@ html,body{touch-action:none;overscroll-behavior:none;-webkit-text-size-adjust:10
 .tsu .btsu[aria-pressed=true]{background:#F5C518;color:#111;box-shadow:0 0 18px rgba(245,197,24,.55)}
 .tsu .ley{display:flex;gap:12px;flex-wrap:wrap;margin:9px 0 0;font-size:11.5px;color:var(--mut)}.tsu .ley b{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .tsu .fte{margin:6px 0 0;font-size:10.5px;color:var(--mut)}.tsu .fte a{color:var(--mut)}
+.tsu .bubi{display:flex;width:100%;justify-content:center;margin-top:7px;padding:9px 12px;border-radius:10px;border:1px solid #4DA3FF;background:rgba(77,163,255,.12);color:#BFE0FF;font:600 13px "IBM Plex Sans",sans-serif;cursor:pointer}
+.tsu .bubi:disabled{opacity:.7}.tsu .ubi-r{margin:8px 0 0;padding:8px 10px;border-radius:9px;font-size:12.5px;font-weight:600;line-height:1.35}
+.tsu .ubi-r.rojo{background:rgba(229,72,77,.2);border:1px solid #E5484D;color:#FFD0D1}.tsu .ubi-r.verde{background:rgba(34,197,94,.15);border:1px solid #22C55E;color:#C9F5DA}.tsu .ubi-r.gris{background:rgba(139,151,168,.15);border:1px solid var(--line)}
+.tsu .ubi-a{margin:6px 0 0;font-size:10.5px;color:var(--mut);line-height:1.35}
+.mk.yo .b{display:none}.yo-ic{position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;background:#4DA3FF;border:3px solid #fff;box-shadow:0 0 0 6px rgba(77,163,255,.3),0 0 14px #4DA3FF}
+.mk.yo span.et{left:16px;top:-10px}
 .mk.epi .b{display:none}.epi-ic{position:absolute;left:-13px;top:-13px;width:26px;height:26px;border-radius:50%;border:2px solid #fff;background:#E5484D;box-shadow:0 0 0 3px rgba(229,72,77,.45),0 0 18px #E5484D}
 .epi-ic::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff}
 .mk.epi span.et{left:18px;top:-11px;background:rgba(24,8,11,.9);border:1px solid #E5484D;color:#fff;font-weight:600}
-@media (max-width:760px){.tsu{left:12px;right:12px;width:auto;top:calc(max(18px,env(safe-area-inset-top)) + 96px);padding:9px 12px 8px}
+@media (max-width:760px){.tsu .bubi{padding:7px 10px;font-size:12.5px}.tsu .ubi-a{font-size:10px}.tsu{left:12px;right:12px;width:auto;top:calc(max(18px,env(safe-area-inset-top)) + 96px);padding:9px 12px 8px}
   .tsu h3{font-size:14px;margin:0 0 2px}.tsu p{font-size:12px;margin:0 0 5px;line-height:1.3}.tsu .epi{font-size:11px;margin:0 0 6px}
   .tsu .btsu{padding:7px 10px;font-size:12.5px}.tsu .ley{margin:6px 0 0;font-size:10.5px;gap:9px}.tsu .fte{margin:4px 0 0;font-size:10px}}
 body.contsu .rank{display:none}
@@ -298,6 +304,7 @@ function elem(p){if(p.tipo==="medio")return elemMedio(p);const d=document.create
   d.setAttribute("aria-label",p.etq);d.title=p.etq;const k={grupo:p.us?"banderaus":"banderapr",sat:"satelite",avion:"avion",barco:"barco",puerto:"caja",tfr:"radar",arpt:"aeropuerto"}[p.tipo];
   if(p.fade)d.style.setProperty("--f",p.fade.toFixed(2));if(p.fade)d.classList.add("viejo");
   if(p.gv===0||p.calma)d.classList.add("calma");if(p.top)d.classList.add("top");
+  if(p.tipo==="yo"){d.innerHTML=`<i class="yo-ic"></i><span class="et">${esc(p.etq)}</span>`;return d}
   if(p.tipo==="epi"){d.innerHTML=`<i class="epi-ic"></i><span class="et">${esc(p.etq)}</span>`;return d}
   if(p.tipo==="sat"){d.innerHTML=`<b class="b">${svgI(k,2)}</b><span class="alt" style="--dy:-18px"></span>${p.top?'<span class="tops">Más pasa por PR</span>':""}`;p.el=d;altSat(p);return d}
   if(p.tipo==="avion"&&p.tn&&p.tn!=="avion"){d.classList.add("dronmk");
@@ -385,7 +392,7 @@ function bordesPaises(){const out=[];if(!POLY.length)return out;
 function paisesGV(geo){const o={};geo.filter(visible).forEach(n=>{const k=paisDe(n),g=gravedad(n);(o[k]=o[k]||{gv:0,items:[]});o[k].gv=Math.max(o[k].gv,g);o[k].items.push(n)});return o}
 let PAISGV={},POLY=[];
 function colorPais(f){const t=f.properties.tsu;if(t)return t==="evac"?"rgba(245,197,24,.5)":"rgba(56,139,253,.8)";return f.properties.pr?"#1A2840":"#141a23"}
-let TSU=null,TSUON=false,TSUF=[],TSUVOLO=false;
+let TSU=null,TSUON=false,TSUF=[],TSUVOLO=false,TSUYO=null;
 function ponerPoligonos(){G.polygonsData(TSUON?POLY.concat(TSUF):POLY).polygonCapColor(colorPais)
   .polygonAltitude(f=>f.properties.tsu==="evac"?.0076:f.properties.tsu==="inund"?.0082:f.properties.pr?.007:.004)}
 function tsuAlternar(on){TSUON=on;const b=document.querySelector("#tsu .btsu");if(b)b.setAttribute("aria-pressed",on);
@@ -402,10 +409,18 @@ function tsuPanel(){const el=document.getElementById("tsu"),forz=/[?&]tsunami=1/
     (e?`<p class="epi">${T.origen==="epicentro"?TSUT.epi:TSUT.ori}${e.mag?` · M${Number(e.mag).toFixed(1)}`:""} · ${esc(e.lugar||"")}${e.hora?` · ${hace(e.hora)}`:""}</p>`:"")+
     `<button class="btsu" aria-pressed="${TSUON}">🌊 ${TSUT.btn}</button>
      <div class="ley"><span><b style="background:#F5C518"></b>${TSUT.evac}</span><span><b style="background:#388BFD"></b>${TSUT.inund}</span>${e?'<span><b style="background:#E5484D;border-radius:50%"></b>'+(T.origen==="epicentro"?TSUT.epi:TSUT.ori2)+"</span>":""}</div>
+     <button class="bubi" type="button">${esc(TSU_UBI.btn)}</button>
+     ${TSUYO?`<p class="ubi-r ${TSUYO.c}">${esc(TSUYO.t)}</p>`:""}
+     <p class="ubi-a">🔒 ${esc(TSU_UBI.aviso)}</p>
      <p class="fte">${TSUT.mapas} <a href="${APR_TSU_MAPAS}" target="_blank" rel="noopener">${TSUT.rspr}</a>${TSU?` · <a href="${esc(TSU.url)}" target="_blank" rel="noopener">tsunami.gov</a>`:""}</p>`;
   el.querySelector(".btsu").onclick=()=>tsuAlternar(!TSUON);
+  el.querySelector(".bubi").onclick=function(){const b=this;b.disabled=true;b.textContent=TSU_UBI.buscando;
+    aprTsunamiUbicar().then(r=>{TSUYO={...aprTsunamiResultado(r),lat:r.lat,lon:r.lon};if(!TSUON)tsuAlternar(true);
+      ctl.autoRotate=false;G.pointOfView({lat:r.lat,lng:r.lon,altitude:.035},1400);pintar()})
+    .catch(()=>{TSUYO={c:"gris",t:TSU_UBI.error};tsuPanel()})};
   if(!TSUVOLO&&!TSUON)tsuAlternar(true)}
-function tsuPuntos(pts,rings){if(!TSU||!TSU.epi)return;const e=TSU.epi;
+function tsuPuntos(pts,rings){if(TSUYO&&TSUYO.lat!=null)pts.push({lat:TSUYO.lat,lng:TSUYO.lon,c:"#4DA3FF",alt:.013,tipo:"yo",etq:window.APR_LANG==="en"?"You are here":"Estás aquí"});
+  if(!TSU||!TSU.epi)return;const e=TSU.epi;
   pts.push({lat:e.lat,lng:e.lon,c:"#E5484D",alt:.012,tipo:"epi",etq:`${TSU.origen==="epicentro"?TSUT.epi:TSUT.ori2}${e.mag?" M"+Number(e.mag).toFixed(1):""}`,e});
   rings.push({lat:e.lat,lng:e.lon,c:"#E5484D",rr:6,v:2.2,per:900})}
 let D=null,SATS=[],BASEP=[],PTS=[],ZF=1;
