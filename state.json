@@ -110,9 +110,25 @@
   "9b19f07964e9": "2026-12-11T02:05:03+00:00",
   "7230ee6095a8": "2026-12-11T03:00:33+00:00",
   "5b6d25c9b381": "2026-12-11T04:00:38+00:00",
-  "d61f151d1616": "2026-12-11T05:00:35+00:00"
+  "d61f151d1616": "2026-12-11T05:00:35+00:00",
+  "0c765399fee2": "2026-12-11T06:00:33+00:00"
  },
  "historial": [
+  {
+   "id": "0c765399fee2",
+   "fuente": "FAA NAS (oficial)",
+   "categoria": "Espacio aéreo",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "Ground stop o cierre por motivo de seguridad/comunicaciones: FLL",
+   "detalle": "!FLL 12/105 FLL AD AP CLSD TO TRANSIENT ACFT EXC 48HR PPR CTC NATIONAL JETS 954-359-990, FOUNTAINBLEAU AVIATION 954-887-",
+   "lat": null,
+   "lon": null,
+   "url": "https://nasstatus.faa.gov/",
+   "alcance": "global",
+   "seccion": "eeuu",
+   "hora_utc": "2026-12-11T06:00:33+00:00"
+  },
   {
    "id": "d61f151d1616",
    "fuente": "FAA NAS (oficial)",
@@ -3097,26 +3113,10 @@
    "alcance": "global",
    "seccion": "medidores",
    "hora_utc": "2026-12-02T20:00:36+00:00"
-  },
-  {
-   "id": "7b2d9412a996",
-   "fuente": "Medidor de prensa",
-   "categoria": "Medidor: Seguridad en Puerto Rico",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "🇵🇷 Seguridad en Puerto Rico: índice 72/100 (9 en 3 h · 29 en 24 h)",
-   "detalle": "Lluvia provocó derrumbes durante la reparación de la estación de bombas Cupey Water System - El Nuevo Día",
-   "lat": null,
-   "lon": null,
-   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPeUVKLUFMYlJjYnl5MGVVbTNjQ1g5ckd1NXc1Y0FWRXR4SEVXTkVFLVI1SXNrdGNra3pSU1RtTVVPWU9BQWRrWi1raVhZWTVNYkN6YnNIQVFsWENoZFNPN0RBUUY5bUZRUUpTZEFEODNiVl9nNlByNUpLR0RvQlFuX3NhZDJzZUdsR3p6MUx4NG1qTmxVUnJhLTJGUi1zeEVmbHB5RTN2Q09xb2V0MGM2XzJOdW0tYkg1Wk10bHgwQWZWSE9yWGxrSUVNdHE5Mnl5SUVCMUE2a1RyUQ?oc=5",
-   "alcance": "global",
-   "seccion": "medidores",
-   "hora_utc": "2026-12-02T19:40:37+00:00"
   }
  ],
  "ultimo_nivel": 2,
  "mil_caribe": [
-  0,
   0,
   1,
   0,
@@ -3211,6 +3211,7 @@
   0,
   0,
   1,
+  1,
   1
  ],
  "medidores_base": {
@@ -3303,21 +3304,13 @@
    "desc": "",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 25.65,
-   "lon": -80.65,
-   "alt": 1400,
-   "visto_utc": "2026-12-11T05:50+00:00",
-   "dist_pr_km": 1667,
+   "lat": 25.91,
+   "lon": -80.23,
+   "alt": 1325,
+   "visto_utc": "2026-12-11T06:00+00:00",
+   "dist_pr_km": 1644,
    "primera_vez_utc": "2026-12-01T17:20+00:00",
    "trazas": [
-    {
-     "lat": 25.91,
-     "lon": -80.32,
-     "t": "2026-12-11T03:00+00:00",
-     "rumbo": 258.27,
-     "nudos": 132.8,
-     "alt": 1200
-    },
     {
      "lat": 25.62,
      "lon": -80.73,
@@ -3341,6 +3334,14 @@
      "rumbo": 21.93,
      "nudos": 166.0,
      "alt": 1400
+    },
+    {
+     "lat": 25.91,
+     "lon": -80.23,
+     "t": "2026-12-11T06:00+00:00",
+     "rumbo": 136.42,
+     "nudos": 142.2,
+     "alt": 1325
     }
    ]
   },
@@ -6868,7 +6869,6 @@
   9,
   9,
   9,
-  9,
   10,
   10,
   10,
@@ -6927,6 +6927,7 @@
   11,
   11,
   11,
+  2,
   2,
   2,
   2,
@@ -21210,24 +21211,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "43752": {
-   "t": "2026-12-10T06:00+00:00",
-   "alt": 1521,
-   "pasos_90d": 358,
-   "prom_dia": 3.98,
-   "pasos_48h": 8,
-   "min_dia_90d": 56.0,
-   "min_dia_48h": 57.0
-  },
-  "38257": {
-   "t": "2026-12-10T06:00+00:00",
-   "alt": 485,
-   "pasos_90d": 221,
-   "prom_dia": 2.46,
-   "pasos_48h": 5,
-   "min_dia_90d": 13.9,
-   "min_dia_48h": 13.5
-  },
   "58614": {
    "t": "2026-12-10T06:10+00:00",
    "alt": 506,
@@ -25313,6 +25296,42 @@
    "pasos_48h": 2,
    "min_dia_90d": 432.6,
    "min_dia_48h": 250.0
+  },
+  "49384": {
+   "t": "2026-12-11T06:00+00:00",
+   "alt": 687,
+   "pasos_90d": 269,
+   "prom_dia": 2.99,
+   "pasos_48h": 6,
+   "min_dia_90d": 22.1,
+   "min_dia_48h": 22.5
+  },
+  "43753": {
+   "t": "2026-12-11T06:00+00:00",
+   "alt": 1520,
+   "pasos_90d": 358,
+   "prom_dia": 3.98,
+   "pasos_48h": 8,
+   "min_dia_90d": 55.9,
+   "min_dia_48h": 57.5
+  },
+  "49383": {
+   "t": "2026-12-11T06:00+00:00",
+   "alt": 688,
+   "pasos_90d": 270,
+   "prom_dia": 3.0,
+   "pasos_48h": 6,
+   "min_dia_90d": 22.3,
+   "min_dia_48h": 22.0
+  },
+  "26069": {
+   "t": "2026-12-11T06:00+00:00",
+   "alt": 851,
+   "pasos_90d": 319,
+   "prom_dia": 3.54,
+   "pasos_48h": 6,
+   "min_dia_90d": 31.5,
+   "min_dia_48h": 26.5
   }
  },
  "diseno": {
