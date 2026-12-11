@@ -1,6 +1,5 @@
 {
  "enviadas": {
-  "eaca49db79fc": "2026-12-04T07:00:32+00:00",
   "c1fa82198bbb": "2026-12-04T08:00:37+00:00",
   "952accbc424f": "2026-12-04T09:00:35+00:00",
   "223765ef1cbe": "2026-12-04T09:20:24+00:00",
@@ -110,9 +109,25 @@
   "7230ee6095a8": "2026-12-11T03:00:33+00:00",
   "5b6d25c9b381": "2026-12-11T04:00:38+00:00",
   "d61f151d1616": "2026-12-11T05:00:35+00:00",
-  "0c765399fee2": "2026-12-11T06:00:33+00:00"
+  "0c765399fee2": "2026-12-11T06:00:33+00:00",
+  "1f8c5b7a90a3": "2026-12-11T07:00:35+00:00"
  },
  "historial": [
+  {
+   "id": "1f8c5b7a90a3",
+   "fuente": "FAA NAS (oficial)",
+   "categoria": "Espacio aéreo",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "Ground stop o cierre por motivo de seguridad/comunicaciones: FLL",
+   "detalle": "!FLL 12/105 FLL AD AP CLSD TO TRANSIENT ACFT EXC 48HR PPR CTC NATIONAL JETS 954-359-990, FOUNTAINBLEAU AVIATION 954-887-",
+   "lat": null,
+   "lon": null,
+   "url": "https://nasstatus.faa.gov/",
+   "alcance": "global",
+   "seccion": "eeuu",
+   "hora_utc": "2026-12-11T07:00:35+00:00"
+  },
   {
    "id": "0c765399fee2",
    "fuente": "FAA NAS (oficial)",
@@ -3097,26 +3112,10 @@
    "alcance": "global",
    "seccion": "medidores",
    "hora_utc": "2026-12-02T20:10:30+00:00"
-  },
-  {
-   "id": "e34a13265d42",
-   "fuente": "Medidor de prensa",
-   "categoria": "Medidor: Comunicaciones y telecom",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "📡 Comunicaciones y telecom: índice 75/100 (3 en 3 h · 9 en 24 h)",
-   "detalle": "El Senado remite a Trump proyecto de ley sobre la divulgación de información relativa a Epstein",
-   "lat": null,
-   "lon": null,
-   "url": "https://www.elnuevodia.com/noticias/estados-unidos/notas/el-senado-remite-a-trump-proyecto-de-ley-sobre-la-divulgacion-de-informacion-relativa-a-epstein/",
-   "alcance": "global",
-   "seccion": "medidores",
-   "hora_utc": "2026-12-02T20:00:36+00:00"
   }
  ],
  "ultimo_nivel": 2,
  "mil_caribe": [
-  1,
   2,
   3,
   5,
@@ -3207,6 +3206,7 @@
   1,
   1,
   1,
+  0,
   0,
   0,
   0,
@@ -3401,14 +3401,6 @@
     {
      "lat": 26.68,
      "lon": -80.09,
-     "t": "2026-12-11T04:00+00:00",
-     "rumbo": null,
-     "nudos": 1.9,
-     "alt": "ground"
-    },
-    {
-     "lat": 26.68,
-     "lon": -80.09,
      "t": "2026-12-11T04:10+00:00",
      "rumbo": null,
      "nudos": 1.9,
@@ -3446,14 +3438,6 @@
    "dist_pr_km": 1373,
    "primera_vez_utc": "2026-12-08T11:41+00:00",
    "trazas": [
-    {
-     "lat": 19.46,
-     "lon": -79.3,
-     "t": "2026-12-11T04:00+00:00",
-     "rumbo": 180.56,
-     "nudos": 408.0,
-     "alt": 41000
-    },
     {
      "lat": 18.43,
      "lon": -79.31,
@@ -6822,7 +6806,6 @@
   9,
   9,
   9,
-  9,
   10,
   10,
   10,
@@ -6881,6 +6864,7 @@
   11,
   11,
   11,
+  2,
   2,
   2,
   2,
@@ -21154,33 +21138,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "68759": {
-   "t": "2026-12-10T07:00+00:00",
-   "alt": 565,
-   "pasos_90d": 244,
-   "prom_dia": 2.71,
-   "pasos_48h": 6,
-   "min_dia_90d": 17.2,
-   "min_dia_48h": 17.5
-  },
-  "22888": {
-   "t": "2026-12-10T07:00+00:00",
-   "alt": 982,
-   "pasos_90d": 310,
-   "prom_dia": 3.44,
-   "pasos_48h": 6,
-   "min_dia_90d": 34.2,
-   "min_dia_48h": 32.0
-  },
-  "46808": {
-   "t": "2026-12-10T07:00+00:00",
-   "alt": 565,
-   "pasos_90d": 515,
-   "prom_dia": 5.72,
-   "pasos_48h": 11,
-   "min_dia_90d": 37.2,
-   "min_dia_48h": 38.0
-  },
   "60461": {
    "t": "2026-12-10T07:10+00:00",
    "alt": 475,
