@@ -2977,11 +2977,16 @@ META_VISTA = {   # título, descripción, h1, ruta
               "Alerta PR: clima y riesgos en Puerto Rico en tiempo real", "/"),
     "mapa": ("Mapa en vivo de riesgos en Puerto Rico | Alerta PR",
              "Mapa en vivo de Puerto Rico con temblores, aviones, barcos, satélites, zonas restringidas, aeropuertos y alertas oficiales.",
-             "Mapa en vivo de riesgos en Puerto Rico", "/mapa.html"),
+             "Mapa en vivo de riesgos en Puerto Rico", "/mapa"),
     "clima": ("Clima por pueblo en Puerto Rico | Alerta PR",
               "Temperatura, lluvia, viento y polvo del Sahara por pueblo en Puerto Rico, con avisos del Servicio Nacional de Meteorología.",
-              "Clima por pueblo en Puerto Rico", "/clima.html"),
+              "Clima por pueblo en Puerto Rico", "/clima"),
 }
+JSON_LD = ('\n<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": [
+    {"@type": "WebSite", "@id": SITIO + "/#sitio", "url": SITIO + "/", "name": "Alerta PR", "inLanguage": ["es", "en"],
+     "description": "Clima y riesgos en Puerto Rico en tiempo real.", "publisher": {"@id": SITIO + "/#org"}},
+    {"@type": "Organization", "@id": SITIO + "/#org", "name": "Alerta PR", "url": SITIO + "/", "logo": SITIO + "/icono-512.png",
+     "email": "issues@alertapr.com", "areaServed": "Puerto Rico"}]}, ensure_ascii=False) + "</script>")
 def meta_vista(v):
     t, d, _, ruta = META_VISTA[v]; t, d = html.escape(t), html.escape(d); u = SITIO + ruta
     return (f'<title>{t}</title>\n<meta name="description" content="{d}">\n<link rel="canonical" href="{u}">\n'
@@ -2989,7 +2994,7 @@ def meta_vista(v):
             f'<meta property="og:title" content="{t}"><meta property="og:description" content="{d}"><meta property="og:url" content="{u}">\n'
             f'<meta property="og:image" content="{SITIO}/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
             f'<meta property="og:image:alt" content="Alerta PR: clima y riesgos en Puerto Rico en tiempo real">\n'
-            f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{t}"><meta name="twitter:description" content="{d}"><meta name="twitter:image" content="{SITIO}/og.jpg">')
+            f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{t}"><meta name="twitter:description" content="{d}"><meta name="twitter:image" content="{SITIO}/og.jpg">' + (JSON_LD if v == "panel" else ""))
 
 def fecha_diseno(tpl):
     """Cuándo cambió el diseño por última vez: si la huella de los archivos de diseño cambia, se guarda la hora."""

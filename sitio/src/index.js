@@ -4,7 +4,7 @@ const CANON = "www.alertapr.com";
 const GITHUB = "https://raw.githubusercontent.com/garta15/centinela/main/docs/";
 // Cabeceras de seguridad para todas las respuestas
 const CSP = "default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; " +
-  "font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https:; worker-src 'self' blob:; " +
+  "font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://cloudflareinsights.com; worker-src 'self' blob:; " +
   "manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests";
 const SEGURIDAD = {
   "strict-transport-security": "max-age=31536000; includeSubDomains",
@@ -16,10 +16,10 @@ const SEGURIDAD = {
   "cross-origin-opener-policy": "same-origin",
 };
 const SECURITY_TXT = `Contact: mailto:issues@alertapr.com
-Expires: 2027-12-31T23:59:59.000Z
+Expires: 2027-12-31T23:59:59Z
 Preferred-Languages: es, en
 Canonical: https://www.alertapr.com/.well-known/security.txt
-Policy: https://www.alertapr.com/terminos.html
+Policy: https://www.alertapr.com/terminos
 `;
 function conSeguridad(r) {
   const h = new Response(r.body, r);
