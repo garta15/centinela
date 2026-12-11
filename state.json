@@ -112,9 +112,25 @@
   "1582dbf83cfe": "2026-12-11T13:07:19+00:00",
   "bdabbfe54cb4": "2026-12-11T13:07:19+00:00",
   "d5162d153959": "2026-12-11T14:04:44+00:00",
-  "2a10b6634556": "2026-12-11T14:04:44+00:00"
+  "2a10b6634556": "2026-12-11T14:04:44+00:00",
+  "38bd64810438": "2026-12-11T15:00:37+00:00"
  },
  "historial": [
+  {
+   "id": "38bd64810438",
+   "fuente": "FAA NAS (oficial)",
+   "categoria": "Espacio aéreo",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "Ground stop o cierre por motivo de seguridad/comunicaciones: FLL",
+   "detalle": "!FLL 12/108 FLL AD AP CLSD TO TRANSIENT ACFT EXC 48HR PPR CTC FBO NATIONAL JETS 954-359-9900, FOUNTAINBLEAU AVIATION 954",
+   "lat": null,
+   "lon": null,
+   "url": "https://nasstatus.faa.gov/",
+   "alcance": "global",
+   "seccion": "eeuu",
+   "hora_utc": "2026-12-11T15:00:37+00:00"
+  },
   {
    "id": "2a10b6634556",
    "fuente": "Medidor de riesgo",
@@ -3099,26 +3115,10 @@
    "alcance": "global",
    "seccion": "medidores",
    "hora_utc": "2026-12-02T22:00:40+00:00"
-  },
-  {
-   "id": "17e3be0c049f",
-   "fuente": "Medidor de prensa",
-   "categoria": "Medidor: Emergencia nacional y gobierno",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "🚨 Emergencia nacional y gobierno: índice 100/100 (28 en 3 h · 82 en 24 h)",
-   "detalle": "Bernie Sanders Declares AI to Be a “National Emergency” - The New Republic",
-   "lat": null,
-   "lon": null,
-   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQdUwtMThvdEctdDN3cXhRU0N0bE8yZWliM254SE9tNEVfMURBd3JrT19YVG1xME9ZREpReUpCdjVhVUhBd0MtNUFqNGdlTlJpM3M1dzQtOHBwTFgzUDU0NjdxWXR2RE5iX3B3QkJzX3g1Q3JMLTRHcFkzaHlpN043emVzelZSQXNm?oc=5",
-   "alcance": "global",
-   "seccion": "medidores",
-   "hora_utc": "2026-12-02T22:00:40+00:00"
   }
  ],
  "ultimo_nivel": 2,
  "mil_caribe": [
-  3,
   3,
   2,
   3,
@@ -3213,7 +3213,8 @@
   2,
   3,
   4,
-  4
+  4,
+  3
  ],
  "medidores_base": {
   "telecom": [
@@ -3305,21 +3306,13 @@
    "desc": "",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 25.19,
-   "lon": -80.37,
-   "alt": 150,
-   "visto_utc": "2026-12-11T14:50+00:00",
+   "lat": 25.38,
+   "lon": -80.27,
+   "alt": 100,
+   "visto_utc": "2026-12-11T15:00+00:00",
    "dist_pr_km": 1619,
    "primera_vez_utc": "2026-11-19T02:49+00:00",
    "trazas": [
-    {
-     "lat": 25.88,
-     "lon": -80.12,
-     "t": "2026-12-11T14:04+00:00",
-     "rumbo": 173.88,
-     "nudos": 56.3,
-     "alt": -100
-    },
     {
      "lat": 25.76,
      "lon": -80.13,
@@ -3359,6 +3352,78 @@
      "rumbo": 30.03,
      "nudos": 73.9,
      "alt": 150
+    },
+    {
+     "lat": 25.38,
+     "lon": -80.27,
+     "t": "2026-12-11T15:00+00:00",
+     "rumbo": 17.93,
+     "nudos": 71.5,
+     "alt": 100
+    }
+   ]
+  },
+  {
+   "hex": "ae2689",
+   "callsign": "C6551",
+   "tipo": "AS65",
+   "desc": "",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 25.56,
+   "lon": -80.12,
+   "alt": 375,
+   "visto_utc": "2026-12-11T15:00+00:00",
+   "dist_pr_km": 1615,
+   "primera_vez_utc": "2026-11-20T01:26+00:00",
+   "trazas": [
+    {
+     "lat": 25.9,
+     "lon": -80.12,
+     "t": "2026-12-11T14:40+00:00",
+     "rumbo": 179.39,
+     "nudos": 94.0,
+     "alt": 175
+    },
+    {
+     "lat": 25.66,
+     "lon": -80.14,
+     "t": "2026-12-11T14:50+00:00",
+     "rumbo": 157.3,
+     "nudos": 106.2,
+     "alt": 250
+    },
+    {
+     "lat": 25.56,
+     "lon": -80.12,
+     "t": "2026-12-11T15:00+00:00",
+     "rumbo": 222.55,
+     "nudos": 82.8,
+     "alt": 375
+    }
+   ]
+  },
+  {
+   "hex": "adfdd0",
+   "callsign": "PAT123",
+   "tipo": "BE20",
+   "desc": "",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 24.92,
+   "lon": -81.64,
+   "alt": 15525,
+   "visto_utc": "2026-12-11T15:00+00:00",
+   "dist_pr_km": 1723,
+   "primera_vez_utc": "2026-11-24T20:05+00:00",
+   "trazas": [
+    {
+     "lat": 24.92,
+     "lon": -81.64,
+     "t": "2026-12-11T15:00+00:00",
+     "rumbo": 11.37,
+     "nudos": 177.5,
+     "alt": 15525
     }
    ]
   },
@@ -3455,38 +3520,6 @@
      "rumbo": 89.76,
      "nudos": 235.0,
      "alt": 5775
-    }
-   ]
-  },
-  {
-   "hex": "ae2689",
-   "callsign": "C6551",
-   "tipo": "AS65",
-   "desc": "",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 25.66,
-   "lon": -80.14,
-   "alt": 250,
-   "visto_utc": "2026-12-11T14:50+00:00",
-   "dist_pr_km": 1622,
-   "primera_vez_utc": "2026-11-20T01:26+00:00",
-   "trazas": [
-    {
-     "lat": 25.9,
-     "lon": -80.12,
-     "t": "2026-12-11T14:40+00:00",
-     "rumbo": 179.39,
-     "nudos": 94.0,
-     "alt": 175
-    },
-    {
-     "lat": 25.66,
-     "lon": -80.14,
-     "t": "2026-12-11T14:50+00:00",
-     "rumbo": 157.3,
-     "nudos": 106.2,
-     "alt": 250
     }
    ]
   },
@@ -3641,14 +3674,6 @@
    "primera_vez_utc": "2026-12-02T16:20+00:00",
    "trazas": [
     {
-     "lat": 18.9,
-     "lon": -83.01,
-     "t": "2026-12-11T12:00+00:00",
-     "rumbo": 205.24,
-     "nudos": 483.1,
-     "alt": 39000
-    },
-    {
      "lat": 16.64,
      "lon": -84.11,
      "t": "2026-12-11T12:20+00:00",
@@ -3704,14 +3729,6 @@
    "dist_pr_km": 1968,
    "primera_vez_utc": "2026-11-30T23:20+00:00",
    "trazas": [
-    {
-     "lat": 26.36,
-     "lon": -81.86,
-     "t": "2026-12-11T12:00+00:00",
-     "rumbo": 253.21,
-     "nudos": 121.2,
-     "alt": 10575
-    },
     {
      "lat": 26.29,
      "lon": -82.17,
@@ -4047,21 +4064,6 @@
    "visto_utc": "2026-12-11T00:00+00:00",
    "dist_pr_km": 1743,
    "primera_vez_utc": "2026-12-11T00:00+00:00",
-   "trazas": []
-  },
-  {
-   "hex": "adfdd0",
-   "callsign": "PAT123",
-   "tipo": "BE20",
-   "desc": "",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 24.65,
-   "lon": -81.25,
-   "alt": 5800,
-   "visto_utc": "2026-12-10T23:50+00:00",
-   "dist_pr_km": 1675,
-   "primera_vez_utc": "2026-11-24T20:05+00:00",
    "trazas": []
   },
   {
@@ -7004,7 +7006,6 @@
   10,
   10,
   10,
-  10,
   11,
   11,
   11,
@@ -7111,6 +7112,7 @@
   2,
   2,
   2,
+  3,
   3,
   3,
   3,
@@ -25840,6 +25842,15 @@
    "pasos_48h": 11,
    "min_dia_90d": 27.2,
    "min_dia_48h": 27.0
+  },
+  "39491": {
+   "t": "2026-12-11T15:00+00:00",
+   "alt": 553,
+   "pasos_90d": 236,
+   "prom_dia": 2.62,
+   "pasos_48h": 4,
+   "min_dia_90d": 16.7,
+   "min_dia_48h": 16.0
   }
  },
  "diseno": {
