@@ -108,9 +108,25 @@
   "2ededc04dca5": "2026-12-10T22:00:33+00:00",
   "f91f51fb4fa1": "2026-12-10T23:00:37+00:00",
   "eb63204d14d8": "2026-12-11T00:00:35+00:00",
-  "b164771da721": "2026-12-11T00:00:35+00:00"
+  "b164771da721": "2026-12-11T00:00:35+00:00",
+  "a7f0ce557a18": "2026-12-11T01:00:37+00:00"
  },
  "historial": [
+  {
+   "id": "a7f0ce557a18",
+   "fuente": "FAA NAS (oficial)",
+   "categoria": "Espacio aéreo",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "Ground stop o cierre por motivo de seguridad/comunicaciones: FLL",
+   "detalle": "!FLL 12/105 FLL AD AP CLSD TO TRANSIENT ACFT EXC 48HR PPR CTC NATIONAL JETS 954-359-990, FOUNTAINBLEAU AVIATION 954-887-",
+   "lat": null,
+   "lon": null,
+   "url": "https://nasstatus.faa.gov/",
+   "alcance": "global",
+   "seccion": "eeuu",
+   "hora_utc": "2026-12-11T01:00:37+00:00"
+  },
   {
    "id": "b164771da721",
    "fuente": "FAA NAS (oficial)",
@@ -3095,26 +3111,10 @@
    "alcance": "global",
    "seccion": "militar",
    "hora_utc": "2026-12-02T18:30:45+00:00"
-  },
-  {
-   "id": "bb3399af8d20",
-   "fuente": "Medidor de prensa",
-   "categoria": "Medidor: Comunicaciones y telecom",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "📡 Comunicaciones y telecom: índice 100/100 (5 en 3 h · 10 en 24 h)",
-   "detalle": "Jennifer Barreto, Miss Universe 2026, arrives in Puerto Rico",
-   "lat": null,
-   "lon": null,
-   "url": "https://www.elnuevodia.com/english/entertainment/story/jennifer-barreto-miss-universe-2026-arrives-in-puerto-rico/",
-   "alcance": "global",
-   "seccion": "medidores",
-   "hora_utc": "2026-12-02T18:00:33+00:00"
   }
  ],
  "ultimo_nivel": 2,
  "mil_caribe": [
-  0,
   0,
   0,
   0,
@@ -3209,7 +3209,8 @@
   4,
   3,
   2,
-  3
+  3,
+  2
  ],
  "medidores_base": {
   "telecom": [
@@ -3301,11 +3302,11 @@
    "desc": "",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 25.98,
-   "lon": -80.05,
-   "alt": 150,
-   "visto_utc": "2026-12-11T00:50+00:00",
-   "dist_pr_km": 1632,
+   "lat": 25.99,
+   "lon": -80.08,
+   "alt": -25,
+   "visto_utc": "2026-12-11T01:00+00:00",
+   "dist_pr_km": 1635,
    "primera_vez_utc": "2026-11-19T02:49+00:00",
    "trazas": [
     {
@@ -3339,6 +3340,14 @@
      "rumbo": 282.53,
      "nudos": 46.1,
      "alt": 150
+    },
+    {
+     "lat": 25.99,
+     "lon": -80.08,
+     "t": "2026-12-11T01:00+00:00",
+     "rumbo": 303.69,
+     "nudos": 3.7,
+     "alt": -25
     }
    ]
   },
@@ -3349,11 +3358,11 @@
    "desc": "",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 27.81,
+   "lat": 27.41,
    "lon": -80.62,
-   "alt": 1475,
-   "visto_utc": "2026-12-11T00:50+00:00",
-   "dist_pr_km": 1786,
+   "alt": 1375,
+   "visto_utc": "2026-12-11T01:00+00:00",
+   "dist_pr_km": 1762,
    "primera_vez_utc": "2026-12-11T00:50+00:00",
    "trazas": [
     {
@@ -3363,6 +3372,14 @@
      "rumbo": 179.11,
      "nudos": 129.0,
      "alt": 1475
+    },
+    {
+     "lat": 27.41,
+     "lon": -80.62,
+     "t": "2026-12-11T01:00+00:00",
+     "rumbo": 179.6,
+     "nudos": 143.0,
+     "alt": 1375
     }
    ]
   },
@@ -3717,14 +3734,6 @@
    "primera_vez_utc": "2026-12-03T14:40+00:00",
    "trazas": [
     {
-     "lat": 16.84,
-     "lon": -76.78,
-     "t": "2026-12-10T22:00+00:00",
-     "rumbo": 205.78,
-     "nudos": 262.1,
-     "alt": 27000
-    },
-    {
      "lat": 16.25,
      "lon": -77.08,
      "t": "2026-12-10T22:10+00:00",
@@ -3979,16 +3988,7 @@
    "visto_utc": "2026-12-10T22:00+00:00",
    "dist_pr_km": 1642,
    "primera_vez_utc": "2026-12-10T21:11+00:00",
-   "trazas": [
-    {
-     "lat": 25.92,
-     "lon": -80.2,
-     "t": "2026-12-10T22:00+00:00",
-     "rumbo": 264.29,
-     "nudos": 110.6,
-     "alt": 1225
-    }
-   ]
+   "trazas": []
   },
   {
    "hex": "000001",
@@ -7057,7 +7057,6 @@
  "tfr_base": [
   10,
   10,
-  10,
   9,
   9,
   9,
@@ -7193,6 +7192,7 @@
   11,
   11,
   11,
+  2,
   2,
   2,
   2,
@@ -21606,51 +21606,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "21733": {
-   "t": "2026-12-10T01:00+00:00",
-   "alt": 1430,
-   "pasos_90d": 352,
-   "prom_dia": 3.91,
-   "pasos_48h": 7,
-   "min_dia_90d": 52.5,
-   "min_dia_48h": 50.5
-  },
-  "53943": {
-   "t": "2026-12-10T01:00+00:00",
-   "alt": 498,
-   "pasos_90d": 467,
-   "prom_dia": 5.19,
-   "pasos_48h": 11,
-   "min_dia_90d": 30.9,
-   "min_dia_48h": 33.0
-  },
-  "A1523": {
-   "t": "2026-12-10T01:00+00:00",
-   "alt": 538,
-   "pasos_90d": 237,
-   "prom_dia": 2.63,
-   "pasos_48h": 5,
-   "min_dia_90d": 16.1,
-   "min_dia_48h": 15.5
-  },
-  "65569": {
-   "t": "2026-12-10T01:00+00:00",
-   "alt": 960,
-   "pasos_90d": 305,
-   "prom_dia": 3.39,
-   "pasos_48h": 7,
-   "min_dia_90d": 33.1,
-   "min_dia_48h": 31.5
-  },
-  "65583": {
-   "t": "2026-12-10T01:00+00:00",
-   "alt": 947,
-   "pasos_90d": 301,
-   "prom_dia": 3.34,
-   "pasos_48h": 7,
-   "min_dia_90d": 32.8,
-   "min_dia_48h": 29.5
-  },
   "40340": {
    "t": "2026-12-10T01:10+00:00",
    "alt": 1314,
@@ -25772,6 +25727,51 @@
    "pasos_48h": 6,
    "min_dia_90d": 33.0,
    "min_dia_48h": 31.5
+  },
+  "53943": {
+   "t": "2026-12-11T01:00+00:00",
+   "alt": 495,
+   "pasos_90d": 462,
+   "prom_dia": 5.13,
+   "pasos_48h": 10,
+   "min_dia_90d": 30.5,
+   "min_dia_48h": 31.0
+  },
+  "28420": {
+   "t": "2026-12-11T01:00+00:00",
+   "alt": 1497,
+   "pasos_90d": 359,
+   "prom_dia": 3.99,
+   "pasos_48h": 9,
+   "min_dia_90d": 55.4,
+   "min_dia_48h": 60.5
+  },
+  "A1523": {
+   "t": "2026-12-11T01:00+00:00",
+   "alt": 542,
+   "pasos_90d": 239,
+   "prom_dia": 2.66,
+   "pasos_48h": 4,
+   "min_dia_90d": 16.4,
+   "min_dia_48h": 15.5
+  },
+  "65569": {
+   "t": "2026-12-11T01:00+00:00",
+   "alt": 948,
+   "pasos_90d": 301,
+   "prom_dia": 3.34,
+   "pasos_48h": 7,
+   "min_dia_90d": 32.6,
+   "min_dia_48h": 30.5
+  },
+  "65572": {
+   "t": "2026-12-11T01:00+00:00",
+   "alt": 944,
+   "pasos_90d": 306,
+   "prom_dia": 3.4,
+   "pasos_48h": 7,
+   "min_dia_90d": 32.9,
+   "min_dia_48h": 32.5
   }
  },
  "diseno": {
