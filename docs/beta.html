@@ -416,10 +416,10 @@ function tsuPanel(){const el=document.getElementById("tsu"),forz=/[?&]tsunami=1/
   el.querySelector(".btsu").onclick=()=>tsuAlternar(!TSUON);
   el.querySelector(".bubi").onclick=function(){const b=this;b.disabled=true;b.textContent=TSU_UBI.buscando;
     aprTsunamiUbicar().then(r=>{TSUYO={...aprTsunamiResultado(r),lat:r.lat,lon:r.lon};if(!TSUON)tsuAlternar(true);
-      ctl.autoRotate=false;G.pointOfView({lat:r.lat,lng:r.lon,altitude:.035},1400);pintar()})
+      ctl.autoRotate=false;G.pointOfView({lat:r.lat+(MOVIL?.36:0),lng:r.lon,altitude:.035},1400);pintar()})
     .catch(()=>{TSUYO={c:"gris",t:TSU_UBI.error};tsuPanel()})};
   if(!TSUVOLO&&!TSUON)tsuAlternar(true)}
-function tsuPuntos(pts,rings){if(TSUYO&&TSUYO.lat!=null)pts.push({lat:TSUYO.lat,lng:TSUYO.lon,c:"#4DA3FF",alt:.013,tipo:"yo",etq:window.APR_LANG==="en"?"You are here":"Estás aquí"});
+function tsuPuntos(pts,rings){if(TSUYO&&TSUYO.lat!=null)pts.push({lat:TSUYO.lat,lng:TSUYO.lon,c:"#4DA3FF",alt:.0003,tipo:"yo",etq:window.APR_LANG==="en"?"You are here":"Estás aquí"});
   if(!TSU||!TSU.epi)return;const e=TSU.epi;
   pts.push({lat:e.lat,lng:e.lon,c:"#E5484D",alt:.012,tipo:"epi",etq:`${TSU.origen==="epicentro"?TSUT.epi:TSUT.ori2}${e.mag?" M"+Number(e.mag).toFixed(1):""}`,e});
   rings.push({lat:e.lat,lng:e.lon,c:"#E5484D",rr:6,v:2.2,per:900})}
