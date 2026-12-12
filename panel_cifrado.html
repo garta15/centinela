@@ -245,6 +245,8 @@ body.vmapa main{max-width:1240px}
 @keyframes tsupul{50%{box-shadow:0 0 18px #E5484D,0 0 30px #E5484D}}
 .tsu2 p{margin:0 0 8px;line-height:1.45}.tsu2-b{display:flex;justify-content:center;gap:8px;margin:10px 0 6px;padding:12px;border-radius:12px;background:#F5C518;color:#111;font-weight:700;text-decoration:none;box-shadow:0 0 18px rgba(245,197,24,.45)}
 .tsu2-f a{color:inherit}
+.tag.intl{background:rgba(155,120,255,.16);color:#CDB8FF;border:1px solid rgba(155,120,255,.45)}.tag.intlm{background:rgba(255,255,255,.07);color:#C9D3E0}
+.tag.conf{background:rgba(47,191,113,.16);color:#9BE6BC}.tag.sinv{background:rgba(233,168,37,.14);color:#F2D08A}
 .ctarj{display:block;margin:14px 0;padding:14px 16px 10px;border-radius:18px;color:#fff;text-decoration:none;background:linear-gradient(135deg,var(--g1),var(--g2));box-shadow:0 8px 24px color-mix(in srgb,var(--g2) 45%,transparent);position:relative;overflow:hidden;transition:background .8s}
 .ctarj::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 0%,rgba(255,255,255,.22),transparent 55%);pointer-events:none}
 .ctarj-a{display:flex;align-items:center;gap:12px}.ctarj-i svg{width:42px;height:42px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}
@@ -260,7 +262,6 @@ body.vmapa main{max-width:1240px}
 .fmil.vacio p{padding:0 12px;margin:0}
 .fm-v{position:relative;flex:1;min-height:0;overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
 .fm-c{position:absolute;left:0;right:0;top:0;display:flex;flex-direction:column;gap:6px;padding:4px 10px;animation:fmil var(--dur) linear infinite}
-.fm-v:hover .fm-c,.fm-v:focus-within .fm-c,.fm-v:active .fm-c{animation-play-state:paused}
 @keyframes fmil{from{transform:translateY(0)}to{transform:translateY(-50%)}}
 .fm-i{display:flex;align-items:center;gap:9px;padding:6px 9px 6px 6px;border-radius:10px;border:1.5px solid var(--fc);background:rgba(10,16,24,.55);text-decoration:none;color:#EEF1F6}
 .fm-ic{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:8px;border:1.5px solid var(--fc);background:color-mix(in srgb,var(--fc) 12%,transparent);color:var(--fc)}.fm-ic svg{width:24px;height:24px}
@@ -1104,9 +1105,14 @@ function pintar(d){window.__ESTADO=d;
         :`<p class="det">Ninguna aeronave militar con transpondedor visible ahora sobre el Caribe (muchas vuelan sin él).</p>`;}
     return `<div class="bloque"><h3>${ic(ico)} ${nom} ${est(peor)}</h3>
       ${filas?`<ul class="lista">${filas}</ul>`:`<p class="det">Sin novedades.</p>`}${extra}</div>`;}).join("");
+  const TEN=d.tambien_en||{},tambien=u=>(TEN[u]||[]).length?` <span class="tag intl" title="Medio internacional de referencia; no cuenta para los medidores">también en ${esc(TEN[u].join(", "))}</span>`:"";
+  window.APR_TAMBIEN=tambien;
   const tit=(d.titulares||[]).map(t=>{const [h,f]=fuenteDe(t.titulo);const ico=ic(SECT[t.seccion]||(SEC[t.seccion]||["diario"])[0]);
     return `<li class="nota"><a href="${esc(safeUrl(t.url))}" target="_blank" rel="noopener">${esc(h)}</a>
-    <div class="det">${ico} ${esc(t.tema)} · ${esc(f)} · ${hace(t.hora_utc)}</div></li>`}).join("")||`<li class="det">Sin titulares recientes.</li>`;
+    <div class="det">${ico} ${esc(t.tema)} · ${esc(f)} · ${hace(t.hora_utc)}${tambien(t.url)}</div></li>`}).join("")||`<li class="det">Sin titulares recientes.</li>`;
+  const intl=(d.internacional||[]).slice(0,20).map(x=>`<li class="nota"><a href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener">${esc(x.titulo)}</a>
+    <div class="det"><span class="tag intlm">${esc(x.medio)} · ${esc(x.etiqueta)}</span> ${x.confirmada?`<span class="tag conf">Confirmada por otros medios</span> `:'<span class="tag sinv">Sin confirmar</span> '}· ${hace(x.hora_utc)}</div>
+    ${x.confirmada&&(x.coincide||[]).length?`<div class="det">También: ${x.coincide.slice(0,2).map(c=>`<a href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener">${esc(c.medio||"otro medio")}</a>`).join(", ")}</div>`:""}</li>`).join("");
   const hist=(d.historial||[]).slice(0,15).map(h=>`<li class="sig"><span class="dot" style="background:${COL[h.nivel]}"></span><div>${emo(h.titulo)}<div class="det">${hace(h.hora_utc)}</div></div></li>`).join("")||`<li class="det">Sin alertas registradas.</li>`;
   const fu=Object.entries(d.fuentes||{}).map(([k,v])=>`<li><span class="dot" style="background:${v.ok?COL[0]:COL[3]};display:inline-block;margin:0 6px 0 0"></span>${esc(k)}</li>`).join("");
   const man=(d.consulta_manual||[]).map(m=>`<li><a href="${esc(safeUrl(m.url))}" target="_blank" rel="noopener">${emo(m.nombre)}</a></li>`).join("");
@@ -1142,7 +1148,7 @@ function pintar(d){window.__ESTADO=d;
   const GCORTO={servicios:"Servicios esenciales",seguridad:"Seguridad PR",abasto:"Abastecimiento",salud:"Salud",economia:"Economía",tecnologia:"Tecnología y ciber",militar:"Militar y aéreo"};
   const CB2=["Poca cobertura","Varios medios","Muchos medios","Cobertura amplia","Cobertura continua"];
   const nota=x=>`<li><span class="pill" style="background:${COL[x.nivel||0]};color:#06121F">${CB2[x.nivel||0]}</span> <a href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener">${esc(x.titulo)}</a>
-    <div class="det">${x.oficial?'<span class="tag">Fuente oficial</span> ':""}${esc((x.medios||[]).slice(0,3).join(", "))}${(x.n_medios||0)>3?` y ${x.n_medios-3} más`:""}${x.donde?" · "+esc(x.donde):""} · ${hace(x.hora_utc)}</div></li>`;
+    <div class="det">${x.oficial?'<span class="tag">Fuente oficial</span> ':""}${esc((x.medios||[]).slice(0,3).join(", "))}${(x.n_medios||0)>3?` y ${x.n_medios-3} más`:""}${x.donde?" · "+esc(x.donde):""} · ${hace(x.hora_utc)}${tambien(x.url)}</div></li>`;
   const grp=(d.grupos||[]).map(g=>{const pct=Math.max(0,Math.min(100,g.indice)),c=COL[g.nivel];
     const lista=(t,xs,vacio)=>`<div class="bloque"><h3>${t}</h3>${xs.length?`<ul class="lista">${xs.map(nota).join("")}</ul>`:`<p class="det">${vacio}</p>`}</div>`;
     const inf=(g.informativo||[]).length?`<div class="bloque"><h3>Datos informativos</h3><p class="det">No son noticias: restricciones de vuelo de la FAA y naves militares detectadas cerca de PR.</p><ul class="lista">${g.informativo.map(i=>`<li>${ic(i.tipo==="tfr"?"aeropuerto":i.tipo==="avion"?"avion":"barco")} <a href="${esc(safeUrl(i.url))}" target="_blank" rel="noopener">${esc(i.titulo)}</a><div class="det">${esc(i.detalle||"")}${i.hora_utc?" · "+hace(i.hora_utc):""}</div></li>`).join("")}</ul></div>`:"";
@@ -1243,7 +1249,8 @@ function pintar(d){window.__ESTADO=d;
         <p class="det">Con demoras programadas: ${(ea.demoras_programadas||[]).length}.</p></div>`))}
     ${grupo("Noticias",
       fila("noticiaspr","diario","Noticias de Puerto Rico",`${(d.noticias_pr||[]).length} recientes de ${Object.values(d.noticieros_pr||{}).filter(Boolean).length} noticieros · ${(d.noticias_pr||[]).filter(a=>a.areas.length).length} sobre seguridad o servicios`,null,npHTML(d))+
-      fila("titulares","diario","Titulares","Prensa sin verificar",null,`<ul class="lista">${tit}</ul>`)+
+      fila("titulares","diario","Titulares","Prensa sin verificar",null,`<ul class="lista">${tit}</ul>`+(intl?`<div class="bloque"><h3>Medios internacionales</h3>
+        <p class="det">RT, Al Jazeera, DW y France 24. Son solo de referencia: no cuentan para los termómetros ni las alertas. Cuando una historia coincide con lo que publican los medios de PR o EE. UU., se marca como confirmada.</p><ul class="lista">${intl}</ul></div>`:""))+
       (nb?fila("netblocks","sinred","Cortes de internet en el mundo","Reportes de NetBlocks",null,`<ul class="lista">${nb}</ul>`):""))}
     ${grupo("Más",
       (d.defcon&&d.defcon.defcon?fila("defcon","alerta","Estimación DEFCON",`No oficial · ${d.defcon.nuclear?"riesgo nuclear "+d.defcon.nuclear+" · ":""}${Object.values(d.defcon.comandos||{}).filter(v=>v<5).length} comandos en alerta`,Math.max(0,Math.min(4,5-d.defcon.defcon)),defconHTML(d),"DEFCON "+d.defcon.defcon):"")+

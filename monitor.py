@@ -548,6 +548,76 @@ def noticias_pr():
           sum(1 for a in NOTICIAS_PR if a["areas"]), "con área")
     return NOTICIAS_PR
 
+# ---------- Medios internacionales de referencia: NO cuentan para los medidores ----------
+INTERNACIONALES = [  # (medio, rss, etiqueta)
+    ("RT en Español", "https://actualidad.rt.com/feeds/all.rss", "medio estatal ruso"),
+    ("RT", "https://www.rt.com/rss/news/", "medio estatal ruso"),
+    ("Al Jazeera", "https://www.aljazeera.com/xml/rss/all.xml", "medio de Catar"),
+    ("DW Español", "https://rss.dw.com/rdf/rss-sp-all", "medio público alemán"),
+    ("France 24", "https://www.france24.com/es/rss", "medio público francés"),
+]
+INTERNACIONAL, TAMBIEN_EN, _INTL_FUENTES = [], {}, {}
+def f_internacional():
+    """Lee los RSS de medios internacionales (últimas 24 h) y los cruza con lo que ya publican los
+    medios conocidos. El cruce es solo una marca de referencia: no sube ningún medidor."""
+    INTERNACIONAL.clear(); TAMBIEN_EN.clear()
+    rdf = "{http://purl.org/rss/1.0/}"; dc = "{http://purl.org/dc/elements/1.1/}"
+    for medio, url, etq in INTERNACIONALES:
+        try:
+            r = requests.get(url, headers=UA, timeout=TIMEOUT, allow_redirects=True); r.raise_for_status()
+            x = ET.fromstring(r.content)
+        except Exception as e:
+            _INTL_FUENTES[medio] = False; print("  ! internacional", medio, e); continue
+        n = 0
+        for it in list(x.iter("item")) + list(x.iter(rdf + "item")):
+            tit = (it.findtext("title") or it.findtext(rdf + "title") or "").strip()
+            link = (it.findtext("link") or it.findtext(rdf + "link") or "").strip()
+            fecha = it.findtext("pubDate") or it.findtext(dc + "date") or ""
+            try:
+                t = parsedate_to_datetime(fecha) if "," in fecha else datetime.fromisoformat(fecha.replace("Z", "+00:00"))
+                if t.tzinfo is None: t = t.replace(tzinfo=timezone.utc)
+            except Exception:
+                continue
+            if not tit or (NOW - t).total_seconds() > 24 * 3600: continue
+            INTERNACIONAL.append({"medio": medio, "etiqueta": etq, "titulo": tit[:200], "url": link,
+                                  "hora_utc": t.astimezone(timezone.utc).isoformat(timespec="minutes")}); n += 1
+        _INTL_FUENTES[medio] = n
+    # cruce con medios conocidos (noticieros de PR, titulares y eventos de los medidores)
+    conocidas = [{"titulo": a["titulo"].rsplit(" - ", 1)[0], "medio": a.get("medio", ""), "url": a.get("url", "")} for a in NOTICIAS_PR]
+    conocidas += [{"titulo": t["titulo"].rsplit(" - ", 1)[0], "medio": (t["titulo"].rsplit(" - ", 1) + [""])[1], "url": t.get("url", "")} for t in TITULARES]
+    for m in MEDIDORES:
+        for e in m.get("candidatas", []) or []:
+            conocidas.append({"titulo": e["titulo"], "medio": ", ".join(e.get("medios", [])[:2]), "url": e.get("url", "")})
+    for it in INTERNACIONAL:
+        co = []
+        for c in conocidas:
+            if c["url"] and _parecida(it["titulo"], c["titulo"]) and not any(c["url"] == y["url"] for y in co):
+                co.append(c); TAMBIEN_EN.setdefault(c["url"], [])
+                if it["medio"] not in TAMBIEN_EN[c["url"]]: TAMBIEN_EN[c["url"]].append(it["medio"])
+        it["confirmada"] = bool(co); it["coincide"] = co[:3]
+    INTERNACIONAL.sort(key=lambda x: x["hora_utc"], reverse=True)
+    print("  internacionales:", _INTL_FUENTES, "→", len(INTERNACIONAL), "titulares,", sum(1 for x in INTERNACIONAL if x["confirmada"]), "confirmados")
+
+def geo_internacional():
+    """Puntos del mapa: cada noticia en el país que menciona, máximo 3 por país cada 4 horas."""
+    try:
+        import geo_pr
+    except Exception:
+        return []
+    out, cuenta = [], {}
+    for it in INTERNACIONAL:   # ya van de la más nueva a la más vieja
+        lat, lon, lugar, prec = geo_pr.ubicar(it["titulo"], preferir_pr=False)
+        if prec not in ("pais", "estado") or lugar == "Puerto Rico": continue
+        t = datetime.fromisoformat(it["hora_utc"])
+        ya = [u for u in cuenta.get(lugar, []) if abs((u - t).total_seconds()) < 4 * 3600]
+        if len(ya) >= 3: continue
+        cuenta.setdefault(lugar, []).append(t)
+        lat, lon = geo_pr._jit(it["titulo"], lat, lon, .3)
+        out.append({"tipo": "intl", "intl": it["etiqueta"], "lat": round(lat, 4), "lon": round(lon, 4), "lugar": lugar, "precision": prec,
+                    "titulo": it["titulo"], "url": it["url"], "medio": it["medio"], "tema": "Medio internacional (no cuenta para los medidores)",
+                    "hora_utc": it["hora_utc"], "confirmada": it["confirmada"]})
+    return out
+
 def _geo_seguro(senales=()):
     try:
         import geo_pr
@@ -3139,7 +3209,8 @@ def escribir_salidas(nivel, resumen, senales, estado_fuentes, historial):
         "noticias_pr": [{"hora_utc": a["t"].isoformat(timespec="minutes"), "titulo": a["titulo"].rsplit(" - ", 1)[0][:200],
                          "url": a["url"], "medio": a["medio"], "autor": a.get("autor", ""), "areas": a.get("areas", [])} for a in NOTICIAS_PR[:40]],
         "noticieros_pr": _NPR["fuentes"],
-        "geo": _geo_seguro(senales),
+        "geo": _geo_seguro(senales) + _seguro(geo_internacional, []),
+        "internacional": INTERNACIONAL[:40], "tambien_en": TAMBIEN_EN, "internacionales_fuentes": _INTL_FUENTES,
         "aviones_militares": AVIONES[:60],
         "medidores": MEDIDORES,
         "grupos": agrupar_medidores(),
@@ -3358,6 +3429,7 @@ def main():
             print(f"✗ {nombre}: {e}")
 
     calcular_riesgos()
+    _seguro(f_internacional, None)   # medios internacionales de referencia (no cuentan para los medidores)
     nivel, resumen, senales = evaluar(senales)
     # Si muchas fuentes fallan a la vez, eso también es una señal
     caidas = sum(1 for v in fuentes.values() if not v["ok"])

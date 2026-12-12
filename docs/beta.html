@@ -71,6 +71,7 @@ body.contsu .rank{display:none}
 .capa.tsuchip i{box-shadow:0 0 8px var(--c)}.capa.tsuchip.activo{background:color-mix(in srgb,var(--c) 32%,var(--glass));box-shadow:0 0 16px color-mix(in srgb,var(--c) 55%,transparent)}
 .capa.tsuchip.activo i{animation:alarma 1.2s ease-in-out infinite;--a:var(--c)}
 body.modo-clima .rank,body.modo-clima .num,body.modo-clima #feed,body.modo-clima #ver{display:none!important}
+.mk.intl .b{display:none}.intl-ic{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;min-width:18px;height:18px;padding:0 4px;border-radius:99px;background:rgba(155,120,255,.25);border:1.5px solid #9B78FF;color:#fff;font:700 10px "IBM Plex Sans",sans-serif;font-style:normal;box-shadow:0 0 8px rgba(155,120,255,.5)}
 .mk.ctemp .b,.mk.cgota .b,.mk.cola .b,.mk.csis .b,.mk.cpolvo .b{display:none}
 .mk .pv{position:absolute;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,var(--pc) 0%,var(--pc) 35%,transparent 70%);filter:blur(2px);mix-blend-mode:screen}
 .mk .ct::before,.mk .cg::before,.mk .co::before,.mk .cs::before{display:none}.mk .ct,.mk .cg,.mk .co,.mk .cs{left:0;top:0;text-shadow:none}
@@ -366,7 +367,9 @@ try{G=Globe({animateIn:!reduce&&!MOVIL,rendererConfig:{antialias:!MOVIL,powerPre
   .ringLat("lat").ringLng("lng").ringColor(r=>t=>rgba(r.c,Math.max(0,1-t)*.9)).ringMaxRadius("rr").ringPropagationSpeed("v").ringRepeatPeriod("per")
   .arcStartLat("a").arcStartLng("b").arcEndLat("c").arcEndLng("d").arcColor("col").arcStroke(a=>a.w*ZF).arcDashLength("dl").arcDashGap("dg").arcDashInitialGap("ig").arcDashAnimateTime(a=>reduce?0:a.tm).arcAltitudeAutoScale(.4).arcsTransitionDuration(0)
   .pathPoints("p").pathPointLat(p=>p[0]).pathPointLng(p=>p[1]).pathPointAlt(p=>p[2]).pathColor(p=>p.borde?rgba(p.c,p.a):[rgba(p.c,0),rgba(p.c,p.a||.6)]).pathStroke(p=>p.borde?p.w*Math.max(.2,ZF):(p.w||.35)*ZF).pathDashLength(p=>p.dl||1).pathDashGap(p=>p.dg||0).pathDashAnimateTime(p=>reduce?0:(p.tm||0)).pathTransitionDuration(0);
-function elem(p){if(p.tipo==="medio")return elemMedio(p);if(/^c(temp|gota|ola|sis|polvo)$/.test(p.tipo))return elemClima(p);const d=document.createElement("div");d._p=p;d.className="mk "+p.tipo+(p.pre?" pre":"");d.style.setProperty("--c",p.c);
+function elem(p){if(p.tipo==="intl"){const d=document.createElement("div");d._p=p;d.className="mk intl";d.setAttribute("aria-label",p.etq);d.title=p.etq;
+    d.innerHTML=`<i class="intl-ic">${p.g.items.length}</i>`;return d}
+  if(p.tipo==="medio")return elemMedio(p);if(/^c(temp|gota|ola|sis|polvo)$/.test(p.tipo))return elemClima(p);const d=document.createElement("div");d._p=p;d.className="mk "+p.tipo+(p.pre?" pre":"");d.style.setProperty("--c",p.c);
   d.setAttribute("aria-label",p.etq);d.title=p.etq;const k={grupo:p.us?"banderaus":"banderapr",sat:"satelite",avion:"avion",barco:"barco",puerto:"caja",tfr:"radar",arpt:"aeropuerto"}[p.tipo];
   if(p.fade)d.style.setProperty("--f",p.fade.toFixed(2));if(p.fade)d.classList.add("viejo");
   if(p.gv===0||p.calma)d.classList.add("calma");if(p.top)d.classList.add("top");
@@ -706,6 +709,9 @@ function pintar(){if(!D)return;if(MODO==="clima"){pintarClima();return}document.
       const fade=viva?0:Math.max(0,Math.min(1,(edadMin-120)/60));
       pts.push({lat:g.lat,lng:g.lng,c,alt:.004,etq:`${us?g.items[0].lugar:"Puerto Rico"} · ${n} mención${n>1?"es":""}`,tipo:"grupo",g,pre:gv>=2,gv,us,fade,txt:""});
   });
+  /* medios internacionales de referencia (RT, Al Jazeera, DW, France 24): un punto por país, no cuentan para nada más */
+  if(ON.alertas){const gi={};(D.geo||[]).filter(n=>n.tipo==="intl").forEach(n=>{(gi[n.lugar]=gi[n.lugar]||[]).push(n)});
+    Object.values(gi).forEach(items=>pts.push({lat:items[0].lat,lng:items[0].lon,c:"#9B78FF",alt:.004,tipo:"intl",g:{items},etq:`${items[0].lugar} · ${items.length} de medios internacionales`}))}
   PAISGV=paisesGV(geo);
   if(ON.noticias||ON.alertas)geo.forEach(n=>{if(n.tipo==="pr"&&!ON.noticias||n.tipo==="mundo"&&!ON.alertas)return;
     let a,b,c2,d2;
@@ -780,14 +786,14 @@ function hojaMedio(p){const it=[...p.m.items].sort((a,b)=>new Date(b.hora_utc)-n
     (p.top?`<p class="met" style="color:#fff">Primicia del momento: fue el primero en publicar la noticia que más medios están repitiendo.</p>`:"")+
     it.slice(0,20).map((n,i)=>filaNoticia(n,i===0||(n.resumen&&i<3))).join(""))}
 function hojaNoticia(items){const n0=items[0];
-  abrir(`<h3 id="htit">${esc(n0.lugar)} <span class="met">· ${items.length} noticia${items.length>1?"s":""}</span></h3><p class="met">${esc(PREC[n0.precision]||"")}</p>`+
+  abrir(`<h3 id="htit">${esc(n0.lugar)} <span class="met">· ${items.length} noticia${items.length>1?"s":""}</span></h3><p class="met">${n0.tipo==="intl"?"Medios internacionales de referencia (RT, Al Jazeera, DW y France 24). No cuentan para los termómetros ni las alertas; máximo 3 por país cada 4 horas.":esc(PREC[n0.precision]||"")}</p>`+
     items.slice(0,12).map(n=>{const gv=gravedad(n),c=COLG[gv];
-      return `<div style="border-top:1px solid var(--line);padding:10px 0"><span class="pill" style="--c:${c}">${["En calma","De cuidado","Grave"][gv]}${n.tipo==="mundo"?" · menciona a PR":esUS(n)?" · EE. UU.":""}</span>
+      return `<div style="border-top:1px solid var(--line);padding:10px 0">${n.tipo==="intl"?`<span class="pill" style="--c:#9B78FF">${esc(n.medio)} · ${esc(n.intl)}</span> <span class="pill" style="--c:${n.confirmada?"#2FBF71":"#E9A825"}">${n.confirmada?"Confirmada por otros medios":"Sin confirmar"}</span>`:`<span class="pill" style="--c:${c}">${["En calma","De cuidado","Grave"][gv]}${n.tipo==="mundo"?" · menciona a PR":esUS(n)?" · EE. UU.":""}</span>`}
       <div><a href="${esc(url(n.url))}" target="_blank" rel="noopener">${esc(limpio(n.titulo))} ↗</a></div>
       <div class="met">${esc(n.medio||"")}${n.autor?" · Por "+esc(n.autor):""} · ${hora(n.hora_utc)}${(n.areas||[]).length?" · "+n.areas.map(a=>`<span class="tag">${esc(AREA[a]||a)}</span>`).join(""):n.tema?" · "+esc(n.tema):""}</div></div>`}).join(""))}
 function clic(p){if(/^c(temp|gota|ola|sis|polvo)$/.test(p.tipo)){abrirClima(p);return}if(p.tipo==="medio"){volar(p.m.sede[0],p.m.sede[1],MOVIL?.16:.1);return hojaMedio(p)}
   volar(p.lat,p.lng,Math.max(.12,Math.min(G.pointOfView().altitude,.6)));
-  if(p.tipo==="grupo")return hojaNoticia(p.g.items);
+  if(p.tipo==="grupo"||p.tipo==="intl")return hojaNoticia(p.g.items);
   if(p.tipo==="avion")return hojaAvion(p.a,p.c);
   if(p.tipo==="barco"){const b=p.b;return abrir(`<h3 id="htit">${esc(b.nombre)}</h3><p class="met">${esc(b.clase||"")} · MMSI ${esc(b.mmsi||"")}</p>`)}
   if(p.tipo==="sat"){const s=p.s,v=s.vel_kms||velSat(s),q=posSat(s,0);SATVIVO=s;return abrir(`<h3 id="htit">Satélite ${esc(s.nombre)}</h3>${p.top?'<p class="met" style="color:#fff">Es el satélite que más veces ha pasado sobre Puerto Rico en las últimas 48 h.</p>':""}
