@@ -71,7 +71,8 @@ body.contsu .rank{display:none}
 .capa.tsuchip i{box-shadow:0 0 8px var(--c)}.capa.tsuchip.activo{background:color-mix(in srgb,var(--c) 32%,var(--glass));box-shadow:0 0 16px color-mix(in srgb,var(--c) 55%,transparent)}
 .capa.tsuchip.activo i{animation:alarma 1.2s ease-in-out infinite;--a:var(--c)}
 body.modo-clima .rank,body.modo-clima .num,body.modo-clima #feed,body.modo-clima #ver{display:none!important}
-.mk.ctemp .b,.mk.cgota .b,.mk.cola .b,.mk.csis .b{display:none}
+.mk.ctemp .b,.mk.cgota .b,.mk.cola .b,.mk.csis .b,.mk.cpolvo .b{display:none}
+.mk .pv{position:absolute;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,var(--pc) 0%,var(--pc) 35%,transparent 70%);filter:blur(2px);mix-blend-mode:screen}
 .mk .ct::before,.mk .cg::before,.mk .co::before,.mk .cs::before{display:none}.mk .ct,.mk .cg,.mk .co,.mk .cs{left:0;top:0;text-shadow:none}
 .mk .ct{position:absolute;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:2px;padding:1px 6px;border-radius:7px;background:rgba(10,16,24,.82);border:1px solid rgba(238,241,246,.25);color:#fff;font:700 11.5px "IBM Plex Sans",sans-serif;white-space:nowrap;cursor:pointer}
 .mk .ct svg{width:10px;height:10px;color:#4DA3FF}.mk .cg{position:absolute;transform:translate(-50%,-50%);color:#4DA3FF;cursor:pointer;background:none;border:0;padding:0}.mk .cg svg{width:14px;height:14px;filter:drop-shadow(0 0 4px #4DA3FF)}
@@ -80,6 +81,12 @@ body.modo-clima .rank,body.modo-clima .num,body.modo-clima #feed,body.modo-clima
 .mk .cs.rec{box-shadow:0 0 12px var(--c)}
 .cpaso{left:50%;transform:translateX(-50%);bottom:168px;width:min(420px,calc(100vw - 32px));background:var(--glass);border:1px solid rgba(222,178,110,.45);border-radius:12px;padding:8px 12px 6px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .cpaso-h{display:flex;gap:8px;align-items:baseline;font-size:12.5px;flex-wrap:wrap}.cpaso-h b{color:#E8C79A}.cpaso input{width:100%;accent-color:#D9A55B}.cpaso-e{display:flex;justify-content:space-between;font-size:10px;color:var(--mut)}
+.aqibar{position:relative;display:flex;height:12px;border-radius:99px;overflow:visible;margin:30px 0 4px}.aqibar i{flex:1}.aqibar i:first-child{border-radius:99px 0 0 99px}.aqibar i:nth-child(6){border-radius:0 99px 99px 0}
+.aqibar b{position:absolute;top:-6px;width:4px;height:24px;margin-left:-2px;background:#fff;border-radius:2px;box-shadow:0 0 0 2px #000}
+.aqibar b span{position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:700}
+.aqilab{display:flex;font-size:10.5px;color:var(--mut);margin-bottom:10px}.aqilab span{flex:1;text-align:center}.aqilab .on{color:var(--tx);font-weight:600}
+.pbar{display:flex;gap:3px;align-items:flex-end;height:66px;margin-top:6px}.pbar i{flex:1;border-radius:3px 3px 0 0}.pbar-e{display:flex;justify-content:space-between;font-size:10.5px;color:var(--mut);margin-top:3px}
+.hoja .pill{display:inline-block;padding:3px 9px;border-radius:99px;font-size:12px;font-weight:600;background:color-mix(in srgb,var(--c) 25%,transparent);border:1px solid var(--c);color:#fff}
 .cnum{display:flex;gap:10px;margin:8px 0 10px}.cnum div{flex:1;background:rgba(255,255,255,.05);border-radius:10px;padding:8px}.cnum b{display:block;font-size:20px}.cnum span{font-size:11.5px;color:var(--mut)}
 .hoja h4{margin:12px 0 4px;font-size:13.5px;display:flex;align-items:center;gap:6px}.hoja h4 svg,.hoja h3 svg{width:17px;height:17px;vertical-align:-3px}
 .cl{margin:0;padding:0 0 0 2px;list-style:none}.cl li{padding:7px 0;border-top:1px solid var(--line);font-size:13px}
@@ -359,7 +366,7 @@ try{G=Globe({animateIn:!reduce&&!MOVIL,rendererConfig:{antialias:!MOVIL,powerPre
   .ringLat("lat").ringLng("lng").ringColor(r=>t=>rgba(r.c,Math.max(0,1-t)*.9)).ringMaxRadius("rr").ringPropagationSpeed("v").ringRepeatPeriod("per")
   .arcStartLat("a").arcStartLng("b").arcEndLat("c").arcEndLng("d").arcColor("col").arcStroke(a=>a.w*ZF).arcDashLength("dl").arcDashGap("dg").arcDashInitialGap("ig").arcDashAnimateTime(a=>reduce?0:a.tm).arcAltitudeAutoScale(.4).arcsTransitionDuration(0)
   .pathPoints("p").pathPointLat(p=>p[0]).pathPointLng(p=>p[1]).pathPointAlt(p=>p[2]).pathColor(p=>p.borde?rgba(p.c,p.a):[rgba(p.c,0),rgba(p.c,p.a||.6)]).pathStroke(p=>p.borde?p.w*Math.max(.2,ZF):(p.w||.35)*ZF).pathDashLength(p=>p.dl||1).pathDashGap(p=>p.dg||0).pathDashAnimateTime(p=>reduce?0:(p.tm||0)).pathTransitionDuration(0);
-function elem(p){if(p.tipo==="medio")return elemMedio(p);if(/^c(temp|gota|ola|sis)$/.test(p.tipo))return elemClima(p);const d=document.createElement("div");d._p=p;d.className="mk "+p.tipo+(p.pre?" pre":"");d.style.setProperty("--c",p.c);
+function elem(p){if(p.tipo==="medio")return elemMedio(p);if(/^c(temp|gota|ola|sis|polvo)$/.test(p.tipo))return elemClima(p);const d=document.createElement("div");d._p=p;d.className="mk "+p.tipo+(p.pre?" pre":"");d.style.setProperty("--c",p.c);
   d.setAttribute("aria-label",p.etq);d.title=p.etq;const k={grupo:p.us?"banderaus":"banderapr",sat:"satelite",avion:"avion",barco:"barco",puerto:"caja",tfr:"radar",arpt:"aeropuerto"}[p.tipo];
   if(p.fade)d.style.setProperty("--f",p.fade.toFixed(2));if(p.fade)d.classList.add("viejo");
   if(p.gv===0||p.calma)d.classList.add("calma");if(p.top)d.classList.add("top");
@@ -383,8 +390,11 @@ window._G=G;
 (function(){const el=document.getElementById("globo");let x0=0,y0=0,t0=0,multi=false;
   el.addEventListener("pointerdown",e=>{if(!e.isPrimary){multi=true;return}multi=false;x0=e.clientX;y0=e.clientY;t0=Date.now()});
   el.addEventListener("pointerup",e=>{if(!e.isPrimary||multi)return;if(Math.hypot(e.clientX-x0,e.clientY-y0)>10||Date.now()-t0>500)return;
-    let mejor=null,dm=MOVIL?28:22;document.querySelectorAll("#globo .mk").forEach(m=>{if(m.style.visibility==="hidden"||!m._p)return;
-      const b=(m.querySelector(".b")||m).getBoundingClientRect(),d=Math.hypot(b.left+b.width/2-e.clientX,b.top+b.height/2-e.clientY);if(d<dm){dm=d;mejor=m}});
+    let mejor=null,dm=MOVIL?28:22,polvo=null;document.querySelectorAll("#globo .mk").forEach(m=>{if(m.style.visibility==="hidden"||!m._p)return;
+      if(m._p.tipo==="cpolvo"){const r=m.firstElementChild.getBoundingClientRect(),d=Math.hypot(r.left+r.width/2-e.clientX,r.top+r.height/2-e.clientY);if(d<r.width/2&&(!polvo||d<polvo[1]))polvo=[m,d];return}
+      const hijo=[...m.children].find(x=>{const r=x.getBoundingClientRect();return r.width>0&&getComputedStyle(x).display!=="none"})||m;
+      const b=hijo.getBoundingClientRect(),d=Math.hypot(b.left+b.width/2-e.clientX,b.top+b.height/2-e.clientY);if(d<dm){dm=d;mejor=m}});
+    if(!mejor&&polvo)mejor=polvo[0];
     if(mejor){window._tapMk=Date.now();clic(mejor._p)}})})();
 let zt=null;G.onZoom(v=>{const z=Math.max(.04,Math.min(1,v.altitude/2.3));if(Math.abs(z-ZF)/ZF<.18)return;ZF=z;clearTimeout(zt);
   zt=setTimeout(()=>{G.arcStroke(a=>a.w*ZF).pathStroke(p=>p.borde?p.w*Math.max(.2,ZF):(p.w||.35)*ZF);if(MODO==="clima"&&D)pintarClima()},120)});G.renderer().setPixelRatio(Math.min(devicePixelRatio||1,MOVIL?1.75:2));
@@ -453,7 +463,7 @@ function paisesGV(geo){const o={};geo.filter(visible).forEach(n=>{const k=paisDe
 let PAISGV={},POLY=[];
 function colorPais(f){if(f.properties.polvo)return polvoColor(f.properties.v);const t=f.properties.tsu;if(t)return t==="evac"?"rgba(245,197,24,.5)":"rgba(56,139,253,.8)";return f.properties.pr?"#1A2840":"#141a23"}
 let TSU=null,TSUON=false,TSUF=[],TSUVOLO=false,TSUYO=null,TSUESC=null;
-function ponerPoligonos(){let P=POLY;if(MODO==="clima"&&CON.polvo)P=P.concat(polvoPoligonos());if(TSUON)P=P.concat(TSUF);
+function ponerPoligonos(){let P=POLY;if(TSUON)P=P.concat(TSUF);
   G.polygonsData(P).polygonCapColor(colorPais).polygonStrokeColor(f=>f.properties.polvo?false:bordeColor(f))
   .polygonAltitude(f=>f.properties.polvo?.0115:f.properties.tsu==="evac"?.0076:f.properties.tsu==="inund"?.0082:f.properties.pr?.007:.004)}
 function volarVisible(la,lo,al,ms){let lat=la;
@@ -592,31 +602,77 @@ function pintarClima(){const c=D.clima||{},pts=[],rings=[];
   pts.sort((a,b)=>(orden[a.tipo]-orden[b.tipo])||((b.t&&b.t.mag)||0)-((a.t&&a.t.mag)||0)).forEach(p=>{let q;try{q=G.getScreenCoords(p.lat,p.lng,p.alt)}catch(e){}
     if(!q){final.push(p);return}const[w,h]=caja[p.tipo];
     if(puestos.every(o=>Math.abs(o.x-q.x)>(w+o.w)/2||Math.abs(o.y-q.y)>(h+o.h)/2)){puestos.push({x:q.x,y:q.y,w,h});final.push(p)}});
+  // polvo del Sahara: manchas suaves (no se amontonan ni parpadean)
+  if(CON.polvo)(c.caribe||[]).forEach(q=>{const v=PASO?(q.polvo_24h||[])[PASO]:q.polvo;if(v==null||v<8)return;let px=0;
+    try{const a=G.getScreenCoords(q.lat,q.lon,0),b=G.getScreenCoords(q.lat+2.8,q.lon,0);px=Math.min(900,Math.max(30,2*Math.hypot(a.x-b.x,a.y-b.y)))}catch(e){}
+    if(px)final.unshift({lat:q.lat,lng:q.lon,c:"#D9A55B",alt:.001,tipo:"cpolvo",q,v,px,col:polvoColor(v),etq:`Polvo del Sahara · ${Math.round(v)} µg/m³`})});
   tsuPanel();tsuPuntos(final,rings);
   G.htmlElementsData(final).pathsData(bordesPaises()).ringsData(rings).arcsData([]);
   document.getElementById("hace").textContent=hace(c.actualizado_utc||D.actualizado_utc);
   pintarTiempo();pintarCapas()}
-function elemClima(p){const d=document.createElement("div");d._p=p;d.className="mk "+p.tipo;d.style.setProperty("--c",p.c);d.setAttribute("aria-label",p.etq);d.title=p.etq;
+function elemClima(p){const d=document.createElement("div");d._p=p;d.className="mk "+p.tipo;
+  if(p.tipo==="cpolvo"){d.innerHTML=`<i class="pv" style="width:${p.px}px;height:${p.px}px;--pc:${p.col}"></i>`;return d}d.style.setProperty("--c",p.c);d.setAttribute("aria-label",p.etq);d.title=p.etq;
   if(p.tipo==="ctemp")d.innerHTML=`<span class="ct">${F(p.p.temp_c)}°${p.gota?svgI("gota",2.4):""}</span>`;
   else if(p.tipo==="cgota")d.innerHTML=`<span class="cg">${svgI("gota",2.2)}</span>`;
   else if(p.tipo==="cola")d.innerHTML=`<span class="co">${svgI("ola",2.2)}${p.f} ft</span>`;
   else if(p.tipo==="csis")d.innerHTML=`<span class="cs${p.reciente?" rec":""}" style="--s:${Math.round(16+p.t.mag*4)}px">${p.t.mag.toFixed(1)}</span>`;
-  d.onclick=e=>{e.stopPropagation();if(p.tipo==="ctemp"||p.tipo==="cgota")hojaPueblo(p.p);else if(p.tipo==="cola")hojaOla(p.o);else hojaSismo(p.t)};return d}
+  return d}
+function abrirClima(p){if(p.tipo==="ctemp"||p.tipo==="cgota")hojaPueblo(p.p);else if(p.tipo==="cola")hojaOla(p.o);else if(p.tipo==="cpolvo")hojaPolvo(p.q);else hojaSismo(p.t)}
 const horaC=t=>new Date(t).toLocaleString("es-PR",{timeZone:"America/Puerto_Rico",weekday:"short",hour:"numeric",minute:"2-digit"});
-function hojaPueblo(p){const ll=p.lluvias_24h||[];
-  abrir(`<h3 id="htit">${svgI("termo")} ${esc(p.nombre)}</h3>
-   <div class="cnum"><div><b>${F(p.temp_c)}°F</b><span>ahora${p.sensacion_c!=null&&Math.abs(p.sensacion_c-p.temp_c)>=1?` · se siente ${F(p.sensacion_c)}°F`:""}</span></div>
+const AQI_SEG=[[50,"#00E400","Buena"],[100,"#FFFF00","Moderada"],[150,"#FF7E00","Sensibles"],[200,"#FF0000","Dañina"],[300,"#8F3F97","Muy dañina"],[500,"#7E0023","Peligrosa"]];
+function barraAQI(a){if(a==null)return"";let i=AQI_SEG.findIndex(x=>a<=x[0]);if(i<0)i=5;const lo=i?AQI_SEG[i-1][0]:0,pos=(i+Math.min(1,(a-lo)/(AQI_SEG[i][0]-lo)))/6*100;
+  return `<div class="aqibar" role="img" aria-label="Calidad del aire ${a}: ${AQI_SEG[i][2]}">${AQI_SEG.map(x=>`<i style="background:${x[1]}"></i>`).join("")}<b style="left:${pos}%"><span>${a}</span></b></div>
+    <div class="aqilab">${AQI_SEG.map((x,k)=>`<span${k===i?' class="on"':""}>${x[2]}</span>`).join("")}</div>`}
+const POLVO_STOPS=[[0,[239,230,210]],[10,[232,211,163]],[40,[201,142,58]],[80,[217,98,43]],[150,[156,51,36]],[260,[104,28,24]]];
+function polvoRGB(d){if(d==null)return"rgb(86,96,110)";if(d<=0)return`rgb(${POLVO_STOPS[0][1]})`;
+  for(let i=1;i<POLVO_STOPS.length;i++){if(d<=POLVO_STOPS[i][0]){const[a,ca]=POLVO_STOPS[i-1],[b,cb]=POLVO_STOPS[i],t=(d-a)/(b-a);return`rgb(${ca.map((v,k)=>Math.round(v+(cb[k]-v)*t))})`}}
+  return`rgb(${POLVO_STOPS[5][1]})`}
+const durTxt=h=>h>=48?`unos ${Math.round(h/24)} días`:h>=24?`1 día y ${h-24} h`:`${h} h`;
+const fechaC=t=>new Date(t).toLocaleString("es-PR",{timeZone:"America/Puerto_Rico",weekday:"long",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
+/* gráfica del polvo: barras cada 6 h por 5 días, con el día debajo */
+function graficaPolvo(serie,ahora){const v=[ahora??serie[0],...serie.slice(1)].slice(0,21);if(!v.some(x=>x!=null))return'<p class="met">Sin pronóstico de polvo.</p>';
+  const mx=Math.max(60,...v.map(x=>x||0)),dias=[...Array(6)].map((_,k)=>new Date(Date.now()+k*864e5).toLocaleDateString("es-PR",{timeZone:"America/Puerto_Rico",weekday:"short"}));
+  return `<div class="pbar" role="img" aria-label="Pronóstico del polvo del Sahara para 5 días">${v.map((x,k)=>`<i title="${k?"+"+k*6+" h":"Ahora"}: ${x??"–"} µg/m³" style="height:${Math.max(3,(x||0)/mx*64)}px;background:${polvoRGB(x)}"></i>`).join("")}</div>
+    <div class="pbar-e">${dias.map(d=>`<span>${d}</span>`).join("")}</div>`}
+function hojaPueblo(p){const ll=p.lluvias_24h||[],e=p.episodio_polvo;
+  const lluv=ll.length?`<ul class="cl">${ll.map(v=>`<li>De ${horaC(v.inicio_utc)} a ${horaC(v.fin_utc).replace(/^\S+ /,"")} · <b>${v.horas} h</b> · ${v.prob} %${v.mm?` · ~${v.mm} mm`:""}</li>`).join("")}</ul>`:'<p class="met">No se esperan lluvias en las próximas 24 h.</p>';
+  let polvo;
+  if(p.polvo==null)polvo='<p class="met">Sin dato de polvo ahora.</p>';
+  else if(p.por_polvo)polvo=`<p><span class="pill" style="--c:${polvoRGB(p.polvo)}">La calidad del aire es por polvo del Sahara</span></p><p>${esc(p.polvo_nivel||"")} · ${p.polvo} µg/m³${e?` · ${e.ya?"hasta "+horaC(e.fin_utc):"desde "+horaC(e.inicio_utc)} · dura ${durTxt(e.horas)}`:""}</p>`;
+  else if(e)polvo=`<p>Llega polvo del Sahara <b>${horaC(e.inicio_utc)}</b> y dura <b>${durTxt(e.horas)}</b> (hasta ${horaC(e.fin_utc)}, pico de ${e.pico} µg/m³).</p>`;
+  else polvo=`<p class="met">Polvo ${esc((p.polvo_nivel||"").toLowerCase())} (${p.polvo} µg/m³). No se espera polvo del Sahara en los próximos 5 días.</p>`;
+  abrir(`<h3 id="htit">${svgI("sol")} ${esc(p.nombre)}</h3>
+   <div class="cnum"><div><b>${p.temp_c!=null?F(p.temp_c)+"°F":"–"}</b><span>ahora${p.sensacion_c!=null&&Math.abs(p.sensacion_c-p.temp_c)>=1?` · se siente ${F(p.sensacion_c)}°F`:""}</span></div>
      <div><b>${p.min_noche_c!=null?F(p.min_noche_c)+"°F":"–"}</b><span>mínima esta noche</span></div><div><b>${p.max_hoy_c!=null?F(p.max_hoy_c)+"°F":"–"}</b><span>máxima</span></div></div>
-   <h4>${svgI("gota")} Lluvia en las próximas 24 h</h4>${ll.length?`<ul class="cl">${ll.map(v=>`<li>${horaC(v.inicio_utc)} a ${horaC(v.fin_utc).replace(/^\S+ /,"")} · ${v.prob}%${v.mm?` · ~${v.mm} mm`:""}</li>`).join("")}</ul>`:'<p class="met">No se espera lluvia.</p>'}
-   <h4>${svgI("polvo")} Aire y polvo del Sahara</h4><p>${p.polvo!=null?`${POLVO_TXT(p.polvo)} · ${p.polvo} µg/m³`:"Sin dato ahora"}${p.aqi!=null?` · AQI ${p.aqi}`:""}</p>
-   <p class="met">Temperatura y lluvia: Servicio Nacional de Meteorología. Aire y polvo: Open-Meteo (Copernicus CAMS).</p>`)}
-function hojaOla(o){const b=o.boya||{},ft=m=>m==null?"–":Math.round(m*3.281)+" ft";
-  abrir(`<h3 id="htit">${svgI("ola")} ${esc(o.nombre)}</h3><div class="cnum"><div><b>${ft(b.ola_m??o.pron_ahora_m)}</b><span>${b.ola_m!=null?"boya, ahora":"pronóstico, ahora"}</span></div>
-     <div><b>${ft(o.pron_max24_m)}</b><span>máximo en 24 h</span></div><div><b>${ft(o.pron_max48_m)}</b><span>máximo en 48 h</span></div></div>
-   ${o.pron_url?`<p><a href="${esc(o.pron_url)}" target="_blank" rel="noopener">Pronóstico marino del NWS</a></p>`:""}<p class="met">Boyas de NOAA (NDBC) y pronóstico marino del Servicio Nacional de Meteorología.</p>`)}
-function hojaSismo(t){abrir(`<h3 id="htit">${svgI("sismo")} Temblor de magnitud ${t.mag.toFixed(1)}</h3>
-   <p>${esc(t.lugar||"")}</p><p class="met">${horaC(t.hora_utc)} · ${hace(t.hora_utc)} · ${t.prof_km} km de profundidad${t.dist_pr_km!=null?` · a ${t.dist_pr_km} km de PR`:""}</p>
-   ${t.url?`<p><a href="${esc(t.url)}" target="_blank" rel="noopener">Detalle en USGS</a></p>`:""}`)}
+   <h4>${svgI("gota")} Lluvia en las próximas 24 h</h4>${lluv}
+   <h4>${svgI("nube")} Calidad del aire ${p.aqi!=null?`<span class="met">· ${esc(p.aqi_txt||"")} (AQI ${p.aqi})</span>`:""}</h4>${barraAQI(p.aqi)}${polvo}
+   <h4>${svgI("polvo")} Polvo del Sahara en ${esc(p.nombre)}, próximos 5 días</h4>${graficaPolvo(p.polvo_pron||[],p.polvo)}
+   <p class="met">Temperatura y lluvia: Servicio Nacional de Meteorología. Aire y polvo: Open-Meteo (Copernicus CAMS). Los pronósticos del polvo son estimados de modelo.</p>`)}
+const pies=m=>m==null?null:Math.round(m*3.281);
+const COLOLA=f=>f==null?"#6B7787":f<4?"#2FBF71":f<6?"#E9A825":f<8?"#F07A2B":"#E5484D";
+const TXTOLA=f=>f==null?"Sin dato":f<4?"Mar tranquilo para la mayoría de las embarcaciones":f<6?"Mar moderado: precaución en embarcaciones pequeñas":f<8?"Mar picado: no recomendado para embarcaciones pequeñas":"Mar peligroso: no salgas en embarcaciones pequeñas";
+const CARD=g=>g==null?"":["N","NE","E","SE","S","SO","O","NO"][Math.round(g/45)%8];
+function hojaOla(o){const b=o.boya||{},fa=pies(o.pron_ahora_m),f24=pies(o.pron_max24_m),f48=pies(o.pron_max48_m),fb=pies(b.ola_m),ref=fb??fa,mx=Math.max(ref||0,f24||0);
+  const fila=(k,v)=>v?`<li><span class="met">${k}</span> ${v}</li>`:"";
+  abrir(`<h3 id="htit">${svgI("ola")} ${esc(o.nombre)}</h3><p><span class="pill" style="--c:${COLOLA(mx)}">${TXTOLA(mx)}</span></p>
+   <div class="cnum"><div><b>${fa!=null?fa+" ft":"–"}</b><span>pronóstico ahora</span></div><div><b>${f24!=null?f24+" ft":"–"}</b><span>máximo próximas 24 h</span></div><div><b>${f48!=null?f48+" ft":"–"}</b><span>máximo mañana</span></div></div>
+   ${b.ola_m!=null?`<h4>Medido por la boya ${esc(b.id||"")}</h4><ul class="cl">${fila("Altura de las olas",`${fb} ft (${b.ola_m} m)`)}${fila("Periodo",b.periodo_s?b.periodo_s+" s":"")}${fila("Vienen del",CARD(b.direccion))}${fila("Agua",b.agua_c!=null?F(b.agua_c)+"°F":"")}${fila("Viento",b.viento_ms!=null?Math.round(b.viento_ms*1.944)+" nudos":"")}${fila("Medido",b.hora_utc?fechaC(b.hora_utc):"")}</ul>${b.url?`<p><a href="${esc(b.url)}" target="_blank" rel="noopener">Ver la boya</a></p>`:""}`:""}
+   <p class="met">Pronóstico de olas del Servicio Nacional de Meteorología; boyas de CariCOOS y NOAA. Antes de salir revisa siempre el <a href="${esc(o.pron_url||"https://www.weather.gov/sju/")}" target="_blank" rel="noopener">pronóstico marino oficial</a> y los avisos de la Guardia Costera.</p>`)}
+const COLMAG=m=>m>=5?"#E5484D":m>=4?"#F07A2B":m>=3?"#E9A825":"#9AA8B8";
+const lugarES=t=>String(t||"").replace(/^(\d+) km ([NSEW]{1,3}) of /,(m,k,d)=>`${k} km al ${d.replace(/W/g,"O")} de `).replace(/Puerto Rico/g,"PR").replace(/Dominican Republic/g,"Rep. Dominicana").replace(/U\.S\. Virgin Islands/g,"Islas Vírgenes EE. UU.").replace(/British Virgin Islands/g,"Islas Vírgenes Británicas");
+let GEO_PR=null;const geoPR=()=>GEO_PR||(GEO_PR=fetch("vendor/pr-municipios.geojson").then(r=>r.json()).catch(()=>({features:[]})));
+function enAnillo(pt,poly){let c=false;for(const an of poly){for(let i=0,j=an.length-1;i<an.length;j=i++){const[xi,yi]=an[i],[xj,yj]=an[j];if(((yi>pt[1])!==(yj>pt[1]))&&pt[0]<(xj-xi)*(pt[1]-yi)/(yj-yi)+xi)c=!c}}return c}
+async function hojaSismo(t){const g=await geoPR();let pb=null;for(const f of g.features||[]){const ge=f.geometry,ps=ge.type==="Polygon"?[ge.coordinates]:ge.coordinates;if(ps.some(p=>enAnillo([t.lon,t.lat],p))){pb=f.properties.name;break}}
+  const fila=(k,v)=>v?`<li><span class="met">${k}</span> ${v}</li>`:"";
+  abrir(`<h3 id="htit">${svgI("sismo")} Temblor de magnitud ${t.mag.toFixed(1)}</h3><p><span class="pill" style="--c:${COLMAG(t.mag)}">${pb?"En tierra · "+esc(pb):"En el mar"}</span></p>
+   <ul class="cl">${fila("Dónde",esc(lugarES(t.lugar)))}${fila("Profundidad",`${t.prof_km} km${t.prof_km<70?" (superficial)":t.prof_km<300?" (intermedio)":" (profundo)"}`)}${fila("Cuándo",fechaC(t.hora_utc)+" · "+hace(t.hora_utc))}
+    ${fila("Magnitud",`${t.mag.toFixed(1)} ${esc(t.tipo_mag||"")}`)}${fila("Distancia a PR",t.dist_pr_km!=null?t.dist_pr_km+" km":"")}${fila("Lo sintieron",t.sentido?t.sentido+" reportes":"")}${fila("Tsunami",t.tsunami?"El USGS lo marcó; revisa el estado del tsunami":"")}</ul>
+   <p class="met">Los temblores de menos de 3 rara vez se sienten. Los menos profundos y más cercanos se sienten más fuerte.</p>${t.url?`<p><a href="${esc(t.url)}" target="_blank" rel="noopener">Ver en el USGS</a></p>`:""}`)}
+function hojaPolvo(q){abrir(`<h3 id="htit">${svgI("polvo")} Polvo del Sahara</h3><p class="met">Zona de ${q.lat}° N, ${Math.abs(q.lon)}° O</p>
+   <div class="cnum"><div><b style="color:${polvoRGB(q.polvo)}">${Math.round(q.polvo||0)}</b><span>µg/m³ ahora · ${POLVO_TXT(q.polvo).toLowerCase()}</span></div>
+     <div><b>${Math.round(Math.max(...(q.polvo_24h||[0]).map(v=>v||0)))}</b><span>µg/m³ máximo en 5 días</span></div></div>
+   <h4>Próximos 5 días (cada 6 h)</h4>${graficaPolvo(q.polvo_24h||[],q.polvo)}
+   <p class="met">Estimado del modelo Copernicus CAMS vía Open-Meteo. Mueve la barra de abajo para ver cómo avanza la nube.</p>`)}
 /* Estado del tsunami: boletines oficiales + noticias de PR */
 function hojaTsunami(){const T=aprTsunamiEstado(D),fh=t=>horaC(t)+" · "+hace(t);
   const bol=T.boletines.length?`<ul class="cl">${T.boletines.map(b=>`<li><span class="pill" style="--c:${b.nivel>=4?"#E5484D":b.nivel===3?"#F07A2B":b.nivel===2?"#E9A825":"#6B7787"}">${esc(T.cat(b.categoria))}</span> <b>${esc(b.centro)}</b> · ${esc(b.titulo)}${b.mag?` · M${b.mag}`:""}
@@ -636,7 +692,7 @@ function hojaTsunami(){const T=aprTsunamiEstado(D),fh=t=>horaC(t)+" · "+hace(t)
 function pasoPolvo(k){PASO=k;const t=new Date(Date.now()+k*6*3600e3);
   document.getElementById("cpasoT").textContent=k?`+${k*6} h · ${t.toLocaleString("es-PR",{timeZone:"America/Puerto_Rico",weekday:"short",day:"numeric",hour:"numeric"})}`:"Ahora";
   const pr=((D.clima||{}).pueblos||[]).filter(p=>((p.polvo_pron||[])[k]??(k?null:p.polvo))>=POLVO_MIN).length;
-  document.getElementById("cpasoP").textContent=pr?`Polvo sobre ${pr} pueblo${pr===1?"":"s"}`:"Sin polvo sobre PR";ponerPoligonos()}
+  document.getElementById("cpasoP").textContent=pr?`Polvo sobre ${pr} pueblo${pr===1?"":"s"}`:"Sin polvo sobre PR";if(MODO==="clima")pintarClima()}
 function pintar(){if(!D)return;if(MODO==="clima"){pintarClima();return}document.getElementById("tsu").hidden=true;document.getElementById("cpaso").hidden=true;pintarCapas();const m=D.mapa||{},geo=(D.geo||[]).filter(visible);
   const pts=[],rings=[],labels=[],arcs=[],paths=[];
   const prN=geo.filter(n=>n.tipo==="pr"),mun=geo.filter(n=>n.tipo==="mundo");
@@ -729,7 +785,7 @@ function hojaNoticia(items){const n0=items[0];
       return `<div style="border-top:1px solid var(--line);padding:10px 0"><span class="pill" style="--c:${c}">${["En calma","De cuidado","Grave"][gv]}${n.tipo==="mundo"?" · menciona a PR":esUS(n)?" · EE. UU.":""}</span>
       <div><a href="${esc(url(n.url))}" target="_blank" rel="noopener">${esc(limpio(n.titulo))} ↗</a></div>
       <div class="met">${esc(n.medio||"")}${n.autor?" · Por "+esc(n.autor):""} · ${hora(n.hora_utc)}${(n.areas||[]).length?" · "+n.areas.map(a=>`<span class="tag">${esc(AREA[a]||a)}</span>`).join(""):n.tema?" · "+esc(n.tema):""}</div></div>`}).join(""))}
-function clic(p){if(p.tipo==="medio"){volar(p.m.sede[0],p.m.sede[1],MOVIL?.16:.1);return hojaMedio(p)}
+function clic(p){if(/^c(temp|gota|ola|sis|polvo)$/.test(p.tipo)){abrirClima(p);return}if(p.tipo==="medio"){volar(p.m.sede[0],p.m.sede[1],MOVIL?.16:.1);return hojaMedio(p)}
   volar(p.lat,p.lng,Math.max(.12,Math.min(G.pointOfView().altitude,.6)));
   if(p.tipo==="grupo")return hojaNoticia(p.g.items);
   if(p.tipo==="avion")return hojaAvion(p.a,p.c);
