@@ -2819,6 +2819,44 @@ def _info_militar():
                      "detalle": b.get("tipo", "") or "", "url": b.get("url", "")})
     return info[:12], nivel
 
+_RX_MIL_FUERTE = re.compile(r"kill|dead|muert|attack|ataque|strike|bombard|missile|misil|invad|invasi|shoot|derrib|drone strike|explos|war\b|guerra", re.I)
+_RX_MIL_NO = re.compile(r"veteran|veterano|retire|jubila|parade|desfile|museum|museo|anniversary|aniversario|movie|película|game\b|juego|obituar|funeral|recipe|scholarship|beca", re.I)
+def militar_mundo(maximo=10):
+    """Noticias militares del mundo en desarrollo (últimas 24 h): Google News en inglés y español,
+    agrupadas por historia; la que más medios publican va primero."""
+    hist = []
+    for q, hl in (("military OR missile OR troops OR airstrike OR navy OR NATO", "en"),
+                  ("militar OR misiles OR tropas OR bombardeo OR OTAN OR ejército", "es")):
+        try:
+            x = get("https://news.google.com/rss/search", params={"q": q + " when:1d", "hl": "es-419" if hl == "es" else "en-US",
+                    "gl": "US", "ceid": "US:es-419" if hl == "es" else "US:en"}).content
+            items = ET.fromstring(x).iter("item")
+        except Exception as e:
+            print("  ! militar mundo", e); continue
+        for it in items:
+            try:
+                t = datetime.strptime(it.findtext("pubDate", ""), "%a, %d %b %Y %H:%M:%S %Z").replace(tzinfo=timezone.utc)
+            except ValueError:
+                continue
+            if (NOW - t).total_seconds() > 24 * 3600: continue
+            full = it.findtext("title", ""); tit, _, medio = full.rpartition(" - ")
+            tit = tit or full
+            if _RX_MIL_NO.search(tit) or _PERSONAL.search(tit) or re.search(r"puerto rico|boricua", tit, re.I): continue
+            h = next((h for h in hist if _parecida(tit, h["titulo"])), None)
+            if h:
+                if medio and medio not in h["medios"]: h["medios"].append(medio)
+                h["hora_utc"] = max(h["hora_utc"], t.isoformat(timespec="minutes"))
+            else:
+                hist.append({"titulo": tit[:200], "url": it.findtext("link", ""), "hora_utc": t.isoformat(timespec="minutes"), "medios": [medio] if medio else []})
+    for h in hist:
+        h["n_medios"] = len(h["medios"]); h["donde"] = ""
+        horas = (NOW - datetime.fromisoformat(h["hora_utc"])).total_seconds() / 3600
+        h["_p"] = h["n_medios"] * 2 + (3 if _RX_MIL_FUERTE.search(h["titulo"]) else 0) - horas / 6
+        muchos = re.search(r"\b([1-9]\d+)\b[^.]{0,40}(muert|killed|dead|heridos|wounded)", h["titulo"], re.I)
+        h["fuerza"] = "rojo" if (h["n_medios"] >= 4 or (_RX_MIL_FUERTE.search(h["titulo"]) and (h["n_medios"] >= 2 or muchos))) else "amarillo"
+    hist.sort(key=lambda h: h["_p"], reverse=True)
+    return [{k: v for k, v in h.items() if k != "_p"} for h in hist[:maximo]]
+
 def agrupar_medidores():
     medd = {m["clave"]: m for m in MEDIDORES}
     out = []
@@ -2849,6 +2887,11 @@ def agrupar_medidores():
         # militar: hasta 10 noticias militares del mundo en desarrollo (últimas 24 h), las de más impacto primero
         desarrollo = []
         if clave == "militar":
+            try:
+                desarrollo = militar_mundo()
+            except Exception as e:
+                print("  ! militar mundo", e)
+        if clave == "militar" and not desarrollo:
             for x in sorted(todas, key=_importancia, reverse=True):
                 if x["horas"] > 24: continue
 
