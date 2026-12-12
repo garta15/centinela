@@ -1,6 +1,5 @@
 {
  "enviadas": {
-  "9abc0dbfbfac": "2026-12-05T19:00:34+00:00",
   "ca6c7f49d2aa": "2026-12-05T20:00:31+00:00",
   "7a3830c49833": "2026-12-06T12:10:29+00:00",
   "7a63d936334b": "2026-12-06T13:00:39+00:00",
@@ -120,9 +119,25 @@
   "b839d2f03687": "2026-12-12T16:00:36+00:00",
   "2a9215f381e0": "2026-12-12T17:00:32+00:00",
   "aed49d71303c": "2026-12-12T18:00:34+00:00",
-  "ec76d24fd339": "2026-12-12T18:10:26+00:00"
+  "ec76d24fd339": "2026-12-12T18:10:26+00:00",
+  "a7bbe437ef8a": "2026-12-12T19:00:44+00:00"
  },
  "historial": [
+  {
+   "id": "a7bbe437ef8a",
+   "fuente": "FAA NAS (oficial)",
+   "categoria": "Espacio aéreo",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "Ground stop o cierre por motivo de seguridad/comunicaciones: FLL",
+   "detalle": "!FLL 12/108 FLL AD AP CLSD TO TRANSIENT ACFT EXC 48HR PPR CTC FBO NATIONAL JETS 954-359-9900, FOUNTAINBLEAU AVIATION 954",
+   "lat": null,
+   "lon": null,
+   "url": "https://nasstatus.faa.gov/",
+   "alcance": "global",
+   "seccion": "eeuu",
+   "hora_utc": "2026-12-12T19:00:44+00:00"
+  },
   {
    "id": "ec76d24fd339",
    "fuente": "ADS-B (adsb.lol)",
@@ -3107,26 +3122,10 @@
    "alcance": "global",
    "seccion": "medidores",
    "hora_utc": "2026-12-03T16:20:42+00:00"
-  },
-  {
-   "id": "48dafa69c4c4",
-   "fuente": "Medidor de prensa",
-   "categoria": "Medidor: Terrorismo y seguridad interna",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "🛡️ Terrorismo y seguridad interna: índice 76/100 (5 en 3 h · 50 en 24 h)",
-   "detalle": "13 alleged gang members, associates tied to 'Father Killers' charged after Homeland Security Task Force investigation - WTHR",
-   "lat": null,
-   "lon": null,
-   "url": "https://news.google.com/rss/articles/CBMimAJBVV95cUxOYUc2WndSUGotczZTcHhmZGFPelFRQnV3V0VmTUk4dTZZZlVkdmZ2SF9yTUQzNnlWOTVkc1VGaFBEZ2xUMElyVjBOOGhQMmU4LWFHN0Z6Ujk5WlZ3TjZuc0djOVA0Z2F5S3hWWjZ6OFNDUDFJTGhxb3h5dWxrcGlhRzVCWmtWbW5xSkxMbzItRkZTNUQ5aktQelpSZjlndy15Tjh6ZDBDUUVyVGNtb1ZhY3VLSXNydWM2Q2kzbndhT0RvdUxRM1VNS3dfN2Rvd2VrZng2Z2ltbG9XeXNYWFpxb3k0aVJfOGZHS0pGRDNWZWpNZG1WQi04bXg3SWtNdEhBQ05nMENwczVoYUlILTJiUXo3a0t1dEZx?oc=5",
-   "alcance": "global",
-   "seccion": "medidores",
-   "hora_utc": "2026-12-03T16:10:28+00:00"
   }
  ],
  "ultimo_nivel": 2,
  "mil_caribe": [
-  0,
   0,
   0,
   2,
@@ -3221,7 +3220,8 @@
   4,
   4,
   2,
-  2
+  2,
+  0
  ],
  "medidores_base": {
   "telecom": [
@@ -3552,14 +3552,6 @@
    "dist_pr_km": 1752,
    "primera_vez_utc": "2026-12-11T18:30+00:00",
    "trazas": [
-    {
-     "lat": 26.26,
-     "lon": -80.02,
-     "t": "2026-12-12T16:00+00:00",
-     "rumbo": 168.38,
-     "nudos": 293.0,
-     "alt": 10725
-    },
     {
      "lat": 25.81,
      "lon": -80.43,
@@ -7181,7 +7173,6 @@
  },
  "tfr_base": [
   3,
-  3,
   4,
   4,
   4,
@@ -7310,6 +7301,7 @@
   8,
   8,
   8,
+  9,
   9,
   9,
   9,
@@ -22605,15 +22597,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "68762": {
-   "t": "2026-12-11T19:00+00:00",
-   "alt": 556,
-   "pasos_90d": 246,
-   "prom_dia": 2.73,
-   "pasos_48h": 6,
-   "min_dia_90d": 16.9,
-   "min_dia_48h": 18.5
-  },
   "54748": {
    "t": "2026-12-11T19:10+00:00",
    "alt": 495,
@@ -26645,6 +26628,51 @@
    "pasos_48h": 7,
    "min_dia_90d": 52.1,
    "min_dia_48h": 50.5
+  },
+  "68764": {
+   "t": "2026-12-12T19:00+00:00",
+   "alt": 549,
+   "pasos_90d": 242,
+   "prom_dia": 2.69,
+   "pasos_48h": 5,
+   "min_dia_90d": 16.6,
+   "min_dia_48h": 17.0
+  },
+  "23278": {
+   "t": "2026-12-12T19:00+00:00",
+   "alt": 735,
+   "pasos_90d": 260,
+   "prom_dia": 2.89,
+   "pasos_48h": 5,
+   "min_dia_90d": 23.6,
+   "min_dia_48h": 23.5
+  },
+  "53947": {
+   "t": "2026-12-12T19:00+00:00",
+   "alt": 435,
+   "pasos_90d": 420,
+   "prom_dia": 4.67,
+   "pasos_48h": 10,
+   "min_dia_90d": 25.0,
+   "min_dia_48h": 25.0
+  },
+  "58650": {
+   "t": "2026-12-12T19:00+00:00",
+   "alt": 582,
+   "pasos_90d": 256,
+   "prom_dia": 2.84,
+   "pasos_48h": 6,
+   "min_dia_90d": 18.1,
+   "min_dia_48h": 19.5
+  },
+  "39765": {
+   "t": "2026-12-12T19:00+00:00",
+   "alt": 1240,
+   "pasos_90d": 332,
+   "prom_dia": 3.69,
+   "pasos_48h": 8,
+   "min_dia_90d": 44.5,
+   "min_dia_48h": 45.5
   }
  },
  "diseno": {
