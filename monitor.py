@@ -160,14 +160,16 @@ def f_tsunami():
     ns = {"a": "http://www.w3.org/2005/Atom", "geo": "http://www.w3.org/2003/01/geo/wgs84_pos#"}
     x = ET.fromstring(get("https://www.tsunami.gov/events/xml/PAAQAtom.xml").content)
     for e in x.findall("a:entry", ns):
-        t = e.findtext("a:title", "", ns); s = (e.findtext("a:summary", "", ns) or "")
+        t = e.findtext("a:title", "", ns); sm = e.find("a:summary", ns)
+        s = " ".join(sm.itertext()) if sm is not None else ""
         upd = e.findtext("a:updated", "", ns)
         try:
             if (NOW - datetime.fromisoformat(upd.replace("Z", "+00:00"))).total_seconds() > 86400: continue
         except ValueError:
             pass
         txt = (t + " " + s)
-        n = 4 if "Warning" in txt else 3 if "Advisory" in txt else 2 if "Watch" in txt else 0
+        cat = (re.search(r"Category:\s*([A-Za-z]+)", s) or [None, ""])[1].lower()
+        n = 4 if cat in ("warning", "threat") else 3 if cat == "advisory" else 2 if cat == "watch" else 0
         if not n: continue
         cerca = any(k in txt for k in ("Puerto Rico", "Virgin Islands", "Caribbean"))
         try:
@@ -2980,7 +2982,7 @@ META_VISTA = {   # título, descripción, h1, ruta
              "Mapa en vivo de riesgos en Puerto Rico", "/mapa"),
     "clima": ("Clima por pueblo en Puerto Rico | Alerta PR",
               "Temperatura, lluvia, viento y polvo del Sahara por pueblo en Puerto Rico, con avisos del Servicio Nacional de Meteorología.",
-              "Clima por pueblo en Puerto Rico", "/clima"),
+              "Clima por pueblo en Puerto Rico", "/beta"),
 }
 JSON_LD = ('\n<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": [
     {"@type": "WebSite", "@id": SITIO + "/#sitio", "url": SITIO + "/", "name": "Alerta PR", "inLanguage": ["es", "en"],
@@ -3009,6 +3011,68 @@ def fecha_diseno(tpl):
         ESTADO_REF["diseno"] = d
     return d
 
+def _seguro(fn, defecto):
+    try:
+        return fn()
+    except Exception as e:
+        print("aviso:", e); return defecto
+_RX_TSU = re.compile(r"tsunami|maremoto", re.I)
+_RX_TSU_PR = re.compile(r"puerto rico|virgin islands|islas v[ií]rgenes|caribbean|caribe|vieques|culebra", re.I)
+def estado_tsunami(senales):
+    """Estado del riesgo de tsunami para PR y el Caribe, combinando los boletines oficiales
+    (NTWC para PR/Islas Vírgenes, PTWC para el Caribe, NWS San Juan) con las noticias de PR."""
+    ns = {"a": "http://www.w3.org/2005/Atom", "geo": "http://www.w3.org/2003/01/geo/wgs84_pos#"}
+    bol = []
+    for centro, feed in (("NTWC", "PAAQAtom"), ("PTWC", "PHEBAtom")):
+        try:
+            x = ET.fromstring(get(f"https://www.tsunami.gov/events/xml/{feed}.xml").content)
+        except Exception:
+            continue
+        for e in x.findall("a:entry", ns):
+            t = (e.findtext("a:title", "", ns) or "").strip(); sm = e.find("a:summary", ns)
+            s = " ".join(sm.itertext()) if sm is not None else ""
+            upd = e.findtext("a:updated", "", ns)
+            try:
+                h = datetime.fromisoformat(upd.replace("Z", "+00:00"))
+            except ValueError:
+                continue
+            if (NOW - h).total_seconds() > 48 * 3600: continue
+            txt = re.sub("<[^>]+>", " ", s); todo = t + " " + txt
+            cat = re.search(r"Category:\s*([A-Za-z]+)", txt)
+            cat = cat.group(1).strip() if cat else ""
+            cl = cat.lower()
+            n = 4 if ("warning" in cl or "threat" in cl) else 3 if "advisory" in cl else 2 if "watch" in cl else 0
+            if "cancel" in cl or "final" in todo.lower() and n == 0: n = 0
+            afecta = bool(_RX_TSU_PR.search(todo))
+            try:
+                la, lo = float(e.findtext("geo:lat", "", ns)), float(e.findtext("geo:long", "", ns))
+            except ValueError:
+                la = lo = None
+            mg = re.search(r"Magnitude:\s*([\d.]+)", txt)
+            link = next((l.get("href") for l in e.findall("a:link", ns) if l.get("href", "").startswith("http") and l.get("type") != "application/atom+xml"), "https://www.tsunami.gov/")
+            bol.append({"centro": centro, "titulo": t[:140], "categoria": cat or "Información", "nivel": n if afecta or centro == "NTWC" and n else 0,
+                        "afecta_pr": afecta, "hora_utc": h.isoformat(timespec="minutes"), "lat": la, "lon": lo,
+                        "mag": float(mg.group(1)) if mg else None, "url": link.strip()})
+    # NWS San Juan (alertas oficiales de PR/USVI con la palabra tsunami)
+    for sg in senales:
+        if sg.get("fuente", "").startswith("NWS") and _RX_TSU.search(sg.get("titulo", "")):
+            bol.append({"centro": "NWS San Juan", "titulo": sg["titulo"], "categoria": "Warning" if "Warning" in sg["titulo"] else "Aviso",
+                        "nivel": sg["nivel"], "afecta_pr": True, "hora_utc": sg["hora_utc"], "lat": None, "lon": None, "mag": None, "url": sg["url"]})
+    bol.sort(key=lambda b: b["hora_utc"], reverse=True)
+    # noticias de las últimas 24 h que hablan de tsunami
+    lim = (NOW - timedelta(hours=24)).isoformat()
+    vistas, notas = set(), []
+    for a in NOTICIAS_PR:
+        hh = a["t"].isoformat(timespec="minutes")
+        if hh >= lim and _RX_TSU.search(a["titulo"]) and a["url"] not in vistas:
+            vistas.add(a["url"]); notas.append({"titulo": a["titulo"].rsplit(" - ", 1)[0][:200], "medio": a["medio"], "url": a["url"], "hora_utc": hh})
+    for a in TITULARES:
+        if a["hora_utc"] >= lim and _RX_TSU.search(a["titulo"]) and a["url"] not in vistas:
+            vistas.add(a["url"]); notas.append({"titulo": a["titulo"][:200], "medio": a.get("medio", ""), "url": a["url"], "hora_utc": a["hora_utc"]})
+    notas.sort(key=lambda n: n["hora_utc"], reverse=True)
+    nivel = max([b["nivel"] for b in bol if b["afecta_pr"] or b["centro"] != "PTWC"] or [0])
+    return {"nivel": nivel, "revisado_utc": NOW.isoformat(timespec="minutes"), "boletines": bol[:8], "noticias": notas[:8]}
+
 def escribir_salidas(nivel, resumen, senales, estado_fuentes, historial):
     os.makedirs(DOCS, exist_ok=True)
     url = CFG.get("url_panel", "")
@@ -3017,6 +3081,7 @@ def escribir_salidas(nivel, resumen, senales, estado_fuentes, historial):
         "nivel": nivel, "nivel_txt": NIVELES[nivel], "emoji": EMOJI[nivel],
         "resumen": resumen, "mensaje_corto": f"{EMOJI[nivel]} {NIVELES[nivel]}: {resumen}"[:300],
         "senales": senales, "fuentes": estado_fuentes, "panel": url,
+        "tsunami": _seguro(lambda: estado_tsunami(senales), {"nivel": 0, "boletines": [], "noticias": []}),
         "motor": os.getenv("MOTOR", "github"),
         "titulares": sorted(TITULARES, key=lambda t: t["hora_utc"], reverse=True)[:40],
         "noticias_pr": [{"hora_utc": a["t"].isoformat(timespec="minutes"), "titulo": a["titulo"].rsplit(" - ", 1)[0][:200],

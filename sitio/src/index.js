@@ -4,7 +4,7 @@ const CANON = "www.alertapr.com";
 const GITHUB = "https://raw.githubusercontent.com/garta15/centinela/main/docs/";
 // Cabeceras de seguridad para todas las respuestas
 const CSP = "default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; " +
-  "font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://cloudflareinsights.com; worker-src 'self' blob:; " +
+  "font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://cloudflareinsights.com https://epqs.nationalmap.gov; worker-src 'self' blob:; " +
   "manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests";
 const SEGURIDAD = {
   "strict-transport-security": "max-age=31536000; includeSubDomains",

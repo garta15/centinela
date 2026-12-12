@@ -5,9 +5,9 @@
 <meta name="referrer" content="no-referrer">
 <title>Clima por pueblo en Puerto Rico | Alerta PR</title>
 <meta name="description" content="Temperatura, lluvia, viento y polvo del Sahara por pueblo en Puerto Rico, con avisos del Servicio Nacional de Meteorología.">
-<link rel="canonical" href="https://www.alertapr.com/clima">
+<link rel="canonical" href="https://www.alertapr.com/beta">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Alerta PR"><meta property="og:locale" content="es_PR">
-<meta property="og:title" content="Clima por pueblo en Puerto Rico | Alerta PR"><meta property="og:description" content="Temperatura, lluvia, viento y polvo del Sahara por pueblo en Puerto Rico, con avisos del Servicio Nacional de Meteorología."><meta property="og:url" content="https://www.alertapr.com/clima">
+<meta property="og:title" content="Clima por pueblo en Puerto Rico | Alerta PR"><meta property="og:description" content="Temperatura, lluvia, viento y polvo del Sahara por pueblo en Puerto Rico, con avisos del Servicio Nacional de Meteorología."><meta property="og:url" content="https://www.alertapr.com/beta">
 <meta property="og:image" content="https://www.alertapr.com/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Alerta PR: clima y riesgos en Puerto Rico en tiempo real">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Clima por pueblo en Puerto Rico | Alerta PR"><meta name="twitter:description" content="Temperatura, lluvia, viento y polvo del Sahara por pueblo en Puerto Rico, con avisos del Servicio Nacional de Meteorología."><meta name="twitter:image" content="https://www.alertapr.com/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -250,11 +250,29 @@ body.vmapa main{max-width:1240px}
 .tsu2-h{display:flex;align-items:center;gap:9px;font-size:17px;color:#FF8A8D;margin-bottom:6px}.tsu2-h i{width:10px;height:10px;border-radius:50%;background:#E5484D;box-shadow:0 0 10px #E5484D;animation:tsupul 1.3s ease-in-out infinite}
 @keyframes tsupul{50%{box-shadow:0 0 18px #E5484D,0 0 30px #E5484D}}
 .tsu2 p{margin:0 0 8px;line-height:1.45}.tsu2-b{display:flex;justify-content:center;gap:8px;margin:10px 0 6px;padding:12px;border-radius:12px;background:#F5C518;color:#111;font-weight:700;text-decoration:none;box-shadow:0 0 18px rgba(245,197,24,.45)}
-.tsu2-f a{color:inherit}
+.tsu2-f a{color:inherit}.tsu2-b .tsi{width:18px;height:18px}
+.hudlink{pointer-events:auto;display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:#EEF1F6;background:rgba(10,16,24,.82);border:1px solid rgba(77,163,255,.6);border-radius:99px;padding:6px 11px;font-size:13px}
+.hudlink svg{width:15px;height:15px}.tsuhud{border-color:var(--c);background:color-mix(in srgb,var(--c) 16%,rgba(10,16,24,.85))}
+.tsuhud i{width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}.tsuhud.activo{box-shadow:0 0 16px color-mix(in srgb,var(--c) 55%,transparent)}
+.tsuhud.activo i{animation:tsupul 1.3s ease-in-out infinite}
 .tsu-ubi{max-width:260px;background:rgba(10,14,20,.9);border:1px solid #4DA3FF;border-radius:12px;padding:9px 10px;color:#EEF1F6;font:13px/1.35 "IBM Plex Sans",sans-serif;box-shadow:0 0 14px rgba(77,163,255,.3)}
 .tsu-ubi button{margin:0;padding:8px 10px;min-height:0;border-radius:9px;background:#4DA3FF;color:#06101C;font-weight:700;font-size:13px}
 .tsu-ubi .r{margin:7px 0 0;padding:7px 8px;border-radius:8px;font-weight:600;font-size:12px}.tsu-ubi .r.rojo{background:rgba(229,72,77,.25);border:1px solid #E5484D}.tsu-ubi .r.verde{background:rgba(34,197,94,.18);border:1px solid #22C55E}.tsu-ubi .r.gris{background:rgba(139,151,168,.18)}
 .tsu-ubi .a{margin:6px 0 0;font-size:10.5px;color:#9AA6B6}
+.tsu-ubi .besc{margin:7px 0 0;width:100%;padding:8px 10px;min-height:0;border-radius:9px;background:#22C55E;color:#04170B;font-weight:700;font-size:13px}
+.tsu-ubi.min .r,.tsu-ubi.min .a{display:none}.tsu-ubi.min{padding:6px}.tsu-ubi.min button{font-size:12px;padding:6px 9px}
+.tsu-fuera:empty{display:none}.tsu-fuera{margin:12px 0 0;padding:12px 14px;border:1px solid #22C55E;border-radius:14px;background:rgba(34,197,94,.06)}.tsu-fuera h3{margin:0 0 4px;font-size:16px}
+@media (max-width:600px){.tsu-ubi{max-width:210px;padding:7px 8px}.tsu-ubi .a{font-size:9.5px}}
+.esc-alt{font-size:11.5px;color:#9AA6B6;margin:7px 0 4px}.esc-alt b{color:#EEF1F6}
+.esc-ya{padding:6px 8px;border-radius:8px;background:rgba(34,197,94,.15);border:1px solid #22C55E;font-size:12px;margin:5px 0}
+.esc-p{display:flex;align-items:center;gap:10px;border:1px solid rgba(34,197,94,.55);background:rgba(34,197,94,.08);border-radius:10px;padding:7px 9px;margin:0 0 6px}
+.esc-i{flex:1;min-width:0}.esc-n{display:flex;align-items:center;gap:7px;font-weight:700;font-size:12.5px}.esc-n b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#22C55E;color:#04170B;font-size:11px;flex:none}
+.esc-d{font-size:12px;color:#9AA6B6;margin:2px 0 1px}.esc-d b{color:#EEF1F6}
+.esc-o{font-size:11px;color:#9AA6B6}.esc-o a{color:#BFE0FF}
+a.esc-ir{flex:none;padding:10px 14px;border-radius:10px;background:#22C55E;color:#04170B;font-weight:800;font-size:14px;text-decoration:none;box-shadow:0 0 12px rgba(34,197,94,.45)}
+.esc-ambos{display:block;text-align:center;margin:4px 0;padding:7px;border-radius:9px;border:1px solid #4DA3FF;color:#BFE0FF;text-decoration:none;font-size:12px;font-weight:600}
+.esc-nota{font-size:10px;color:#9AA6B6;margin:4px 0 0;line-height:1.35}
+.esc-ic{display:block;width:24px;height:24px;border-radius:50%;background:#22C55E;border:2px solid #fff;color:#04170B;font:800 12px/20px "IBM Plex Sans",sans-serif;text-align:center;font-style:normal;box-shadow:0 0 12px #22C55E}
 @media (prefers-reduced-motion:reduce){.tsu2-h i{animation:none}}
 .legal{margin:26px 0 8px;font-size:12px;color:var(--mut);text-align:center}.legal a{color:var(--mut)}.legal p{margin:0 0 4px}.legal nav{display:inline}.legal .firma{display:inline-block;margin-top:8px;font-size:11px;letter-spacing:.02em}.legal .firma a{color:#3EE0C8;text-decoration:none}.legal .firma a:hover{text-shadow:0 0 8px rgba(62,224,200,.7)}
 
@@ -569,7 +587,7 @@ function cuadro(ahora){if(INTRO_FIN||!document.getElementById("ic"))return;const
 <div id="hoja" role="dialog" aria-modal="false" aria-labelledby="hojaTit"><div class="asa"></div><button class="cerrar" aria-label="Cerrar" onclick="cerrarHoja()">✕</button><div id="hojaCont"></div></div>
 </main>
 <script>
-const IC={
+const IC={"ola":'<path d="M2 15c2.2 0 2.2-2 4.4-2s2.2 2 4.4 2 2.2-2 4.4-2 2.2 2 4.4 2 1.4-.8 2.4-1.4"/><path d="M2 19c2.2 0 2.2-2 4.4-2s2.2 2 4.4 2 2.2-2 4.4-2 2.2 2 4.4 2"/><path d="M4 11c1.2-3.8 4.5-6.5 8.6-6.5 3 0 5.6 1.5 6.9 3.8-1.6-.6-3.4-.4-4.5.7-1.4 1.4-1.2 3.6.3 4.9"/>',
 sol:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/>',
 nube:'<path d="M7 18.5h10a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7 9.5a4.5 4.5 0 0 0 0 9z"/>',
 torre:'<path d="M12 8v13"/><path d="M8 21l4-13 4 13"/><path d="M9.3 16.5h5.4"/><circle cx="12" cy="6" r="1.5"/><path d="M8.5 3a5 5 0 0 0 0 6M15.5 3a5 5 0 0 1 0 6"/>',
@@ -609,7 +627,7 @@ pregunta:'<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8 1c0
 aeropuerto:'<path d="M12 3.5 21.5 20h-19z"/><path d="M12 9.5l3 6h-6z"/>',
 ok:'<circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/>'
 };
-const EMO_IC={"🇵🇷":"banderapr","🇺🇸":"banderaus","📡":"torre","⚡":"rayo","💻":"ciberataque","🚀":"mira","🛡️":"ojo","🛡":"ojo","🚨":"alerta","🛰️":"satelite","🛰":"satelite","⚓":"ancla","🚢":"caja","🌊":"tornado","🧭":"lista","☁️":"nube","☁":"nube"};
+const EMO_IC={"🇵🇷":"banderapr","🇺🇸":"banderaus","📡":"torre","⚡":"rayo","💻":"ciberataque","🚀":"mira","🛡️":"ojo","🛡":"ojo","🚨":"alerta","🛰️":"satelite","🛰":"satelite","⚓":"ancla","🚢":"caja","🌊":"ola","🧭":"lista","☁️":"nube","☁":"nube"};
 const EMO_DOT={"🟢":"#2FBF71","🔵":"#3B8CF6","🟡":"#E9A825","🟠":"#F07A2B","🔴":"#E5484D"};
 function emo(t){let x=esc(t);for(const[k,v] of Object.entries(EMO_IC))x=x.split(k).join(ic(v));
   for(const[k,v] of Object.entries(EMO_DOT))x=x.split(k).join(`<span class="dot" style="background:${v};display:inline-block;margin:0 3px 0 0"></span>`);
@@ -669,28 +687,6 @@ function pintarMapa(d){
   }
   Object.values(CAPAS).forEach(c=>MAPA.removeLayer(c)); CAPAS={};
   const g=k=>(CAPAS[k]=L.layerGroup().addTo(MAPA));
-  // --- tsunami: zonas oficiales y epicentro ---
-  const TS=window.aprTsunami&&aprTsunami(d),tsF=/[?&]tsunami=1/.test(location.search);
-  if(TS||tsF){const lz=g("tsunami");
-    aprTsunamiZonas().then(z=>{if(CAPAS.tsunami!==lz)return;
-      L.geoJSON({type:"FeatureCollection",features:z.evac},{style:{color:"#F5C518",weight:1,fillColor:"#F5C518",fillOpacity:.35},
-        onEachFeature:(f,l)=>l.bindTooltip(TSUT.evac+(f.properties.m?" · "+f.properties.m:""))}).addTo(lz);
-      L.geoJSON({type:"FeatureCollection",features:z.inund},{style:{stroke:false,fillColor:"#388BFD",fillOpacity:.6},interactive:false}).addTo(lz);
-      if(!window._tsuCtl){const C=L.control({position:"bottomleft"});C.onAdd=()=>{const dv=L.DomUtil.create("div","tsu-ubi");
-          dv.innerHTML=`<button type="button">${esc(TSU_UBI.btn)}</button><p class="r" hidden></p><p class="a">🔒 ${esc(TSU_UBI.aviso)}</p>`;
-          L.DomEvent.disableClickPropagation(dv);const b=dv.querySelector("button"),rp=dv.querySelector(".r");
-          b.onclick=()=>{b.disabled=true;b.textContent=TSU_UBI.buscando;
-            aprTsunamiUbicar().then(r=>{const x=aprTsunamiResultado(r);rp.className="r "+x.c;rp.textContent=x.t;rp.hidden=false;
-              if(window._tsuYo)MAPA.removeLayer(window._tsuYo);
-              window._tsuYo=L.circleMarker([r.lat,r.lon],{radius:9,color:"#fff",weight:3,fillColor:"#4DA3FF",fillOpacity:1}).bindTooltip(window.APR_LANG==="en"?"You are here":"Estás aquí",{permanent:true,direction:"right"}).addTo(MAPA);
-              MAPA.setView([r.lat,r.lon],14)})
-            .catch(()=>{rp.className="r gris";rp.textContent=TSU_UBI.error;rp.hidden=false})
-            .finally(()=>{b.disabled=false;b.textContent=TSU_UBI.btn})};
-          return dv};C.addTo(MAPA);window._tsuCtl=C}
-      if(!window._tsuVolo){window._tsuVolo=1;const b=[[17.88,-67.28],[18.52,-65.22]];if(TS&&TS.epi)b.push([TS.epi.lat,TS.epi.lon]);MAPA.fitBounds(b,{padding:[18,18]})}}).catch(()=>{});
-    if(TS&&TS.epi){const e=TS.epi,et=(TS.origen==="epicentro"?TSUT.epi:TSUT.ori2)+(e.mag?" M"+Number(e.mag).toFixed(1):"");
-      L.circleMarker([e.lat,e.lon],{radius:11,color:"#fff",weight:2,fillColor:"#E5484D",fillOpacity:1}).bindTooltip(et,{permanent:true,direction:"right"}).addTo(lz);
-      L.circle([e.lat,e.lon],{radius:60000,color:"#E5484D",weight:1.5,dashArray:"4 6",fill:false,interactive:false}).addTo(lz)}}
   // --- restricciones aéreas ---
   const lt=g("tfr");
   (m.tfr||[]).forEach(t=>{const c=t.nueva?NARANJA:ROJO;
@@ -786,8 +782,10 @@ const VISTA="clima";
 // Los datos en vivo (estado.json) están en el mismo sitio que la página.
 const DATOS="";
 function sec(id,tit,det,cuerpo,def=false){return `<details class="plegable" data-id="${id}" ${abierto(id,def)?"open":""}><summary class="titsec"><span>${tit}</span><span class="det">${det?det+" · ":""}<span class="ver"></span></span></summary>${cuerpo}</details>`}
+function tsuEstadoBtn(d){const T=window.aprTsunamiEstado?aprTsunamiEstado(d):{nivel:0,texto:"Sin riesgo de tsunami",color:"#2FBF71"};
+  return `<a class="hudlink tsuhud${T.nivel>=2?" activo":""}" style="--c:${T.color}" href="beta.html?modo=clima${T.nivel>=2?"&tsunami=1":""}">${TSU_IC("ola")}<i></i>${esc(T.texto)}</a>`}
 function mapaHTML(d,alto){return `    <h2 class="maptit">${ic("mapa")} Mapa de Puerto Rico y alrededores</h2><p class="det" style="margin:2px 0 0">Toca cualquier elemento para ver sus detalles.</p>
-    <div class="mapwrap"><div class="hud">
+    <div class="mapwrap"><div class="hud">${tsuEstadoBtn(d)}<a class="hudlink" href="beta.html?modo=clima">${ic("nube")} Clima</a>
       <button data-capa="aviones" onclick="toggleCapa(this)">${ic("avion")} Aviones ${(d.mapa?.aviones||[]).length}</button>
       <button data-capa="buques" onclick="toggleCapa(this)">${ic("barco")} Barcos ${(d.mapa?.buques||[]).length}</button>
       <button data-capa="satelites" onclick="toggleCapa(this)">${ic("satelite")} Satélites ${(d.mapa?.satelites||[]).length}</button>
@@ -908,7 +906,7 @@ const POLVO_EVENTO_JS=40;
 const durTxt=h=>h>=48?`unos ${Math.round(h/24)} días`:h>=24?`1 día y ${h-24} h`:`${h} h`;
 function climaBoton(d){const c=d.clima||{},r=c.resumen||{};if(!c.pueblos)return"";
   const pv=r.pueblos_con_polvo?`Polvo del Sahara en ${r.pueblos_con_polvo} pueblos`:r.polvo_proximo?`Polvo del Sahara llega ${horaC(r.polvo_proximo.inicio_utc)}`:`Polvo del Sahara: ${esc((r.polvo_nivel||"sin dato").toLowerCase())}`;
-  return `<a class="mapbtn2 clima" href="clima.html"><span class="fico">${ic("sol")}</span><span class="ftx"><b>Clima y polvo del Sahara</b>
+  return `<a class="mapbtn2 clima" href="beta.html?modo=clima"><span class="fico">${ic("sol")}</span><span class="ftx"><b>Clima y polvo del Sahara</b>
     <small>${r.temp_prom_c!=null?F(r.temp_prom_c)+"°F promedio · ":""}${r.pueblos_con_lluvia_24h?`lluvia en ${r.pueblos_con_lluvia_24h} pueblos (24 h) · `:""}${pv}</small></span><span class="fchev"></span></a>`}
 function climaHTML(d){const c=d.clima||{},r=c.resumen||{};
   return `<div class="mapbar"><a href="./" class="volver">‹ Panel</a><div><b>Clima y polvo del Sahara</b> <span class="det">· actualizado ${hace(c.actualizado_utc)}</span></div></div>
@@ -1001,7 +999,7 @@ function mapaPref(){let v="";try{v=localStorage.getItem("apr_mapa")||""}catch(e)
 function tsuTarjeta(d){const T=window.aprTsunami&&aprTsunami(d);if(!T)return"";const e=T.epi;
   return `<section class="tsu2" role="alert" data-noi18n><div class="tsu2-h"><i></i><b>${esc(T.tipo)}</b></div><p>${esc(T.que)}</p>`+
    (e?`<p class="det">${T.origen==="epicentro"?TSUT.epi:TSUT.ori}${e.mag?` · M${Number(e.mag).toFixed(1)}`:""} · ${esc(e.lugar||"")}${e.hora?` · ${hace(e.hora)}`:""}</p>`:"")+
-   `<a class="tsu2-b" href="${mapaPref()}?tsunami=1&quedar=1">🌊 ${TSUT.btn}</a>
+   `<a class="tsu2-b" href="beta.html?modo=clima&tsunami=1">${TSU_IC("ola")}${TSUT.btn}</a>
     <p class="det tsu2-f">${TSUT.mapas} <a href="${APR_TSU_MAPAS}" target="_blank" rel="noopener">${TSUT.rspr}</a> · <a href="${esc(T.url)}" target="_blank" rel="noopener">tsunami.gov</a></p></section>`}
 function mapaBoton(d){const m=d.mapa||{};
   return `<a class="mapbtn2" href="${mapaPref()}"><span class="fico">${ic("mapa")}</span><span class="ftx"><b>Ver el mapa</b>
@@ -1156,7 +1154,8 @@ function pintar(d){window.__ESTADO=d;
   const nb=(d.netblocks||[]).slice(0,8).map(n=>`<li><div class="det">${fechaPR(n.hora_utc)} · NetBlocks</div><a href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener">${emo(n.texto)}</a></li>`).join("");
   const crOk=(d.fuentes||{})["Cloudflare Radar (cortes y anomalías)"]?.ok;
   const app=document.getElementById("app");
-  if(VISTA==="clima"){
+  if(VISTA==="clima"){location.replace("beta.html?modo=clima"+(location.search.includes("tsunami=1")?"&tsunami=1":""));return}
+  if(VISTA==="clima_viejo"){
     document.body.classList.add("vmapa");document.body.classList.toggle("nivel5",n===5);
     window.CLIMA_OLAS=(d.clima||{}).olas||[];app.innerHTML=climaHTML(d);document.getElementById("login").hidden=true;app.hidden=false;pintarClima(d);return;
   }
