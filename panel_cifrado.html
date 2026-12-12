@@ -255,18 +255,17 @@ body.vmapa main{max-width:1240px}
 .ctarj-av svg{width:22px;height:22px;flex:none;color:#FFB0B2}.ctarj-av b{display:block;font-size:14px}.ctarj-av ul{margin:4px 0;padding-left:16px;font-size:13px}.ctarj-av small{font-size:11.5px;opacity:.92}
 .ctarj.conaviso{box-shadow:0 0 0 2px #E5484D,0 8px 26px rgba(229,72,77,.4)}
 .ctarj-f{display:block;text-align:right;font-size:11px;opacity:.85;margin-top:4px}
-.desa{margin:12px 0;padding:10px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03)}
-.desa-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}
-.desa-v{position:relative;max-height:228px;overflow:hidden}.desa-v.rota{-webkit-mask:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
-.desa-v ul{list-style:none;margin:0;padding:0}.desa-v.rota ul{animation:desa var(--dur) linear infinite}
-.desa-v.rota:hover ul,.desa-v.rota:focus-within ul,.desa-v.rota:active ul{animation-play-state:paused}
-@keyframes desa{from{transform:translateY(0)}to{transform:translateY(-50%)}}
-.desa li{margin:0 0 8px;padding:8px 10px;border-radius:10px;border:1.5px solid;background:rgba(10,16,24,.6)}
-.desa li a{color:#EEF1F6;font-weight:600;text-decoration:none;line-height:1.35}.desa li a:hover{text-decoration:underline}
-.desa li.amarillo{border-color:#E9A825;box-shadow:inset 3px 0 0 #E9A825}.desa li.rojo{border-color:#E5484D;box-shadow:inset 3px 0 0 #E5484D,0 0 12px rgba(229,72,77,.25)}
-.desa-l{display:flex;gap:14px;margin:6px 0 0;font-size:11px;color:var(--mut)}.desa-l span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;border:1.5px solid;margin-right:5px;vertical-align:-1px}
-.desa-l .amarillo::before{border-color:#E9A825}.desa-l .rojo::before{border-color:#E5484D}
-@media (prefers-reduced-motion:reduce){.desa-v.rota ul{animation:none}.desa-v{max-height:none}.desa-v.rota{-webkit-mask:none;mask:none}.desa-v ul li[aria-hidden],.desa-v ul li:has(a[aria-hidden]){display:none}}.tsu2-b .tsi{width:18px;height:18px}
+.fmil{grid-column:2/-1;min-width:0;height:148px;display:flex;flex-direction:column;padding:10px 0 10px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);overflow:hidden}
+.fm-h{display:flex;align-items:center;gap:8px;padding:0 12px 8px;font-size:12px;font-weight:700;color:var(--mut)}.fm-h span{margin-left:auto;font-size:11px;padding:1px 7px;border-radius:99px;background:rgba(255,255,255,.08)}
+.fmil.vacio p{padding:0 12px;margin:0}
+.fm-v{flex:1;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.fm-c{display:flex;gap:8px;width:max-content;height:100%;padding:0 8px;animation:fmil var(--dur) linear infinite}
+.fm-v:hover .fm-c,.fm-v:focus-within .fm-c,.fm-v:active .fm-c{animation-play-state:paused}
+@keyframes fmil{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.fm-i{display:flex;flex-direction:column;justify-content:space-between;width:230px;padding:8px 10px;border-radius:10px;border:1.5px solid;background:rgba(10,16,24,.6);text-decoration:none;color:#EEF1F6}
+.fm-i b{font-size:12.5px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.fm-i small{font-size:10.5px;color:var(--mut)}
+.fm-i.amarillo{border-color:#E9A825}.fm-i.rojo{border-color:#E5484D;box-shadow:0 0 10px rgba(229,72,77,.3)}
+@media (prefers-reduced-motion:reduce){.fm-c{animation:none}.fm-v{overflow-x:auto}.fm-i[aria-hidden]{display:none}}
 .hudlink{pointer-events:auto;display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:#EEF1F6;background:rgba(10,16,24,.82);border:1px solid rgba(77,163,255,.6);border-radius:99px;padding:6px 11px;font-size:13px}
 .hudlink svg{width:15px;height:15px}.tsuhud{border-color:var(--c);background:color-mix(in srgb,var(--c) 16%,rgba(10,16,24,.85))}
 .tsuhud i{width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}.tsuhud.activo{box-shadow:0 0 16px color-mix(in srgb,var(--c) 55%,transparent)}
@@ -852,15 +851,13 @@ const CORTO={telecom:"Comunicaciones",ciber:"Ciberataques",electrica:"Red eléct
   emergencia:"Emergencia nacional",espacio:"Satélites y GPS",caribe:"Militar Caribe",suministros:"Suministros PR",economia:"Economía y banca",
   salud:"Salud",agua:"Agua potable",petroleo:"Petróleo",transporte:"Transporte",guerra:"Guerra mundial",pr:"Seguridad PR",
   nube:"Gigantes tech",embalses:"Embalses PR"};
-/* militar: rectángulo con hasta 8 noticias en desarrollo que suben solas (borde amarillo o rojo según la fuerza) */
-function desarrolloHTML(g){const xs=g.desarrollo||[];if(g.clave!=="militar")return"";
-  if(!xs.length)return`<div class="desa vacio"><b>En desarrollo en el mundo</b><p class="det">Ninguna noticia militar de gran impacto en las últimas 24 horas.</p></div>`;
-  const item=x=>`<li class="${x.fuerza}"><a href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener">${esc(x.titulo)}</a>
-    <div class="det">${esc((x.medios||[]).slice(0,2).join(", "))}${(x.n_medios||0)>2?` y ${x.n_medios-2} más`:""}${x.donde?" · "+esc(x.donde):""} · ${hace(x.hora_utc)}</div></li>`;
-  const rota=xs.length>3,dur=xs.length*4;
-  return`<div class="desa"><div class="desa-h"><b>En desarrollo en el mundo</b><span class="det">${xs.length} de gran impacto · 24 h</span></div>
-    <div class="desa-v${rota?" rota":""}" style="--dur:${dur}s"><ul>${xs.map(item).join("")}${rota?xs.map(item).join("").replace(/<a /g,'<a tabindex="-1" aria-hidden="true" '):""}</ul></div>
-    <p class="desa-l"><span class="amarillo">Importante</span><span class="rojo">Muy fuerte</span></p></div>`}
+/* al lado del termómetro militar: franja horizontal que corre con las noticias militares del mundo en desarrollo */
+function franjaMilitar(d){const g=(d.grupos||[]).find(x=>x.clave==="militar"),xs=(g&&g.desarrollo)||[];
+  const item=(x,dup)=>`<a class="fm-i ${x.fuerza}" href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener"${dup?' tabindex="-1" aria-hidden="true"':""}><b>${esc(x.titulo)}</b>
+    <small>${esc((x.medios||[])[0]||"")}${(x.n_medios||0)>1?` y ${x.n_medios-1} más`:""} · ${hace(x.hora_utc)}</small></a>`;
+  if(!xs.length)return`<div class="fmil vacio"><div class="fm-h">Militar en el mundo · en desarrollo</div><p class="det">Ninguna noticia militar en desarrollo en las últimas 24 horas.</p></div>`;
+  return`<div class="fmil" role="region" aria-label="Noticias militares del mundo en desarrollo"><div class="fm-h">Militar en el mundo · en desarrollo<span>${xs.length}</span></div>
+    <div class="fm-v"><div class="fm-c" style="--dur:${Math.max(30,xs.length*7)}s">${xs.map(x=>item(x)).join("")}${xs.map(x=>item(x,1)).join("")}</div></div></div>`}
 function verMed(k){if(MEDS[k])abrirHoja(MEDS[k])}
 function mini(pct,c,ico,nom,n,accion){return `<button type="button" class="mini" onclick="${accion}">${gauge(pct,c)}<span class="mnom">${nom}</span>${est(n)}</button>`}
 function riesgos3(d){const R=d.riesgos||[];if(!R.length)return"";const medd=Object.fromEntries((d.medidores||[]).map(m=>[m.clave,m]));
@@ -1148,11 +1145,10 @@ function pintar(d){window.__ESTADO=d;
     const comp=`<div class="bloque"><h3>Lo que mide</h3><p class="det">Toca uno para ver su detalle.</p><ul class="lista">${(g.componentes||[]).map(m=>`<li class="sig" style="cursor:pointer" onclick="verMed('${m.clave}')"><span class="dot" style="background:${COL[m.nivel]}"></span><div>${emo(m.nombre)}<div class="det">${esc(m.motivo)}</div></div></li>`).join("")}</ul></div>`;
     MEDS["g-"+g.clave]=`<h3 id="hojaTit">${ic(GIC[g.clave]||"medidor")} ${esc(g.nombre)}</h3><div class="hmed">${gauge(pct,c)}<div>${est(g.nivel)}<p class="det" style="margin:6px 0 0">${esc(g.pregunta)}</p><p class="det" style="margin:4px 0 0">${esc(g.motivo)}.</p></div></div>`
       +(g.extremo?`<p class="det" style="color:${c};font-weight:700">Situación en desarrollo: se muestran más noticias, las más recientes primero.</p>`:"")
-      +desarrolloHTML(g)
       +lista("En Puerto Rico",g.noticias_pr||[],"Nada importante en Puerto Rico ahora.")
       +lista(g.clave==="militar"?"Caribe, EE. UU. y el mundo":"EE. UU. y el mundo",g.noticias_resto||[],"Nada importante fuera de Puerto Rico ahora.")
       +inf+comp;
-    return mini(pct,c,ic(GIC[g.clave]||"medidor"),esc(GCORTO[g.clave]||g.nombre),g.nivel,`verMed('g-${g.clave}')`)}).join("");
+    return mini(pct,c,ic(GIC[g.clave]||"medidor"),esc(GCORTO[g.clave]||g.nombre),g.nivel,`verMed('g-${g.clave}')`)+(g.clave==="militar"?franjaMilitar(d):"")}).join("");
   const pts=(d.puertos||[]).map(p=>{const rep=(p.reportes||[]).map(r=>{const [h,f]=fuenteDe(r.titulo);
       return `<li><a href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener">${esc(h)}</a><div class="det">${esc(f)} · ${fechaPR(r.hora_utc)}</div></li>`}).join("");
     return `<div class="card puerto" style="border-left:6px solid ${COL[p.nivel]}"><div class="mtit">${emo(p.nombre)}</div>
