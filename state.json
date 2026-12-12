@@ -1,6 +1,5 @@
 {
  "enviadas": {
-  "15296be3152c": "2026-12-05T08:00:31+00:00",
   "86fd2f330a4e": "2026-12-05T09:00:30+00:00",
   "eaf2a082424e": "2026-12-05T10:00:32+00:00",
   "ca67819ac1fa": "2026-12-05T11:00:35+00:00",
@@ -123,9 +122,25 @@
   "3e78665e6ec4": "2026-12-12T04:00:33+00:00",
   "78d7fb313ed0": "2026-12-12T05:00:31+00:00",
   "dd9bb27f18d5": "2026-12-12T06:00:33+00:00",
-  "3dcb46144768": "2026-12-12T07:00:33+00:00"
+  "3dcb46144768": "2026-12-12T07:00:33+00:00",
+  "a5a4810f7bbf": "2026-12-12T08:00:33+00:00"
  },
  "historial": [
+  {
+   "id": "a5a4810f7bbf",
+   "fuente": "FAA NAS (oficial)",
+   "categoria": "Espacio aéreo",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "Ground stop o cierre por motivo de seguridad/comunicaciones: FLL",
+   "detalle": "!FLL 12/108 FLL AD AP CLSD TO TRANSIENT ACFT EXC 48HR PPR CTC FBO NATIONAL JETS 954-359-9900, FOUNTAINBLEAU AVIATION 954",
+   "lat": null,
+   "lon": null,
+   "url": "https://nasstatus.faa.gov/",
+   "alcance": "global",
+   "seccion": "eeuu",
+   "hora_utc": "2026-12-12T08:00:33+00:00"
+  },
   {
    "id": "3dcb46144768",
    "fuente": "FAA NAS (oficial)",
@@ -3110,26 +3125,10 @@
    "alcance": "global",
    "seccion": "medidores",
    "hora_utc": "2026-12-03T13:10:23+00:00"
-  },
-  {
-   "id": "f4c98556fb4e",
-   "fuente": "Medidor de prensa",
-   "categoria": "Medidor: Suministros y puertos de PR",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "🚢 Suministros y puertos de PR: índice 72/100 (4 en 3 h · 12 en 24 h)",
-   "detalle": "Recibe disparo tras discusión en garaje de Juana Díaz",
-   "lat": null,
-   "lon": null,
-   "url": "https://esnoticiapr.com/recibe-disparo-tras-discusion-en-garaje-de-juana-diaz/",
-   "alcance": "global",
-   "seccion": "medidores",
-   "hora_utc": "2026-12-03T13:00:34+00:00"
   }
  ],
  "ultimo_nivel": 2,
  "mil_caribe": [
-  4,
   5,
   4,
   6,
@@ -3221,6 +3220,7 @@
   1,
   0,
   0,
+  1,
   1,
   1,
   1,
@@ -3316,21 +3316,13 @@
    "desc": "",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 18.76,
-   "lon": -83.44,
+   "lat": 19.54,
+   "lon": -84.48,
    "alt": 34000,
-   "visto_utc": "2026-12-12T07:50+00:00",
-   "dist_pr_km": 1778,
+   "visto_utc": "2026-12-12T08:00+00:00",
+   "dist_pr_km": 1887,
    "primera_vez_utc": "2026-12-10T05:40+00:00",
    "trazas": [
-    {
-     "lat": 13.92,
-     "lon": -76.3,
-     "t": "2026-12-12T06:40+00:00",
-     "rumbo": 332.42,
-     "nudos": 453.5,
-     "alt": 34000
-    },
     {
      "lat": 15.01,
      "lon": -76.9,
@@ -3369,6 +3361,14 @@
      "t": "2026-12-12T07:50+00:00",
      "rumbo": 308.77,
      "nudos": 416.8,
+     "alt": 34000
+    },
+    {
+     "lat": 19.54,
+     "lon": -84.48,
+     "t": "2026-12-12T08:00+00:00",
+     "rumbo": 308.34,
+     "nudos": 420.7,
      "alt": 34000
     }
    ]
@@ -6806,7 +6806,6 @@
   2,
   2,
   2,
-  2,
   3,
   3,
   3,
@@ -6887,6 +6886,7 @@
   8,
   8,
   8,
+  7,
   7,
   7,
   7,
@@ -21837,9 +21837,16 @@
      "t": "2026-12-12T07:40+00:00",
      "rumbo": 188.1,
      "nudos": 9
+    },
+    {
+     "lat": 26.07492166666667,
+     "lon": -79.98441333333334,
+     "t": "2026-12-12T08:00+00:00",
+     "rumbo": 189.5,
+     "nudos": 7.9
     }
    ],
-   "visto_utc": "2026-12-12T07:40+00:00"
+   "visto_utc": "2026-12-12T08:00+00:00"
   },
   "982000000": {
    "mmsi": "982000000",
@@ -21855,6 +21862,21 @@
     }
    ],
    "visto_utc": "2026-12-12T05:30+00:00"
+  },
+  "338926406": {
+   "mmsi": "338926406",
+   "nombre": "CGC PAUL CLARK",
+   "clase": "fuerzas del orden",
+   "trazas": [
+    {
+     "lat": 25.76962166666667,
+     "lon": -80.14496166666666,
+     "t": "2026-12-12T08:00+00:00",
+     "rumbo": 104.8,
+     "nudos": 0
+    }
+   ],
+   "visto_utc": "2026-12-12T08:00+00:00"
   }
  },
  "defcon_cache": {
@@ -21891,51 +21913,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "68754": {
-   "t": "2026-12-11T08:00+00:00",
-   "alt": 563,
-   "pasos_90d": 245,
-   "prom_dia": 2.72,
-   "pasos_48h": 4,
-   "min_dia_90d": 17.0,
-   "min_dia_48h": 16.0
-  },
-  "63290": {
-   "t": "2026-12-11T08:00+00:00",
-   "alt": 1496,
-   "pasos_90d": 357,
-   "prom_dia": 3.97,
-   "pasos_48h": 9,
-   "min_dia_90d": 55.2,
-   "min_dia_48h": 60.0
-  },
-  "22035": {
-   "t": "2026-12-11T08:00+00:00",
-   "alt": 1422,
-   "pasos_90d": 350,
-   "prom_dia": 3.89,
-   "pasos_48h": 7,
-   "min_dia_90d": 51.9,
-   "min_dia_48h": 51.0
-  },
-  "44506": {
-   "t": "2026-12-11T08:00+00:00",
-   "alt": 20108,
-   "pasos_90d": 91,
-   "prom_dia": 1.01,
-   "pasos_48h": 2,
-   "min_dia_90d": 338.6,
-   "min_dia_48h": 340.0
-  },
-  "23712": {
-   "t": "2026-12-11T08:00+00:00",
-   "alt": 35794,
-   "pasos_90d": 1,
-   "prom_dia": 0.01,
-   "pasos_48h": 0,
-   "min_dia_90d": 1440.0,
-   "min_dia_48h": 1440.0
-  },
   "60464": {
    "t": "2026-12-11T08:10+00:00",
    "alt": 471,
@@ -26174,6 +26151,51 @@
    "pasos_48h": 11,
    "min_dia_90d": 30.3,
    "min_dia_48h": 33.5
+  },
+  "21979": {
+   "t": "2026-12-12T08:00+00:00",
+   "alt": 1484,
+   "pasos_90d": 367,
+   "prom_dia": 4.08,
+   "pasos_48h": 8,
+   "min_dia_90d": 56.9,
+   "min_dia_48h": 60.0
+  },
+  "21819": {
+   "t": "2026-12-12T08:00+00:00",
+   "alt": 710,
+   "pasos_90d": 224,
+   "prom_dia": 2.49,
+   "pasos_48h": 4,
+   "min_dia_90d": 23.4,
+   "min_dia_48h": 23.5
+  },
+  "44506": {
+   "t": "2026-12-12T08:00+00:00",
+   "alt": 20102,
+   "pasos_90d": 91,
+   "prom_dia": 1.01,
+   "pasos_48h": 2,
+   "min_dia_90d": 338.6,
+   "min_dia_48h": 340.0
+  },
+  "23712": {
+   "t": "2026-12-12T08:00+00:00",
+   "alt": 35795,
+   "pasos_90d": 1,
+   "prom_dia": 0.01,
+   "pasos_48h": 0,
+   "min_dia_90d": 1440.0,
+   "min_dia_48h": 1440.0
+  },
+  "20361": {
+   "t": "2026-12-12T08:00+00:00",
+   "alt": 21305,
+   "pasos_90d": 107,
+   "prom_dia": 1.19,
+   "pasos_48h": 2,
+   "min_dia_90d": 430.2,
+   "min_dia_48h": 435.0
   }
  },
  "diseno": {
