@@ -26,6 +26,8 @@ import requests, yaml
 BASE = os.path.dirname(os.path.abspath(__file__))
 DOCS = os.path.join(BASE, "docs")
 STATE_FILE = os.path.join(BASE, "state.json")
+# Las órbitas crudas (TLE) no se publican en el repo: se guardan en privado/ (caché de GitHub Actions)
+TLE_FILE = os.path.join(BASE, "privado", "tle_cache.json")
 UA = {"User-Agent": "CentinelaFamiliar/1.0 (uso privado no comercial)"}
 TIMEOUT = 20
 
@@ -383,26 +385,17 @@ def f_militar_caribe():
     return out
 
 def noticias(consultas, horas, seccion, categoria, peso_max=2, umbral=2):
-    """Google News RSS. Solo cuenta artículos de las últimas `horas`. Guarda titulares."""
+    """Busca en los RSS directos de los medios. Solo cuenta artículos de las últimas `horas`. Guarda titulares."""
     out = []
     for c in consultas:
         q, idioma, etiqueta = c[:3]
         sec = c[3] if len(c) > 3 else seccion
         es = idioma == "es"
         try:
-            x = get("https://news.google.com/rss/search",
-                    params={"q": f"{q} when:1d", "hl": "es-419" if es else "en-US", "gl": "US",
-                            "ceid": "US:es-419" if es else "US:en"}).content
+            arts = _rss(q, idioma)
         except Exception as e:
             print("  ! noticias", q, e); continue
-        recientes = []
-        for it in ET.fromstring(x).iter("item"):
-            try:
-                t = datetime.strptime(it.findtext("pubDate", ""), "%a, %d %b %Y %H:%M:%S %Z").replace(tzinfo=timezone.utc)
-            except ValueError:
-                continue
-            if (NOW - t).total_seconds() <= horas * 3600:
-                recientes.append((t, it.findtext("title", ""), it.findtext("link", "")))
+        recientes = [(x["t"], x["titulo"], x["url"]) for x in arts if (NOW - x["t"]).total_seconds() <= horas * 3600]
         recientes.sort(reverse=True)
         for t, tit, link in recientes[:4]:
             TITULARES.append({"hora_utc": t.isoformat(timespec="minutes"), "titulo": tit[:200],
@@ -491,7 +484,12 @@ AREAS_PR = {
 _RX_AREAS = {k: re.compile(v, re.I) for k, v in AREAS_PR.items()}
 NOTICIAS_PR, _NPR = [], {"listo": False, "fuentes": {}}
 
+_FEED_CACHE = {}
 def _leer_feed(medio, url):
+    if url in _FEED_CACHE: return [dict(a) for a in _FEED_CACHE[url]]   # cada RSS se pide una sola vez por corrida
+    out = _leer_feed_red(medio, url); _FEED_CACHE[url] = out
+    return [dict(a) for a in out]
+def _leer_feed_red(medio, url):
     x = ET.fromstring(get(url).content)
     out = []
     for it in list(x.iter("item")) + list(x.iter("{http://www.w3.org/2005/Atom}entry")):
@@ -529,13 +527,6 @@ def noticias_pr():
             _NPR["fuentes"][medio] = len(its); todas += its
         except Exception as e:
             _NPR["fuentes"][medio] = None; print("  ! noticiero", medio, str(e)[:70])
-    try:   # respaldo: Google News limitado a los noticieros de PR
-        q = "(" + " OR ".join("site:" + d for d in _SITIOS_PR) + ")"
-        g = _rss(q, "es")
-        for a in g: a["desc"] = ""
-        todas += g; _NPR["fuentes"]["Google News (sitios de PR)"] = len(g)
-    except Exception as e:
-        print("  ! noticieros vía Google News", str(e)[:70])
     for a in sorted(todas, key=lambda a: a["t"], reverse=True):
         k = re.sub(r"\W+", " ", a["titulo"].rsplit(" - ", 1)[0].lower())[:70]
         if k in vistos: continue
@@ -706,7 +697,7 @@ MEDIOS_FIABLES = {
     "npr.org", "pbs.org", "nytimes.com", "washingtonpost.com", "wsj.com", "usatoday.com", "bloomberg.com", "politico.com",
     "thehill.com", "axios.com", "cnbc.com", "bbc.com", "bbc.co.uk", "theguardian.com", "latimes.com", "time.com",
     "newsweek.com", "aljazeera.com", "france24.com", "dw.com", "efe.com", "swissinfo.ch", "europapress.es",
-    "univision.com", "telemundo.com", "cnnespanol.cnn.com", "elnuevoherald.com", "nbcmiami.com", "local10.com",
+    "infobae.com", "elpais.com", "univision.com", "telemundo.com", "cnnespanol.cnn.com", "elnuevoherald.com", "nbcmiami.com", "local10.com",
     # defensa, ciberseguridad e infraestructura
     "militarytimes.com", "defensenews.com", "stripes.com", "news.usni.org", "breakingdefense.com", "defenseone.com",
     "therecord.media", "bleepingcomputer.com", "cyberscoop.com", "securityweek.com", "darkreading.com", "utilitydive.com",
@@ -766,30 +757,123 @@ AMBITO = {"social": ["pr", "agua", "salud", "suministros", "embalses", "electric
           "mundial": ["ataque", "guerra", "caribe", "petroleo", "espacio"]}
 MEDIDORES = []
 
-_ULTIMA_RSS = [0.0]
-def _rss(q, idioma):
-    es = idioma == "es"
-    espera = 1.5 - (time.time() - _ULTIMA_RSS[0])
-    if espera > 0: time.sleep(espera)
-    params = {"q": f"{q} when:1d", "hl": "es-419" if es else "en-US", "gl": "US", "ceid": "US:es-419" if es else "US:en"}
-    for intento in range(2):
-        _ULTIMA_RSS[0] = time.time()
-        r = requests.get("https://news.google.com/rss/search", params=params, headers=UA, timeout=TIMEOUT)
-        if r.status_code == 429 and intento == 0:
-            time.sleep(8); continue
-        r.raise_for_status(); break
-    x = r.content
+# ---------- Noticias: RSS directos de los medios (sin Google News) ----------
+# Cada corrida lee una vez los RSS abiertos de estos medios (los que más aparecen en la herramienta)
+# y las "búsquedas" se hacen aquí mismo sobre esos titulares. (medio, dominio, url)
+FEEDS_NOTICIAS = [
+    ("NPR", "npr.org", "https://feeds.npr.org/1001/rss.xml"),
+    ("CBS News", "cbsnews.com", "https://www.cbsnews.com/latest/rss/main"),
+    ("ABC News", "abcnews.go.com", "https://feeds.abcnews.com/abcnews/topstories"),
+    ("NBC News", "nbcnews.com", "https://feeds.nbcnews.com/nbcnews/public/news"),
+    ("Fox News", "foxnews.com", "https://moxie.foxnews.com/google-publisher/latest.xml"),
+    ("The Hill", "thehill.com", "https://thehill.com/feed/"),
+    ("Axios", "axios.com", "https://api.axios.com/feed/"),
+    ("BBC", "bbc.com", "https://feeds.bbci.co.uk/news/world/rss.xml"),
+    ("BBC", "bbc.com", "https://feeds.bbci.co.uk/news/world/us_and_canada/rss.xml"),
+    ("The Guardian", "theguardian.com", "https://www.theguardian.com/world/rss"),
+    ("The Guardian", "theguardian.com", "https://www.theguardian.com/us-news/rss"),
+    ("The New York Times", "nytimes.com", "https://rss.nytimes.com/services/xml/rss/nyt/World.xml"),
+    ("The New York Times", "nytimes.com", "https://rss.nytimes.com/services/xml/rss/nyt/US.xml"),
+    ("The Washington Post", "washingtonpost.com", "https://feeds.washingtonpost.com/rss/world"),
+    ("The Washington Post", "washingtonpost.com", "https://feeds.washingtonpost.com/rss/national"),
+    ("Los Angeles Times", "latimes.com", "https://www.latimes.com/world-nation/rss2.0.xml"),
+    ("Time", "time.com", "https://time.com/feed/"),
+    ("Bloomberg", "bloomberg.com", "https://feeds.bloomberg.com/politics/news.rss"),
+    ("PBS NewsHour", "pbs.org", "https://www.pbs.org/newshour/feeds/rss/headlines"),
+    ("NBC Miami", "nbcmiami.com", "https://www.nbcmiami.com/news/feed/"),
+    ("Local 10", "local10.com", "https://www.local10.com/arc/outboundfeeds/rss/?outputType=xml"),
+    ("Military Times", "militarytimes.com", "https://www.militarytimes.com/arc/outboundfeeds/rss/?outputType=xml"),
+    ("Defense News", "defensenews.com", "https://www.defensenews.com/arc/outboundfeeds/rss/?outputType=xml"),
+    ("USNI News", "news.usni.org", "https://news.usni.org/feed"),
+    ("Breaking Defense", "breakingdefense.com", "https://breakingdefense.com/feed/"),
+    ("Defense One", "defenseone.com", "https://www.defenseone.com/rss/all/"),
+    ("The Record", "therecord.media", "https://therecord.media/feed"),
+    ("BleepingComputer", "bleepingcomputer.com", "https://www.bleepingcomputer.com/feed/"),
+    ("CyberScoop", "cyberscoop.com", "https://cyberscoop.com/feed/"),
+    ("SecurityWeek", "securityweek.com", "https://www.securityweek.com/feed/"),
+    ("Dark Reading", "darkreading.com", "https://www.darkreading.com/rss.xml"),
+    ("Utility Dive", "utilitydive.com", "https://www.utilitydive.com/feeds/news/"),
+    ("SpaceNews", "spacenews.com", "https://spacenews.com/feed/"),
+    ("Infobae", "infobae.com", "https://www.infobae.com/arc/outboundfeeds/rss/"),
+    ("El País", "elpais.com", "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada"),
+    ("Europa Press", "europapress.es", "https://www.europapress.es/rss/rss.aspx"),
+    ("BBC Mundo", "bbc.com", "https://feeds.bbci.co.uk/mundo/rss.xml"),
+]
+DOMINIO_PR = {"El Nuevo Día": "elnuevodia.com", "Primera Hora": "primerahora.com", "Metro PR": "metro.pr", "NotiCel": "noticel.com",
+              "El Vocero": "elvocero.com", "The Weekly Journal": "theweeklyjournal.com", "Telemundo PR": "telemundopr.com",
+              "Centro de Periodismo Investigativo": "periodismoinvestigativo.com", "NotiUno": "notiuno.com",
+              "Radio Isla": "radioisla.tv", "Es Noticia": "esnoticiapr.com"}
+_POOL = {"items": None, "fuentes": {}}
+def _pool():
+    """Titulares de las últimas 48 h de todos los medios (se lee una sola vez por corrida)."""
+    if _POOL["items"] is not None: return _POOL["items"]
+    from concurrent.futures import ThreadPoolExecutor
+    lista = [(m, d, u) for m, d, u in FEEDS_NOTICIAS] + [(m, DOMINIO_PR.get(m, ""), u) for m, u in PR_FEEDS]
+    def leer(f):
+        m, d, u = f
+        try: return f, _leer_feed(m, u)
+        except Exception as e:
+            print("  ! medio", m, str(e)[:60]); return f, None
+    items, vistos = [], set()
+    with ThreadPoolExecutor(8) as ex:
+        for (m, d, u), its in ex.map(leer, lista):
+            _POOL["fuentes"][m] = (_POOL["fuentes"].get(m) or 0) + len(its) if its is not None else _POOL["fuentes"].get(m)
+            for a in its or []:
+                if (NOW - a["t"]).total_seconds() > 48 * 3600 or a["url"] in vistos: continue
+                vistos.add(a["url"])
+                items.append({"t": a["t"], "titulo": f"{a['titulo']} - {m}", "url": a["url"], "medio": m, "dominio": d,
+                              "desc": a.get("desc", "")})
+    items.sort(key=lambda a: a["t"], reverse=True)
+    _POOL["items"] = items
+    print("  medios leídos:", sum(1 for v in _POOL["fuentes"].values() if v), "de", len(set(m for m, _, _ in lista)), "·", len(items), "titulares (48 h)")
+    return items
+
+import unicodedata
+def _norm(t):
+    return "".join(c for c in unicodedata.normalize("NFD", (t or "").lower()) if unicodedata.category(c) != "Mn")
+def _consulta(q):
+    """Convierte una búsqueda estilo Google (palabras, "frases", OR, paréntesis, -excluir, site:) en una función."""
+    toks = re.findall(r'"[^"]+"|\(|\)|-?site:\S+|-?[^\s()"]+', q)
+    pos = [0]
+    def mirar(): return toks[pos[0]] if pos[0] < len(toks) else None
+    def atomo():
+        t = mirar(); pos[0] += 1
+        if t == "(":
+            f = secuencia()
+            if mirar() == ")": pos[0] += 1
+            return f
+        neg = t.startswith("-") and len(t) > 1
+        if neg: t = t[1:]
+        if t.startswith("site:"):
+            dom = t[5:].lower(); f = lambda a, txt, dom=dom: (a.get("dominio") or "").endswith(dom)
+        else:
+            w = _norm(t.strip('"'))
+            if t.startswith('"'): rx = re.compile(r"(?<!\w)" + re.escape(w) + r"(?!\w)")
+            else: rx = re.compile(r"(?<!\w)" + re.escape(w) + r"(?:s|es)?(?!\w)")
+            f = lambda a, txt, rx=rx: bool(rx.search(txt))
+        return (lambda a, txt, f=f: not f(a, txt)) if neg else f
+    def grupo():
+        fs = [atomo()]
+        while mirar() == "OR":
+            pos[0] += 1
+            if mirar() in (None, ")"): break
+            fs.append(atomo())
+        return fs[0] if len(fs) == 1 else (lambda a, txt, fs=fs: any(g(a, txt) for g in fs))
+    def secuencia():
+        fs = []
+        while mirar() not in (None, ")"):
+            if mirar() == "OR": pos[0] += 1; continue
+            fs.append(grupo())
+        return lambda a, txt, fs=fs: all(g(a, txt) for g in fs)
+    return secuencia()
+
+def _rss(q, idioma=None, solo_titulo=False):
+    """Busca en los titulares (y su resumen) de los medios leídos. Devuelve lo mismo que antes: t, titulo, url, medio, dominio."""
+    f = _consulta(q)
     out = []
-    for it in ET.fromstring(x).iter("item"):
-        try:
-            t = datetime.strptime(it.findtext("pubDate", ""), "%a, %d %b %Y %H:%M:%S %Z").replace(tzinfo=timezone.utc)
-        except ValueError:
-            continue
-        tit = it.findtext("title", "")
-        medio = tit.rsplit(" - ", 1)[1].strip() if " - " in tit else ""
-        src = it.find("source")
-        dominio = re.sub(r"^https?://(www\.)?", "", (src.get("url") if src is not None else "") or "").split("/")[0].lower()
-        out.append({"t": t, "titulo": tit, "url": it.findtext("link", ""), "medio": medio, "dominio": dominio})
+    for a in _pool():
+        txt = _norm(a["titulo"].rsplit(" - ", 1)[0] + ("" if solo_titulo else " " + a.get("desc", "")))
+        if f(a, txt): out.append(a)
     return out
 
 # ------------------------------------------------------------------ cómo se mide el riesgo (no el volumen de noticias)
@@ -1005,8 +1089,8 @@ def f_aeronaves_pr():
     out, nuevas = [], []
     log = ESTADO_REF.setdefault("log_aviones", [])
     # Dos redes abiertas de ADS-B: cada una tiene antenas distintas, juntas ven mucho más del Caribe
-    FUENTES_MIL = ["https://api.adsb.lol/v2/mil", "https://opendata.adsb.fi/api/v2/mil"]
-    FUENTES_PR = ["https://api.adsb.lol/v2/point/18.2/-66.5/250", "https://opendata.adsb.fi/api/v2/lat/18.2/lon/-66.5/dist/250"]
+    FUENTES_MIL = ["https://api.adsb.lol/v2/mil"]                      # adsb.lol (ODbL); adsb.fi no permite uso público
+    FUENTES_PR = ["https://api.adsb.lol/v2/point/18.2/-66.5/250"]
     vistos_hex = {}
     def _tomar(a, clase):
         hx = (a.get("hex") or "").lower()
@@ -2843,6 +2927,10 @@ _PERSONAL = re.compile(r"herid[oa]s? de bala|baleado|asalto|robo\b|hostigamiento
 _TAPON = re.compile(r"tap[oó]n|choque|accidente de tr[aá]nsito", re.I)
 _PR_LUGAR = re.compile(r"\bPR\b|Puerto Rico|San Juan|Ceiba|Vieques|Culebra|Aguadilla|Ponce|Mayag", re.I)
 
+def _misma_historia(a, b):
+    """Igual que al agrupar los medidores: 3 palabras en común, o 2 si son buena parte del titular más corto."""
+    ta, tb = _tok(a), _tok(b); c = len(ta & tb)
+    return c >= 3 or (c >= 2 and c / max(1, min(len(ta), len(tb))) >= 0.4)
 def _parecida(a, b):
     ta, tb = _tok(a), _tok(b)
     return len(ta & tb) / max(1, len(ta | tb)) >= 0.4
@@ -2890,40 +2978,35 @@ def _info_militar():
     return info[:12], nivel
 
 _RX_MIL_FUERTE = re.compile(r"kill|dead|muert|attack|ataque|strike|bombard|missile|misil|invad|invasi|shoot|derrib|drone strike|explos|war\b|guerra", re.I)
-_RX_MIL_NO = re.compile(r"stock|shares|earnings|investor|revenue|growth|acciones|bolsa de valores|veteran|veterano|retire|jubila|parade|desfile|museum|museo|anniversary|aniversario|movie|película|game\b|juego|obituar|funeral|recipe|scholarship|beca", re.I)
+_RX_MIL_NO = re.compile(r"mascot|mascota|Army-Navy|quarterback|football|f[uú]tbol|Army-Navy game|basketball|baloncesto|stock|shares|earnings|investor|revenue|growth|acciones|bolsa de valores|veteran|veterano|retire|jubila|parade|desfile|museum|museo|anniversary|aniversario|movie|película|game\b|juego|obituar|funeral|recipe|scholarship|beca", re.I)
 def militar_mundo(maximo=10):
-    """Noticias militares del mundo en desarrollo (últimas 24 h): Google News en inglés y español,
+    """Noticias militares del mundo en desarrollo (últimas 24 h): RSS directos de los medios, en inglés y español,
     agrupadas por historia; la que más medios publican va primero."""
     hist = []
     for q, hl in (("military OR missile OR troops OR airstrike OR navy OR NATO", "en"),
                   ("militar OR misiles OR tropas OR bombardeo OR OTAN OR ejército", "es")):
         try:
-            x = get("https://news.google.com/rss/search", params={"q": q + " when:1d", "hl": "es-419" if hl == "es" else "en-US",
-                    "gl": "US", "ceid": "US:es-419" if hl == "es" else "US:en"}).content
-            items = ET.fromstring(x).iter("item")
+            items = _rss(q, hl, solo_titulo=True)
         except Exception as e:
             print("  ! militar mundo", e); continue
         for it in items:
-            try:
-                t = datetime.strptime(it.findtext("pubDate", ""), "%a, %d %b %Y %H:%M:%S %Z").replace(tzinfo=timezone.utc)
-            except ValueError:
-                continue
+            t = it["t"]
             if (NOW - t).total_seconds() > 24 * 3600: continue
-            full = it.findtext("title", ""); tit, _, medio = full.rpartition(" - ")
+            full = it["titulo"]; tit, _, medio = full.rpartition(" - ")
             tit = tit or full
             if _RX_MIL_NO.search(tit) or _PERSONAL.search(tit) or re.search(r"puerto rico|boricua", tit, re.I): continue
-            h = next((h for h in hist if _parecida(tit, h["titulo"])), None)
+            h = next((h for h in hist if _misma_historia(tit, h["titulo"])), None)
             if h:
                 if medio and medio not in h["medios"]: h["medios"].append(medio)
                 h["hora_utc"] = max(h["hora_utc"], t.isoformat(timespec="minutes"))
             else:
-                hist.append({"titulo": tit[:200], "url": it.findtext("link", ""), "hora_utc": t.isoformat(timespec="minutes"), "medios": [medio] if medio else []})
+                hist.append({"titulo": tit[:200], "url": it["url"], "hora_utc": t.isoformat(timespec="minutes"), "medios": [medio] if medio else []})
     for h in hist:
         h["n_medios"] = len(h["medios"]); h["donde"] = ""
         horas = (NOW - datetime.fromisoformat(h["hora_utc"])).total_seconds() / 3600
         h["_p"] = h["n_medios"] * 2 + (3 if _RX_MIL_FUERTE.search(h["titulo"]) else 0) - horas / 6
-        # gravedad = cuántos medios hablan de la noticia: 1 amarillo, 2-3 anaranjado, 4 o más rojo
-        h["fuerza"] = "rojo" if h["n_medios"] >= 4 else "naranja" if h["n_medios"] >= 2 else "amarillo"
+        # gravedad = cuántos medios hablan de la noticia: 1 amarillo, 2 anaranjado, 3 o más rojo (lista fija de medios directos)
+        h["fuerza"] = "rojo" if h["n_medios"] >= 3 else "naranja" if h["n_medios"] >= 2 else "amarillo"
     hist.sort(key=lambda h: h["_p"], reverse=True)
     return [{k: v for k, v in h.items() if k != "_p"} for h in hist[:maximo]]
 
@@ -3417,6 +3500,9 @@ def main():
                   3, dry)
         return
     estado = json.load(open(STATE_FILE)) if os.path.exists(STATE_FILE) else {"enviadas": {}, "historial": [], "ultimo_nivel": 0}
+    estado.pop("tle_cache", None)
+    try: estado["tle_cache"] = json.load(open(TLE_FILE))
+    except Exception: pass
     ESTADO_REF.update(estado)
     senales, fuentes = [], {}
     for nombre, fn in FUENTES:
@@ -3477,6 +3563,10 @@ def main():
 
     escribir_salidas(nivel, resumen, senales, fuentes, estado["historial"])
     estado["diseno"] = ESTADO_REF.get("diseno", {})
+    tle = estado.pop("tle_cache", None) or ESTADO_REF.get("tle_cache")
+    if tle:
+        os.makedirs(os.path.dirname(TLE_FILE), exist_ok=True)
+        json.dump(tle, open(TLE_FILE, "w"))
     json.dump(estado, open(STATE_FILE, "w"), ensure_ascii=False, indent=1)
     print(f"\nNIVEL: {EMOJI[nivel]} {NIVELES[nivel]} — {resumen}")
 

@@ -40,6 +40,13 @@ jobs:
 
       - run: pip install -r requirements.txt
 
+      - name: Órbitas de satélites guardadas (privadas, no van al repo)
+        uses: actions/cache@v4
+        with:
+          path: privado/tle_cache.json
+          key: tle-${{ github.run_id }}
+          restore-keys: tle-
+
       - name: Alerta de prueba
         if: ${{ github.event.inputs.prueba == 'true' }}
         env:

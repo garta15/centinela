@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apoya a Alerta PR</title>
+<meta name="description" content="Alerta PR es gratis. Con un donativo de $5 o más ayudas a mantener el servicio funcionando para todo Puerto Rico.">
+<link rel="canonical" href="https://www.alertapr.com/apoyo">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Alerta PR"><meta property="og:locale" content="es_PR"><meta property="og:title" content="Apoya a Alerta PR"><meta property="og:description" content="Alerta PR es gratis. Con un donativo de $5 o más ayudas a mantener el servicio funcionando para todo Puerto Rico."><meta property="og:url" content="https://www.alertapr.com/apoyo"><meta property="og:image" content="https://www.alertapr.com/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0A1626">
+<link rel="stylesheet" href="cuenta.css">
+<link rel="icon" type="image/svg+xml" href="favicon-v3.svg"><link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+.ic-apoyo{display:block;width:46px;height:46px;color:var(--azul);margin-bottom:8px}
+.montos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 8px}
+.monto{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:16px 8px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--fg);text-decoration:none;font:800 34px/1 "Barlow Condensed",sans-serif;transition:border-color .15s,background .15s}
+.monto small{font:500 12px "IBM Plex Sans",sans-serif;color:var(--mut)}
+.monto:hover,.monto:focus-visible{border-color:#2B6CB0;background:#0F2A48}
+.monto.otro{grid-column:1/-1;flex-direction:row;gap:10px;font-size:22px;padding:14px}
+.monto.mensual{grid-column:1/-1;flex-direction:row;gap:10px;font-size:20px;padding:12px;background:transparent}
+.monto[aria-disabled=true]{opacity:.45;pointer-events:none}
+.pronto{display:none;margin:6px 0 0;font-size:14px;color:#F2D08A}
+.sinlinks .pronto{display:block}
+.seguro{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--mut);margin:14px 0 0}
+.seguro svg{width:18px;height:18px;flex:none;margin-top:2px;color:var(--ok)}
+</style></head><body><main class="texto">
+<a class="volver" href="./">‹ Volver al panel</a>
+<svg class="ic-apoyo" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="20" opacity=".35"/><circle cx="24" cy="24" r="13" opacity=".55"/><path d="M24 33.5s-8.5-5-8.5-10.6a4.7 4.7 0 0 1 8.5-2.8 4.7 4.7 0 0 1 8.5 2.8c0 5.6-8.5 10.6-8.5 10.6z" fill="currentColor" fill-opacity=".18"/><path d="M24 4v5M24 39v5M4 24h5M39 24h5" opacity=".55"/></svg>
+<h1>Apoya a Alerta PR</h1>
+<p>Alerta PR es gratis y lo seguirá siendo para todos. Mantenerlo encendido las 24 horas cuesta: el dominio, los servidores, el correo del resumen semanal y las horas de mantenimiento. Si te es útil, puedes ayudar con un donativo de $5 o más.</p>
+
+<div id="donar">
+<div class="montos">
+  <a class="monto" data-k="5" href="#" aria-disabled="true">$5<small>una vez</small></a>
+  <a class="monto" data-k="10" href="#" aria-disabled="true">$10<small>una vez</small></a>
+  <a class="monto" data-k="25" href="#" aria-disabled="true">$25<small>una vez</small></a>
+  <a class="monto otro" data-k="otro" href="#" aria-disabled="true">Otra cantidad <small>mínimo $5</small></a>
+  <a class="monto mensual" data-k="mensual" href="#" aria-disabled="true">$5 cada mes <small>cancela cuando quieras</small></a>
+</div>
+<p class="pronto">Los donativos abren muy pronto.</p>
+<p class="seguro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>El pago lo procesa Stripe en su página segura. Alerta PR no ve ni guarda los datos de tu tarjeta. Stripe te envía el recibo por correo.</span></p>
+</div>
+
+<h2>Lo que no cambia</h2>
+<ul class="inc">
+<li>El panel, el mapa y las alertas siguen gratis para todos.<small>Donar no abre secciones ni datos exclusivos.</small></li>
+<li>El resumen semanal por correo sigue gratis.<small>Lo recibe cualquiera que se suscriba, done o no.</small></li>
+<li>Sin anuncios.<small>Los donativos son la forma de mantener el sitio limpio.</small></li>
+</ul>
+
+<h2>Quién recibe el donativo</h2>
+<p>Alerta PR lo opera WD3 LLC, una compañía de Puerto Rico. Los donativos se usan para los costos del servicio. Como no es una organización sin fines de lucro, el donativo no es deducible de impuestos.</p>
+<p class="mut peq">¿Preguntas o quieres un reembolso? Escríbenos a <a href="mailto:issues@alertapr.com">issues@alertapr.com</a>.</p>
+<footer><a href="/apoyo">Apoya a Alerta PR</a> · <a href="/fuentes">Fuentes y derechos de autor</a> · <a href="/privacidad">Privacidad</a> · <a href="/terminos">Términos</a><br><span class="firma">Design by <a href="https://www.wd3.dev" target="_blank" rel="noopener">WD3 LLC</a></span></footer>
+<script>
+/* Enlaces de pago de Stripe (Payment Links). Mientras estén vacíos, los botones salen apagados. */
+const DONAR = { "5": "", "10": "", "25": "", "otro": "", "mensual": "" };
+(function () {
+  let alguno = false;
+  document.querySelectorAll(".monto").forEach(function (a) {
+    const u = DONAR[a.dataset.k] || "";
+    if (/^https:\/\/(buy|donate)\.stripe\.com\//.test(u)) { a.href = u; a.removeAttribute("aria-disabled"); a.rel = "noopener"; alguno = true; }
+    else if (a.dataset.k === "mensual") a.hidden = true;
+  });
+  if (!alguno) document.getElementById("donar").classList.add("sinlinks");
+})();
+</script>
+</main></body></html>
