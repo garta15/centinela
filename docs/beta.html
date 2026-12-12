@@ -6,7 +6,7 @@
 <meta name="description" content="Globo 3D en vivo con temblores, aviones, barcos, satélites, zonas restringidas y alertas que afectan a Puerto Rico, EE. UU. y el mundo.">
 <link rel="canonical" href="https://www.alertapr.com/beta">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Alerta PR"><meta property="og:locale" content="es_PR"><meta property="og:title" content="Mapa 3D en vivo de Puerto Rico y el mundo | Alerta PR"><meta property="og:description" content="Globo 3D en vivo con temblores, aviones, barcos, satélites, zonas restringidas y alertas que afectan a Puerto Rico, EE. UU. y el mundo."><meta property="og:url" content="https://www.alertapr.com/beta"><meta property="og:image" content="https://www.alertapr.com/og.jpg"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/svg+xml" href="favicon-v3.svg"><link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="apple-touch-icon.png"><script src="/i18n.js"></script><link rel="manifest" href="/manifest.webmanifest"><script src="/instalar.js" defer></script><script src="/avisos.js" defer></script>
+<link rel="icon" type="image/svg+xml" href="favicon-v3.svg"><link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="apple-touch-icon.png"><script src="/i18n.js?v=20261212"></script><link rel="manifest" href="/manifest.webmanifest"><script src="/instalar.js" defer></script><script src="/avisos.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -317,7 +317,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const limpio=s=>String(s??"").replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{1F1E6}-\u{1F1FF}]️?/gu,"").trim();
 const url=u=>/^https?:\/\//.test(u||"")?u:"#";
 const hace=t=>{const m=Math.round((Date.now()-new Date(t))/60000);return m<1?"ahora":m<60?`hace ${m} min`:m<1440?`hace ${Math.round(m/60)} h`:`hace ${Math.round(m/1440)} d`};
-const hora=t=>new Date(t).toLocaleString("es-PR",{timeZone:"America/Puerto_Rico",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
+const hora=t=>new Date(t).toLocaleString(LOC,{timeZone:"America/Puerto_Rico",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
 const rgba=(hex,a)=>{const n=parseInt(hex.slice(1),16);return `rgba(${n>>16},${n>>8&255},${n&255},${a})`};
 const COLPAIS=p=>!p||/descon|sin |^\?/i.test(p)?C.am:/^EE\. ?UU/.test(p)?C.az:C.ro;
 const COLSAT=s=>s.categoria==="no_identificado"?C.am:/^EE\. ?UU/.test(s.pais||"")?C.az:C.ro;
@@ -350,6 +350,7 @@ function noticiasArpt(code){const rx=new RegExp(`(aeropuerto|airport|vuelo|fligh
   const L=[...(D.geo||[]),...((D.titulares||[]).map(t=>({...t,tipo:"mundo",medio:(t.titulo.split(" - ").pop()||""),precision:"pr",lugar:""})))].filter(n=>rx.test(n.titulo+" "+(n.resumen||"")));
   const vistos=new Set();return L.filter(n=>{const k=n.titulo.slice(0,60);if(vistos.has(k))return false;vistos.add(k);return true})}
 const ARPT_TODOS={SJU:[18.4394,-66.0018],BQN:[18.4949,-67.1294],PSE:[18.0083,-66.563],SIG:[18.4568,-66.0981],MAZ:[18.2557,-67.1485],VQS:[18.1148,-65.4936],CPX:[18.3133,-65.3041],STT:[18.3373,-64.9734],STX:[17.7019,-64.7986],ATL:[33.64,-84.43],LAX:[33.94,-118.41],ORD:[41.98,-87.9],DFW:[32.9,-97.04],DEN:[39.86,-104.67],JFK:[40.64,-73.78],SFO:[37.62,-122.38],SEA:[47.45,-122.31],LAS:[36.08,-115.15],MCO:[28.43,-81.31],EWR:[40.69,-74.17],CLT:[35.21,-80.94],PHX:[33.43,-112.01],IAH:[29.99,-95.34],MIA:[25.79,-80.29],BOS:[42.36,-71.01],MSP:[44.88,-93.22],FLL:[26.07,-80.15],DTW:[42.21,-83.35],PHL:[39.87,-75.24],LGA:[40.78,-73.87],BWI:[39.18,-76.67],SLC:[40.79,-111.98],DCA:[38.85,-77.04],IAD:[38.95,-77.46],SAN:[32.73,-117.19],TPA:[27.98,-82.53],BNA:[36.12,-86.68],AUS:[30.19,-97.67],HOU:[29.65,-95.28],MDW:[41.79,-87.75],DAL:[32.85,-96.85],PDX:[45.59,-122.6],STL:[38.75,-90.37],RDU:[35.88,-78.79],MSY:[29.99,-90.26],SJC:[37.36,-121.93],OAK:[37.72,-122.22],SMF:[38.7,-121.59],HNL:[21.32,-157.92],ANC:[61.17,-150.0],PIT:[40.49,-80.23],CLE:[41.41,-81.85],CVG:[39.05,-84.66],IND:[39.72,-86.29],CMH:[40.0,-82.89],MCI:[39.3,-94.71],SAT:[29.53,-98.47],RSW:[26.54,-81.76],PBI:[26.68,-80.1],JAX:[30.49,-81.69]};
+const LOC=window.APR_LANG==="en"?"en-US":"es-PR";
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const MOVIL=matchMedia("(max-width:760px)").matches||/iPhone|iPad|Android/i.test(navigator.userAgent);
 function quitarCarga(){const cg=document.getElementById("cargando");if(!cg)return;cg.style.opacity=0;setTimeout(()=>cg.remove(),650)}
@@ -551,7 +552,7 @@ addEventListener("pointermove",e=>{if(e.pointerType==="mouse"){PUNTERO=[e.client
 document.getElementById("globo").addEventListener("pointerdown",e=>{PUNTERO=[e.clientX,e.clientY];PUNT_T=Date.now();setTimeout(()=>SATS.forEach(altSat),50)},{passive:true});
 function altSat(o){if(!o.el)return;const sp=o.el.querySelector(".alt");if(!sp)return;const q=posSat(o.s,0);const d=q?distPR(q[0],q[1]):1e9;
   if(!q||d>RANGO_PR){sp.style.display="none";return}
-  const v=Math.round(q[2]),prev=o._alt;sp.textContent=v.toLocaleString("es-PR")+" km";sp.style.display="block";
+  const v=Math.round(q[2]),prev=o._alt;sp.textContent=v.toLocaleString(LOC)+" km";sp.style.display="block";
   if(prev!=null&&prev!==v)sp.dataset.t=v>prev?"sube":"baja";o._alt=v;
   /* más visible mientras más cerca de PR; se apaga al irse */
   let op=.12+.5*Math.max(0,1-d/RANGO_PR);
@@ -559,7 +560,7 @@ function altSat(o){if(!o.el)return;const sp=o.el.querySelector(".alt");if(!sp)re
   if(PUNTERO&&Date.now()-PUNT_T<(MOVIL?4000:1e9)){const r=o.el.getBoundingClientRect();if(Math.hypot(r.left-PUNTERO[0],r.top-PUNTERO[1])<70)op=1}
   sp.style.opacity=Math.min(1,op).toFixed(2)}
 let SATVIVO=null;
-setInterval(()=>{if(!SATVIVO||document.hidden)return;const q=posSat(SATVIVO,0),el=document.getElementById("altviva");if(q&&el){el.textContent=Math.round(q[2]).toLocaleString("es-PR")+" km";
+setInterval(()=>{if(!SATVIVO||document.hidden)return;const q=posSat(SATVIVO,0),el=document.getElementById("altviva");if(q&&el){el.textContent=Math.round(q[2]).toLocaleString(LOC)+" km";
   const e2=document.getElementById("posviva");if(e2)e2.textContent=`${Math.abs(q[0]).toFixed(2)}° ${q[0]>=0?"N":"S"}, ${Math.abs(q[1]).toFixed(2)}° ${q[1]>=0?"E":"O"}`}},1000);
 setInterval(()=>{if(!SATS.length||document.hidden||MODO==="clima")return;SATS.forEach(o=>{const q=posSat(o.s,0);if(q){o.lat=q[0];o.lng=q[1]}altSat(o)});
   G.htmlElementsData(PTS).pathsData(BASEP.concat(trazasSat()))},2000);
@@ -641,7 +642,7 @@ function elemClima(p){const d=document.createElement("div");d._p=p;d.className="
   else if(p.tipo==="csis")d.innerHTML=`<span class="cs${p.reciente?" rec":""}" style="--s:${Math.round(16+p.t.mag*4)}px">${p.t.mag.toFixed(1)}</span>`;
   return d}
 function abrirClima(p){if(p.tipo==="ctemp"||p.tipo==="cgota")hojaPueblo(p.p);else if(p.tipo==="cola")hojaOla(p.o);else if(p.tipo==="cpolvo")hojaPolvo(p.q);else hojaSismo(p.t)}
-const horaC=t=>new Date(t).toLocaleString("es-PR",{timeZone:"America/Puerto_Rico",weekday:"short",hour:"numeric",minute:"2-digit"});
+const horaC=t=>new Date(t).toLocaleString(LOC,{timeZone:"America/Puerto_Rico",weekday:"short",hour:"numeric",minute:"2-digit"});
 const AQI_SEG=[[50,"#00E400","Buena"],[100,"#FFFF00","Moderada"],[150,"#FF7E00","Sensibles"],[200,"#FF0000","Dañina"],[300,"#8F3F97","Muy dañina"],[500,"#7E0023","Peligrosa"]];
 function barraAQI(a){if(a==null)return"";let i=AQI_SEG.findIndex(x=>a<=x[0]);if(i<0)i=5;const lo=i?AQI_SEG[i-1][0]:0,pos=(i+Math.min(1,(a-lo)/(AQI_SEG[i][0]-lo)))/6*100;
   return `<div class="aqibar" role="img" aria-label="Calidad del aire ${a}: ${AQI_SEG[i][2]}">${AQI_SEG.map(x=>`<i style="background:${x[1]}"></i>`).join("")}<b style="left:${pos}%"><span>${a}</span></b></div>
@@ -651,10 +652,10 @@ function polvoRGB(d){if(d==null)return"rgb(86,96,110)";if(d<=0)return`rgb(${POLV
   for(let i=1;i<POLVO_STOPS.length;i++){if(d<=POLVO_STOPS[i][0]){const[a,ca]=POLVO_STOPS[i-1],[b,cb]=POLVO_STOPS[i],t=(d-a)/(b-a);return`rgb(${ca.map((v,k)=>Math.round(v+(cb[k]-v)*t))})`}}
   return`rgb(${POLVO_STOPS[5][1]})`}
 const durTxt=h=>h>=48?`unos ${Math.round(h/24)} días`:h>=24?`1 día y ${h-24} h`:`${h} h`;
-const fechaC=t=>new Date(t).toLocaleString("es-PR",{timeZone:"America/Puerto_Rico",weekday:"long",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
+const fechaC=t=>new Date(t).toLocaleString(LOC,{timeZone:"America/Puerto_Rico",weekday:"long",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
 /* gráfica del polvo: barras cada 6 h por 5 días, con el día debajo */
 function graficaPolvo(serie,ahora){const v=[ahora??serie[0],...serie.slice(1)].slice(0,21);if(!v.some(x=>x!=null))return'<p class="met">Sin pronóstico de polvo.</p>';
-  const mx=Math.max(60,...v.map(x=>x||0)),dias=[...Array(6)].map((_,k)=>new Date(Date.now()+k*864e5).toLocaleDateString("es-PR",{timeZone:"America/Puerto_Rico",weekday:"short"}));
+  const mx=Math.max(60,...v.map(x=>x||0)),dias=[...Array(6)].map((_,k)=>new Date(Date.now()+k*864e5).toLocaleDateString(LOC,{timeZone:"America/Puerto_Rico",weekday:"short"}));
   return `<div class="pbar" role="img" aria-label="Pronóstico del polvo del Sahara para 5 días">${v.map((x,k)=>`<i title="${k?"+"+k*6+" h":"Ahora"}: ${x??"–"} µg/m³" style="height:${Math.max(3,(x||0)/mx*64)}px;background:${polvoRGB(x)}"></i>`).join("")}</div>
     <div class="pbar-e">${dias.map(d=>`<span>${d}</span>`).join("")}</div>`}
 function hojaPueblo(p){const ll=p.lluvias_24h||[],e=p.episodio_polvo;
@@ -713,7 +714,7 @@ function hojaTsunami(){const T=aprTsunamiEstado(D),fh=t=>horaC(t)+" · "+hace(t)
   document.getElementById("tsuIr").onclick=()=>{CON.tsu=true;ponerModo("clima")}}
 /* pronóstico del polvo: barra de tiempo */
 function pasoPolvo(k){PASO=k;const t=new Date(Date.now()+k*6*3600e3);
-  document.getElementById("cpasoT").textContent=k?`+${k*6} h · ${t.toLocaleString("es-PR",{timeZone:"America/Puerto_Rico",weekday:"short",day:"numeric",hour:"numeric"})}`:"Ahora";
+  document.getElementById("cpasoT").textContent=k?`+${k*6} h · ${t.toLocaleString(LOC,{timeZone:"America/Puerto_Rico",weekday:"short",day:"numeric",hour:"numeric"})}`:"Ahora";
   const pr=((D.clima||{}).pueblos||[]).filter(p=>((p.polvo_pron||[])[k]??(k?null:p.polvo))>=POLVO_MIN).length;
   document.getElementById("cpasoP").textContent=pr?`Polvo sobre ${pr} pueblo${pr===1?"":"s"}`:"Sin polvo sobre PR";if(MODO==="clima")pintarClima()}
 function pintar(){if(!D)return;if(MODO==="clima"){pintarClima();return}document.getElementById("tsu").hidden=true;document.getElementById("cpaso").hidden=true;pintarCapas();const m=D.mapa||{},geo=(D.geo||[]).filter(visible);
@@ -778,7 +779,7 @@ const DRON_SVG='<svg viewBox="0 0 48 48" aria-hidden="true"><g fill="currentColo
 /* Drones militares conocidos (MQ-4C Triton, MQ-9 Reaper, RQ-4 Global Hawk…) y aeronaves sin identificar */
 function tipoNave(a){if(/^(Q4|Q9|Q1|Q25|RQ4|MQ4|MQ9|MQ1|MQ25|RQ170|GLHK|HRON|HERM|TB2|BAYK)$/i.test(a.tipo||"")||/triton|reaper|global hawk|predator|gray eagle|sea guardian|uav|unmanned/i.test(a.desc||"")||/^(BLKCAT|TRITN|REAPR|FORTE|GHAWK)/i.test(a.callsign||""))return"dron";
   return a.clase==="no identificada"?"noid":"avion"}
-function fechaAv(t){try{return new Date(t).toLocaleString("es-PR",{timeZone:"America/Puerto_Rico",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})}catch(e){return ""}}
+function fechaAv(t){try{return new Date(t).toLocaleString(LOC,{timeZone:"America/Puerto_Rico",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})}catch(e){return ""}}
 function hojaAvion(a,c){const tr=a.trazas||[],u=tr[tr.length-1]||{};
   const filas=[["Tipo",esc(a.tipo||"")+(a.desc?" · "+esc(a.desc):"")],["País",esc(a.pais||"")],["Última vez",u.t?fechaAv(u.t)+" · "+hace(u.t):""],
     ["Altitud",u.alt?esc(u.alt)+" ft":""],["Rumbo",u.rumbo!=null?Math.round(u.rumbo)+"°":""],["Velocidad",u.nudos?Math.round(u.nudos)+" nudos":""],
@@ -817,8 +818,8 @@ function clic(p){if(/^c(temp|gota|ola|sis|polvo)$/.test(p.tipo)){abrirClima(p);r
   if(p.tipo==="avion")return hojaAvion(p.a,p.c);
   if(p.tipo==="barco"){const b=p.b;return abrir(`<h3 id="htit">${esc(b.nombre)}</h3><p class="met">${esc(b.clase||"")} · MMSI ${esc(b.mmsi||"")}</p>`)}
   if(p.tipo==="sat"){const s=p.s,v=s.vel_kms||velSat(s),q=posSat(s,0);SATVIVO=s;return abrir(`<h3 id="htit">Satélite ${esc(s.nombre)}</h3>${p.top?'<p class="met" style="color:#fff">Es el satélite que más veces ha pasado sobre Puerto Rico en las últimas 48 h.</p>':""}
-    <div class="vivo"><div><span class="met">Altitud ahora</span><b id="altviva">${q?Math.round(q[2]).toLocaleString("es-PR")+" km":"—"}</b></div><div><span class="met">Posición</span><b id="posviva" style="font-size:15px">—</b></div><span class="dotvivo" aria-hidden="true"></span></div><span class="pill" style="--c:${p.c}">${p.c===C.az?"EE. UU.":p.c===C.ro?"Extranjero":"No identificado"}</span>
-    <p>${v?`Va a <b>${v.toFixed(1)} km por segundo</b> (unos ${Math.round(v*3600).toLocaleString("es-PR")} km/h), a ${s.alt_km} km de altura.`:""} Su paso más cercano a Puerto Rico en esta vuelta es a ${s.dist_min_km} km.</p>
+    <div class="vivo"><div><span class="met">Altitud ahora</span><b id="altviva">${q?Math.round(q[2]).toLocaleString(LOC)+" km":"—"}</b></div><div><span class="met">Posición</span><b id="posviva" style="font-size:15px">—</b></div><span class="dotvivo" aria-hidden="true"></span></div><span class="pill" style="--c:${p.c}">${p.c===C.az?"EE. UU.":p.c===C.ro?"Extranjero":"No identificado"}</span>
+    <p>${v?`Va a <b>${v.toFixed(1)} km por segundo</b> (unos ${Math.round(v*3600).toLocaleString(LOC)} km/h), a ${s.alt_km} km de altura.`:""} Su paso más cercano a Puerto Rico en esta vuelta es a ${s.dist_min_km} km.</p>
     ${pasosHTML(s.pasos)}
     <p class="met">${esc(s.pais)} · NORAD ${esc(s.norad)} · La estela corta muestra por dónde pasó en el último minuto y medio.</p>`)}
   if(p.tipo==="puerto"){const x=p.p;return abrir(`<h3 id="htit">${esc(limpio(x.nombre))}</h3><span class="pill" style="--c:${p.c}">${esc(x.estado)}</span><p class="met">${esc(x.rol||"")}</p>`)}

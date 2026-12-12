@@ -88,12 +88,77 @@
     "Hay señales que merecen atención. Tengan el teléfono cargado y estén pendientes.": "Some signals deserve attention. Keep your phone charged and stay alert.",
     "Sin riesgos relevantes para Puerto Rico y EE. UU. en este momento.": "No relevant risks for Puerto Rico and the U.S. right now.",
     "Caribe": "Caribbean", "Otro país": "Other country", "EE. UU.": "U.S.", "y": "and",
+    // ---- Sección del clima (mapa en modo clima) ----
+    "Temperatura": "Temperature", "Lluvia": "Rain", "Polvo del Sahara": "Saharan dust", "Olas": "Waves", "Temblores": "Earthquakes", "Zonas de tsunami": "Tsunami zones",
+    "Mapa": "Map", "Clima": "Weather", "Mapa 3D en vivo de Puerto Rico y el mundo": "Live 3D map of Puerto Rico and the world",
+    "Globo con noticias y elementos de seguridad alrededor de Puerto Rico": "Globe with news and safety items around Puerto Rico",
+    "Lluvia en las próximas 24 h": "Rain in the next 24 h", "No se esperan lluvias en las próximas 24 h.": "No rain expected in the next 24 h.",
+    "Calidad del aire": "Air quality", "Buena": "Good", "Moderada": "Moderate", "Sensibles": "Sensitive groups", "Dañina": "Unhealthy",
+    "Muy dañina": "Very unhealthy", "Peligrosa": "Hazardous", "La calidad del aire es por polvo del Sahara": "Air quality is affected by Saharan dust",
+    "Llega polvo del Sahara": "Saharan dust arrives", "y dura": "and lasts", "Sin dato de polvo ahora.": "No dust data right now.", "Sin pronóstico de polvo.": "No dust forecast.",
+    "Polvo del Sahara en San Juan, próximos 5 días": "Saharan dust in San Juan, next 5 days", "Próximos 5 días (cada 6 h)": "Next 5 days (every 6 h)",
+    "Pronóstico del polvo del Sahara para 5 días": "5-day Saharan dust forecast", "Pronóstico del polvo del Sahara, cada 6 horas": "Saharan dust forecast, every 6 hours",
+    "Estimado del modelo Copernicus CAMS vía Open-Meteo. Mueve la barra de abajo para ver cómo avanza la nube.": "Estimate from the Copernicus CAMS model via Open-Meteo. Move the bar below to see how the cloud moves.",
+    "µg/m³ máximo en 5 días": "µg/m³ peak in 5 days", "µg/m³ ahora": "µg/m³ now", "moderado": "moderate", "mínimo": "minimal", "alto": "high", "muy alto": "very high", "bajo": "low",
+    "Temperatura y lluvia: Servicio Nacional de Meteorología. Aire y polvo: Open-Meteo (Copernicus CAMS). Los pronósticos del polvo son estimados de modelo.": "Temperature and rain: National Weather Service. Air and dust: Open-Meteo (Copernicus CAMS). Dust forecasts are model estimates.",
+    "ahora": "now", "Ahora": "Now", "máxima": "high", "máximo mañana": "high tomorrow", "máximo próximas 24 h": "high next 24 h", "mínima esta noche": "low tonight",
+    "pronóstico ahora": "forecast now", "Medido": "Measured", "En el mar": "At sea", "En tierra": "On land", "Altura de las olas": "Wave height", "Periodo": "Period",
+    "Vienen del": "Coming from", "Agua": "Water", "Viento": "Wind", "Ver la boya": "See the buoy", "Fuentes:": "Sources:", "boletín": "bulletin",
+    "Mar tranquilo para la mayoría de las embarcaciones": "Calm seas for most boats", "Mar moderado: precaución en embarcaciones pequeñas": "Moderate seas: small craft use caution",
+    "Mar picado: no recomendado para embarcaciones pequeñas": "Choppy seas: not recommended for small craft", "Mar peligroso: no salgas en embarcaciones pequeñas": "Dangerous seas: do not go out in small craft",
+    "Pronóstico de olas del Servicio Nacional de Meteorología; boyas de CariCOOS y NOAA. Antes de salir revisa siempre el": "Wave forecast from the National Weather Service; CariCOOS and NOAA buoys. Before heading out always check the",
+    "pronóstico marino oficial": "official marine forecast", "y los avisos de la Guardia Costera.": "and Coast Guard notices.",
+    "Costa norte": "North coast", "Costa sur": "South coast", "Costa este": "East coast", "Costa oeste": "West coast", "Costa sureste": "Southeast coast", "Costa noreste": "Northeast coast",
+    "Costa noroeste": "Northwest coast", "Costa suroeste": "Southwest coast", "Guayama y Yabucoa": "Guayama and Yabucoa", "Culebra y Saint Thomas": "Culebra and Saint Thomas",
+    "Dónde": "Where", "Profundidad": "Depth", "Cuándo": "When", "Magnitud": "Magnitude", "Distancia a PR": "Distance to PR", "Lo sintieron": "Felt by",
+    "El USGS lo marcó; revisa el estado del tsunami": "USGS flagged it; check the tsunami status",
+    "Los temblores de menos de 3 rara vez se sienten. Los menos profundos y más cercanos se sienten más fuerte.": "Earthquakes under 3 are rarely felt. Shallower and closer ones are felt more strongly.",
+    "Ver en el USGS": "See on USGS", "Estado del tsunami": "Tsunami status", "Boletines oficiales": "Official bulletins",
+    "Centros de Alerta de Tsunamis de NOAA (NTWC y PTWC)": "NOAA Tsunami Warning Centers (NTWC and PTWC)", "Red Sísmica de PR": "PR Seismic Network",
+    "Ningún centro oficial tiene un aviso, advertencia ni vigilancia de tsunami para Puerto Rico ni el Caribe.": "No official center has a tsunami warning, advisory or watch for Puerto Rico or the Caribbean.",
+    "Hay un boletín oficial que afecta a Puerto Rico o al Caribe. Sigue las instrucciones de NMEAD y de tu municipio.": "There is an official bulletin affecting Puerto Rico or the Caribbean. Follow instructions from NMEAD and your municipality.",
+    "Ningún noticiero de PR ha publicado sobre tsunamis en las últimas 24 horas.": "No PR news outlet has published about tsunamis in the last 24 hours.",
+    "No hay boletines de tsunami en las últimas 48 horas.": "No tsunami bulletins in the last 48 hours.", "Noticias de Puerto Rico": "Puerto Rico news",
+    "menciona a Puerto Rico o el Caribe": "mentions Puerto Rico or the Caribbean", "no menciona a Puerto Rico ni el Caribe": "does not mention Puerto Rico or the Caribbean",
+    "Ver zonas de tsunami y rutas de escape": "See tsunami zones and escape routes", "ALERTA": "ALERT",
+    "En Safari toca Compartir y luego “Añadir a pantalla de inicio”.": "In Safari tap Share, then “Add to Home Screen”.", "Instalar Alerta PR": "Install Alerta PR",
+    "Norte": "North", "Sur": "South", "Este": "East", "Oeste": "West", "Noreste": "Northeast", "Noroeste": "Northwest", "Sureste": "Southeast", "Suroeste": "Southwest",
+    "Clima en Puerto Rico ahora": "Weather in Puerto Rico now", "Despejado": "Clear", "Parcialmente nublado": "Partly cloudy", "Nublado": "Cloudy", "Tormentas": "Storms",
+    "promedio de los 78 pueblos": "average of the 78 towns", "Advertencia del tiempo vigente": "Weather warning in effect", "Se actualiza cada hora": "Updated every hour",
+    "Emitidas por el Servicio Nacional de Meteorología (NWS San Juan). Mantente pendiente a los medios oficiales: NWS San Juan, NMEAD y tu municipio.": "Issued by the National Weather Service (NWS San Juan). Stay tuned to official sources: NWS San Juan, NMEAD and your municipality.",
+    "sin dato": "no data", "leve": "low", "denso": "dense", "muy denso": "very dense",
+    "dom": "Sun", "lun": "Mon", "mar": "Tue", "mié": "Wed", "jue": "Thu", "vie": "Fri", "sáb": "Sat",
   });
   const MES = { ene: "Jan", feb: "Feb", mar: "Mar", abr: "Apr", may: "May", jun: "Jun", jul: "Jul", ago: "Aug", sep: "Sep", sept: "Sep", oct: "Oct", nov: "Nov", dic: "Dec" };
   const DIA = { lunes: "Monday", martes: "Tuesday", "miércoles": "Wednesday", jueves: "Thursday", viernes: "Friday", "sábado": "Saturday", domingo: "Sunday" };
   const CAPA = { Aviones: "Aircraft", Barcos: "Ships", "Satélites": "Satellites", "Zonas restringidas": "Restricted zones", Aeropuertos: "Airports",
     Temblores: "Earthquakes", "Avionetas de siembra": "Cloud-seeding planes" };
   const P = [
+    [/^Mínima esta noche (.+)$/, (m, x) => `Low tonight ${x}`],
+    [/^Lluvia en (\d+) pueblos \(24 h\)$/, (m, n) => `Rain in ${n} towns (24 h)`],
+    [/^(\d+) advertencias del tiempo vigentes$/, (m, n) => `${n} weather warnings in effect`],
+    [/^Polvo del Sahara en (\d+) pueblos$/, (m, n) => `Saharan dust over ${n} towns`],
+    [/^Polvo del Sahara llega (.+)$/, (m, x) => `Saharan dust arrives ${(tr(x) || x).trim()}`],
+    [/^Polvo del Sahara: (.+)$/, (m, x) => `Saharan dust: ${D[x] || x}`],
+    [/^(dom|lun|mar|mié|jue|vie|sáb),? (\d{1,2}:\d{2}) ([ap])\. m\.$/, (m, d, h, ap) => `${D[d]} ${h} ${ap.toUpperCase()}M`],
+    [/^(\d+) reportes?$/, (m, n) => `${n} report${n == 1 ? "" : "s"}`],
+    [/^(\d+) km \((superficial|intermedio|profundo)\)$/, (m, n, k) => `${n} km (${{ superficial: "shallow", intermedio: "intermediate", profundo: "deep" }[k]})`],
+    [/^(\d+) nudos$/, (m, n) => `${n} knots`],
+    [/^(\d+) km al ([NSEO]{1,3}) de (.+)$/, (m, n, d, l) => `${n} km ${d.replace(/O/g, "W")} of ${l.replace("Rep. Dominicana", "Dominican Rep.").replace("Islas Vírgenes", "Virgin Islands")}`],
+    [/^Temblor de magnitud ([\d.]+)$/, (m, n) => `Magnitude ${n} earthquake`],
+    [/^Temblor ([\d.]+)$/, (m, n) => `Earthquake ${n}`],
+    [/^Zona de ([\d.-]+)° N, ([\d.-]+)° O$/, (m, a, b) => `Area at ${a}° N, ${b}° W`],
+    [/^Calidad del aire (\d+): (.+)$/, (m, n, x) => `Air quality ${n}: ${D[x] || x}`],
+    [/^(Buena|Moderada|Sensibles|Dañina|Muy dañina|Peligrosa) \(AQI (\d+)\)$/, (m, x, n) => `${D[x]} (AQI ${n})`],
+    [/^Ahora: (.+)$/, (m, x) => `Now: ${x}`],
+    [/^se siente (.+)$/, (m, x) => `feels like ${x}`],
+    [/^Medido por la boya (.+)$/, (m, x) => `Measured by buoy ${x}`],
+    [/^Revisado (.+) · se revisa cada 10 minutos\.$/, (m, x) => `Checked ${(tr(x) || x).trim()} · checked every 10 minutes.`],
+    [/^Revisado (.+)$/, (m, x) => `Checked ${x}`], [/^se revisa cada 10 minutos\.$/, () => "checked every 10 minutes."],
+    [/^Polvo (\S+) \(([\d.]+) µg\/m³\)\. No se espera polvo del Sahara en los próximos 5 días\.$/, (m, x, n) => `${(D[x] || x).replace(/^./, c => c.toUpperCase())} dust (${n} µg/m³). No Saharan dust expected in the next 5 days.`],
+    [/^\(hasta (.+), pico de (\d+) µg\/m³\)\.$/, (m, a, n) => `(until ${a}, peak of ${n} µg/m³).`],
+    [/^unos (\d+) días$/, (m, n) => `about ${n} days`], [/^1 día y (\d+) h$/, (m, n) => `1 day and ${n} h`],
+    [/^De (.+) a (.+?)\s*·?$/, (m, a, b) => `From ${a} to ${b}` + (m.trim().endsWith("·") ? " ·" : "")],
     [/^hace (\d+) (min|h|d)$/, (m, n, u) => `${n} ${u} ago`],
     [/^(·\s*)?actualizado hace (\d+ (?:min|h|d))$/i, (m, a, t) => `${a || ""}updated ${t} ago`],
     [/^Actualizado hace (.+)$/, (m, t) => `Updated ${t} ago`],
@@ -121,11 +186,11 @@
   function nodo(n) {
     const p = n.parentElement; if (!p || p.closest(NO)) return;
     const base = orig.has(n) ? orig.get(n) : n.nodeValue;
-    const x = p.closest(".det") ? (tr(base) ?? piezas(base)) : tr(base);
+    const x = tr(base) ?? piezas(base);
     if (x != null && x !== n.nodeValue) { orig.set(n, base); n.nodeValue = x; }
   }
   function attrs(el) {
-    for (const a of ["aria-label", "title", "placeholder"]) { const v = el.getAttribute && el.getAttribute(a); if (v) { const x = tr(v); if (x) el.setAttribute(a, x); } }
+    for (const a of ["aria-label", "title", "placeholder"]) { const v = el.getAttribute && el.getAttribute(a); if (v) { const x = tr(v) ?? piezas(v); if (x) el.setAttribute(a, x); } }
   }
   function todo(raiz) {
     const w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) nodo(n);
