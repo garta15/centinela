@@ -152,6 +152,12 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--az);outline-offset:
   .lista::before{content:"";display:block;width:40px;height:4px;border-radius:4px;background:#3a475b;margin:-8px auto 10px}
   .hoja{z-index:13}
 }
+/* iPad y pantallas medianas: medidores a la izquierda y capas a su derecha, sin montarse */
+@media (min-width:761px) and (max-width:1500px){
+  .num{left:20px;right:auto;bottom:24px}
+  .capas{left:calc(20px + min(330px,40vw) + 16px);right:20px;width:auto;transform:none;justify-content:center}
+  .zoom{left:calc(50% + (min(330px,40vw) + 16px)/2)}
+}
 @media (prefers-reduced-motion:reduce){.hoja{transition:none}}
 .mk,.mk *{pointer-events:none!important}
 .mk{position:relative;width:0;height:0;border:0;padding:0;background:none;cursor:pointer;color:var(--tx);font:500 12px "IBM Plex Sans",sans-serif;transition:opacity .2s}
