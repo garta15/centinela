@@ -2820,7 +2820,7 @@ def _info_militar():
     return info[:12], nivel
 
 _RX_MIL_FUERTE = re.compile(r"kill|dead|muert|attack|ataque|strike|bombard|missile|misil|invad|invasi|shoot|derrib|drone strike|explos|war\b|guerra", re.I)
-_RX_MIL_NO = re.compile(r"veteran|veterano|retire|jubila|parade|desfile|museum|museo|anniversary|aniversario|movie|película|game\b|juego|obituar|funeral|recipe|scholarship|beca", re.I)
+_RX_MIL_NO = re.compile(r"stock|shares|earnings|investor|revenue|growth|acciones|bolsa de valores|veteran|veterano|retire|jubila|parade|desfile|museum|museo|anniversary|aniversario|movie|película|game\b|juego|obituar|funeral|recipe|scholarship|beca", re.I)
 def militar_mundo(maximo=10):
     """Noticias militares del mundo en desarrollo (últimas 24 h): Google News en inglés y español,
     agrupadas por historia; la que más medios publican va primero."""
