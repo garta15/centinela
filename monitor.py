@@ -3210,7 +3210,7 @@ def escribir_salidas(nivel, resumen, senales, estado_fuentes, historial):
                          "url": a["url"], "medio": a["medio"], "autor": a.get("autor", ""), "areas": a.get("areas", [])} for a in NOTICIAS_PR[:40]],
         "noticieros_pr": _NPR["fuentes"],
         "geo": _geo_seguro(senales) + _seguro(geo_internacional, []),
-        "internacional": INTERNACIONAL[:40], "tambien_en": TAMBIEN_EN, "internacionales_fuentes": _INTL_FUENTES,
+        "internacional": sorted([x for x in INTERNACIONAL if x["confirmada"]] + [x for x in INTERNACIONAL if not x["confirmada"]][:max(0, 40 - sum(x["confirmada"] for x in INTERNACIONAL))], key=lambda x: x["hora_utc"], reverse=True), "tambien_en": TAMBIEN_EN, "internacionales_fuentes": _INTL_FUENTES,
         "aviones_militares": AVIONES[:60],
         "medidores": MEDIDORES,
         "grupos": agrupar_medidores(),
