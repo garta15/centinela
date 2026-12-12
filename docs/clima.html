@@ -261,17 +261,17 @@ body.vmapa main{max-width:1240px}
 .ctarj-av svg{width:22px;height:22px;flex:none;color:#FFB0B2}.ctarj-av b{display:block;font-size:14px}.ctarj-av ul{margin:4px 0;padding-left:16px;font-size:13px}.ctarj-av small{font-size:11.5px;opacity:.92}
 .ctarj.conaviso{box-shadow:0 0 0 2px #E5484D,0 8px 26px rgba(229,72,77,.4)}
 .ctarj-f{display:block;text-align:right;font-size:11px;opacity:.85;margin-top:4px}
-.fmil{grid-column:2/-1;min-width:0;height:148px;display:flex;flex-direction:column;padding:10px 0 10px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);overflow:hidden}
-.fm-h{display:flex;align-items:center;gap:8px;padding:0 12px 8px;font-size:12px;font-weight:700;color:var(--mut)}.fm-h span{margin-left:auto;font-size:11px;padding:1px 7px;border-radius:99px;background:rgba(255,255,255,.08)}
+.fmil{grid-column:2/-1;align-self:stretch;min-width:0;height:auto;min-height:148px;box-sizing:border-box;display:flex;flex-direction:column;padding:10px 0;border-radius:16px;border:1px solid var(--line);background:var(--card);overflow:hidden;margin:10px 0 0;height:148px;min-height:0}
+.fm-h{display:flex;align-items:center;gap:8px;padding:0 12px 6px;font-size:12px;font-weight:700;color:var(--mut)}.fm-h span{margin-left:auto;font-size:11px;padding:1px 7px;border-radius:99px;background:rgba(255,255,255,.08)}
 .fmil.vacio p{padding:0 12px;margin:0}
-.fm-v{flex:1;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.fm-c{display:flex;gap:8px;width:max-content;height:100%;padding:0 8px;animation:fmil var(--dur) linear infinite}
+.fm-v{position:relative;flex:1;min-height:0;overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+.fm-c{position:absolute;left:0;right:0;top:0;display:flex;flex-direction:column;gap:6px;padding:4px 10px;animation:fmil var(--dur) linear infinite}
 .fm-v:hover .fm-c,.fm-v:focus-within .fm-c,.fm-v:active .fm-c{animation-play-state:paused}
-@keyframes fmil{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.fm-i{display:flex;flex-direction:column;justify-content:space-between;width:230px;padding:8px 10px;border-radius:10px;border:1.5px solid;background:rgba(10,16,24,.6);text-decoration:none;color:#EEF1F6}
-.fm-i b{font-size:12.5px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.fm-i small{font-size:10.5px;color:var(--mut)}
+@keyframes fmil{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+.fm-i{display:block;padding:7px 10px;border-radius:10px;border:1.5px solid;background:rgba(10,16,24,.55);text-decoration:none;color:#EEF1F6}
+.fm-i b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px;line-height:1.3}.fm-i small{display:block;margin-top:2px;font-size:10.5px;color:var(--mut)}
 .fm-i.amarillo{border-color:#E9A825}.fm-i.rojo{border-color:#E5484D;box-shadow:0 0 10px rgba(229,72,77,.3)}
-@media (prefers-reduced-motion:reduce){.fm-c{animation:none}.fm-v{overflow-x:auto}.fm-i[aria-hidden]{display:none}}
+@media (prefers-reduced-motion:reduce){.fm-c{animation:none;position:static}.fm-v{overflow-y:auto}.fm-i[aria-hidden]{display:none}}
 .hudlink{pointer-events:auto;display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:#EEF1F6;background:rgba(10,16,24,.82);border:1px solid rgba(77,163,255,.6);border-radius:99px;padding:6px 11px;font-size:13px}
 .hudlink svg{width:15px;height:15px}.tsuhud{border-color:var(--c);background:color-mix(in srgb,var(--c) 16%,rgba(10,16,24,.85))}
 .tsuhud i{width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}.tsuhud.activo{box-shadow:0 0 16px color-mix(in srgb,var(--c) 55%,transparent)}
@@ -863,8 +863,8 @@ function franjaMilitar(d){const g=(d.grupos||[]).find(x=>x.clave==="militar"),xs
   const item=(x,dup)=>`<a class="fm-i ${x.fuerza}" href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener"${dup?' tabindex="-1" aria-hidden="true"':""}><b>${esc(x.titulo)}</b>
     <small>${esc((x.medios||[])[0]||"")}${(x.n_medios||0)>1?` y ${x.n_medios-1} más`:""} · ${hace(x.hora_utc)}</small></a>`;
   if(!xs.length)return`<div class="fmil vacio"><div class="fm-h">Militar en el mundo · en desarrollo</div><p class="det">Ninguna noticia militar en desarrollo en las últimas 24 horas.</p></div>`;
-  return`<div class="fmil" role="region" aria-label="Noticias militares del mundo en desarrollo"><div class="fm-h">Militar en el mundo · en desarrollo<span>${xs.length}</span></div>
-    <div class="fm-v"><div class="fm-c" style="--dur:${Math.max(30,xs.length*7)}s">${xs.map(x=>item(x)).join("")}${xs.map(x=>item(x,1)).join("")}</div></div></div>`}
+  return`<div class="fmil" role="region" aria-label="Noticias militares del mundo en desarrollo"><div class="fm-h">Militar en el mundo<span>${xs.length}</span></div>
+    <div class="fm-v"><div class="fm-c" style="--dur:${Math.round(Math.max(30,xs.length*7)*1.3)}s">${xs.map(x=>item(x)).join("")}${xs.map(x=>item(x,1)).join("")}</div></div></div>`}
 function verMed(k){if(MEDS[k])abrirHoja(MEDS[k])}
 function mini(pct,c,ico,nom,n,accion){return `<button type="button" class="mini" onclick="${accion}">${gauge(pct,c)}<span class="mnom">${nom}</span>${est(n)}</button>`}
 function riesgos3(d){const R=d.riesgos||[];if(!R.length)return"";const medd=Object.fromEntries((d.medidores||[]).map(m=>[m.clave,m]));
