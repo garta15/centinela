@@ -94,7 +94,7 @@ body.modo-clima .rank,body.modo-clima .num,body.modo-clima #feed,body.modo-clima
 .tsuest{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;border:1px solid var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
 .tsuest .tsi{width:26px;height:26px;color:var(--c);margin:2px 0 0}.tsuest b{display:block;font-size:16px}.tsuest span{font-size:12.5px;color:#C9D3E0}
 .tsuir{display:flex;width:100%;justify-content:center;align-items:center;gap:8px;margin:12px 0 6px;padding:10px;border-radius:10px;border:1px solid #F5C518;background:rgba(245,197,24,.12);color:#FFE27A;font:600 13.5px "IBM Plex Sans",sans-serif;cursor:pointer}
-@media (max-width:760px){.cpaso{bottom:124px}}
+@media (max-width:760px){.cpaso{bottom:calc(max(4px,env(safe-area-inset-bottom)) + 112px)}}
 #estrellas{position:fixed;inset:0;z-index:0}#globo{position:fixed;inset:0;z-index:1}
 .ui{position:fixed;z-index:5}
 a{color:#BFD8FF}
@@ -144,9 +144,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--az);outline-offset:
   .lista{display:none;left:0;right:0;bottom:0;width:100%;max-height:60vh;background:rgba(10,13,19,.98);border-radius:20px 20px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));border:1px solid var(--line);z-index:8}
   .lista.on{display:flex}
   .abrir{display:inline-flex}
-  .capas{bottom:76px;left:0;transform:none;width:100%;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:0 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .capas{bottom:calc(max(4px,env(safe-area-inset-bottom)) + 66px);left:0;transform:none;width:100%;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:0 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .capas::-webkit-scrollbar{display:none}.capa{flex:none;padding:8px 12px;font-size:13px}
-  .zoom{bottom:max(16px,env(safe-area-inset-bottom))}.zoom .pr{padding:0 12px;white-space:nowrap}
+  .zoom{bottom:calc(max(4px,env(safe-area-inset-bottom)) + 20px);padding:3px;gap:2px}.zoom button{width:36px;height:34px;font-size:16px}.zoom .pr{padding:0 10px;font-size:12px;white-space:nowrap}
   .num .largo{display:none}
   .lista{z-index:12}.lista .cerrar{display:block}
   .lista::before{content:"";display:block;width:40px;height:4px;border-radius:4px;background:#3a475b;margin:-8px auto 10px}
