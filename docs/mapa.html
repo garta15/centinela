@@ -472,7 +472,7 @@ function introOpciones(){if(INTRO_OP||INTRO_FIN)return;INTRO_OP=true;
     const n=d.nivel||0,b=document.getElementById("ibPanel");b.style.setProperty("--g",COL[n]);
     document.getElementById("ibNivel").textContent=`Nivel ${n} · ${FR[n]}`};pintar()}
 // abajo: cuándo se actualizó el diseño, escrito como en una terminal
-   let DISENO={"hash": "9a43802", "fecha": "2026-12-12T06:20+00:00"};
+   let DISENO={"hash": "e67cdc3", "fecha": "2026-12-12T14:46+00:00"};
    function escribirVersion(){const el=document.getElementById("iver");if(!el||!DISENO.fecha)return;
      const en=window.APR_LANG==="en",f=new Date(DISENO.fecha),p=x=>String(x).padStart(2,"0");
      const pr=new Date(f.toLocaleString("en-US",{timeZone:"America/Puerto_Rico"}));
