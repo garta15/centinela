@@ -1,6 +1,5 @@
 {
  "enviadas": {
-  "928b5e0fb548": "2026-12-05T13:00:32+00:00",
   "241ac451c971": "2026-12-05T14:00:30+00:00",
   "30135ae8d87e": "2026-12-05T15:00:26+00:00",
   "90eda409ed03": "2026-12-05T15:00:26+00:00",
@@ -123,9 +122,25 @@
   "db74a5373f86": "2026-12-12T09:00:33+00:00",
   "efbac9375615": "2026-12-12T10:00:28+00:00",
   "682a7332b17d": "2026-12-12T11:00:37+00:00",
-  "0be0ab7794a7": "2026-12-12T12:00:36+00:00"
+  "0be0ab7794a7": "2026-12-12T12:00:36+00:00",
+  "10312a4abc4f": "2026-12-12T13:00:37+00:00"
  },
  "historial": [
+  {
+   "id": "10312a4abc4f",
+   "fuente": "FAA NAS (oficial)",
+   "categoria": "Espacio aéreo",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "Ground stop o cierre por motivo de seguridad/comunicaciones: FLL",
+   "detalle": "!FLL 12/108 FLL AD AP CLSD TO TRANSIENT ACFT EXC 48HR PPR CTC FBO NATIONAL JETS 954-359-9900, FOUNTAINBLEAU AVIATION 954",
+   "lat": null,
+   "lon": null,
+   "url": "https://nasstatus.faa.gov/",
+   "alcance": "global",
+   "seccion": "eeuu",
+   "hora_utc": "2026-12-12T13:00:37+00:00"
+  },
   {
    "id": "0be0ab7794a7",
    "fuente": "FAA NAS (oficial)",
@@ -3110,26 +3125,10 @@
    "alcance": "global",
    "seccion": "medidores",
    "hora_utc": "2026-12-03T15:00:40+00:00"
-  },
-  {
-   "id": "615a594ebc2f",
-   "fuente": "Medidor de prensa",
-   "categoria": "Medidor: Suministros y puertos de PR",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "🚢 Suministros y puertos de PR: índice 74/100 (4 en 3 h · 13 en 24 h)",
-   "detalle": "NFE pide tiempo adicional para responder a demanda de sobre $100 millones",
-   "lat": null,
-   "lon": null,
-   "url": "https://www.elvocero.com/ley-y-orden/federal/nfe-pide-tiempo-adicional-para-responder-a-demanda-de-sobre-100-millones/article_a2a7e13e-44d4-435b-8987-58ece4c76d10.html",
-   "alcance": "global",
-   "seccion": "medidores",
-   "hora_utc": "2026-12-03T14:20:25+00:00"
   }
  ],
  "ultimo_nivel": 2,
  "mil_caribe": [
-  5,
   6,
   5,
   6,
@@ -3224,6 +3223,7 @@
   2,
   1,
   1,
+  0,
   0
  ],
  "medidores_base": {
@@ -3316,11 +3316,11 @@
    "desc": "",
    "clase": "militar",
    "pais": "otro",
-   "lat": 25.08,
-   "lon": -77.21,
-   "alt": 36000,
-   "visto_utc": "2026-12-12T12:50+00:00",
-   "dist_pr_km": 1336,
+   "lat": 25.43,
+   "lon": -78.54,
+   "alt": 25075,
+   "visto_utc": "2026-12-12T13:00+00:00",
+   "dist_pr_km": 1470,
    "primera_vez_utc": "2026-12-12T12:40+00:00",
    "trazas": [
     {
@@ -3338,6 +3338,14 @@
      "rumbo": 254.46,
      "nudos": 406.9,
      "alt": 36000
+    },
+    {
+     "lat": 25.43,
+     "lon": -78.54,
+     "t": "2026-12-12T13:00+00:00",
+     "rumbo": 291.8,
+     "nudos": 409.3,
+     "alt": 25075
     }
    ]
   },
@@ -3595,14 +3603,6 @@
    "dist_pr_km": 1948,
    "primera_vez_utc": "2026-12-12T09:34+00:00",
    "trazas": [
-    {
-     "lat": 26.41,
-     "lon": -80.6,
-     "t": "2026-12-12T10:00+00:00",
-     "rumbo": 306.0,
-     "nudos": 238.0,
-     "alt": 22000
-    },
     {
      "lat": 26.79,
      "lon": -81.16,
@@ -6933,7 +6933,6 @@
   3,
   3,
   3,
-  3,
   4,
   4,
   4,
@@ -6975,6 +6974,7 @@
   8,
   8,
   8,
+  7,
   7,
   7,
   7,
@@ -21986,15 +21986,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "48340": {
-   "t": "2026-12-11T12:55+00:00",
-   "alt": 1056,
-   "pasos_90d": 352,
-   "prom_dia": 3.91,
-   "pasos_48h": 8,
-   "min_dia_90d": 42.3,
-   "min_dia_48h": 45.5
-  },
   "27869": {
    "t": "2026-12-11T13:01+00:00",
    "alt": 1488,
@@ -22003,33 +21994,6 @@
    "pasos_48h": 7,
    "min_dia_90d": 54.6,
    "min_dia_48h": 54.0
-  },
-  "A1414": {
-   "t": "2026-12-11T12:55+00:00",
-   "alt": 742,
-   "pasos_90d": 276,
-   "prom_dia": 3.07,
-   "pasos_48h": 6,
-   "min_dia_90d": 24.1,
-   "min_dia_48h": 24.5
-  },
-  "A1553": {
-   "t": "2026-12-11T12:55+00:00",
-   "alt": 1117,
-   "pasos_90d": 335,
-   "prom_dia": 3.72,
-   "pasos_48h": 7,
-   "min_dia_90d": 40.0,
-   "min_dia_48h": 40.5
-  },
-  "34661": {
-   "t": "2026-12-11T12:55+00:00",
-   "alt": 20023,
-   "pasos_90d": 91,
-   "prom_dia": 1.01,
-   "pasos_48h": 2,
-   "min_dia_90d": 368.5,
-   "min_dia_48h": 370.0
   },
   "67675": {
    "t": "2026-12-11T13:07+00:00",
@@ -25963,6 +25927,51 @@
    "pasos_48h": 7,
    "min_dia_90d": 40.4,
    "min_dia_48h": 41.0
+  },
+  "54109": {
+   "t": "2026-12-12T13:00+00:00",
+   "alt": 419,
+   "pasos_90d": 208,
+   "prom_dia": 2.31,
+   "pasos_48h": 4,
+   "min_dia_90d": 11.6,
+   "min_dia_48h": 11.0
+  },
+  "24953": {
+   "t": "2026-12-12T13:00+00:00",
+   "alt": 966,
+   "pasos_90d": 310,
+   "prom_dia": 3.44,
+   "pasos_48h": 6,
+   "min_dia_90d": 33.6,
+   "min_dia_48h": 31.0
+  },
+  "A1414": {
+   "t": "2026-12-12T13:00+00:00",
+   "alt": 750,
+   "pasos_90d": 279,
+   "prom_dia": 3.1,
+   "pasos_48h": 6,
+   "min_dia_90d": 24.6,
+   "min_dia_48h": 22.0
+  },
+  "A1553": {
+   "t": "2026-12-12T13:00+00:00",
+   "alt": 1119,
+   "pasos_90d": 336,
+   "prom_dia": 3.73,
+   "pasos_48h": 7,
+   "min_dia_90d": 40.2,
+   "min_dia_48h": 39.0
+  },
+  "34661": {
+   "t": "2026-12-12T13:00+00:00",
+   "alt": 19994,
+   "pasos_90d": 91,
+   "prom_dia": 1.01,
+   "pasos_48h": 2,
+   "min_dia_90d": 368.4,
+   "min_dia_48h": 370.0
   }
  },
  "diseno": {
