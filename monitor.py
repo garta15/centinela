@@ -2852,8 +2852,8 @@ def militar_mundo(maximo=10):
         h["n_medios"] = len(h["medios"]); h["donde"] = ""
         horas = (NOW - datetime.fromisoformat(h["hora_utc"])).total_seconds() / 3600
         h["_p"] = h["n_medios"] * 2 + (3 if _RX_MIL_FUERTE.search(h["titulo"]) else 0) - horas / 6
-        muchos = re.search(r"\b([1-9]\d+)\b[^.]{0,40}(muert|killed|dead|heridos|wounded)", h["titulo"], re.I)
-        h["fuerza"] = "rojo" if (h["n_medios"] >= 4 or (_RX_MIL_FUERTE.search(h["titulo"]) and (h["n_medios"] >= 2 or muchos))) else "amarillo"
+        # gravedad = cuántos medios hablan de la noticia: 1 amarillo, 2-3 anaranjado, 4 o más rojo
+        h["fuerza"] = "rojo" if h["n_medios"] >= 4 else "naranja" if h["n_medios"] >= 2 else "amarillo"
     hist.sort(key=lambda h: h["_p"], reverse=True)
     return [{k: v for k, v in h.items() if k != "_p"} for h in hist[:maximo]]
 

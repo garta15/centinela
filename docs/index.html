@@ -269,9 +269,11 @@ body.vmapa main{max-width:1240px}
 .fm-c{position:absolute;left:0;right:0;top:0;display:flex;flex-direction:column;gap:6px;padding:4px 10px;animation:fmil var(--dur) linear infinite}
 .fm-v:hover .fm-c,.fm-v:focus-within .fm-c,.fm-v:active .fm-c{animation-play-state:paused}
 @keyframes fmil{from{transform:translateY(0)}to{transform:translateY(-50%)}}
-.fm-i{display:block;padding:7px 10px;border-radius:10px;border:1.5px solid;background:rgba(10,16,24,.55);text-decoration:none;color:#EEF1F6}
+.fm-i{display:flex;align-items:center;gap:9px;padding:6px 9px 6px 6px;border-radius:10px;border:1.5px solid var(--fc);background:rgba(10,16,24,.55);text-decoration:none;color:#EEF1F6}
+.fm-ic{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:8px;border:1.5px solid var(--fc);background:color-mix(in srgb,var(--fc) 12%,transparent);color:var(--fc)}.fm-ic svg{width:24px;height:24px}
+.fm-t{min-width:0}
 .fm-i b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px;line-height:1.3}.fm-i small{display:block;margin-top:2px;font-size:10.5px;color:var(--mut)}
-.fm-i.amarillo{border-color:#E9A825}.fm-i.rojo{border-color:#E5484D;box-shadow:0 0 10px rgba(229,72,77,.3)}
+.fm-i.amarillo{--fc:#F2D02B}.fm-i.naranja{--fc:#F07A2B}.fm-i.rojo{--fc:#E5484D;box-shadow:0 0 10px rgba(229,72,77,.3)}
 @media (prefers-reduced-motion:reduce){.fm-c{animation:none;position:static}.fm-v{overflow-y:auto}.fm-i[aria-hidden]{display:none}}
 .hudlink{pointer-events:auto;display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:#EEF1F6;background:rgba(10,16,24,.82);border:1px solid rgba(77,163,255,.6);border-radius:99px;padding:6px 11px;font-size:13px}
 .hudlink svg{width:15px;height:15px}.tsuhud{border-color:var(--c);background:color-mix(in srgb,var(--c) 16%,rgba(10,16,24,.85))}
@@ -860,8 +862,10 @@ const CORTO={telecom:"Comunicaciones",ciber:"Ciberataques",electrica:"Red eléct
   nube:"Gigantes tech",embalses:"Embalses PR"};
 /* al lado del termómetro militar: franja horizontal que corre con las noticias militares del mundo en desarrollo */
 function franjaMilitar(d){const g=(d.grupos||[]).find(x=>x.clave==="militar"),xs=(g&&g.desarrollo)||[];
-  const item=(x,dup)=>`<a class="fm-i ${x.fuerza}" href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener"${dup?' tabindex="-1" aria-hidden="true"':""}><b>${esc(x.titulo)}</b>
-    <small>${esc((x.medios||[])[0]||"")}${(x.n_medios||0)>1?` y ${x.n_medios-1} más`:""} · ${hace(x.hora_utc)}</small></a>`;
+  const nivelTxt={amarillo:"1 medio",naranja:"2 o 3 medios",rojo:"4 medios o más"};
+  const item=(x,dup)=>`<a class="fm-i ${x.fuerza}" href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener"${dup?' tabindex="-1" aria-hidden="true"':""} title="${esc(nivelTxt[x.fuerza]||"")}">
+    <span class="fm-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3.2 2.6 20h18.8z"/><path d="M12 9.5v5"/><circle cx="12" cy="17.4" r=".6" fill="currentColor"/></svg></span>
+    <span class="fm-t"><b>${esc(x.titulo)}</b><small>${esc((x.medios||[])[0]||"")}${(x.n_medios||0)>1?` y ${x.n_medios-1} más`:""} · ${hace(x.hora_utc)}</small></span></a>`;
   if(!xs.length)return`<div class="fmil vacio"><div class="fm-h">Militar en el mundo · en desarrollo</div><p class="det">Ninguna noticia militar en desarrollo en las últimas 24 horas.</p></div>`;
   return`<div class="fmil" role="region" aria-label="Noticias militares del mundo en desarrollo"><div class="fm-h">Militar en el mundo<span>${xs.length}</span></div>
     <div class="fm-v"><div class="fm-c" style="--dur:${Math.round(Math.max(30,xs.length*7)*1.3)}s">${xs.map(x=>item(x)).join("")}${xs.map(x=>item(x,1)).join("")}</div></div></div>`}
