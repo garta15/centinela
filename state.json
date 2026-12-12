@@ -1,7 +1,5 @@
 {
  "enviadas": {
-  "4e7a014e2e0e": "2026-12-05T16:00:30+00:00",
-  "564c84a476bd": "2026-12-05T16:00:30+00:00",
   "01904f48c007": "2026-12-05T17:00:30+00:00",
   "11e4774c407b": "2026-12-05T17:40:22+00:00",
   "0b9a6e829ff4": "2026-12-05T18:00:29+00:00",
@@ -121,9 +119,25 @@
   "0be0ab7794a7": "2026-12-12T12:00:36+00:00",
   "10312a4abc4f": "2026-12-12T13:00:37+00:00",
   "7b08a4b45dbb": "2026-12-12T14:00:43+00:00",
-  "f14610b74eef": "2026-12-12T15:09:36+00:00"
+  "f14610b74eef": "2026-12-12T15:09:36+00:00",
+  "b839d2f03687": "2026-12-12T16:00:36+00:00"
  },
  "historial": [
+  {
+   "id": "b839d2f03687",
+   "fuente": "FAA NAS (oficial)",
+   "categoria": "Espacio aéreo",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "Ground stop o cierre por motivo de seguridad/comunicaciones: FLL",
+   "detalle": "!FLL 12/108 FLL AD AP CLSD TO TRANSIENT ACFT EXC 48HR PPR CTC FBO NATIONAL JETS 954-359-9900, FOUNTAINBLEAU AVIATION 954",
+   "lat": null,
+   "lon": null,
+   "url": "https://nasstatus.faa.gov/",
+   "alcance": "global",
+   "seccion": "eeuu",
+   "hora_utc": "2026-12-12T16:00:36+00:00"
+  },
   {
    "id": "f14610b74eef",
    "fuente": "FAA NAS (oficial)",
@@ -3108,26 +3122,10 @@
    "alcance": "global",
    "seccion": "medidores",
    "hora_utc": "2026-12-03T16:00:40+00:00"
-  },
-  {
-   "id": "cedf13e108ae",
-   "fuente": "Medidor de prensa",
-   "categoria": "Medidor: Terrorismo y seguridad interna",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "🛡️ Terrorismo y seguridad interna: índice 82/100 (5 en 3 h · 52 en 24 h)",
-   "detalle": "FBI IDs Indian Official in Pannun Plot - Bol News",
-   "lat": null,
-   "lon": null,
-   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNMnNyZmNCRF94bTNid0ljOUV4SXBFUktMUzJBZkdmX0pfbjJRSWNYVnZ1d0hHSmQtVWs4cXp3ZHl2XzFlVnJiXzYyRnpHX1FfWVRBUHZyVVFLOUVKX2Rmak9HcVV0aVRhWU1rb19nS2s5YnNVLWJVYWQtSjQ0VUI5RFczYnhjOWVZT3IwZzlTOA?oc=5",
-   "alcance": "global",
-   "seccion": "medidores",
-   "hora_utc": "2026-12-03T15:00:40+00:00"
   }
  ],
  "ultimo_nivel": 2,
  "mil_caribe": [
-  5,
   7,
   8,
   5,
@@ -3222,7 +3220,8 @@
   2,
   1,
   1,
-  2
+  2,
+  1
  ],
  "medidores_base": {
   "telecom": [
@@ -3308,6 +3307,38 @@
  },
  "log_aviones": [
   {
+   "hex": "ae1233",
+   "callsign": "FAMUS99",
+   "tipo": "C17",
+   "desc": "C-17 (transporte)",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 26.26,
+   "lon": -80.02,
+   "alt": 10725,
+   "visto_utc": "2026-12-12T16:00+00:00",
+   "dist_pr_km": 1645,
+   "primera_vez_utc": "2026-12-11T18:30+00:00",
+   "trazas": [
+    {
+     "lat": 27.45,
+     "lon": -80.37,
+     "t": "2026-12-12T15:50+00:00",
+     "rumbo": 171.18,
+     "nudos": 469.6,
+     "alt": 24875
+    },
+    {
+     "lat": 26.26,
+     "lon": -80.02,
+     "t": "2026-12-12T16:00+00:00",
+     "rumbo": 168.38,
+     "nudos": 293.0,
+     "alt": 10725
+    }
+   ]
+  },
+  {
    "hex": "ae06e5",
    "callsign": "GTMO845",
    "tipo": "BE20",
@@ -3368,30 +3399,6 @@
      "rumbo": 275.88,
      "nudos": 234.2,
      "alt": 2750
-    }
-   ]
-  },
-  {
-   "hex": "ae1233",
-   "callsign": "FAMUS99",
-   "tipo": "C17",
-   "desc": "C-17 (transporte)",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 27.45,
-   "lon": -80.37,
-   "alt": 24875,
-   "visto_utc": "2026-12-12T15:50+00:00",
-   "dist_pr_km": 1744,
-   "primera_vez_utc": "2026-12-11T18:30+00:00",
-   "trazas": [
-    {
-     "lat": 27.45,
-     "lon": -80.37,
-     "t": "2026-12-12T15:50+00:00",
-     "rumbo": 171.18,
-     "nudos": 469.6,
-     "alt": 24875
     }
    ]
   },
@@ -3793,14 +3800,6 @@
    "dist_pr_km": 1645,
    "primera_vez_utc": "2026-12-12T12:40+00:00",
    "trazas": [
-    {
-     "lat": 25.43,
-     "lon": -78.54,
-     "t": "2026-12-12T13:00+00:00",
-     "rumbo": 291.8,
-     "nudos": 409.3,
-     "alt": 25075
-    },
     {
      "lat": 25.77,
      "lon": -79.44,
@@ -7015,7 +7014,6 @@
   3,
   3,
   3,
-  3,
   4,
   4,
   4,
@@ -7125,6 +7123,7 @@
   7,
   7,
   7,
+  8,
   8,
   8,
   8,
@@ -22285,42 +22284,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "36415": {
-   "t": "2026-12-11T16:00+00:00",
-   "alt": 1502,
-   "pasos_90d": 433,
-   "prom_dia": 4.81,
-   "pasos_48h": 10,
-   "min_dia_90d": 62.4,
-   "min_dia_48h": 65.0
-  },
-  "36414": {
-   "t": "2026-12-11T16:00+00:00",
-   "alt": 1483,
-   "pasos_90d": 427,
-   "prom_dia": 4.74,
-   "pasos_48h": 11,
-   "min_dia_90d": 61.3,
-   "min_dia_48h": 63.5
-  },
-  "49393": {
-   "t": "2026-12-11T16:00+00:00",
-   "alt": 493,
-   "pasos_90d": 463,
-   "prom_dia": 5.14,
-   "pasos_48h": 12,
-   "min_dia_90d": 30.4,
-   "min_dia_48h": 35.5
-  },
-  "A1400": {
-   "t": "2026-12-11T16:00+00:00",
-   "alt": 580,
-   "pasos_90d": 248,
-   "prom_dia": 2.76,
-   "pasos_48h": 6,
-   "min_dia_90d": 17.9,
-   "min_dia_48h": 19.0
-  },
   "33446": {
    "t": "2026-12-11T16:10+00:00",
    "alt": 619,
@@ -26298,6 +26261,24 @@
    "pasos_48h": 2,
    "min_dia_90d": 439.1,
    "min_dia_48h": 445.0
+  },
+  "61730": {
+   "t": "2026-12-12T16:00+00:00",
+   "alt": 499,
+   "pasos_90d": 228,
+   "prom_dia": 2.53,
+   "pasos_48h": 5,
+   "min_dia_90d": 14.6,
+   "min_dia_48h": 15.0
+  },
+  "A1400": {
+   "t": "2026-12-12T16:00+00:00",
+   "alt": 581,
+   "pasos_90d": 248,
+   "prom_dia": 2.76,
+   "pasos_48h": 6,
+   "min_dia_90d": 17.9,
+   "min_dia_48h": 19.5
   }
  },
  "diseno": {
