@@ -2846,11 +2846,20 @@ def agrupar_medidores():
         resto = [x for x in todas if x not in pr][:n_resto]
         if extremo:                                  # en desarrollo: lo más reciente primero
             pr.sort(key=lambda x: x["hora_utc"], reverse=True); resto.sort(key=lambda x: x["hora_utc"], reverse=True)
+        # militar: hasta 8 noticias en desarrollo de gran impacto en el mundo (últimas 24 h)
+        desarrollo = []
+        if clave == "militar":
+            for x in sorted(todas, key=_importancia, reverse=True):
+                if x["horas"] > 24: continue
+                if not (x.get("gravedad", 0) >= 3 or x.get("n_medios", 0) >= 3 or x.get("nivel", 0) >= 2): continue
+                fuerte = x.get("nivel", 0) >= 3 or x.get("gravedad", 0) >= 4 or x.get("n_medios", 0) >= 5 or (x.get("oficial") and x.get("gravedad", 0) >= 3)
+                desarrollo.append({k: x.get(k) for k in ("titulo", "url", "hora_utc", "medios", "n_medios", "donde", "gravedad")} | {"fuerza": "rojo" if fuerte else "amarillo"})
+                if len(desarrollo) == 8: break
         peor = max(ms, key=lambda m: (m["nivel"], m["indice"]), default=None)
         motivo = (peor["motivo"] if peor and peor["nivel"] else "") or ("Hay datos informativos para revisar" if niv_info else
                   "Nada con cobertura sostenida de varios noticieros")
         out.append({"clave": clave, "icono": ico, "nombre": nombre, "pregunta": pregunta, "nivel": nivel, "indice": indice,
-                    "motivo": motivo, "extremo": extremo, "noticias_pr": pr, "noticias_resto": resto, "informativo": info,
+                    "motivo": motivo, "extremo": extremo, "noticias_pr": pr, "noticias_resto": resto, "informativo": info, "desarrollo": desarrollo,
                     "componentes": [{"clave": m["clave"], "nombre": m["nombre"], "nivel": m["nivel"], "indice": m["indice"],
                                      "motivo": m["motivo"]} for m in ms]})
     return out

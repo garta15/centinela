@@ -251,7 +251,29 @@ body.vmapa main{max-width:1240px}
 .tsu2-h{display:flex;align-items:center;gap:9px;font-size:17px;color:#FF8A8D;margin-bottom:6px}.tsu2-h i{width:10px;height:10px;border-radius:50%;background:#E5484D;box-shadow:0 0 10px #E5484D;animation:tsupul 1.3s ease-in-out infinite}
 @keyframes tsupul{50%{box-shadow:0 0 18px #E5484D,0 0 30px #E5484D}}
 .tsu2 p{margin:0 0 8px;line-height:1.45}.tsu2-b{display:flex;justify-content:center;gap:8px;margin:10px 0 6px;padding:12px;border-radius:12px;background:#F5C518;color:#111;font-weight:700;text-decoration:none;box-shadow:0 0 18px rgba(245,197,24,.45)}
-.tsu2-f a{color:inherit}.tsu2-b .tsi{width:18px;height:18px}
+.tsu2-f a{color:inherit}
+.ctarj{display:block;margin:14px 0;padding:14px 16px 10px;border-radius:18px;color:#fff;text-decoration:none;background:linear-gradient(135deg,var(--g1),var(--g2));box-shadow:0 8px 24px color-mix(in srgb,var(--g2) 45%,transparent);position:relative;overflow:hidden;transition:background .8s}
+.ctarj::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 0%,rgba(255,255,255,.22),transparent 55%);pointer-events:none}
+.ctarj-a{display:flex;align-items:center;gap:12px}.ctarj-i svg{width:42px;height:42px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}
+.ctarj-a small{display:block;font-size:12px;opacity:.9}.ctarj-a b{display:block;font-size:34px;line-height:1.05;font-weight:800}.ctarj-a span{font-size:13px;opacity:.95}
+.ctarj .fchev{margin-left:auto}
+.ctarj-d{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}.ctarj-d span{font-size:12px;padding:3px 9px;border-radius:99px;background:rgba(0,0,0,.2)}
+.ctarj-av{display:flex;gap:10px;margin:10px 0 4px;padding:10px 12px;border-radius:12px;background:rgba(30,6,8,.55);border:1.5px solid #FF6B6E}
+.ctarj-av svg{width:22px;height:22px;flex:none;color:#FFB0B2}.ctarj-av b{display:block;font-size:14px}.ctarj-av ul{margin:4px 0;padding-left:16px;font-size:13px}.ctarj-av small{font-size:11.5px;opacity:.92}
+.ctarj.conaviso{box-shadow:0 0 0 2px #E5484D,0 8px 26px rgba(229,72,77,.4)}
+.ctarj-f{display:block;text-align:right;font-size:11px;opacity:.85;margin-top:4px}
+.desa{margin:12px 0;padding:10px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03)}
+.desa-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}
+.desa-v{position:relative;max-height:228px;overflow:hidden}.desa-v.rota{-webkit-mask:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+.desa-v ul{list-style:none;margin:0;padding:0}.desa-v.rota ul{animation:desa var(--dur) linear infinite}
+.desa-v.rota:hover ul,.desa-v.rota:focus-within ul,.desa-v.rota:active ul{animation-play-state:paused}
+@keyframes desa{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+.desa li{margin:0 0 8px;padding:8px 10px;border-radius:10px;border:1.5px solid;background:rgba(10,16,24,.6)}
+.desa li a{color:#EEF1F6;font-weight:600;text-decoration:none;line-height:1.35}.desa li a:hover{text-decoration:underline}
+.desa li.amarillo{border-color:#E9A825;box-shadow:inset 3px 0 0 #E9A825}.desa li.rojo{border-color:#E5484D;box-shadow:inset 3px 0 0 #E5484D,0 0 12px rgba(229,72,77,.25)}
+.desa-l{display:flex;gap:14px;margin:6px 0 0;font-size:11px;color:var(--mut)}.desa-l span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;border:1.5px solid;margin-right:5px;vertical-align:-1px}
+.desa-l .amarillo::before{border-color:#E9A825}.desa-l .rojo::before{border-color:#E5484D}
+@media (prefers-reduced-motion:reduce){.desa-v.rota ul{animation:none}.desa-v{max-height:none}.desa-v.rota{-webkit-mask:none;mask:none}.desa-v ul li[aria-hidden],.desa-v ul li:has(a[aria-hidden]){display:none}}.tsu2-b .tsi{width:18px;height:18px}
 .hudlink{pointer-events:auto;display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:#EEF1F6;background:rgba(10,16,24,.82);border:1px solid rgba(77,163,255,.6);border-radius:99px;padding:6px 11px;font-size:13px}
 .hudlink svg{width:15px;height:15px}.tsuhud{border-color:var(--c);background:color-mix(in srgb,var(--c) 16%,rgba(10,16,24,.85))}
 .tsuhud i{width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}.tsuhud.activo{box-shadow:0 0 16px color-mix(in srgb,var(--c) 55%,transparent)}
@@ -587,7 +609,7 @@ function cuadro(ahora){if(INTRO_FIN||!document.getElementById("ic"))return;const
 <div id="hoja" role="dialog" aria-modal="false" aria-labelledby="hojaTit"><div class="asa"></div><button class="cerrar" aria-label="Cerrar" onclick="cerrarHoja()">✕</button><div id="hojaCont"></div></div>
 </main>
 <script>
-const IC={"ola":'<path d="M2 15c2.2 0 2.2-2 4.4-2s2.2 2 4.4 2 2.2-2 4.4-2 2.2 2 4.4 2 1.4-.8 2.4-1.4"/><path d="M2 19c2.2 0 2.2-2 4.4-2s2.2 2 4.4 2 2.2-2 4.4-2 2.2 2 4.4 2"/><path d="M4 11c1.2-3.8 4.5-6.5 8.6-6.5 3 0 5.6 1.5 6.9 3.8-1.6-.6-3.4-.4-4.5.7-1.4 1.4-1.2 3.6.3 4.9"/>',
+const IC={"luna":'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',"lluvia":'<path d="M7 15h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 6.1 4.5 4.5 0 0 0 7 15z"/><path d="M8 18l-1 2.5M12 18l-1 2.5M16 18l-1 2.5"/>',"nubesol":'<circle cx="8" cy="8" r="3"/><path d="M8 2v1.5M2 8h1.5M3.8 3.8l1 1M12.2 3.8l-1 1"/><path d="M9 19h8.5a3.5 3.5 0 0 0 .5-6.96A5 5 0 0 0 8.6 11.2 4 4 0 0 0 9 19z"/>',"ola":'<path d="M2 15c2.2 0 2.2-2 4.4-2s2.2 2 4.4 2 2.2-2 4.4-2 2.2 2 4.4 2 1.4-.8 2.4-1.4"/><path d="M2 19c2.2 0 2.2-2 4.4-2s2.2 2 4.4 2 2.2-2 4.4-2 2.2 2 4.4 2"/><path d="M4 11c1.2-3.8 4.5-6.5 8.6-6.5 3 0 5.6 1.5 6.9 3.8-1.6-.6-3.4-.4-4.5.7-1.4 1.4-1.2 3.6.3 4.9"/>',
 sol:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/>',
 nube:'<path d="M7 18.5h10a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7 9.5a4.5 4.5 0 0 0 0 9z"/>',
 torre:'<path d="M12 8v13"/><path d="M8 21l4-13 4 13"/><path d="M9.3 16.5h5.4"/><circle cx="12" cy="6" r="1.5"/><path d="M8.5 3a5 5 0 0 0 0 6M15.5 3a5 5 0 0 1 0 6"/>',
@@ -837,6 +859,15 @@ const CORTO={telecom:"Comunicaciones",ciber:"Ciberataques",electrica:"Red eléct
   emergencia:"Emergencia nacional",espacio:"Satélites y GPS",caribe:"Militar Caribe",suministros:"Suministros PR",economia:"Economía y banca",
   salud:"Salud",agua:"Agua potable",petroleo:"Petróleo",transporte:"Transporte",guerra:"Guerra mundial",pr:"Seguridad PR",
   nube:"Gigantes tech",embalses:"Embalses PR"};
+/* militar: rectángulo con hasta 8 noticias en desarrollo que suben solas (borde amarillo o rojo según la fuerza) */
+function desarrolloHTML(g){const xs=g.desarrollo||[];if(g.clave!=="militar")return"";
+  if(!xs.length)return`<div class="desa vacio"><b>En desarrollo en el mundo</b><p class="det">Ninguna noticia militar de gran impacto en las últimas 24 horas.</p></div>`;
+  const item=x=>`<li class="${x.fuerza}"><a href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener">${esc(x.titulo)}</a>
+    <div class="det">${esc((x.medios||[]).slice(0,2).join(", "))}${(x.n_medios||0)>2?` y ${x.n_medios-2} más`:""}${x.donde?" · "+esc(x.donde):""} · ${hace(x.hora_utc)}</div></li>`;
+  const rota=xs.length>3,dur=xs.length*4;
+  return`<div class="desa"><div class="desa-h"><b>En desarrollo en el mundo</b><span class="det">${xs.length} de gran impacto · 24 h</span></div>
+    <div class="desa-v${rota?" rota":""}" style="--dur:${dur}s"><ul>${xs.map(item).join("")}${rota?xs.map(item).join("").replace(/<a /g,'<a tabindex="-1" aria-hidden="true" '):""}</ul></div>
+    <p class="desa-l"><span class="amarillo">Importante</span><span class="rojo">Muy fuerte</span></p></div>`}
 function verMed(k){if(MEDS[k])abrirHoja(MEDS[k])}
 function mini(pct,c,ico,nom,n,accion){return `<button type="button" class="mini" onclick="${accion}">${gauge(pct,c)}<span class="mnom">${nom}</span>${est(n)}</button>`}
 function riesgos3(d){const R=d.riesgos||[];if(!R.length)return"";const medd=Object.fromEntries((d.medidores||[]).map(m=>[m.clave,m]));
@@ -904,10 +935,20 @@ function polvoRGB(d){if(d==null)return"rgb(86,96,110)";if(d<=0)return`rgb(${POLV
 const horaC=iso=>{try{return new Date(iso).toLocaleString("es-PR",{timeZone:"America/Puerto_Rico",weekday:"short",hour:"numeric",minute:"2-digit"})}catch(e){return""}};
 const POLVO_EVENTO_JS=40;
 const durTxt=h=>h>=48?`unos ${Math.round(h/24)} días`:h>=24?`1 día y ${h-24} h`:`${h} h`;
+/* clima en el panel: tarjeta con degradado según el tiempo de ahora, promedio de PR y avisos oficiales del NWS */
+const CLIMA_GRAD={despejado:["#F7B548","#E06A2C"],parcial:["#6FA8DC","#E9A756"],nublado:["#6C7A8D","#3A4657"],lluvia:["#3D72AE","#1D3A5E"],tormenta:["#4A3A78","#1A1530"]};
+const CLIMA_GRAD_NOCHE={despejado:["#25386E","#0C1633"],parcial:["#2B3E6E","#121C38"],nublado:["#3C4658","#1A202B"],lluvia:["#24406A","#0E1A2E"],tormenta:["#3A2D63","#120E22"]};
 function climaBoton(d){const c=d.clima||{},r=c.resumen||{};if(!c.pueblos)return"";
+  const co=r.condicion||{tipo:"parcial",noche:false,texto:""},g=(co.noche?CLIMA_GRAD_NOCHE:CLIMA_GRAD)[co.tipo]||CLIMA_GRAD.parcial;
+  const ico=co.tipo==="tormenta"?"rayo":co.tipo==="lluvia"?"lluvia":co.tipo==="nublado"?"nube":co.noche?"luna":co.tipo==="parcial"?"nubesol":"sol";
+  const avisos=(d.senales||[]).filter(x=>(x.fuente||"").startsWith("NWS")&&x.categoria==="Alerta oficial");
   const pv=r.pueblos_con_polvo?`Polvo del Sahara en ${r.pueblos_con_polvo} pueblos`:r.polvo_proximo?`Polvo del Sahara llega ${horaC(r.polvo_proximo.inicio_utc)}`:`Polvo del Sahara: ${esc((r.polvo_nivel||"sin dato").toLowerCase())}`;
-  return `<a class="mapbtn2 clima" href="beta.html?modo=clima"><span class="fico">${ic("sol")}</span><span class="ftx"><b>Clima y polvo del Sahara</b>
-    <small>${r.temp_prom_c!=null?F(r.temp_prom_c)+"°F promedio · ":""}${r.pueblos_con_lluvia_24h?`lluvia en ${r.pueblos_con_lluvia_24h} pueblos (24 h) · `:""}${pv}</small></span><span class="fchev"></span></a>`}
+  return `<a class="ctarj${avisos.length?" conaviso":""}" href="beta.html?modo=clima" style="--g1:${g[0]};--g2:${g[1]}">
+    <div class="ctarj-a"><span class="ctarj-i">${ic(ico)}</span><div><small>Clima en Puerto Rico ahora</small><b>${r.temp_prom_c!=null?F(r.temp_prom_c)+"°F":"–"}</b><span>${esc(co.texto||"")}${r.temp_prom_c!=null?" · promedio de los 78 pueblos":""}</span></div><span class="fchev"></span></div>
+    <div class="ctarj-d">${r.min_noche_prom_c!=null?`<span>Mínima esta noche ${F(r.min_noche_prom_c)}°F</span>`:""}${r.pueblos_con_lluvia_24h?`<span>Lluvia en ${r.pueblos_con_lluvia_24h} pueblos (24 h)</span>`:""}<span>${pv}</span></div>
+    ${avisos.length?`<div class="ctarj-av">${ic("alerta")}<div><b>${avisos.length===1?"Advertencia del tiempo vigente":avisos.length+" advertencias del tiempo vigentes"}</b>
+      <ul>${avisos.slice(0,4).map(a=>`<li>${esc(a.titulo)}</li>`).join("")}</ul><small>Emitidas por el Servicio Nacional de Meteorología (NWS San Juan). Mantente pendiente a los medios oficiales: NWS San Juan, NMEAD y tu municipio.</small></div></div>`:""}
+    <small class="ctarj-f">Se actualiza cada hora · ${hace(c.actualizado_utc)}</small></a>`}
 function climaHTML(d){const c=d.clima||{},r=c.resumen||{};
   return `<div class="mapbar"><a href="./" class="volver">‹ Panel</a><div><b>Clima y polvo del Sahara</b> <span class="det">· actualizado ${hace(c.actualizado_utc)}</span></div></div>
   <div class="cres">${r.temp_prom_c!=null?`<div><b>${F(r.temp_prom_c)}°F</b><small>promedio ahora</small></div><div><b>${F(r.min_noche_prom_c)}°F</b><small>mínima esta noche</small></div>`:""}
@@ -1114,6 +1155,7 @@ function pintar(d){window.__ESTADO=d;
     const comp=`<div class="bloque"><h3>Lo que mide</h3><p class="det">Toca uno para ver su detalle.</p><ul class="lista">${(g.componentes||[]).map(m=>`<li class="sig" style="cursor:pointer" onclick="verMed('${m.clave}')"><span class="dot" style="background:${COL[m.nivel]}"></span><div>${emo(m.nombre)}<div class="det">${esc(m.motivo)}</div></div></li>`).join("")}</ul></div>`;
     MEDS["g-"+g.clave]=`<h3 id="hojaTit">${ic(GIC[g.clave]||"medidor")} ${esc(g.nombre)}</h3><div class="hmed">${gauge(pct,c)}<div>${est(g.nivel)}<p class="det" style="margin:6px 0 0">${esc(g.pregunta)}</p><p class="det" style="margin:4px 0 0">${esc(g.motivo)}.</p></div></div>`
       +(g.extremo?`<p class="det" style="color:${c};font-weight:700">Situación en desarrollo: se muestran más noticias, las más recientes primero.</p>`:"")
+      +desarrolloHTML(g)
       +lista("En Puerto Rico",g.noticias_pr||[],"Nada importante en Puerto Rico ahora.")
       +lista(g.clave==="militar"?"Caribe, EE. UU. y el mundo":"EE. UU. y el mundo",g.noticias_resto||[],"Nada importante fuera de Puerto Rico ahora.")
       +inf+comp;

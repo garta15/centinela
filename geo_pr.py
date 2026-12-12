@@ -142,7 +142,9 @@ def ubicar(texto, medio=None, preferir_pr=True):
         ms = [x for x in rx.finditer(t) if not (x.group(1) == "carolina" and t[x.end():x.end() + 9] in (" del nort", " del sur"))]
         if tipo == "pais" and ms:   # si se menciona EE. UU. y otro país, la noticia es del otro país
             otros = [x for x in ms if _NP[x.group(1)] not in EEUU_ALIAS]
-            ms = otros or ms
+            # noticia de un medio de PR que solo dice "Estados Unidos": se queda en PR,
+            # salvo que nombre un estado o ciudad de EE. UU. (eso lo decide el paso "estado")
+            ms = otros or ([] if medio is not None else ms)
         m = ms[0] if ms else None
         if not m: continue
         k = m.group(1)
