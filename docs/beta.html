@@ -200,6 +200,20 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--az);outline-offset:
 .fx{position:absolute;right:12px;top:max(10px,env(safe-area-inset-top));width:44px;height:44px;border:0;background:none;color:#fff;font-size:28px;cursor:pointer}
 .fl{flex:1;overflow-y:auto;scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:0 20px calc(20px + env(safe-area-inset-bottom))}
 .fc{scroll-snap-align:start;min-height:calc(100% - 24px);max-width:640px;margin:0 auto;padding:28px 0 24px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;gap:10px}
+.fmap{position:relative;height:clamp(170px,30vh,250px);border-radius:16px;overflow:hidden;border:1px solid rgba(62,224,200,.18);
+  background:radial-gradient(ellipse at 50% 55%,rgba(30,86,110,.55),rgba(10,24,38,.9) 60%,#060A10 100%);margin-bottom:6px;flex:none}
+.fmap svg{position:absolute;inset:0;width:100%;height:100%}
+.fmap .ar{fill:none;stroke:rgba(62,224,200,.16);stroke-width:1}.fmap .ax{stroke:rgba(62,224,200,.09);stroke-width:1}
+.fmap .tierra{fill:rgba(62,224,200,.09);stroke:rgba(170,245,236,.7);stroke-width:.8;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 3px rgba(62,224,200,.75))}
+.fmap .borde{fill:none;stroke:#9FF5EA;stroke-width:1.6;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 4px rgba(62,224,200,.9))}
+.fmap .brr{position:absolute;left:50%;top:50%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+  background:conic-gradient(from 0deg,rgba(62,224,200,0) 0deg,rgba(62,224,200,0) 300deg,rgba(62,224,200,.05) 330deg,rgba(62,224,200,.32) 359deg,rgba(62,224,200,0) 360deg);animation:fgira 6s linear infinite;animation-play-state:paused}
+.fmap.on .brr,.fmap.on .pt{animation-play-state:running}
+.fmap .pt{transform-box:fill-box;transform-origin:center;animation:fpulso 2.2s ease-out infinite;animation-play-state:paused}
+.fmap .etq{position:absolute;left:12px;bottom:9px;font:500 11.5px "IBM Plex Sans",sans-serif;letter-spacing:.04em;color:#8FE9DD;text-shadow:0 1px 2px #000}
+@keyframes fgira{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes fpulso{0%{transform:scale(.6);opacity:1}100%{transform:scale(3.2);opacity:0}}
+@media (prefers-reduced-motion:reduce){.fmap .brr,.fmap .pt{animation:none}}
 .fc h3{margin:4px 0 0;font-weight:500;font-size:clamp(20px,5.2vw,26px);line-height:1.3;border-left:3px solid var(--c);padding-left:12px}
 .fc p{margin:0;color:#C9D3E0;font-size:16px;line-height:1.55}
 .fa{align-self:flex-start;margin-top:6px;color:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 14px;text-decoration:none;font-size:14px}
@@ -824,17 +838,52 @@ function ponerModo(m,sinVuelo){MODO=m;document.body.classList.toggle("modo-clima
 document.getElementById("zin").onclick=()=>{const v=G.pointOfView();G.pointOfView({...v,altitude:Math.max(.08,v.altitude*.6)},600)};
 document.getElementById("zout").onclick=()=>{const v=G.pointOfView();G.pointOfView({...v,altitude:Math.min(4,v.altitude/.6)},600)};
 document.getElementById("zpr").onclick=()=>volar(18.2,-66.45,.22);
+/* Ilustración animada de cada noticia: radar + mapa (PR, EE. UU. o el país mencionado), sin fotos de los medios */
+const FMAPA={};let FMAPA_LISTO=null;
+function fProyectar(rings,box,W,H,pad){const [x0,y0,x1,y1]=box,k=Math.cos((y0+y1)/2*Math.PI/180),
+  s=Math.min((W-2*pad)/((x1-x0)*k),(H-2*pad)/(y1-y0)),ox=(W-(x1-x0)*k*s)/2,oy=(H-(y1-y0)*s)/2;
+  const P=(lo,la)=>[(ox+(lo-x0)*k*s).toFixed(1),(oy+(y1-la)*s).toFixed(1)];
+  return {d:rings.map(r=>"M"+r.map(([lo,la])=>P(lo,la).join(",")).join("L")+"Z").join(""),P}}
+function fAnillos(g){const R=[];(g.type==="Polygon"?[g.coordinates]:g.type==="MultiPolygon"?g.coordinates:[]).forEach(p=>R.push(p[0]));return R}
+function fCaja(R){let a=[180,90,-180,-90];R.forEach(r=>r.forEach(([lo,la])=>{a=[Math.min(a[0],lo),Math.min(a[1],la),Math.max(a[2],lo),Math.max(a[3],la)]}));return a}
+function fClave(n){const p=paisDe(n);return p==="Puerto Rico"?"pr":p==="United States of America"?"us":p}
+function fPrep(clave){if(FMAPA[clave]!==undefined)return FMAPA[clave];const W=400,H=220;let r=null;
+  if(clave==="pr"&&GEO_PR_D){const muni=GEO_PR_D.features.map(f=>fAnillos(f.geometry)).flat().filter(x=>x.length>3);
+    const box=[-67.32,17.86,-65.2,18.56],t=fProyectar(muni,box,W,H,26);
+    r={box,P:t.P,tierra:t.d,borde:"",etq:"Puerto Rico"}}
+  else if(POLY){const f=POLY.find(x=>x.properties.name===clave||(clave==="us"&&x.properties.name==="United States of America"));
+    if(f){let R=fAnillos(f.geometry);
+      if(clave==="us")R=R.filter(x=>{const b=fCaja([x]);return b[0]>-126&&b[2]<-65&&b[1]>23});
+      else{R=R.filter(x=>fCaja([x])[0]>-169);
+        const big=R.map(x=>{const b=fCaja([x]);return [(b[2]-b[0])*(b[3]-b[1]),x]}).sort((a,b)=>b[0]-a[0]);
+        if(big.length){const m=big[0][0];R=big.filter(z=>z[0]>m*.02).map(z=>z[1])}}
+      if(R.length){const box=fCaja(R),t=fProyectar(R,box,W,H,24);r={box,P:t.P,tierra:"",borde:t.d,etq:clave==="us"?"Estados Unidos":(ATLAS_ES[clave]||clave)}}}}
+  return FMAPA[clave]=r}
+let GEO_PR_D=null;
+const ATLAS_ES=Object.fromEntries(Object.entries(ATLAS).filter(([a,b])=>a!==b&&/[áéíóúñ]/i.test(a)).map(([a,b])=>[b,a]));
+function figMapa(n){const k=fClave(n);let m=fPrep(k);if(!m&&k!=="pr")m=fPrep("pr");if(!m)return "";
+  const [x0,y0,x1,y1]=m.box,dentro=n.lat!=null&&n.lon>=x0-.2&&n.lon<=x1+.2&&n.lat>=y0-.2&&n.lat<=y1+.2&&n.precision!=="noticiero";
+  const [px,py]=dentro?m.P(n.lon,n.lat):["200","110"],c=COLG[gravedad(n)];
+  return `<div class="fmap" aria-hidden="true"><div class="brr"></div><svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid meet">
+    <g><circle class="ar" cx="200" cy="110" r="50"/><circle class="ar" cx="200" cy="110" r="100"/><circle class="ar" cx="200" cy="110" r="150"/><circle class="ar" cx="200" cy="110" r="200"/>
+    <line class="ax" x1="0" y1="110" x2="400" y2="110"/><line class="ax" x1="200" y1="0" x2="200" y2="220"/></g>
+    ${m.tierra?`<path class="tierra" d="${m.tierra}"/>`:""}${m.borde?`<path class="borde" d="${m.borde}"/>`:""}
+    ${dentro?`<circle class="pt" cx="${px}" cy="${py}" r="5" fill="none" stroke="${c}" stroke-width="2"/><circle cx="${px}" cy="${py}" r="3.6" fill="${c}"/>`:""}
+  </svg><span class="etq">${esc(k!=="pr"&&k!=="us"&&n.lugar?n.lugar:dentro&&n.lugar&&n.lugar!==m.etq?n.lugar+" · "+m.etq:m.etq)}</span></div>`}
+let FOBS=null;
+function animarVisibles(){if(FOBS)FOBS.disconnect();FOBS=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("on",e.isIntersecting)),{root:document.getElementById("flist"),threshold:.2});
+  document.querySelectorAll("#flist .fmap").forEach(x=>FOBS.observe(x))}
 let FIL="todas";
-function pintarFeed(){if(!D)return;const geo=D.geo||[];
+function pintarFeed(){if(!D)return;if(!GEO_PR_D){geoPR().then(g=>{GEO_PR_D=g;for(const k in FMAPA)delete FMAPA[k];pintarFeed()});}const geo=D.geo||[];
   let L=[...geo].sort((a,b)=>gravedad(b)-gravedad(a)||new Date(b.hora_utc)-new Date(a.hora_utc));
   L=L.sort((a,b)=>new Date(b.hora_utc)-new Date(a.hora_utc));
   if(FIL==="graves")L=L.filter(n=>gravedad(n)===2);if(FIL==="cuidado")L=L.filter(n=>gravedad(n)===1);if(FIL==="validadas")L=L.filter(n=>n.validacion==="alta"||n.validacion==="media");
   document.getElementById("fcount").textContent=`${L.length} en las últimas 24 h · desliza para ver una a una`;
-  document.getElementById("flist").innerHTML=L.map((n,i)=>{const gv=gravedad(n),c=COLG[gv];return `<article class="fc" style="--c:${c}">
+  document.getElementById("flist").innerHTML=L.map((n,i)=>{const gv=gravedad(n),c=COLG[gv];return `<article class="fc" style="--c:${c}">${figMapa(n)}
     <div class="fm"><span class="pill" style="--c:${c}">${["En calma","De cuidado","Grave"][gv]}</span>${n.validacion?`<span class="pill" style="--c:${n.validacion==="alta"?C.ve:n.validacion==="media"?C.am:"#6B7787"}">Validación ${esc(n.validacion)}</span>`:""}${n.primero&&(n.eco_medios||0)>=2?`<span class="pill" style="--c:#fff">Lo publicó primero</span>`:""}</div>
     <h3>${esc(limpio(n.titulo))}</h3>${n.resumen?`<p>${esc(limpio(n.resumen))}</p>`:""}
     <div class="met">Fuente: <b>${esc(n.medio||"")}</b>${n.autor?" · Por "+esc(n.autor):""} · ${hora(n.hora_utc)}${n.precision!=="noticiero"?" · "+esc(n.lugar):""}${(n.eco_medios||0)>=2?` · la publicaron ${n.eco_medios} medios`:""}${n.externas?` · ${n.externas} fuente${n.externas>1?"s":""} externa${n.externas>1?"s":""}`:""}</div>
-    <a class="fa" href="${esc(url(n.url))}" target="_blank" rel="noopener">Leer la noticia completa en ${esc(n.medio||"el medio")} ↗</a></article>`}).join("")||'<p class="met" style="padding:20px">No hay noticias con ese filtro.</p>';}
+    <a class="fa" href="${esc(url(n.url))}" target="_blank" rel="noopener">Leer la noticia completa en ${esc(n.medio||"el medio")} ↗</a></article>`}).join("")||'<p class="met" style="padding:20px">No hay noticias con ese filtro.</p>';animarVisibles()}
 const feed=document.getElementById("feed");
 document.getElementById("ver").onclick=()=>{pintarFeed();feed.hidden=false;document.getElementById("flist").scrollTop=0};
 document.getElementById("fcerrar").onclick=()=>feed.hidden=true;
