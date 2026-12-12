@@ -1,6 +1,5 @@
 {
  "enviadas": {
-  "56297c1e44eb": "2026-12-05T05:00:27+00:00",
   "365a24862b06": "2026-12-05T06:10:47+00:00",
   "bcf9b0bef804": "2026-12-05T07:00:27+00:00",
   "15296be3152c": "2026-12-05T08:00:31+00:00",
@@ -123,9 +122,25 @@
   "add30c50492d": "2026-12-12T01:00:36+00:00",
   "600b6d7de101": "2026-12-12T02:05:59+00:00",
   "eeeb425aa0e9": "2026-12-12T03:00:33+00:00",
-  "3e78665e6ec4": "2026-12-12T04:00:33+00:00"
+  "3e78665e6ec4": "2026-12-12T04:00:33+00:00",
+  "78d7fb313ed0": "2026-12-12T05:00:31+00:00"
  },
  "historial": [
+  {
+   "id": "78d7fb313ed0",
+   "fuente": "FAA NAS (oficial)",
+   "categoria": "Espacio aéreo",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "Ground stop o cierre por motivo de seguridad/comunicaciones: FLL",
+   "detalle": "!FLL 12/108 FLL AD AP CLSD TO TRANSIENT ACFT EXC 48HR PPR CTC FBO NATIONAL JETS 954-359-9900, FOUNTAINBLEAU AVIATION 954",
+   "lat": null,
+   "lon": null,
+   "url": "https://nasstatus.faa.gov/",
+   "alcance": "global",
+   "seccion": "eeuu",
+   "hora_utc": "2026-12-12T05:00:31+00:00"
+  },
   {
    "id": "3e78665e6ec4",
    "fuente": "FAA NAS (oficial)",
@@ -3110,27 +3125,11 @@
    "alcance": "global",
    "seccion": "medidores",
    "hora_utc": "2026-12-03T13:00:34+00:00"
-  },
-  {
-   "id": "a9b82bcca030",
-   "fuente": "Medidor de prensa",
-   "categoria": "Medidor: Suministros y puertos de PR",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "🚢 Suministros y puertos de PR: índice 72/100 (4 en 3 h · 12 en 24 h)",
-   "detalle": "Recibe disparo tras discusión en garaje de Juana Díaz",
-   "lat": null,
-   "lon": null,
-   "url": "https://esnoticiapr.com/recibe-disparo-tras-discusion-en-garaje-de-juana-diaz/",
-   "alcance": "global",
-   "seccion": "medidores",
-   "hora_utc": "2026-12-03T12:50:26+00:00"
   }
  ],
  "ultimo_nivel": 2,
  "mil_caribe": [
   1,
-  1,
   0,
   0,
   0,
@@ -3216,6 +3215,7 @@
   2,
   1,
   1,
+  0,
   0,
   0,
   0,
@@ -3404,14 +3404,6 @@
    "primera_vez_utc": "2026-12-04T18:40+00:00",
    "trazas": [
     {
-     "lat": 18.56,
-     "lon": -74.33,
-     "t": "2026-12-12T02:00+00:00",
-     "rumbo": 225.85,
-     "nudos": 239.7,
-     "alt": 23000
-    },
-    {
      "lat": 17.89,
      "lon": -76.67,
      "t": "2026-12-12T02:40+00:00",
@@ -3466,16 +3458,7 @@
    "visto_utc": "2026-12-12T02:00+00:00",
    "dist_pr_km": 1951,
    "primera_vez_utc": "2026-12-12T02:00+00:00",
-   "trazas": [
-    {
-     "lat": 27.68,
-     "lon": -82.68,
-     "t": "2026-12-12T02:00+00:00",
-     "rumbo": 55.0,
-     "nudos": 232.0,
-     "alt": 1400
-    }
-   ]
+   "trazas": []
   },
   {
    "hex": "507c7c",
@@ -6810,7 +6793,6 @@
   2,
   2,
   2,
-  2,
   3,
   3,
   3,
@@ -6891,6 +6873,7 @@
   8,
   8,
   8,
+  7,
   7,
   7,
   7,
@@ -22314,15 +22297,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "24677": {
-   "t": "2026-12-11T05:00+00:00",
-   "alt": 983,
-   "pasos_90d": 310,
-   "prom_dia": 3.44,
-   "pasos_48h": 9,
-   "min_dia_90d": 34.5,
-   "min_dia_48h": 41.5
-  },
   "53320": {
    "t": "2026-12-11T05:10+00:00",
    "alt": 392,
@@ -26642,6 +26616,24 @@
    "pasos_48h": 3,
    "min_dia_90d": 428.2,
    "min_dia_48h": 337.5
+  },
+  "47695": {
+   "t": "2026-12-12T05:00+00:00",
+   "alt": 1241,
+   "pasos_90d": 385,
+   "prom_dia": 4.28,
+   "pasos_48h": 9,
+   "min_dia_90d": 50.9,
+   "min_dia_48h": 50.0
+  },
+  "47691": {
+   "t": "2026-12-12T05:00+00:00",
+   "alt": 1240,
+   "pasos_90d": 385,
+   "prom_dia": 4.28,
+   "pasos_48h": 9,
+   "min_dia_90d": 51.0,
+   "min_dia_48h": 50.0
   }
  },
  "diseno": {
