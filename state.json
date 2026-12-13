@@ -128,9 +128,25 @@
   "6eedcaaef509": "2026-12-13T01:00:33+00:00",
   "6c76b6e4b8f7": "2026-12-13T02:00:36+00:00",
   "4d98b5c5a175": "2026-12-13T03:00:48+00:00",
-  "adc09993ab7b": "2026-12-13T04:00:37+00:00"
+  "adc09993ab7b": "2026-12-13T04:00:37+00:00",
+  "0bea15238cc9": "2026-12-13T05:00:41+00:00"
  },
  "historial": [
+  {
+   "id": "0bea15238cc9",
+   "fuente": "FAA NAS (oficial)",
+   "categoria": "Espacio aéreo",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "Ground stop o cierre por motivo de seguridad/comunicaciones: FLL",
+   "detalle": "!FLL 12/108 FLL AD AP CLSD TO TRANSIENT ACFT EXC 48HR PPR CTC FBO NATIONAL JETS 954-359-9900, FOUNTAINBLEAU AVIATION 954",
+   "lat": null,
+   "lon": null,
+   "url": "https://nasstatus.faa.gov/",
+   "alcance": "global",
+   "seccion": "eeuu",
+   "hora_utc": "2026-12-13T05:00:41+00:00"
+  },
   {
    "id": "adc09993ab7b",
    "fuente": "FAA NAS (oficial)",
@@ -3115,26 +3131,10 @@
    "alcance": "global",
    "seccion": "medidores",
    "hora_utc": "2026-12-03T18:20:28+00:00"
-  },
-  {
-   "id": "dcf84a02d410",
-   "fuente": "Medidor de prensa",
-   "categoria": "Medidor: Seguridad en Puerto Rico",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "🇵🇷 Seguridad en Puerto Rico: índice 71/100 (10 en 3 h · 40 en 24 h)",
-   "detalle": "Van policías y militares a la Sierra tras denuncia de bombardeos - Quadratín Guerrero",
-   "lat": null,
-   "lon": null,
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPNEI2empiNE5FV1hRX013ZUxsbF9xWDd6S0YzMmRJbHhKWVRPMHpYcE5vX1dQWWhhSGpRbFFESzAxUm1JSDV4MEc4QU5PZnV2U1AweHo1Nl84RTU5Vk9pRE5hTUZtNUVUN1NXODFSVXlPa0Y4WWNPWFh3YlRJQUN2dXlGcW9iSTlPNGdsa3BDQkxSRlJra1lGZXpha2lPTGo4?oc=5",
-   "alcance": "global",
-   "seccion": "medidores",
-   "hora_utc": "2026-12-03T18:10:25+00:00"
   }
  ],
  "ultimo_nivel": 2,
  "mil_caribe": [
-  2,
   1,
   1,
   0,
@@ -3225,6 +3225,7 @@
   1,
   1,
   2,
+  1,
   1,
   1,
   1,
@@ -3321,21 +3322,13 @@
    "desc": "E-3 AWACS",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 27.18,
-   "lon": -79.8,
+   "lat": 26.43,
+   "lon": -80.35,
    "alt": 29975,
-   "visto_utc": "2026-12-13T04:50+00:00",
-   "dist_pr_km": 1680,
+   "visto_utc": "2026-12-13T05:00+00:00",
+   "dist_pr_km": 1682,
    "primera_vez_utc": "2026-12-13T02:50+00:00",
    "trazas": [
-    {
-     "lat": 27.19,
-     "lon": -80.03,
-     "t": "2026-12-13T04:00+00:00",
-     "rumbo": 240.0,
-     "nudos": 310.0,
-     "alt": 29950
-    },
     {
      "lat": 26.27,
      "lon": -80.36,
@@ -3374,6 +3367,14 @@
      "t": "2026-12-13T04:50+00:00",
      "rumbo": 304.0,
      "nudos": 339.0,
+     "alt": 29975
+    },
+    {
+     "lat": 26.43,
+     "lon": -80.35,
+     "t": "2026-12-13T05:00+00:00",
+     "rumbo": 198.0,
+     "nudos": 341.0,
      "alt": 29975
     }
    ]
@@ -6850,7 +6851,6 @@
   7,
   7,
   7,
-  7,
   8,
   8,
   8,
@@ -6913,6 +6913,7 @@
   9,
   9,
   8,
+  3,
   3,
   3,
   3,
@@ -17276,24 +17277,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "47695": {
-   "t": "2026-12-12T05:00+00:00",
-   "alt": 1241,
-   "pasos_90d": 385,
-   "prom_dia": 4.28,
-   "pasos_48h": 9,
-   "min_dia_90d": 50.9,
-   "min_dia_48h": 50.0
-  },
-  "47691": {
-   "t": "2026-12-12T05:00+00:00",
-   "alt": 1240,
-   "pasos_90d": 385,
-   "prom_dia": 4.28,
-   "pasos_48h": 9,
-   "min_dia_90d": 51.0,
-   "min_dia_48h": 50.0
-  },
   "53320": {
    "t": "2026-12-12T05:10+00:00",
    "alt": 382,
@@ -21136,6 +21119,42 @@
    "pasos_48h": 9,
    "min_dia_90d": 45.1,
    "min_dia_48h": 46.0
+  },
+  "19904": {
+   "t": "2026-12-13T05:00+00:00",
+   "alt": 1482,
+   "pasos_90d": 368,
+   "prom_dia": 4.09,
+   "pasos_48h": 8,
+   "min_dia_90d": 56.9,
+   "min_dia_48h": 55.0
+  },
+  "22006": {
+   "t": "2026-12-13T05:00+00:00",
+   "alt": 1023,
+   "pasos_90d": 318,
+   "prom_dia": 3.53,
+   "pasos_48h": 7,
+   "min_dia_90d": 36.0,
+   "min_dia_48h": 36.5
+  },
+  "20261": {
+   "t": "2026-12-13T05:00+00:00",
+   "alt": 1264,
+   "pasos_90d": 326,
+   "prom_dia": 3.62,
+   "pasos_48h": 7,
+   "min_dia_90d": 43.8,
+   "min_dia_48h": 43.5
+  },
+  "23893": {
+   "t": "2026-12-13T05:00+00:00",
+   "alt": 1695,
+   "pasos_90d": 454,
+   "prom_dia": 5.04,
+   "pasos_48h": 10,
+   "min_dia_90d": 68.5,
+   "min_dia_48h": 70.5
   }
  },
  "diseno": {
@@ -21143,7 +21162,7 @@
   "fecha": "2026-12-13T00:13+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-13T04:50+00:00",
+  "t": "2026-12-13T05:00+00:00",
   "embalses": {
    "lista": [
     {
@@ -21280,7 +21299,7 @@
      "principal": false,
      "nivel_m": 542.91,
      "cambio_24h_m": -0.0,
-     "medido_utc": "2026-12-13T03:15+00:00",
+     "medido_utc": "2026-12-13T04:15+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -21425,7 +21444,7 @@
      "principal": false,
      "nivel_m": 148.32,
      "cambio_24h_m": -0.02,
-     "medido_utc": "2026-12-13T03:15+00:00",
+     "medido_utc": "2026-12-13T04:15+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
