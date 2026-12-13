@@ -50,11 +50,17 @@
 
 <h2>Quién recibe el donativo</h2>
 <p>Alerta PR lo opera WD3 LLC, una compañía de Puerto Rico. Los donativos se usan para los costos del servicio. Como no es una organización sin fines de lucro, el donativo no es deducible de impuestos.</p>
-<p class="mut peq">¿Preguntas o quieres un reembolso? Escríbenos a <a href="mailto:issues@alertapr.com">issues@alertapr.com</a>.</p>
+<p class="mut peq">¿Preguntas, quieres un reembolso o cancelar la aportación mensual? Escríbenos a <a href="mailto:issues@alertapr.com">issues@alertapr.com</a> y lo atendemos.</p>
 <footer><a href="/apoyo">Apoya a Alerta PR</a> · <a href="/fuentes">Fuentes y derechos de autor</a> · <a href="/privacidad">Privacidad</a> · <a href="/terminos">Términos</a><br><span class="firma">Design by <a href="https://www.wd3.dev" target="_blank" rel="noopener">WD3 LLC</a></span></footer>
 <script>
 /* Enlaces de pago de Stripe (Payment Links). Mientras estén vacíos, los botones salen apagados. */
-const DONAR = { "5": "", "10": "", "25": "", "otro": "", "mensual": "" };
+const DONAR = {
+  "5": "https://donate.stripe.com/aFa4gz9FRfaV9TNgpU1wY00",
+  "10": "https://donate.stripe.com/14A5kD5pB5Al8PJ4Hc1wY01",
+  "25": "https://donate.stripe.com/bJe28raJV4whfe74Hc1wY02",
+  "otro": "https://donate.stripe.com/bJebJ18BN9QB9TN0qW1wY03",
+  "mensual": "https://buy.stripe.com/9B6fZh4lx5Al5Dx0qW1wY04"
+};
 (function () {
   let alguno = false;
   document.querySelectorAll(".monto").forEach(function (a) {
