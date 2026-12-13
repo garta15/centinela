@@ -79,6 +79,11 @@ def _hora_pr(iso):
 HORAS_RESUMEN = (6, 11, 21)          # hora de Puerto Rico
 VENTANA_MIN = 50                      # el motor corre cada 10 min (a veces con retraso)
 MEDIOS_TODOS = 5                      # "en todos los medios": 5 noticieros de PR o más
+# Deportes y farándula no son una alerta, aunque todos los medios los cubran
+_NO_ALERTA = re.compile(r"\b(juego|partido|campeonato|serie final|s[eé]ptimo juego|criollas|vaqueros|cangrejeros|indios|lobos|"
+                        r"atenienses|santeros|leones|gigantes|piratas|capitanes|metros de santo domingo|bsn|lbprc|lvsf|b[eé]isbol|"
+                        r"baloncesto|voleibol|f[uú]tbol|boxeo|nocaut|medalla|ol[ií]mpic|mlb|nba|nfl|grammy|premios|"
+                        r"reggaet[oó]n|concierto|artista|cantante|actriz|actor|miss universe|miss universo|bad bunny)\b", re.I)
 HORAS_SEGUIDAS = 3
 
 
@@ -133,6 +138,8 @@ def decidir(d, est):
     avisadas = [set(t) for t in est.get("historias", [])]
     for h in sorted(historias, key=lambda h: -h["medios"]):
         if h["medios"] < MEDIOS_TODOS or h["horas"] < HORAS_SEGUIDAS or not h["ultima"]:
+            continue
+        if _NO_ALERTA.search(h["titulo"]):   # deportes / entretenimiento: se quedan en el panel, sin notificación
             continue
         if ahora - h["ultima"].astimezone(timezone.utc) > timedelta(minutes=90):   # ya no se está publicando
             continue

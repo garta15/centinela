@@ -33,6 +33,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Traer lo último guardado (evita repetir avisos si dos corridas se encuentran)
+        run: git pull --ff-only origin main || true
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
