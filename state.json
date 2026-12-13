@@ -3141,7 +3141,6 @@
  ],
  "ultimo_nivel": 2,
  "mil_caribe": [
-  2,
   1,
   1,
   1,
@@ -3236,7 +3235,8 @@
   0,
   0,
   0,
-  0
+  0,
+  2
  ],
  "medidores_base": {
   "telecom": [
@@ -3322,6 +3322,54 @@
  },
  "log_aviones": [
   {
+   "hex": "ae6d47",
+   "callsign": "EB621",
+   "tipo": "A119",
+   "desc": "",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 25.97,
+   "lon": -80.32,
+   "alt": 800,
+   "visto_utc": "2026-12-13T12:30+00:00",
+   "dist_pr_km": 1655,
+   "primera_vez_utc": "2026-12-11T21:40+00:00",
+   "trazas": [
+    {
+     "lat": 25.97,
+     "lon": -80.32,
+     "t": "2026-12-13T12:30+00:00",
+     "rumbo": 319.31,
+     "nudos": 141.1,
+     "alt": 800
+    }
+   ]
+  },
+  {
+   "hex": "ae0583",
+   "callsign": "RCH2000",
+   "tipo": "C5M",
+   "desc": "C-5 (transporte)",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 27.9,
+   "lon": -83.03,
+   "alt": 28000,
+   "visto_utc": "2026-12-13T12:30+00:00",
+   "dist_pr_km": 1994,
+   "primera_vez_utc": "2026-12-11T04:10+00:00",
+   "trazas": [
+    {
+     "lat": 27.9,
+     "lon": -83.03,
+     "t": "2026-12-13T12:30+00:00",
+     "rumbo": 235.84,
+     "nudos": 409.7,
+     "alt": 28000
+    }
+   ]
+  },
+  {
    "hex": "ae04c0",
    "callsign": "58-0124",
    "tipo": "K35R",
@@ -3359,14 +3407,6 @@
    "dist_pr_km": 1644,
    "primera_vez_utc": "2026-12-13T07:00+00:00",
    "trazas": [
-    {
-     "lat": 26.2,
-     "lon": -79.51,
-     "t": "2026-12-13T09:30+00:00",
-     "rumbo": 56.0,
-     "nudos": 432.0,
-     "alt": 19275
-    },
     {
      "lat": 27.5,
      "lon": -79.1,
@@ -4368,21 +4408,6 @@
    "trazas": []
   },
   {
-   "hex": "ae6d47",
-   "callsign": "EB621",
-   "tipo": "A119",
-   "desc": "",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 25.97,
-   "lon": -80.35,
-   "alt": 750,
-   "visto_utc": "2026-12-11T23:20+00:00",
-   "dist_pr_km": 1657,
-   "primera_vez_utc": "2026-12-11T21:40+00:00",
-   "trazas": []
-  },
-  {
    "hex": "ae05a8",
    "callsign": "62-3551",
    "tipo": "K35R",
@@ -4965,21 +4990,6 @@
    "visto_utc": "2026-12-11T04:30+00:00",
    "dist_pr_km": 1373,
    "primera_vez_utc": "2026-12-08T11:41+00:00",
-   "trazas": []
-  },
-  {
-   "hex": "ae0583",
-   "callsign": "RCH2000",
-   "tipo": "C5M",
-   "desc": "C-5 (transporte)",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 27.88,
-   "lon": -83.37,
-   "alt": 25600,
-   "visto_utc": "2026-12-11T04:10+00:00",
-   "dist_pr_km": 2022,
-   "primera_vez_utc": "2026-12-11T04:10+00:00",
    "trazas": []
   },
   {
@@ -6722,7 +6732,6 @@
   7,
   7,
   7,
-  7,
   8,
   8,
   8,
@@ -6785,6 +6794,7 @@
   9,
   9,
   8,
+  3,
   3,
   3,
   3,
@@ -17224,24 +17234,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "29506": {
-   "t": "2026-12-12T12:30+00:00",
-   "alt": 572,
-   "pasos_90d": 277,
-   "prom_dia": 3.08,
-   "pasos_48h": 6,
-   "min_dia_90d": 18.5,
-   "min_dia_48h": 18.0
-  },
-  "57890": {
-   "t": "2026-12-12T12:30+00:00",
-   "alt": 520,
-   "pasos_90d": 480,
-   "prom_dia": 5.33,
-   "pasos_48h": 10,
-   "min_dia_90d": 32.7,
-   "min_dia_48h": 31.5
-  },
   "28420": {
    "t": "2026-12-12T12:40+00:00",
    "alt": 1490,
@@ -21372,6 +21364,69 @@
    "pasos_48h": 8,
    "min_dia_90d": 33.4,
    "min_dia_48h": 36.5
+  },
+  "29506": {
+   "t": "2026-12-13T12:30+00:00",
+   "alt": 572,
+   "pasos_90d": 277,
+   "prom_dia": 3.08,
+   "pasos_48h": 6,
+   "min_dia_90d": 18.5,
+   "min_dia_48h": 17.5
+  },
+  "60466": {
+   "t": "2026-12-13T12:30+00:00",
+   "alt": 455,
+   "pasos_90d": 436,
+   "prom_dia": 4.84,
+   "pasos_48h": 11,
+   "min_dia_90d": 27.0,
+   "min_dia_48h": 28.5
+  },
+  "40338": {
+   "t": "2026-12-13T12:30+00:00",
+   "alt": 1385,
+   "pasos_90d": 410,
+   "prom_dia": 4.56,
+   "pasos_48h": 10,
+   "min_dia_90d": 57.3,
+   "min_dia_48h": 58.5
+  },
+  "67682": {
+   "t": "2026-12-13T12:30+00:00",
+   "alt": 500,
+   "pasos_90d": 230,
+   "prom_dia": 2.56,
+   "pasos_48h": 6,
+   "min_dia_90d": 14.8,
+   "min_dia_48h": 15.5
+  },
+  "54042": {
+   "t": "2026-12-13T12:30+00:00",
+   "alt": 496,
+   "pasos_90d": 460,
+   "prom_dia": 5.11,
+   "pasos_48h": 11,
+   "min_dia_90d": 30.6,
+   "min_dia_48h": 30.5
+  },
+  "67679": {
+   "t": "2026-12-13T12:30+00:00",
+   "alt": 497,
+   "pasos_90d": 231,
+   "prom_dia": 2.57,
+   "pasos_48h": 6,
+   "min_dia_90d": 14.5,
+   "min_dia_48h": 15.0
+  },
+  "65567": {
+   "t": "2026-12-13T12:30+00:00",
+   "alt": 968,
+   "pasos_90d": 317,
+   "prom_dia": 3.52,
+   "pasos_48h": 8,
+   "min_dia_90d": 34.0,
+   "min_dia_48h": 37.0
   }
  },
  "diseno": {
@@ -21379,7 +21434,7 @@
   "fecha": "2026-12-13T00:13+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-13T12:20+00:00",
+  "t": "2026-12-13T12:30+00:00",
   "embalses": {
    "lista": [
     {
@@ -21514,15 +21569,15 @@
      "nombre": "Carite",
      "municipio": "Guayama",
      "principal": false,
-     "nivel_m": 542.91,
-     "cambio_24h_m": -0.01,
-     "medido_utc": "2026-12-13T11:15+00:00",
+     "nivel_m": 542.92,
+     "cambio_24h_m": 0.0,
+     "medido_utc": "2026-12-13T12:15+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 1.75
+      "metros": 1.76
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50039995/"
     },
@@ -21664,7 +21719,7 @@
      "principal": false,
      "nivel_m": 148.32,
      "cambio_24h_m": -0.02,
-     "medido_utc": "2026-12-13T11:15+00:00",
+     "medido_utc": "2026-12-13T12:15+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
