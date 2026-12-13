@@ -2825,7 +2825,21 @@ def f_embalses():
     """Nivel de los 19 embalses que monitorea la AAA (USGS en tiempo real + categoría oficial de la AAA)."""
     out = []
     ids = ",".join(e[2] for e in EMBALSES_DEF)
-    d = get(f"https://waterservices.usgs.gov/nwis/iv/?format=json&sites={ids}&parameterCd=72376,72380&period=P2D").json()
+    url = f"https://waterservices.usgs.gov/nwis/iv/?format=json&sites={ids}&parameterCd=72376,72380&period=P2D"
+    d = None
+    for espera in (45, 60):          # el servicio del USGS a veces tarda: se reintenta con más paciencia
+        try:
+            r = requests.get(url, headers=UA, timeout=espera); r.raise_for_status(); d = r.json(); break
+        except Exception as e:
+            print("  ! USGS embalses", str(e)[:80])
+    if d is None:
+        ult = ESTADO_REF.get("embalses_ult")
+        if ult and (NOW - datetime.fromisoformat(ult["t"])).total_seconds() < 12 * 3600:
+            # el USGS no respondió: se muestra la última lectura buena (hasta 12 h), marcada como copia
+            EMBALSES.update(ult["embalses"]); EMBALSES["copia_utc"] = ult["t"]
+            MEDIDORES.append(ult["medidor"])
+            return []
+        raise RuntimeError("USGS no respondió y no hay una lectura reciente guardada")
     serie = {}
     for t in d["value"]["timeSeries"]:
         sid = t["sourceInfo"]["siteCode"][0]["value"]; p = t["variable"]["variableCode"][0]["value"]
@@ -2882,6 +2896,7 @@ def f_embalses():
     MEDIDORES.append({"clave": "embalses", "icono": "💧", "nombre": "Embalses de Puerto Rico", "indice": indice, "nivel": nivel,
                       "n3": len(peores), "n24": len(lista), "base": None, "medios3": 0, "motivo": motivo, "titulares": [],
                       "embalses": True})
+    ESTADO_REF["embalses_ult"] = {"t": NOW.isoformat(timespec="minutes"), "embalses": dict(EMBALSES), "medidor": MEDIDORES[-1]}
     if nivel >= 1:
         out.append(senal("Embalses (USGS + AAA)", "Agua", nivel, f"💧 Embalses: {motivo}",
                          "; ".join(f"{e['nombre']} {e['nivel_m']} m ({e['categoria_txt']})" for e in peores[:5]),
@@ -3563,6 +3578,7 @@ def main():
 
     escribir_salidas(nivel, resumen, senales, fuentes, estado["historial"])
     estado["diseno"] = ESTADO_REF.get("diseno", {})
+    if ESTADO_REF.get("embalses_ult"): estado["embalses_ult"] = ESTADO_REF["embalses_ult"]
     tle = estado.pop("tle_cache", None) or ESTADO_REF.get("tle_cache")
     if tle:
         os.makedirs(os.path.dirname(TLE_FILE), exist_ok=True)

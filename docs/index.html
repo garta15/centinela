@@ -879,6 +879,7 @@ function riesgos3(d){const R=d.riesgos||[];if(!R.length)return"";const medd=Obje
   return `<div class="medall tres">${R.map(r=>mini(Math.max(0,Math.min(100,r.indice)),COL[r.nivel],"",`<b>${esc(r.nombre)}</b>`,r.nivel,`verMed('r-${r.clave}')`)).join("")}</div>`}
 const CEMB={desborde:"#8E5BA8",seguridad:"#8DB531",observacion:"#0A93B5",ajustes:"#FDB813",control:"#F37021",fuera:"#D7263D"};
 function embalsesHTML(d){const E=d.embalses||{},L=E.lista||[];if(!L.length)return'<p class="det">Sin datos de embalses ahora.</p>';
+  const COPIA=E.copia_utc?`<p class="det">El USGS no respondió en la última revisión. Se muestra la lectura de ${hace(E.copia_utc)}.</p>`:"";
   const fila=e=>`<li><span class="sw" style="background:${CEMB[e.categoria]}"></span><div class="n">${esc(e.nombre)} <small>· ${esc(e.municipio)}</small><br><small>${esc(e.categoria_txt)}${e.hasta_siguiente?` · ${e.hasta_siguiente.metros} m sobre ${esc(e.hasta_siguiente.nivel.toLowerCase())}`:""}</small></div>
     <div class="v">${e.nivel_m.toFixed(2)} m<small>${e.cambio_24h_m==null?"":(e.cambio_24h_m>0?"▲ +":e.cambio_24h_m<0?"▼ ":"= ")+e.cambio_24h_m.toFixed(2)+" m en 24 h"}</small></div></li>`;
   const v=d.vuelos_patron||{},u=v.ultimo;
@@ -887,7 +888,7 @@ function embalsesHTML(d){const E=d.embalses||{},L=E.lista||[];if(!L.length)retur
        <p class="det" style="margin:0"><a href="mapa.html#siembra">Ver su vuelo en el mapa (línea blanca)</a></p>`
       :`<p class="det" style="margin:6px 0 0">Ninguna detectada en las últimas 48 h. Vigilando ${v.vigilando||0} avioneta(s) a baja altura sobre PR.</p>`}
     <p class="det" style="margin:8px 0 0">${esc(v.nota||"")}</p></div>`;
-  return `<p class="det">${esc(E.motivo)} · nivel ahora (USGS) y categoría oficial de la AAA${E.fecha_grafica?" del "+esc(E.fecha_grafica):""}.</p>
+  return COPIA+`<p class="det">${esc(E.motivo)} · nivel ahora (USGS) y categoría oficial de la AAA${E.fecha_grafica?" del "+esc(E.fecha_grafica):""}.</p>
     <ul class="emb">${L.map(fila).join("")}</ul>
     <div class="embley">${Object.entries(CEMB).map(([k,c])=>`<span><i style="background:${c}"></i>${{desborde:"Desborde",seguridad:"Seguridad",observacion:"Observación",ajustes:"Ajustes",control:"Control",fuera:"Fuera de servicio"}[k]}</span>`).join("")}</div>
     ${sie}
