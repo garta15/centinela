@@ -3141,7 +3141,6 @@
  ],
  "ultimo_nivel": 2,
  "mil_caribe": [
-  1,
   0,
   1,
   0,
@@ -3236,7 +3235,8 @@
   2,
   1,
   0,
-  0
+  0,
+  1
  ],
  "medidores_base": {
   "telecom": [
@@ -3321,6 +3321,30 @@
   ]
  },
  "log_aviones": [
+  {
+   "hex": "ae73e0",
+   "callsign": "EB644",
+   "tipo": "A119",
+   "desc": "",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 25.93,
+   "lon": -80.31,
+   "alt": 775,
+   "visto_utc": "2026-12-13T13:20+00:00",
+   "dist_pr_km": 1652,
+   "primera_vez_utc": "2026-12-11T22:30+00:00",
+   "trazas": [
+    {
+     "lat": 25.93,
+     "lon": -80.31,
+     "t": "2026-12-13T13:20+00:00",
+     "rumbo": 300.63,
+     "nudos": 145.3,
+     "alt": 775
+    }
+   ]
+  },
   {
    "hex": "a71706",
    "callsign": "BAT56",
@@ -4361,21 +4385,6 @@
    "visto_utc": "2026-12-11T23:50+00:00",
    "dist_pr_km": 1792,
    "primera_vez_utc": "2026-11-30T23:20+00:00",
-   "trazas": []
-  },
-  {
-   "hex": "ae73e0",
-   "callsign": "EB644",
-   "tipo": "A119",
-   "desc": "",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 26.08,
-   "lon": -80.46,
-   "alt": 825,
-   "visto_utc": "2026-12-11T23:50+00:00",
-   "dist_pr_km": 1673,
-   "primera_vez_utc": "2026-12-11T22:30+00:00",
    "trazas": []
   },
   {
@@ -6743,7 +6752,6 @@
  },
  "tfr_base": [
   7,
-  7,
   8,
   8,
   8,
@@ -6806,6 +6814,7 @@
   9,
   9,
   8,
+  3,
   3,
   3,
   3,
@@ -17204,7 +17213,7 @@
   }
  },
  "defcon_cache": {
-  "t": "2026-12-13T12:20+00:00",
+  "t": "2026-12-13T13:20+00:00",
   "d": {
    "defcon": 3,
    "codigo": "Round House",
@@ -17230,38 +17239,11 @@
     "Militar": 9
    },
    "cambio": "Dec 13, 2026",
-   "leido_utc": "2026-12-13T12:20+00:00"
+   "leido_utc": "2026-12-13T13:20+00:00"
   }
  },
  "med_ver": 4,
  "sat_pasos": {
-  "65620": {
-   "t": "2026-12-12T13:20+00:00",
-   "alt": 1116,
-   "pasos_90d": 443,
-   "prom_dia": 4.92,
-   "pasos_48h": 10,
-   "min_dia_90d": 55.6,
-   "min_dia_48h": 58.5
-  },
-  "23398": {
-   "t": "2026-12-12T13:20+00:00",
-   "alt": 19132,
-   "pasos_90d": 125,
-   "prom_dia": 1.39,
-   "pasos_48h": 4,
-   "min_dia_90d": 398.5,
-   "min_dia_48h": 387.5
-  },
-  "69646": {
-   "t": "2026-12-12T13:20+00:00",
-   "alt": 484,
-   "pasos_90d": 222,
-   "prom_dia": 2.47,
-   "pasos_48h": 5,
-   "min_dia_90d": 14.0,
-   "min_dia_48h": 14.0
-  },
   "22487": {
    "t": "2026-12-12T13:30+00:00",
    "alt": 964,
@@ -21482,6 +21464,51 @@
    "pasos_48h": 6,
    "min_dia_90d": 15.0,
    "min_dia_48h": 15.5
+  },
+  "27465": {
+   "t": "2026-12-13T13:20+00:00",
+   "alt": 1479,
+   "pasos_90d": 354,
+   "prom_dia": 3.93,
+   "pasos_48h": 8,
+   "min_dia_90d": 54.5,
+   "min_dia_48h": 56.5
+  },
+  "22187": {
+   "t": "2026-12-13T13:20+00:00",
+   "alt": 1428,
+   "pasos_90d": 353,
+   "prom_dia": 3.92,
+   "pasos_48h": 7,
+   "min_dia_90d": 52.2,
+   "min_dia_48h": 52.0
+  },
+  "19906": {
+   "t": "2026-12-13T13:20+00:00",
+   "alt": 1468,
+   "pasos_90d": 364,
+   "prom_dia": 4.04,
+   "pasos_48h": 8,
+   "min_dia_90d": 56.4,
+   "min_dia_48h": 59.5
+  },
+  "65570": {
+   "t": "2026-12-13T13:20+00:00",
+   "alt": 958,
+   "pasos_90d": 308,
+   "prom_dia": 3.42,
+   "pasos_48h": 5,
+   "min_dia_90d": 33.4,
+   "min_dia_48h": 26.0
+  },
+  "65572": {
+   "t": "2026-12-13T13:20+00:00",
+   "alt": 959,
+   "pasos_90d": 309,
+   "prom_dia": 3.43,
+   "pasos_48h": 6,
+   "min_dia_90d": 33.3,
+   "min_dia_48h": 27.0
   }
  },
  "diseno": {
@@ -21489,7 +21516,7 @@
   "fecha": "2026-12-13T00:13+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-13T13:10+00:00",
+  "t": "2026-12-13T13:20+00:00",
   "embalses": {
    "lista": [
     {
@@ -21546,7 +21573,7 @@
      "principal": true,
      "nivel_m": 251.78,
      "cambio_24h_m": 0.0,
-     "medido_utc": "2026-12-13T12:45+00:00",
+     "medido_utc": "2026-12-13T13:05+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -21625,8 +21652,8 @@
      "municipio": "Guayama",
      "principal": false,
      "nivel_m": 542.92,
-     "cambio_24h_m": 0.0,
-     "medido_utc": "2026-12-13T12:55+00:00",
+     "cambio_24h_m": -0.0,
+     "medido_utc": "2026-12-13T13:05+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
