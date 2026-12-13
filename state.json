@@ -143,9 +143,25 @@
   "c1fbf388180f": "2026-12-13T19:30:34+00:00",
   "8f61ae0f3c8a": "2026-12-13T20:00:36+00:00",
   "057642f91723": "2026-12-13T20:00:36+00:00",
-  "3be78977eedd": "2026-12-13T21:00:35+00:00"
+  "3be78977eedd": "2026-12-13T21:00:35+00:00",
+  "e4db768f158d": "2026-12-13T21:40:27+00:00"
  },
  "historial": [
+  {
+   "id": "e4db768f158d",
+   "fuente": "ADS-B (adsb.lol)",
+   "categoria": "Militar Caribe",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "6 aeronave(s) militar(es) visibles sobre el Caribe (promedio 1)",
+   "detalle": "Solo aeronaves con transpondedor encendido; muchas vuelan sin él.",
+   "lat": null,
+   "lon": null,
+   "url": "https://adsb.lol/?mil",
+   "alcance": "global",
+   "seccion": "militar",
+   "hora_utc": "2026-12-13T21:40:27+00:00"
+  },
   {
    "id": "3be78977eedd",
    "fuente": "FAA NAS (oficial)",
@@ -3130,26 +3146,10 @@
    "alcance": "global",
    "seccion": "medidores",
    "hora_utc": "2026-12-04T01:01:16+00:00"
-  },
-  {
-   "id": "af05669629bd",
-   "fuente": "Medidor de prensa",
-   "categoria": "Medidor: Terrorismo y seguridad interna",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "🛡️ Terrorismo y seguridad interna: índice 74/100 (9 en 3 h · 42 en 24 h)",
-   "detalle": "On X, FBI highlights India link in Nikhil Gupta case - The Times of India",
-   "lat": null,
-   "lon": null,
-   "url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxQWVpLNjJkMnV0TW1JcWhyZ012cm1YbG5LWHRPcS1nOWhLQ1I4NG1OdG1wRmNYYnRZZXJPQ2VLdjFVVkFockpHSlNJWjBqcUs5dVV1NVFkM0VCMEFuSlh1NF9RUWZadkdWQktPZVBDbnlRY0hjWEdzRnF4Qnpjc1Rxc3Uycy16dWREVFpUSDUyUTdaZ1FiRWZIaHpScW5qRFdna2RlTlc0WFZaV19mc0xrcHV0ZFdlOG0wYzcxTjF4V1dhckJHbHAzVk9DZ2Uxa2RZdkxsam1jTldVYnZNMkN6VGNTbE9QWF9RV3ZmSW1xd2lLYzR4dG5KaGEtcy1Qd3VuVmFDLWJ0ZjNFdVHSAcABQVVfeXFMTlJ1MVprMUlDTmVXbVhGN0ZtQlhYUUlZVEpKcHpMUXZ2U3QwYS1fZUI1bVNqY0VUc1g5QmNieUFGcVNTZndYY3ZGNk9CRFlNOUZhUlNwUVpVUF90Q3RLT0x0endVWlhyWVFNUGNwWkJYZTNoOHFVb1cxS3RIVnNBeU1STUdzcm1PenQ3al9RUnJ6WEhoOGdNQ0NlNnFPNXB6VzFSWFBxM0wyUEphRXptNFZka1VyX3B5LU9lZmlWb1Za?oc=5",
-   "alcance": "global",
-   "seccion": "medidores",
-   "hora_utc": "2026-12-03T23:00:32+00:00"
   }
  ],
  "ultimo_nivel": 2,
  "mil_caribe": [
-  1,
   1,
   1,
   1,
@@ -3244,7 +3244,8 @@
   3,
   2,
   3,
-  4
+  4,
+  6
  ],
  "medidores_base": {
   "telecom": [
@@ -3543,14 +3544,6 @@
    "dist_pr_km": 1663,
    "primera_vez_utc": "2026-12-13T17:20+00:00",
    "trazas": [
-    {
-     "lat": 18.06,
-     "lon": -67.09,
-     "t": "2026-12-13T18:40+00:00",
-     "rumbo": 327.79,
-     "nudos": 450.3,
-     "alt": 33975
-    },
     {
      "lat": 24.16,
      "lon": -77.48,
@@ -4104,14 +4097,6 @@
    "primera_vez_utc": "2026-12-13T18:00+00:00",
    "trazas": [
     {
-     "lat": 25.45,
-     "lon": -79.83,
-     "t": "2026-12-13T18:40+00:00",
-     "rumbo": 305.07,
-     "nudos": 356.8,
-     "alt": 11875
-    },
-    {
      "lat": 25.76,
      "lon": -80.6,
      "t": "2026-12-13T18:50+00:00",
@@ -4143,14 +4128,6 @@
    "dist_pr_km": 1662,
    "primera_vez_utc": "2026-12-13T18:30+00:00",
    "trazas": [
-    {
-     "lat": 26.99,
-     "lon": -79.69,
-     "t": "2026-12-13T18:40+00:00",
-     "rumbo": 196.06,
-     "nudos": 336.1,
-     "alt": 16875
-    },
     {
      "lat": 26.19,
      "lon": -80.05,
@@ -4208,14 +4185,6 @@
    "primera_vez_utc": "2026-12-13T18:40+00:00",
    "trazas": [
     {
-     "lat": 17.41,
-     "lon": -83.24,
-     "t": "2026-12-13T18:40+00:00",
-     "rumbo": 133.07,
-     "nudos": 357.3,
-     "alt": 27000
-    },
-    {
      "lat": 16.69,
      "lon": -82.45,
      "t": "2026-12-13T18:50+00:00",
@@ -4262,16 +4231,7 @@
    "visto_utc": "2026-12-13T18:40+00:00",
    "dist_pr_km": 1648,
    "primera_vez_utc": "2026-11-20T01:26+00:00",
-   "trazas": [
-    {
-     "lat": 25.89,
-     "lon": -80.29,
-     "t": "2026-12-13T18:40+00:00",
-     "rumbo": 258.45,
-     "nudos": 94.9,
-     "alt": 350
-    }
-   ]
+   "trazas": []
   },
   {
    "hex": "800c3d",
@@ -4286,16 +4246,7 @@
    "visto_utc": "2026-12-13T18:40+00:00",
    "dist_pr_km": 1661,
    "primera_vez_utc": "2026-12-13T18:10+00:00",
-   "trazas": [
-    {
-     "lat": 25.8,
-     "lon": -80.49,
-     "t": "2026-12-13T18:40+00:00",
-     "rumbo": 99.22,
-     "nudos": 156.0,
-     "alt": 2850
-    }
-   ]
+   "trazas": []
   },
   {
    "hex": "ae1e7e",
@@ -7332,7 +7283,6 @@
   9,
   9,
   9,
-  9,
   8,
   3,
   3,
@@ -7450,6 +7400,7 @@
   3,
   3,
   3,
+  2,
   2,
   2,
   2,
@@ -17006,15 +16957,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "46805": {
-   "t": "2026-12-12T21:40+00:00",
-   "alt": 19134,
-   "pasos_90d": 125,
-   "prom_dia": 1.39,
-   "pasos_48h": 4,
-   "min_dia_90d": 399.4,
-   "min_dia_48h": 390.0
-  },
   "39011": {
    "t": "2026-12-12T21:50+00:00",
    "alt": 1035,
@@ -21316,6 +21258,24 @@
    "pasos_48h": 2,
    "min_dia_90d": 431.2,
    "min_dia_48h": 322.5
+  },
+  "39239": {
+   "t": "2026-12-13T21:40+00:00",
+   "alt": 1428,
+   "pasos_90d": 418,
+   "prom_dia": 4.64,
+   "pasos_48h": 10,
+   "min_dia_90d": 59.4,
+   "min_dia_48h": 61.0
+  },
+  "54045": {
+   "t": "2026-12-13T21:40+00:00",
+   "alt": 363,
+   "pasos_90d": 364,
+   "prom_dia": 4.04,
+   "pasos_48h": 8,
+   "min_dia_90d": 19.4,
+   "min_dia_48h": 20.0
   }
  },
  "diseno": {
@@ -21323,7 +21283,7 @@
   "fecha": "2026-12-13T00:13+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-13T21:30+00:00",
+  "t": "2026-12-13T21:40+00:00",
   "embalses": {
    "lista": [
     {
@@ -21459,8 +21419,8 @@
      "municipio": "Guayama",
      "principal": false,
      "nivel_m": 542.92,
-     "cambio_24h_m": 0.01,
-     "medido_utc": "2026-12-13T20:15+00:00",
+     "cambio_24h_m": 0.0,
+     "medido_utc": "2026-12-13T21:15+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
