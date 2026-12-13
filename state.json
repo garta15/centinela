@@ -3132,7 +3132,6 @@
  "mil_caribe": [
   1,
   1,
-  1,
   0,
   0,
   0,
@@ -3225,6 +3224,7 @@
   2,
   1,
   1,
+  1,
   1
  ],
  "medidores_base": {
@@ -3310,6 +3310,38 @@
   ]
  },
  "log_aviones": [
+  {
+   "hex": "0be2b0",
+   "callsign": "EAGLE19",
+   "tipo": "B350",
+   "desc": "",
+   "clase": "militar",
+   "pais": "Jamaica",
+   "lat": 17.81,
+   "lon": -76.59,
+   "alt": 10475,
+   "visto_utc": "2026-12-13T00:40+00:00",
+   "dist_pr_km": 1059,
+   "primera_vez_utc": "2026-12-04T18:40+00:00",
+   "trazas": [
+    {
+     "lat": 17.82,
+     "lon": -76.53,
+     "t": "2026-12-12T22:10+00:00",
+     "rumbo": 109.03,
+     "nudos": 153.4,
+     "alt": 8900
+    },
+    {
+     "lat": 17.81,
+     "lon": -76.59,
+     "t": "2026-12-13T00:40+00:00",
+     "rumbo": 285.95,
+     "nudos": 174.7,
+     "alt": 10475
+    }
+   ]
+  },
   {
    "hex": "e401ae",
    "callsign": "PRHCL",
@@ -3819,38 +3851,6 @@
      "rumbo": 90.31,
      "nudos": 375.0,
      "alt": 21000
-    }
-   ]
-  },
-  {
-   "hex": "0be2b0",
-   "callsign": "EAGLE19",
-   "tipo": "B350",
-   "desc": "",
-   "clase": "militar",
-   "pais": "Jamaica",
-   "lat": 17.82,
-   "lon": -76.53,
-   "alt": 8900,
-   "visto_utc": "2026-12-12T22:10+00:00",
-   "dist_pr_km": 1052,
-   "primera_vez_utc": "2026-12-04T18:40+00:00",
-   "trazas": [
-    {
-     "lat": 17.94,
-     "lon": -76.77,
-     "t": "2026-12-12T21:40+00:00",
-     "rumbo": null,
-     "nudos": 0.0,
-     "alt": "ground"
-    },
-    {
-     "lat": 17.82,
-     "lon": -76.53,
-     "t": "2026-12-12T22:10+00:00",
-     "rumbo": 109.03,
-     "nudos": 153.4,
-     "alt": 8900
     }
    ]
   },
@@ -7023,12 +7023,12 @@
   "6/2809": "2026-12-12T00:40+00:00",
   "6/2862": "2026-12-12T13:20+00:00",
   "6/2870": "2026-12-12T16:17+00:00",
-  "6/2871": "2026-12-12T16:41+00:00"
+  "6/2871": "2026-12-12T16:41+00:00",
+  "6/2883": "2026-12-13T00:40+00:00"
  },
  "tfr_base": [
   7,
   7,
-  7,
   8,
   8,
   8,
@@ -7166,6 +7166,7 @@
   9,
   9,
   8,
+  3,
   3,
   3,
   3,
@@ -17468,6 +17469,182 @@
    "motivo": "Temporary flight restrictions for Special Security Reasons",
    "texto": "!FDC 6/2871 ZHN HI..AIRSPACE HONOLULU, HI..TEMPORARY FLIGHT RESTRICTIONS. DECEMBER 13, 2026 LOCAL. THIS NOTAM REPLACES NOTAM 6/1448 DUE TO CHANGE IN RESTRICTION LOCATION. PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. ANY PERSON WHO KNOWINGLY OR WILLFULLY VIOLATES THE RULES CONCERNING OPS IN THIS AIRSPACE MAY BE SUBJECT TO CERTAIN CRIMINAL PENALTIES UNDER 49 USC 40103(B)(3). PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. \nPURSUANT TO 14 CFR 99.7, SPECIAL SECURITY INSTRUCTIONS, ALL ACFT FLT OPS ARE PROHIBITED: WI AN AREA DEFINED AS 1NM RADIUS OF 211715N1575044W (HNL094004.9) SFC-400FT AGL EFFECTIVE 2612131300 UTC (0300 LOCAL 12/13/26) UNTIL 2612131600 UTC (0600 LOCAL 12/13/26). WI AN AREA DEFINED AS 1NM RADIUS OF 211601N1574900W (CKH260006.4) SFC-400FT AGL EFFECTIVE 2612131600 UTC (0600 LOCAL 12/13/26) UNTIL 2612131900 UTC (0900 LOCAL 12/13/26). EXC AS SPECIFIED BLW: A. UAS OPS MAY BE AUTH WI THE DEFINED SSI AIRSPACE IF IN COMPLIANCE WITH THE RQMNTS LISTED BLW: 1) UAS OPS IN DCT SUPPORT OF AN ACT NTL D",
    "altitud": ""
+  },
+  "6/2883": {
+   "areas": [
+    {
+     "tipo": "poligono",
+     "puntos": [
+      [
+       36.91043987,
+       -108.25558245
+      ],
+      [
+       36.90917084,
+       -108.23753905
+      ],
+      [
+       36.90540242,
+       -108.22004563
+      ],
+      [
+       36.89924947,
+       -108.20363527
+      ],
+      [
+       36.89089949,
+       -108.18880771
+      ],
+      [
+       36.88060684,
+       -108.17601409
+      ],
+      [
+       36.86868497,
+       -108.16564312
+      ],
+      [
+       36.85549676,
+       -108.15800932
+      ],
+      [
+       36.84144349,
+       -108.1533435
+      ],
+      [
+       36.82695249,
+       -108.15178587
+      ],
+      [
+       36.81246418,
+       -108.15338204
+      ],
+      [
+       36.79841867,
+       -108.15808177
+      ],
+      [
+       36.78524236,
+       -108.16574073
+      ],
+      [
+       36.77333508,
+       -108.17612508
+      ],
+      [
+       36.76305796,
+       -108.18891871
+      ],
+      [
+       36.75472257,
+       -108.20373288
+      ],
+      [
+       36.74858152,
+       -108.22011808
+      ],
+      [
+       36.74482087,
+       -108.2375776
+      ],
+      [
+       36.74355454,
+       -108.25558245
+      ],
+      [
+       36.74482087,
+       -108.2735873
+      ],
+      [
+       36.74858152,
+       -108.29104681
+      ],
+      [
+       36.75472257,
+       -108.30743202
+      ],
+      [
+       36.76305796,
+       -108.32224619
+      ],
+      [
+       36.77333508,
+       -108.33503981
+      ],
+      [
+       36.78524236,
+       -108.34542417
+      ],
+      [
+       36.79841867,
+       -108.35308313
+      ],
+      [
+       36.81246418,
+       -108.35778285
+      ],
+      [
+       36.82695249,
+       -108.35937902
+      ],
+      [
+       36.84144349,
+       -108.3578214
+      ],
+      [
+       36.85549676,
+       -108.35315557
+      ],
+      [
+       36.86868497,
+       -108.34552177
+      ],
+      [
+       36.88060684,
+       -108.33515081
+      ],
+      [
+       36.89089949,
+       -108.32235719
+      ],
+      [
+       36.89924947,
+       -108.30752963
+      ],
+      [
+       36.90540242,
+       -108.29111926
+      ],
+      [
+       36.90917084,
+       -108.27362585
+      ],
+      [
+       36.91043987,
+       -108.25558245
+      ],
+      [
+       36.82699779,
+       -108.25558245
+      ],
+      [
+       36.82699779,
+       -108.25558245
+      ],
+      [
+       36.74839256,
+       -108.09889878
+      ],
+      [
+       36.74839256,
+       -108.09889878
+      ]
+     ]
+    }
+   ],
+   "motivo": "Temporary flight restrictions",
+   "texto": "!FDC 6/2883 ZDV NM..AIRSPACE FARMINGTON, NM..TEMPORARY FLIGHT RESTRICTION. PURSUANT TO 14 CFR SECTION 91.137(A)(1), TEMPORARY FLIGHT RESTRICTIONS ARE IN EFFECT WI AN AREA DEFINED AS 5NM RADIUS OF 364937N1081520W (RSK288008.9) SFC-100FT AGL EFFECTIVE 2612130027 UTC UNTIL 2612132359 UTC. SAN JUAN COUNTY SHERIFF, DETECTIVE GORDAN, TEL 505-320-4542, IS IN CHARGE OF THE OPS. THE DENVER /ZDV/ ARTCC, TEL 303-651-4248, IS THE CDN FAC. 2612130027-2612132359",
+   "altitud": ""
   }
  },
  "log_buques_ais": {
@@ -17519,33 +17696,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "54700": {
-   "t": "2026-12-12T00:40+00:00",
-   "alt": 787,
-   "pasos_90d": 326,
-   "prom_dia": 3.62,
-   "pasos_48h": 8,
-   "min_dia_90d": 31.0,
-   "min_dia_48h": 30.5
-  },
-  "20804": {
-   "t": "2026-12-12T00:40+00:00",
-   "alt": 982,
-   "pasos_90d": 311,
-   "prom_dia": 3.46,
-   "pasos_48h": 6,
-   "min_dia_90d": 34.3,
-   "min_dia_48h": 33.0
-  },
-  "18010": {
-   "t": "2026-12-12T00:40+00:00",
-   "alt": 1498,
-   "pasos_90d": 447,
-   "prom_dia": 4.97,
-   "pasos_48h": 12,
-   "min_dia_90d": 59.5,
-   "min_dia_48h": 66.0
-  },
   "19903": {
    "t": "2026-12-12T00:50+00:00",
    "alt": 1439,
@@ -21541,6 +21691,15 @@
    "pasos_48h": 10,
    "min_dia_90d": 30.8,
    "min_dia_48h": 30.0
+  },
+  "54700": {
+   "t": "2026-12-13T00:40+00:00",
+   "alt": 790,
+   "pasos_90d": 326,
+   "prom_dia": 3.62,
+   "pasos_48h": 7,
+   "min_dia_90d": 31.2,
+   "min_dia_48h": 34.0
   }
  },
  "diseno": {
@@ -21548,7 +21707,7 @@
   "fecha": "2026-12-13T00:13+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-13T00:30+00:00",
+  "t": "2026-12-13T00:40+00:00",
   "embalses": {
    "lista": [
     {
@@ -21685,7 +21844,7 @@
      "principal": false,
      "nivel_m": 542.92,
      "cambio_24h_m": -0.0,
-     "medido_utc": "2026-12-12T23:15+00:00",
+     "medido_utc": "2026-12-13T00:15+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
