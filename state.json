@@ -3133,7 +3133,6 @@
   1,
   1,
   1,
-  1,
   0,
   0,
   0,
@@ -3224,6 +3223,7 @@
   2,
   2,
   2,
+  1,
   1,
   1
  ],
@@ -3317,21 +3317,13 @@
    "desc": "",
    "clase": "militar",
    "pais": "Brasil",
-   "lat": 27.66,
-   "lon": -79.85,
-   "alt": 18650,
-   "visto_utc": "2026-12-13T00:24+00:00",
-   "dist_pr_km": 1714,
+   "lat": 27.96,
+   "lon": -80.37,
+   "alt": 5775,
+   "visto_utc": "2026-12-13T00:30+00:00",
+   "dist_pr_km": 1775,
    "primera_vez_utc": "2026-12-12T21:40+00:00",
    "trazas": [
-    {
-     "lat": 19.73,
-     "lon": -77.21,
-     "t": "2026-12-12T23:10+00:00",
-     "rumbo": 344.5,
-     "nudos": 407.8,
-     "alt": 43000
-    },
     {
      "lat": 20.81,
      "lon": -77.52,
@@ -3371,6 +3363,14 @@
      "rumbo": 302.47,
      "nudos": 339.0,
      "alt": 18650
+    },
+    {
+     "lat": 27.96,
+     "lon": -80.37,
+     "t": "2026-12-13T00:30+00:00",
+     "rumbo": 302.24,
+     "nudos": 284.9,
+     "alt": 5775
     }
    ]
   },
@@ -7029,7 +7029,6 @@
   7,
   7,
   7,
-  7,
   8,
   8,
   8,
@@ -7167,6 +7166,7 @@
   9,
   9,
   8,
+  3,
   3,
   3,
   3
@@ -17519,33 +17519,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "22183": {
-   "t": "2026-12-12T00:30+00:00",
-   "alt": 1419,
-   "pasos_90d": 352,
-   "prom_dia": 3.91,
-   "pasos_48h": 8,
-   "min_dia_90d": 52.1,
-   "min_dia_48h": 52.0
-  },
-  "25368": {
-   "t": "2026-12-12T00:30+00:00",
-   "alt": 1438,
-   "pasos_90d": 342,
-   "prom_dia": 3.8,
-   "pasos_48h": 7,
-   "min_dia_90d": 53.1,
-   "min_dia_48h": 49.0
-  },
-  "A1391": {
-   "t": "2026-12-12T00:30+00:00",
-   "alt": 528,
-   "pasos_90d": 239,
-   "prom_dia": 2.66,
-   "pasos_48h": 5,
-   "min_dia_90d": 15.8,
-   "min_dia_48h": 16.0
-  },
   "54700": {
    "t": "2026-12-12T00:40+00:00",
    "alt": 787,
@@ -21559,6 +21532,15 @@
    "pasos_48h": 7,
    "min_dia_90d": 34.4,
    "min_dia_48h": 34.0
+  },
+  "58557": {
+   "t": "2026-12-13T00:30+00:00",
+   "alt": 501,
+   "pasos_90d": 464,
+   "prom_dia": 5.16,
+   "pasos_48h": 10,
+   "min_dia_90d": 30.8,
+   "min_dia_48h": 30.0
   }
  },
  "diseno": {
@@ -21566,7 +21548,7 @@
   "fecha": "2026-12-13T00:13+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-13T00:24+00:00",
+  "t": "2026-12-13T00:30+00:00",
   "embalses": {
    "lista": [
     {
@@ -21575,7 +21557,7 @@
      "principal": true,
      "nivel_m": 41.58,
      "cambio_24h_m": -0.12,
-     "medido_utc": "2026-12-12T22:45+00:00",
+     "medido_utc": "2026-12-12T23:45+00:00",
      "categoria": "ajustes",
      "categoria_txt": "Ajustes operacionales",
      "categoria_aaa": "ajustes",
@@ -21639,7 +21621,7 @@
      "principal": true,
      "nivel_m": 40.88,
      "cambio_24h_m": -0.02,
-     "medido_utc": "2026-12-12T22:45+00:00",
+     "medido_utc": "2026-12-12T23:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -21655,7 +21637,7 @@
      "principal": true,
      "nivel_m": 165.86,
      "cambio_24h_m": -0.04,
-     "medido_utc": "2026-12-12T22:45+00:00",
+     "medido_utc": "2026-12-12T23:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -21762,15 +21744,15 @@
      "nombre": "Guayo",
      "municipio": "Lares",
      "principal": false,
-     "nivel_m": 444.25,
+     "nivel_m": 444.24,
      "cambio_24h_m": -0.26,
-     "medido_utc": "2026-12-12T22:45+00:00",
+     "medido_utc": "2026-12-12T23:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 2.29
+      "metros": 2.28
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50141500/"
     },
