@@ -486,8 +486,11 @@ NOTICIAS_PR, _NPR = [], {"listo": False, "fuentes": {}}
 
 _FEED_CACHE = {}
 def _leer_feed(medio, url):
-    if url in _FEED_CACHE: return [dict(a) for a in _FEED_CACHE[url]]   # cada RSS se pide una sola vez por corrida
-    out = _leer_feed_red(medio, url); _FEED_CACHE[url] = out
+    if url not in _FEED_CACHE:                     # cada RSS se pide una sola vez por corrida (aunque falle)
+        try: _FEED_CACHE[url] = _leer_feed_red(medio, url)
+        except Exception as e: _FEED_CACHE[url] = e
+    out = _FEED_CACHE[url]
+    if isinstance(out, Exception): raise out
     return [dict(a) for a in out]
 def _leer_feed_red(medio, url):
     x = ET.fromstring(get(url).content)
