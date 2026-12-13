@@ -135,9 +135,25 @@
   "12b5de8a1478": "2026-12-13T08:00:37+00:00",
   "6981dbae28d2": "2026-12-13T09:00:41+00:00",
   "6da2fd3f02c5": "2026-12-13T10:00:37+00:00",
-  "dbe139f9061d": "2026-12-13T11:00:46+00:00"
+  "dbe139f9061d": "2026-12-13T11:00:46+00:00",
+  "9ad36a3e71f9": "2026-12-13T12:00:35+00:00"
  },
  "historial": [
+  {
+   "id": "9ad36a3e71f9",
+   "fuente": "FAA NAS (oficial)",
+   "categoria": "Espacio aéreo",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "Ground stop o cierre por motivo de seguridad/comunicaciones: FLL",
+   "detalle": "!FLL 12/108 FLL AD AP CLSD TO TRANSIENT ACFT EXC 48HR PPR CTC FBO NATIONAL JETS 954-359-9900, FOUNTAINBLEAU AVIATION 954",
+   "lat": null,
+   "lon": null,
+   "url": "https://nasstatus.faa.gov/",
+   "alcance": "global",
+   "seccion": "eeuu",
+   "hora_utc": "2026-12-13T12:00:35+00:00"
+  },
   {
    "id": "dbe139f9061d",
    "fuente": "FAA NAS (oficial)",
@@ -3122,26 +3138,10 @@
    "alcance": "global",
    "seccion": "medidores",
    "hora_utc": "2026-12-03T19:30:31+00:00"
-  },
-  {
-   "id": "ffcaee02beac",
-   "fuente": "Medidor de prensa",
-   "categoria": "Medidor: Militar y naval en el Caribe",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "⚓ Militar y naval en el Caribe: índice 88/100 (10 en 3 h · 63 en 24 h)",
-   "detalle": "Venezuela's Edmundo Gonzalez heads home after two years in exile - upi",
-   "lat": null,
-   "lon": null,
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNNkVNdDZUSE5zSkN6QTdveklCN1dsY1h2Mm1nZ3BBdWVuT0c0WVk4ZEpoVVc1RnFreUFEWVZOQUJvZU14Uzg1QUstTmcwTGlhYWxBU2h5MTZBeVJLb2w0ejJKWFNWemg5VE13XzF4dzBlMk4tcEZHMUk3UGRhY2F3TS1ncDBENXJtQnFNZTRHaExfbWltRG50TnBVdnZwTVlpZGJYMlBR0gGrAUFVX3lxTE44Ujl4bTY4UjVXT2hqNnVzbFRiSzdFWlZvSjdjbFdGajRkNEF2YXhWUXQ2dFo1OEJjQVpEbmZFUC1URkNiQ2ZqRXdSVmxrTktUU2djWGJRSUtYVWtiSnRlUmZhemQxZERDUmY3V3V3NUkwM2NPd21lYmkxSS10eExYQzhxRm1tVUNMTldrSXVhRnlSNjZnWVhWbWJxQmZGanhqX19VS2x0VkR1Yw?oc=5",
-   "alcance": "global",
-   "seccion": "medidores",
-   "hora_utc": "2026-12-03T19:20:23+00:00"
   }
  ],
  "ultimo_nivel": 2,
  "mil_caribe": [
-  3,
   2,
   3,
   2,
@@ -3229,6 +3229,7 @@
   0,
   0,
   1,
+  0,
   0,
   0,
   0,
@@ -6725,7 +6726,6 @@
   7,
   7,
   7,
-  7,
   8,
   8,
   8,
@@ -6788,6 +6788,7 @@
   9,
   9,
   8,
+  3,
   3,
   3,
   3,
@@ -17209,51 +17210,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "61618": {
-   "t": "2026-12-12T12:00+00:00",
-   "alt": 500,
-   "pasos_90d": 465,
-   "prom_dia": 5.17,
-   "pasos_48h": 11,
-   "min_dia_90d": 30.8,
-   "min_dia_48h": 34.5
-  },
-  "41038": {
-   "t": "2026-12-12T12:00+00:00",
-   "alt": 620,
-   "pasos_90d": 256,
-   "prom_dia": 2.84,
-   "pasos_48h": 4,
-   "min_dia_90d": 19.5,
-   "min_dia_48h": 15.0
-  },
-  "65580": {
-   "t": "2026-12-12T12:00+00:00",
-   "alt": 967,
-   "pasos_90d": 317,
-   "prom_dia": 3.52,
-   "pasos_48h": 8,
-   "min_dia_90d": 34.4,
-   "min_dia_48h": 38.0
-  },
-  "65582": {
-   "t": "2026-12-12T12:00+00:00",
-   "alt": 960,
-   "pasos_90d": 306,
-   "prom_dia": 3.4,
-   "pasos_48h": 8,
-   "min_dia_90d": 33.4,
-   "min_dia_48h": 38.0
-  },
-  "65567": {
-   "t": "2026-12-12T12:00+00:00",
-   "alt": 960,
-   "pasos_90d": 317,
-   "prom_dia": 3.52,
-   "pasos_48h": 8,
-   "min_dia_90d": 33.9,
-   "min_dia_48h": 37.0
-  },
   "21982": {
    "t": "2026-12-12T12:10+00:00",
    "alt": 1472,
@@ -21312,6 +21268,51 @@
    "pasos_48h": 8,
    "min_dia_90d": 33.4,
    "min_dia_48h": 38.0
+  },
+  "54752": {
+   "t": "2026-12-13T12:00+00:00",
+   "alt": 501,
+   "pasos_90d": 455,
+   "prom_dia": 5.06,
+   "pasos_48h": 11,
+   "min_dia_90d": 29.4,
+   "min_dia_48h": 33.5
+  },
+  "53320": {
+   "t": "2026-12-13T12:00+00:00",
+   "alt": 383,
+   "pasos_90d": 379,
+   "prom_dia": 4.21,
+   "pasos_48h": 9,
+   "min_dia_90d": 20.9,
+   "min_dia_48h": 21.5
+  },
+  "60458": {
+   "t": "2026-12-13T12:00+00:00",
+   "alt": 453,
+   "pasos_90d": 430,
+   "prom_dia": 4.78,
+   "pasos_48h": 10,
+   "min_dia_90d": 26.7,
+   "min_dia_48h": 26.5
+  },
+  "60949": {
+   "t": "2026-12-13T12:00+00:00",
+   "alt": 500,
+   "pasos_90d": 465,
+   "prom_dia": 5.17,
+   "pasos_48h": 12,
+   "min_dia_90d": 31.1,
+   "min_dia_48h": 36.5
+  },
+  "11690": {
+   "t": "2026-12-13T12:00+00:00",
+   "alt": 20094,
+   "pasos_90d": 91,
+   "prom_dia": 1.01,
+   "pasos_48h": 2,
+   "min_dia_90d": 305.0,
+   "min_dia_48h": 307.5
   }
  },
  "diseno": {
@@ -21319,7 +21320,7 @@
   "fecha": "2026-12-13T00:13+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-13T11:50+00:00",
+  "t": "2026-12-13T12:00+00:00",
   "embalses": {
    "lista": [
     {
@@ -21343,8 +21344,8 @@
      "municipio": "Cidra",
      "principal": true,
      "nivel_m": 401.14,
-     "cambio_24h_m": 0.0,
-     "medido_utc": "2026-12-13T10:45+00:00",
+     "cambio_24h_m": -0.0,
+     "medido_utc": "2026-12-13T11:45+00:00",
      "categoria": "observacion",
      "categoria_txt": "Observación",
      "categoria_aaa": "observacion",
@@ -21358,15 +21359,15 @@
      "nombre": "Patillas",
      "municipio": "Patillas",
      "principal": true,
-     "nivel_m": 61.57,
-     "cambio_24h_m": 0.03,
-     "medido_utc": "2026-12-13T10:45+00:00",
+     "nivel_m": 61.56,
+     "cambio_24h_m": 0.01,
+     "medido_utc": "2026-12-13T11:45+00:00",
      "categoria": "observacion",
      "categoria_txt": "Observación",
      "categoria_aaa": "observacion",
      "hasta_siguiente": {
       "nivel": "Ajustes operacionales",
-      "metros": 2.75
+      "metros": 2.74
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50093045/"
     },
@@ -21376,7 +21377,7 @@
      "principal": true,
      "nivel_m": 251.78,
      "cambio_24h_m": 0.0,
-     "medido_utc": "2026-12-13T10:45+00:00",
+     "medido_utc": "2026-12-13T11:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -21424,7 +21425,7 @@
      "principal": true,
      "nivel_m": 89.32,
      "cambio_24h_m": -0.19,
-     "medido_utc": "2026-12-13T10:45+00:00",
+     "medido_utc": "2026-12-13T11:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -21501,7 +21502,7 @@
      "principal": false,
      "nivel_m": 103.51,
      "cambio_24h_m": -0.02,
-     "medido_utc": "2026-12-13T10:45+00:00",
+     "medido_utc": "2026-12-13T11:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -21533,7 +21534,7 @@
      "principal": false,
      "nivel_m": 902.43,
      "cambio_24h_m": 0.0,
-     "medido_utc": "2026-12-13T10:45+00:00",
+     "medido_utc": "2026-12-13T11:45+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -21544,15 +21545,15 @@
      "nombre": "Loco",
      "municipio": "Yauco",
      "principal": false,
-     "nivel_m": 69.89,
-     "cambio_24h_m": -0.13,
-     "medido_utc": "2026-12-13T10:45+00:00",
+     "nivel_m": 69.87,
+     "cambio_24h_m": -0.16,
+     "medido_utc": "2026-12-13T11:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 0.4
+      "metros": 0.38
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50128900/"
     },
@@ -21560,15 +21561,15 @@
      "nombre": "Lucchetti",
      "municipio": "Yauco",
      "principal": false,
-     "nivel_m": 172.03,
-     "cambio_24h_m": 0.27,
-     "medido_utc": "2026-12-13T10:45+00:00",
+     "nivel_m": 172.04,
+     "cambio_24h_m": 0.28,
+     "medido_utc": "2026-12-13T11:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 1.34
+      "metros": 1.35
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50125780/"
     },
