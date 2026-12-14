@@ -3167,7 +3167,6 @@
  "mil_caribe": [
   1,
   1,
-  1,
   3,
   4,
   5,
@@ -3259,6 +3258,7 @@
   1,
   2,
   1,
+  0,
   0,
   0
  ],
@@ -3615,14 +3615,6 @@
    "dist_pr_km": 1582,
    "primera_vez_utc": "2026-11-20T01:26+00:00",
    "trazas": [
-    {
-     "lat": 25.73,
-     "lon": -79.35,
-     "t": "2026-12-14T14:50+00:00",
-     "rumbo": 77.32,
-     "nudos": 82.0,
-     "alt": 425
-    },
     {
      "lat": 25.53,
      "lon": -79.65,
@@ -6908,7 +6900,6 @@
   3,
   3,
   3,
-  3,
   2,
   2,
   2,
@@ -7019,6 +7010,7 @@
   1,
   1,
   1,
+  2,
   2,
   2,
   2,
@@ -16505,13 +16497,6 @@
    "clase": "militar",
    "trazas": [
     {
-     "lat": 25.76966333333333,
-     "lon": -80.14433000000001,
-     "t": "2026-12-14T14:50+00:00",
-     "rumbo": 309.8,
-     "nudos": 0
-    },
-    {
      "lat": 25.76968,
      "lon": -80.14430999999999,
      "t": "2026-12-14T15:10+00:00",
@@ -16570,51 +16555,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "68140": {
-   "t": "2026-12-13T17:50+00:00",
-   "alt": 600,
-   "pasos_90d": 547,
-   "prom_dia": 6.08,
-   "pasos_48h": 12,
-   "min_dia_90d": 40.7,
-   "min_dia_48h": 42.5
-  },
-  "63920": {
-   "t": "2026-12-13T17:50+00:00",
-   "alt": 850,
-   "pasos_90d": 292,
-   "prom_dia": 3.24,
-   "pasos_48h": 6,
-   "min_dia_90d": 28.6,
-   "min_dia_48h": 27.5
-  },
-  "43083": {
-   "t": "2026-12-13T17:50+00:00",
-   "alt": 562,
-   "pasos_90d": 512,
-   "prom_dia": 5.69,
-   "pasos_48h": 11,
-   "min_dia_90d": 36.7,
-   "min_dia_48h": 36.0
-  },
-  "48860": {
-   "t": "2026-12-13T17:50+00:00",
-   "alt": 565,
-   "pasos_90d": 517,
-   "prom_dia": 5.74,
-   "pasos_48h": 11,
-   "min_dia_90d": 37.0,
-   "min_dia_48h": 37.0
-  },
-  "39168": {
-   "t": "2026-12-13T17:50+00:00",
-   "alt": 35795,
-   "pasos_90d": 1,
-   "prom_dia": 0.01,
-   "pasos_48h": 0,
-   "min_dia_90d": 1440.0,
-   "min_dia_48h": 1440.0
-  },
   "65852": {
    "t": "2026-12-13T18:00+00:00",
    "alt": 599,
@@ -20367,6 +20307,33 @@
    "pasos_48h": 4,
    "min_dia_90d": 367.1,
    "min_dia_48h": 360.0
+  },
+  "63920": {
+   "t": "2026-12-14T17:50+00:00",
+   "alt": 854,
+   "pasos_90d": 294,
+   "prom_dia": 3.27,
+   "pasos_48h": 6,
+   "min_dia_90d": 28.8,
+   "min_dia_48h": 28.5
+  },
+  "68140": {
+   "t": "2026-12-14T17:50+00:00",
+   "alt": 598,
+   "pasos_90d": 546,
+   "prom_dia": 6.07,
+   "pasos_48h": 13,
+   "min_dia_90d": 40.6,
+   "min_dia_48h": 41.0
+  },
+  "23044": {
+   "t": "2026-12-14T17:50+00:00",
+   "alt": 19253,
+   "pasos_90d": 135,
+   "prom_dia": 1.5,
+   "pasos_48h": 3,
+   "min_dia_90d": 404.0,
+   "min_dia_48h": 435.0
   }
  },
  "diseno": {
@@ -20374,7 +20341,7 @@
   "fecha": "2026-12-13T00:13+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-14T17:40+00:00",
+  "t": "2026-12-14T17:50+00:00",
   "embalses": {
    "lista": [
     {
@@ -20509,15 +20476,15 @@
      "nombre": "Carite",
      "municipio": "Guayama",
      "principal": false,
-     "nivel_m": 542.92,
+     "nivel_m": 542.93,
      "cambio_24h_m": 0.01,
-     "medido_utc": "2026-12-14T17:15+00:00",
+     "medido_utc": "2026-12-14T17:30+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 1.76
+      "metros": 1.77
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50039995/"
     },
@@ -20526,8 +20493,8 @@
      "municipio": "Fajardo",
      "principal": false,
      "nivel_m": 52.58,
-     "cambio_24h_m": -0.01,
-     "medido_utc": "2026-12-14T16:30+00:00",
+     "cambio_24h_m": -0.02,
+     "medido_utc": "2026-12-14T17:30+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -20644,9 +20611,9 @@
      "nombre": "Río Blanco",
      "municipio": "Naguabo",
      "principal": false,
-     "nivel_m": 28.77,
-     "cambio_24h_m": 0.0,
-     "medido_utc": "2026-12-14T16:30+00:00",
+     "nivel_m": 28.76,
+     "cambio_24h_m": -0.0,
+     "medido_utc": "2026-12-14T17:30+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
