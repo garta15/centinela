@@ -3161,7 +3161,6 @@
  ],
  "ultimo_nivel": 2,
  "mil_caribe": [
-  1,
   2,
   3,
   2,
@@ -3253,6 +3252,7 @@
   1,
   1,
   1,
+  0,
   0,
   0,
   0,
@@ -6792,7 +6792,6 @@
   3,
   3,
   3,
-  3,
   2,
   2,
   2,
@@ -6894,6 +6893,7 @@
   0,
   0,
   0,
+  1,
   1,
   1,
   1,
@@ -15766,69 +15766,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "29506": {
-   "t": "2026-12-13T12:30+00:00",
-   "alt": 572,
-   "pasos_90d": 277,
-   "prom_dia": 3.08,
-   "pasos_48h": 6,
-   "min_dia_90d": 18.5,
-   "min_dia_48h": 17.5
-  },
-  "60466": {
-   "t": "2026-12-13T12:30+00:00",
-   "alt": 455,
-   "pasos_90d": 436,
-   "prom_dia": 4.84,
-   "pasos_48h": 11,
-   "min_dia_90d": 27.0,
-   "min_dia_48h": 28.5
-  },
-  "40338": {
-   "t": "2026-12-13T12:30+00:00",
-   "alt": 1385,
-   "pasos_90d": 410,
-   "prom_dia": 4.56,
-   "pasos_48h": 10,
-   "min_dia_90d": 57.3,
-   "min_dia_48h": 58.5
-  },
-  "67682": {
-   "t": "2026-12-13T12:30+00:00",
-   "alt": 500,
-   "pasos_90d": 230,
-   "prom_dia": 2.56,
-   "pasos_48h": 6,
-   "min_dia_90d": 14.8,
-   "min_dia_48h": 15.5
-  },
-  "54042": {
-   "t": "2026-12-13T12:30+00:00",
-   "alt": 496,
-   "pasos_90d": 460,
-   "prom_dia": 5.11,
-   "pasos_48h": 11,
-   "min_dia_90d": 30.6,
-   "min_dia_48h": 30.5
-  },
-  "67679": {
-   "t": "2026-12-13T12:30+00:00",
-   "alt": 497,
-   "pasos_90d": 231,
-   "prom_dia": 2.57,
-   "pasos_48h": 6,
-   "min_dia_90d": 14.5,
-   "min_dia_48h": 15.0
-  },
-  "65567": {
-   "t": "2026-12-13T12:30+00:00",
-   "alt": 968,
-   "pasos_90d": 317,
-   "prom_dia": 3.52,
-   "pasos_48h": 8,
-   "min_dia_90d": 34.0,
-   "min_dia_48h": 37.0
-  },
   "27868": {
    "t": "2026-12-13T12:40+00:00",
    "alt": 1515,
@@ -19563,6 +19500,51 @@
    "pasos_48h": 7,
    "min_dia_90d": 20.8,
    "min_dia_48h": 20.0
+  },
+  "29506": {
+   "t": "2026-12-14T12:30+00:00",
+   "alt": 573,
+   "pasos_90d": 277,
+   "prom_dia": 3.08,
+   "pasos_48h": 6,
+   "min_dia_90d": 18.6,
+   "min_dia_48h": 17.5
+  },
+  "54042": {
+   "t": "2026-12-14T12:30+00:00",
+   "alt": 484,
+   "pasos_90d": 452,
+   "prom_dia": 5.02,
+   "pasos_48h": 10,
+   "min_dia_90d": 29.3,
+   "min_dia_48h": 29.5
+  },
+  "67678": {
+   "t": "2026-12-14T12:30+00:00",
+   "alt": 501,
+   "pasos_90d": 231,
+   "prom_dia": 2.57,
+   "pasos_48h": 5,
+   "min_dia_90d": 14.8,
+   "min_dia_48h": 14.0
+  },
+  "20959": {
+   "t": "2026-12-14T12:30+00:00",
+   "alt": 21289,
+   "pasos_90d": 107,
+   "prom_dia": 1.19,
+   "pasos_48h": 2,
+   "min_dia_90d": 428.0,
+   "min_dia_48h": 315.0
+  },
+  "65565": {
+   "t": "2026-12-14T12:30+00:00",
+   "alt": 966,
+   "pasos_90d": 309,
+   "prom_dia": 3.43,
+   "pasos_48h": 7,
+   "min_dia_90d": 33.8,
+   "min_dia_48h": 33.5
   }
  },
  "diseno": {
@@ -19570,7 +19552,7 @@
   "fecha": "2026-12-13T00:13+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-14T12:20+00:00",
+  "t": "2026-12-14T12:30+00:00",
   "embalses": {
    "lista": [
     {
@@ -19721,15 +19703,15 @@
      "nombre": "Carite",
      "municipio": "Guayama",
      "principal": false,
-     "nivel_m": 542.92,
+     "nivel_m": 542.93,
      "cambio_24h_m": 0.01,
-     "medido_utc": "2026-12-14T11:15+00:00",
+     "medido_utc": "2026-12-14T12:15+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 1.76
+      "metros": 1.77
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50039995/"
     },
@@ -19855,7 +19837,7 @@
      "principal": false,
      "nivel_m": 148.3,
      "cambio_24h_m": -0.02,
-     "medido_utc": "2026-12-14T11:15+00:00",
+     "medido_utc": "2026-12-14T12:15+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
