@@ -3156,7 +3156,6 @@
  ],
  "ultimo_nivel": 2,
  "mil_caribe": [
-  3,
   6,
   6,
   5,
@@ -3240,6 +3239,7 @@
   2,
   1,
   1,
+  0,
   0,
   0,
   0,
@@ -3399,14 +3399,6 @@
    "primera_vez_utc": "2026-12-14T02:10+00:00",
    "trazas": [
     {
-     "lat": 25.81,
-     "lon": -80.02,
-     "t": "2026-12-14T05:10+00:00",
-     "rumbo": 27.25,
-     "nudos": 416.0,
-     "alt": 23000
-    },
-    {
      "lat": 25.97,
      "lon": -80.29,
      "t": "2026-12-14T05:20+00:00",
@@ -3453,16 +3445,7 @@
    "visto_utc": "2026-12-14T05:10+00:00",
    "dist_pr_km": 1646,
    "primera_vez_utc": "2026-12-10T09:00+00:00",
-   "trazas": [
-    {
-     "lat": 25.79,
-     "lon": -80.33,
-     "t": "2026-12-14T05:10+00:00",
-     "rumbo": 87.18,
-     "nudos": 122.1,
-     "alt": 375
-    }
-   ]
+   "trazas": []
   },
   {
    "hex": "010230",
@@ -3477,16 +3460,7 @@
    "visto_utc": "2026-12-14T05:10+00:00",
    "dist_pr_km": 1641,
    "primera_vez_utc": "2026-12-14T02:00+00:00",
-   "trazas": [
-    {
-     "lat": 25.8,
-     "lon": -80.27,
-     "t": "2026-12-14T05:10+00:00",
-     "rumbo": null,
-     "nudos": 0.0,
-     "alt": "ground"
-    }
-   ]
+   "trazas": []
   },
   {
    "hex": "ae07e5",
@@ -6862,7 +6836,6 @@
   3,
   3,
   3,
-  3,
   2,
   2,
   2,
@@ -6892,6 +6865,7 @@
   2,
   2,
   2,
+  0,
   0,
   0,
   0,
@@ -15505,60 +15479,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "21014": {
-   "t": "2026-12-13T08:10+00:00",
-   "alt": 809,
-   "pasos_90d": 299,
-   "prom_dia": 3.32,
-   "pasos_48h": 8,
-   "min_dia_90d": 28.2,
-   "min_dia_48h": 32.0
-  },
-  "68754": {
-   "t": "2026-12-13T08:10+00:00",
-   "alt": 570,
-   "pasos_90d": 245,
-   "prom_dia": 2.72,
-   "pasos_48h": 5,
-   "min_dia_90d": 17.4,
-   "min_dia_48h": 16.5
-  },
-  "22286": {
-   "t": "2026-12-13T08:10+00:00",
-   "alt": 559,
-   "pasos_90d": 239,
-   "prom_dia": 2.66,
-   "pasos_48h": 6,
-   "min_dia_90d": 16.9,
-   "min_dia_48h": 16.5
-  },
-  "53522": {
-   "t": "2026-12-13T08:10+00:00",
-   "alt": 500,
-   "pasos_90d": 465,
-   "prom_dia": 5.17,
-   "pasos_48h": 12,
-   "min_dia_90d": 30.8,
-   "min_dia_48h": 33.0
-  },
-  "37154": {
-   "t": "2026-12-13T08:10+00:00",
-   "alt": 1498,
-   "pasos_90d": 357,
-   "prom_dia": 3.97,
-   "pasos_48h": 9,
-   "min_dia_90d": 55.4,
-   "min_dia_48h": 60.0
-  },
-  "20361": {
-   "t": "2026-12-13T08:10+00:00",
-   "alt": 21288,
-   "pasos_90d": 107,
-   "prom_dia": 1.19,
-   "pasos_48h": 2,
-   "min_dia_90d": 429.5,
-   "min_dia_48h": 360.0
-  },
   "65563": {
    "t": "2026-12-13T08:20+00:00",
    "alt": 7510,
@@ -19617,6 +19537,24 @@
    "pasos_48h": 0,
    "min_dia_90d": 1440.0,
    "min_dia_48h": 1440.0
+  },
+  "22286": {
+   "t": "2026-12-14T08:10+00:00",
+   "alt": 560,
+   "pasos_90d": 239,
+   "prom_dia": 2.66,
+   "pasos_48h": 4,
+   "min_dia_90d": 17.0,
+   "min_dia_48h": 14.5
+  },
+  "68754": {
+   "t": "2026-12-14T08:10+00:00",
+   "alt": 569,
+   "pasos_90d": 245,
+   "prom_dia": 2.72,
+   "pasos_48h": 6,
+   "min_dia_90d": 17.4,
+   "min_dia_48h": 19.0
   }
  },
  "diseno": {
@@ -19624,7 +19562,7 @@
   "fecha": "2026-12-13T00:13+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-14T08:00+00:00",
+  "t": "2026-12-14T08:10+00:00",
   "embalses": {
    "lista": [
     {
@@ -19676,12 +19614,28 @@
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50093045/"
     },
     {
+     "nombre": "Loco",
+     "municipio": "Yauco",
+     "principal": false,
+     "nivel_m": 69.47,
+     "cambio_24h_m": -0.48,
+     "medido_utc": "2026-12-14T07:45+00:00",
+     "categoria": "observacion",
+     "categoria_txt": "Observación",
+     "categoria_aaa": "seguridad",
+     "hasta_siguiente": {
+      "nivel": "Ajustes operacionales",
+      "metros": 0.59
+     },
+     "usgs": "https://waterdata.usgs.gov/monitoring-location/50128900/"
+    },
+    {
      "nombre": "Caonillas",
      "municipio": "Utuado",
      "principal": true,
      "nivel_m": 251.78,
      "cambio_24h_m": -0.0,
-     "medido_utc": "2026-12-14T06:45+00:00",
+     "medido_utc": "2026-12-14T07:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -19805,8 +19759,8 @@
      "municipio": "Juana Díaz",
      "principal": false,
      "nivel_m": 103.48,
-     "cambio_24h_m": -0.03,
-     "medido_utc": "2026-12-14T06:45+00:00",
+     "cambio_24h_m": -0.02,
+     "medido_utc": "2026-12-14T07:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -19846,34 +19800,18 @@
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50032290/"
     },
     {
-     "nombre": "Loco",
-     "municipio": "Yauco",
-     "principal": false,
-     "nivel_m": 69.49,
-     "cambio_24h_m": -0.47,
-     "medido_utc": "2026-12-14T06:45+00:00",
-     "categoria": "seguridad",
-     "categoria_txt": "Seguridad",
-     "categoria_aaa": "seguridad",
-     "hasta_siguiente": {
-      "nivel": "Observación",
-      "metros": 0.0
-     },
-     "usgs": "https://waterdata.usgs.gov/monitoring-location/50128900/"
-    },
-    {
      "nombre": "Lucchetti",
      "municipio": "Yauco",
      "principal": false,
-     "nivel_m": 172.32,
+     "nivel_m": 172.33,
      "cambio_24h_m": 0.35,
-     "medido_utc": "2026-12-14T06:45+00:00",
+     "medido_utc": "2026-12-14T07:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 1.63
+      "metros": 1.64
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50125780/"
     },
@@ -19917,17 +19855,17 @@
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50111210/"
     }
    ],
-   "indice": 9,
+   "indice": 10,
    "nivel": 0,
    "conteo": {
     "desborde": 4,
-    "seguridad": 12,
-    "observacion": 2,
+    "seguridad": 11,
+    "observacion": 3,
     "ajustes": 1,
     "control": 0,
     "fuera": 0
    },
-   "motivo": "2 en observación, 1 en ajustes operacionales",
+   "motivo": "3 en observación, 1 en ajustes operacionales",
    "grafica_aaa": "http://appweb.acueductospr.com/AAA_Embalses/ImageFiles/current_chart_20261213045503561.png",
    "fecha_grafica": "2026-12-13",
    "fuentes": [
@@ -19945,13 +19883,13 @@
    "clave": "embalses",
    "icono": "💧",
    "nombre": "Embalses de Puerto Rico",
-   "indice": 9,
+   "indice": 10,
    "nivel": 0,
    "n3": 1,
    "n24": 19,
    "base": null,
    "medios3": 0,
-   "motivo": "2 en observación, 1 en ajustes operacionales",
+   "motivo": "3 en observación, 1 en ajustes operacionales",
    "titulares": [],
    "embalses": true
   }
