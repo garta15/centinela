@@ -168,9 +168,25 @@
   "4649985d503b": "2026-12-14T21:00:36+00:00",
   "2561e370e879": "2026-12-14T21:00:36+00:00",
   "470df57cf935": "2026-12-14T22:00:35+00:00",
-  "db591b75fa29": "2026-12-14T23:00:37+00:00"
+  "db591b75fa29": "2026-12-14T23:00:37+00:00",
+  "a1268b79c4f0": "2026-12-14T23:30:10+00:00"
  },
  "historial": [
+  {
+   "id": "a1268b79c4f0",
+   "fuente": "Páginas de estado",
+   "categoria": "Interrupción servicios",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "☁️ Gigantes de la tecnología: índice 60/100 · 15 de 44 con problemas: Elastic Cloud, Meta, Cloudflare",
+   "detalle": "Elastic Cloud: Caída grave; Meta (WhatsApp, Instagram, Facebook): Problemas importantes; Cloudflare: Problemas menores; Akamai: Problemas menores; Twilio (SMS y llamadas): Problemas menores",
+   "lat": null,
+   "lon": null,
+   "url": "https://status.elastic.co",
+   "alcance": "global",
+   "seccion": "medidores",
+   "hora_utc": "2026-12-14T23:30:10+00:00"
+  },
   {
    "id": "db591b75fa29",
    "fuente": "FAA NAS (oficial)",
@@ -3155,26 +3171,10 @@
    "alcance": "global",
    "seccion": "militar",
    "hora_utc": "2026-12-05T17:40:22+00:00"
-  },
-  {
-   "id": "01904f48c007",
-   "fuente": "Energía PR",
-   "categoria": "Energía PR",
-   "nivel": 4,
-   "nivel_txt": "CRÍTICO",
-   "titulo": "Electricidad en Puerto Rico: Posible apagón general de la isla",
-   "detalle": "“Podría pasar en cualquier otra instalación”: revelan las causas del apagón general de despedida de año en 2024",
-   "lat": null,
-   "lon": null,
-   "url": "https://miluma.lumapr.com/outages/outageMap",
-   "alcance": "familia",
-   "seccion": "pr",
-   "hora_utc": "2026-12-05T17:00:30+00:00"
   }
  ],
- "ultimo_nivel": 2,
+ "ultimo_nivel": 3,
  "mil_caribe": [
-  0,
   0,
   0,
   0,
@@ -3269,6 +3269,7 @@
   4,
   3,
   2,
+  1,
   1
  ],
  "medidores_base": {
@@ -3355,6 +3356,54 @@
  },
  "log_aviones": [
   {
+   "hex": "3b775c",
+   "callsign": "CTM2075",
+   "tipo": "A400",
+   "desc": "",
+   "clase": "militar",
+   "pais": "Francia",
+   "lat": 17.71,
+   "lon": -62.79,
+   "alt": 13900,
+   "visto_utc": "2026-12-14T23:30+00:00",
+   "dist_pr_km": 406,
+   "primera_vez_utc": "2026-12-11T13:30+00:00",
+   "trazas": [
+    {
+     "lat": 15.3,
+     "lon": -61.32,
+     "t": "2026-12-14T20:40+00:00",
+     "rumbo": 325.55,
+     "nudos": 355.3,
+     "alt": 23825
+    },
+    {
+     "lat": 16.24,
+     "lon": -61.99,
+     "t": "2026-12-14T20:50+00:00",
+     "rumbo": 325.38,
+     "nudos": 411.9,
+     "alt": 25975
+    },
+    {
+     "lat": 17.16,
+     "lon": -62.65,
+     "t": "2026-12-14T21:00+00:00",
+     "rumbo": 325.3,
+     "nudos": 395.3,
+     "alt": 22650
+    },
+    {
+     "lat": 17.71,
+     "lon": -62.79,
+     "t": "2026-12-14T23:30+00:00",
+     "rumbo": 151.04,
+     "nudos": 299.4,
+     "alt": 13900
+    }
+   ]
+  },
+  {
    "hex": "0be2b0",
    "callsign": "EAGLE06",
    "tipo": "B350",
@@ -3368,14 +3417,6 @@
    "dist_pr_km": 1082,
    "primera_vez_utc": "2026-12-04T18:40+00:00",
    "trazas": [
-    {
-     "lat": 17.94,
-     "lon": -76.77,
-     "t": "2026-12-14T20:30+00:00",
-     "rumbo": null,
-     "nudos": 0.0,
-     "alt": "ground"
-    },
     {
      "lat": 17.93,
      "lon": -76.78,
@@ -3432,14 +3473,6 @@
    "dist_pr_km": 720,
    "primera_vez_utc": "2026-12-10T19:00+00:00",
    "trazas": [
-    {
-     "lat": 14.59,
-     "lon": -61.0,
-     "t": "2026-12-14T20:30+00:00",
-     "rumbo": 79.99,
-     "nudos": 51.8,
-     "alt": 50
-    },
     {
      "lat": 14.6,
      "lon": -60.99,
@@ -3987,54 +4020,6 @@
    ]
   },
   {
-   "hex": "3b775c",
-   "callsign": "CTM2075",
-   "tipo": "A400",
-   "desc": "",
-   "clase": "militar",
-   "pais": "Francia",
-   "lat": 17.16,
-   "lon": -62.65,
-   "alt": 22650,
-   "visto_utc": "2026-12-14T21:00+00:00",
-   "dist_pr_km": 434,
-   "primera_vez_utc": "2026-12-11T13:30+00:00",
-   "trazas": [
-    {
-     "lat": 14.6,
-     "lon": -60.94,
-     "t": "2026-12-14T20:30+00:00",
-     "rumbo": 80.3,
-     "nudos": 201.9,
-     "alt": 2600
-    },
-    {
-     "lat": 15.3,
-     "lon": -61.32,
-     "t": "2026-12-14T20:40+00:00",
-     "rumbo": 325.55,
-     "nudos": 355.3,
-     "alt": 23825
-    },
-    {
-     "lat": 16.24,
-     "lon": -61.99,
-     "t": "2026-12-14T20:50+00:00",
-     "rumbo": 325.38,
-     "nudos": 411.9,
-     "alt": 25975
-    },
-    {
-     "lat": 17.16,
-     "lon": -62.65,
-     "t": "2026-12-14T21:00+00:00",
-     "rumbo": 325.3,
-     "nudos": 395.3,
-     "alt": 22650
-    }
-   ]
-  },
-  {
    "hex": "adfdd7",
    "callsign": "GOFER94",
    "tipo": "C130",
@@ -4080,14 +4065,6 @@
    "dist_pr_km": 1700,
    "primera_vez_utc": "2026-12-14T20:30+00:00",
    "trazas": [
-    {
-     "lat": 27.88,
-     "lon": -81.77,
-     "t": "2026-12-14T20:30+00:00",
-     "rumbo": 117.0,
-     "nudos": 315.0,
-     "alt": 19000
-    },
     {
      "lat": 27.54,
      "lon": -80.96,
@@ -7247,7 +7224,6 @@
  },
  "tfr_base": [
   2,
-  2,
   0,
   0,
   0,
@@ -7387,6 +7363,7 @@
   4,
   4,
   4,
+  5,
   5,
   5,
   5
@@ -16228,24 +16205,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "23000": {
-   "t": "2026-12-13T23:30+00:00",
-   "alt": 1431,
-   "pasos_90d": 352,
-   "prom_dia": 3.91,
-   "pasos_48h": 7,
-   "min_dia_90d": 52.5,
-   "min_dia_48h": 51.0
-  },
-  "22647": {
-   "t": "2026-12-13T23:30+00:00",
-   "alt": 1413,
-   "pasos_90d": 348,
-   "prom_dia": 3.87,
-   "pasos_48h": 7,
-   "min_dia_90d": 51.7,
-   "min_dia_48h": 50.0
-  },
   "23790": {
    "t": "2026-12-13T23:40+00:00",
    "alt": 1417,
@@ -20059,7 +20018,7 @@
   "fecha": "2026-12-13T00:13+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-14T23:20+00:00",
+  "t": "2026-12-14T23:30+00:00",
   "embalses": {
    "lista": [
     {
