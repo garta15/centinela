@@ -157,9 +157,41 @@
   "b6426c4be281": "2026-12-14T14:00:36+00:00",
   "e127b0e5d6a6": "2026-12-14T14:00:36+00:00",
   "b536e559d7cc": "2026-12-14T15:00:34+00:00",
-  "8b8b8e9b2b2a": "2026-12-14T15:00:34+00:00"
+  "8b8b8e9b2b2a": "2026-12-14T15:00:34+00:00",
+  "abced089b887": "2026-12-14T16:00:38+00:00",
+  "de402f5f82b7": "2026-12-14T16:00:38+00:00"
  },
  "historial": [
+  {
+   "id": "de402f5f82b7",
+   "fuente": "Páginas de estado",
+   "categoria": "Interrupción servicios",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "☁️ Gigantes de la tecnología: índice 82/100 · 17 de 44 con problemas: Elastic Cloud, Microsoft Azure, Meta",
+   "detalle": "Elastic Cloud: Caída grave; Microsoft Azure: Problemas importantes; Meta (WhatsApp, Instagram, Facebook): Problemas importantes; Cloudflare: Problemas menores; Akamai: Problemas menores",
+   "lat": null,
+   "lon": null,
+   "url": "https://status.elastic.co",
+   "alcance": "global",
+   "seccion": "medidores",
+   "hora_utc": "2026-12-14T16:00:38+00:00"
+  },
+  {
+   "id": "abced089b887",
+   "fuente": "FAA NAS (oficial)",
+   "categoria": "Espacio aéreo",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "Ground stop o cierre por motivo de seguridad/comunicaciones: FLL",
+   "detalle": "!FLL 12/108 FLL AD AP CLSD TO TRANSIENT ACFT EXC 48HR PPR CTC FBO NATIONAL JETS 954-359-9900, FOUNTAINBLEAU AVIATION 954",
+   "lat": null,
+   "lon": null,
+   "url": "https://nasstatus.faa.gov/",
+   "alcance": "global",
+   "seccion": "eeuu",
+   "hora_utc": "2026-12-14T16:00:38+00:00"
+  },
   {
    "id": "8b8b8e9b2b2a",
    "fuente": "Páginas de estado",
@@ -3129,41 +3161,10 @@
    "alcance": "familia",
    "seccion": "pr",
    "hora_utc": "2026-12-05T05:00:27+00:00"
-  },
-  {
-   "id": "5ec7dc7b108c",
-   "fuente": "Energía PR",
-   "categoria": "Energía PR",
-   "nivel": 4,
-   "nivel_txt": "CRÍTICO",
-   "titulo": "Electricidad en Puerto Rico: Posible apagón general de la isla",
-   "detalle": "“Podría pasar en cualquier otra instalación”: revelan las causas del apagón general de despedida de año en 2024",
-   "lat": null,
-   "lon": null,
-   "url": "https://miluma.lumapr.com/outages/outageMap",
-   "alcance": "familia",
-   "seccion": "pr",
-   "hora_utc": "2026-12-05T04:00:28+00:00"
-  },
-  {
-   "id": "894ebb4563ab",
-   "fuente": "Energía PR",
-   "categoria": "Energía PR",
-   "nivel": 4,
-   "nivel_txt": "CRÍTICO",
-   "titulo": "Electricidad en Puerto Rico: Posible apagón general de la isla",
-   "detalle": "“Podría pasar en cualquier otra instalación”: revelan las causas del apagón general de despedida de año en 2024",
-   "lat": null,
-   "lon": null,
-   "url": "https://miluma.lumapr.com/outages/outageMap",
-   "alcance": "familia",
-   "seccion": "pr",
-   "hora_utc": "2026-12-05T03:20:24+00:00"
   }
  ],
  "ultimo_nivel": 2,
  "mil_caribe": [
-  4,
   7,
   5,
   7,
@@ -3258,7 +3259,8 @@
   2,
   3,
   4,
-  3
+  3,
+  2
  ],
  "medidores_base": {
   "telecom": [
@@ -3350,11 +3352,11 @@
    "desc": "",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 19.92,
-   "lon": -66.76,
-   "alt": 28675,
-   "visto_utc": "2026-12-14T15:40+00:00",
-   "dist_pr_km": 190,
+   "lat": 18.29,
+   "lon": -66.06,
+   "alt": 6850,
+   "visto_utc": "2026-12-14T16:00+00:00",
+   "dist_pr_km": 56,
    "primera_vez_utc": "2026-12-14T15:40+00:00",
    "trazas": [
     {
@@ -3364,6 +3366,54 @@
      "rumbo": 153.72,
      "nudos": 456.2,
      "alt": 28675
+    },
+    {
+     "lat": 18.29,
+     "lon": -66.06,
+     "t": "2026-12-14T16:00+00:00",
+     "rumbo": 152.02,
+     "nudos": 217.4,
+     "alt": 6850
+    }
+   ]
+  },
+  {
+   "hex": "ae143d",
+   "callsign": "REACH41",
+   "tipo": "C30J",
+   "desc": "",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 18.62,
+   "lon": -66.12,
+   "alt": 7125,
+   "visto_utc": "2026-12-14T16:00+00:00",
+   "dist_pr_km": 66,
+   "primera_vez_utc": "2026-12-14T14:00+00:00",
+   "trazas": [
+    {
+     "lat": 18.4,
+     "lon": -65.78,
+     "t": "2026-12-14T14:00+00:00",
+     "rumbo": 283.3,
+     "nudos": 226.1,
+     "alt": 5875
+    },
+    {
+     "lat": 18.4,
+     "lon": -66.1,
+     "t": "2026-12-14T14:10+00:00",
+     "rumbo": 80.98,
+     "nudos": 127.6,
+     "alt": 1700
+    },
+    {
+     "lat": 18.62,
+     "lon": -66.12,
+     "t": "2026-12-14T16:00+00:00",
+     "rumbo": 315.0,
+     "nudos": 231.9,
+     "alt": 7125
     }
    ]
   },
@@ -3548,38 +3598,6 @@
      "rumbo": 259.32,
      "nudos": 248.3,
      "alt": 2800
-    }
-   ]
-  },
-  {
-   "hex": "ae143d",
-   "callsign": "REACH41",
-   "tipo": "C30J",
-   "desc": "",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 18.4,
-   "lon": -66.1,
-   "alt": 1700,
-   "visto_utc": "2026-12-14T14:10+00:00",
-   "dist_pr_km": 55,
-   "primera_vez_utc": "2026-12-14T14:00+00:00",
-   "trazas": [
-    {
-     "lat": 18.4,
-     "lon": -65.78,
-     "t": "2026-12-14T14:00+00:00",
-     "rumbo": 283.3,
-     "nudos": 226.1,
-     "alt": 5875
-    },
-    {
-     "lat": 18.4,
-     "lon": -66.1,
-     "t": "2026-12-14T14:10+00:00",
-     "rumbo": 80.98,
-     "nudos": 127.6,
-     "alt": 1700
     }
    ]
   },
@@ -6867,7 +6885,6 @@
   3,
   3,
   3,
-  3,
   2,
   2,
   2,
@@ -6978,6 +6995,7 @@
   1,
   1,
   1,
+  2,
   2,
   2,
   2,
@@ -16511,42 +16529,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "55978": {
-   "t": "2026-12-13T16:00+00:00",
-   "alt": 495,
-   "pasos_90d": 227,
-   "prom_dia": 2.52,
-   "pasos_48h": 5,
-   "min_dia_90d": 14.5,
-   "min_dia_48h": 15.0
-  },
-  "65945": {
-   "t": "2026-12-13T16:00+00:00",
-   "alt": 502,
-   "pasos_90d": 227,
-   "prom_dia": 2.52,
-   "pasos_48h": 5,
-   "min_dia_90d": 14.9,
-   "min_dia_48h": 15.5
-  },
-  "A1400": {
-   "t": "2026-12-13T16:00+00:00",
-   "alt": 586,
-   "pasos_90d": 250,
-   "prom_dia": 2.78,
-   "pasos_48h": 6,
-   "min_dia_90d": 18.1,
-   "min_dia_48h": 18.0
-  },
-  "69646": {
-   "t": "2026-12-13T16:00+00:00",
-   "alt": 487,
-   "pasos_90d": 224,
-   "prom_dia": 2.49,
-   "pasos_48h": 5,
-   "min_dia_90d": 14.2,
-   "min_dia_48h": 14.0
-  },
   "20235": {
    "t": "2026-12-13T16:10+00:00",
    "alt": 1405,
@@ -20290,6 +20272,24 @@
    "pasos_48h": 2,
    "min_dia_90d": 439.4,
    "min_dia_48h": 447.5
+  },
+  "23908": {
+   "t": "2026-12-14T16:00+00:00",
+   "alt": 1139,
+   "pasos_90d": 363,
+   "prom_dia": 4.03,
+   "pasos_48h": 8,
+   "min_dia_90d": 44.1,
+   "min_dia_48h": 47.0
+  },
+  "10893": {
+   "t": "2026-12-14T16:00+00:00",
+   "alt": 19618,
+   "pasos_90d": 122,
+   "prom_dia": 1.36,
+   "pasos_48h": 2,
+   "min_dia_90d": 400.4,
+   "min_dia_48h": 322.5
   }
  },
  "diseno": {
@@ -20297,7 +20297,7 @@
   "fecha": "2026-12-13T00:13+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-14T15:50+00:00",
+  "t": "2026-12-14T16:00+00:00",
   "embalses": {
    "lista": [
     {
