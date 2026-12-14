@@ -1,6 +1,5 @@
 {
  "enviadas": {
-  "51fa6925f185": "2026-12-07T18:00:38+00:00",
   "5c66898670ad": "2026-12-07T18:20:26+00:00",
   "9e7d61be0e52": "2026-12-07T19:41:09+00:00",
   "4f9e05c81cc7": "2026-12-07T20:00:33+00:00",
@@ -159,9 +158,41 @@
   "abced089b887": "2026-12-14T16:00:38+00:00",
   "de402f5f82b7": "2026-12-14T16:00:38+00:00",
   "e5b7ba9e8f80": "2026-12-14T17:00:36+00:00",
-  "495367e2ef23": "2026-12-14T17:00:36+00:00"
+  "495367e2ef23": "2026-12-14T17:00:36+00:00",
+  "b40dd1dd9f05": "2026-12-14T18:00:42+00:00",
+  "db58706ac167": "2026-12-14T18:00:42+00:00"
  },
  "historial": [
+  {
+   "id": "db58706ac167",
+   "fuente": "Páginas de estado",
+   "categoria": "Interrupción servicios",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "☁️ Gigantes de la tecnología: índice 60/100 · 15 de 44 con problemas: Elastic Cloud, Meta, Cloudflare",
+   "detalle": "Elastic Cloud: Caída grave; Meta (WhatsApp, Instagram, Facebook): Problemas importantes; Cloudflare: Problemas menores; Akamai: Problemas menores; Twilio (SMS y llamadas): Problemas menores",
+   "lat": null,
+   "lon": null,
+   "url": "https://status.elastic.co",
+   "alcance": "global",
+   "seccion": "medidores",
+   "hora_utc": "2026-12-14T18:00:42+00:00"
+  },
+  {
+   "id": "b40dd1dd9f05",
+   "fuente": "FAA NAS (oficial)",
+   "categoria": "Espacio aéreo",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "Ground stop o cierre por motivo de seguridad/comunicaciones: FLL",
+   "detalle": "!FLL 12/108 FLL AD AP CLSD TO TRANSIENT ACFT EXC 48HR PPR CTC FBO NATIONAL JETS 954-359-9900, FOUNTAINBLEAU AVIATION 954",
+   "lat": null,
+   "lon": null,
+   "url": "https://nasstatus.faa.gov/",
+   "alcance": "global",
+   "seccion": "eeuu",
+   "hora_utc": "2026-12-14T18:00:42+00:00"
+  },
   {
    "id": "495367e2ef23",
    "fuente": "Páginas de estado",
@@ -3131,36 +3162,6 @@
    "alcance": "familia",
    "seccion": "pr",
    "hora_utc": "2026-12-05T09:00:30+00:00"
-  },
-  {
-   "id": "15296be3152c",
-   "fuente": "Energía PR",
-   "categoria": "Energía PR",
-   "nivel": 4,
-   "nivel_txt": "CRÍTICO",
-   "titulo": "Electricidad en Puerto Rico: Posible apagón general de la isla",
-   "detalle": "“Podría pasar en cualquier otra instalación”: revelan las causas del apagón general de despedida de año en 2024",
-   "lat": null,
-   "lon": null,
-   "url": "https://miluma.lumapr.com/outages/outageMap",
-   "alcance": "familia",
-   "seccion": "pr",
-   "hora_utc": "2026-12-05T08:00:31+00:00"
-  },
-  {
-   "id": "bcf9b0bef804",
-   "fuente": "Energía PR",
-   "categoria": "Energía PR",
-   "nivel": 4,
-   "nivel_txt": "CRÍTICO",
-   "titulo": "Electricidad en Puerto Rico: Posible apagón general de la isla",
-   "detalle": "“Podría pasar en cualquier otra instalación”: revelan las causas del apagón general de despedida de año en 2024",
-   "lat": null,
-   "lon": null,
-   "url": "https://miluma.lumapr.com/outages/outageMap",
-   "alcance": "familia",
-   "seccion": "pr",
-   "hora_utc": "2026-12-05T07:00:27+00:00"
   }
  ],
  "ultimo_nivel": 2,
@@ -6899,7 +6900,6 @@
   3,
   3,
   3,
-  3,
   2,
   2,
   2,
@@ -7010,6 +7010,7 @@
   1,
   1,
   1,
+  2,
   2,
   2,
   2,
@@ -16555,33 +16556,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "65852": {
-   "t": "2026-12-13T18:00+00:00",
-   "alt": 599,
-   "pasos_90d": 547,
-   "prom_dia": 6.08,
-   "pasos_48h": 13,
-   "min_dia_90d": 40.7,
-   "min_dia_48h": 43.0
-  },
-  "22037": {
-   "t": "2026-12-13T18:00+00:00",
-   "alt": 1420,
-   "pasos_90d": 348,
-   "prom_dia": 3.87,
-   "pasos_48h": 8,
-   "min_dia_90d": 52.0,
-   "min_dia_48h": 53.0
-  },
-  "19907": {
-   "t": "2026-12-13T18:00+00:00",
-   "alt": 1486,
-   "pasos_90d": 366,
-   "prom_dia": 4.07,
-   "pasos_48h": 8,
-   "min_dia_90d": 56.9,
-   "min_dia_48h": 59.5
-  },
   "20552": {
    "t": "2026-12-13T18:10+00:00",
    "alt": 1444,
@@ -20341,7 +20315,7 @@
   "fecha": "2026-12-13T00:13+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-14T17:50+00:00",
+  "t": "2026-12-14T18:00+00:00",
   "embalses": {
    "lista": [
     {
