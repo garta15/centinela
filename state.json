@@ -3163,7 +3163,6 @@
  ],
  "ultimo_nivel": 2,
  "mil_caribe": [
-  3,
   4,
   7,
   5,
@@ -3258,7 +3257,8 @@
   1,
   2,
   3,
-  4
+  4,
+  3
  ],
  "medidores_base": {
   "telecom": [
@@ -3343,6 +3343,30 @@
   ]
  },
  "log_aviones": [
+  {
+   "hex": "ae11fa",
+   "callsign": "BOXER44",
+   "tipo": "B737",
+   "desc": "",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 19.92,
+   "lon": -66.76,
+   "alt": 28675,
+   "visto_utc": "2026-12-14T15:40+00:00",
+   "dist_pr_km": 190,
+   "primera_vez_utc": "2026-12-14T15:40+00:00",
+   "trazas": [
+    {
+     "lat": 19.92,
+     "lon": -66.76,
+     "t": "2026-12-14T15:40+00:00",
+     "rumbo": 153.72,
+     "nudos": 456.2,
+     "alt": 28675
+    }
+   ]
+  },
   {
    "hex": "3b775c",
    "callsign": "CTM2075",
@@ -6453,21 +6477,6 @@
    "dist_pr_km": 56,
    "primera_vez_utc": "2026-12-08T23:30+00:00",
    "trazas": []
-  },
-  {
-   "hex": "ae0115",
-   "callsign": "TEAL25",
-   "tipo": "C30J",
-   "desc": "",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 27.61,
-   "lon": -87.56,
-   "alt": 25000,
-   "visto_utc": "2026-12-08T23:50+00:00",
-   "dist_pr_km": 2383,
-   "primera_vez_utc": "2026-12-08T23:50+00:00",
-   "trazas": []
   }
  ],
  "log_buques": [
@@ -6860,7 +6869,6 @@
   3,
   3,
   3,
-  3,
   2,
   2,
   2,
@@ -6971,6 +6979,7 @@
   1,
   1,
   1,
+  2,
   2,
   2,
   2,
@@ -16502,33 +16511,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "47695": {
-   "t": "2026-12-13T15:40+00:00",
-   "alt": 976,
-   "pasos_90d": 335,
-   "prom_dia": 3.72,
-   "pasos_48h": 8,
-   "min_dia_90d": 38.4,
-   "min_dia_48h": 42.0
-  },
-  "47691": {
-   "t": "2026-12-13T15:40+00:00",
-   "alt": 977,
-   "pasos_90d": 334,
-   "prom_dia": 3.71,
-   "pasos_48h": 8,
-   "min_dia_90d": 38.5,
-   "min_dia_48h": 42.5
-  },
-  "47693": {
-   "t": "2026-12-13T15:40+00:00",
-   "alt": 978,
-   "pasos_90d": 335,
-   "prom_dia": 3.72,
-   "pasos_48h": 8,
-   "min_dia_90d": 38.6,
-   "min_dia_48h": 42.5
-  },
   "21983": {
    "t": "2026-12-13T15:50+00:00",
    "alt": 1468,
@@ -20299,6 +20281,33 @@
    "pasos_48h": 5,
    "min_dia_90d": 18.8,
    "min_dia_48h": 19.5
+  },
+  "22689": {
+   "t": "2026-12-14T15:40+00:00",
+   "alt": 1414,
+   "pasos_90d": 353,
+   "prom_dia": 3.92,
+   "pasos_48h": 7,
+   "min_dia_90d": 51.8,
+   "min_dia_48h": 50.5
+  },
+  "28521": {
+   "t": "2026-12-14T15:40+00:00",
+   "alt": 915,
+   "pasos_90d": 303,
+   "prom_dia": 3.37,
+   "pasos_48h": 8,
+   "min_dia_90d": 31.7,
+   "min_dia_48h": 34.0
+  },
+  "20185": {
+   "t": "2026-12-14T15:40+00:00",
+   "alt": 21571,
+   "pasos_90d": 105,
+   "prom_dia": 1.17,
+   "pasos_48h": 2,
+   "min_dia_90d": 432.6,
+   "min_dia_48h": 280.0
   }
  },
  "diseno": {
@@ -20306,7 +20315,7 @@
   "fecha": "2026-12-13T00:13+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-14T15:30+00:00",
+  "t": "2026-12-14T15:40+00:00",
   "embalses": {
    "lista": [
     {
@@ -20591,7 +20600,7 @@
      "principal": false,
      "nivel_m": 148.3,
      "cambio_24h_m": -0.02,
-     "medido_utc": "2026-12-14T14:15+00:00",
+     "medido_utc": "2026-12-14T15:15+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
