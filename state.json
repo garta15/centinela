@@ -177,9 +177,25 @@
   "71098e959684": "2026-12-15T01:00:43+00:00",
   "82a592a50574": "2026-12-15T01:00:43+00:00",
   "07e169b44818": "2026-12-15T02:00:30+00:00",
-  "afb1c2bca7dc": "2026-12-15T03:00:35+00:00"
+  "afb1c2bca7dc": "2026-12-15T03:00:35+00:00",
+  "c2850f6ab369": "2026-12-15T04:00:43+00:00"
  },
  "historial": [
+  {
+   "id": "c2850f6ab369",
+   "fuente": "FAA NAS (oficial)",
+   "categoria": "Espacio aéreo",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "Ground stop o cierre por motivo de seguridad/comunicaciones: FLL",
+   "detalle": "!FLL 12/108 FLL AD AP CLSD TO TRANSIENT ACFT EXC 48HR PPR CTC FBO NATIONAL JETS 954-359-9900, FOUNTAINBLEAU AVIATION 954",
+   "lat": null,
+   "lon": null,
+   "url": "https://nasstatus.faa.gov/",
+   "alcance": "global",
+   "seccion": "eeuu",
+   "hora_utc": "2026-12-15T04:00:43+00:00"
+  },
   {
    "id": "afb1c2bca7dc",
    "fuente": "FAA NAS (oficial)",
@@ -3164,26 +3180,10 @@
    "alcance": "familia",
    "seccion": "eeuu",
    "hora_utc": "2026-12-06T18:12:05+00:00"
-  },
-  {
-   "id": "77e321c275e2",
-   "fuente": "IODA",
-   "categoria": "Interrupción internet",
-   "nivel": 3,
-   "nivel_txt": "ALTO",
-   "titulo": "Caída del proveedor AS396982 (GOOGLE-CLOUD-PLATFORM) (US): -80%",
-   "detalle": "Fuente de datos: merit-nt",
-   "lat": null,
-   "lon": null,
-   "url": "https://ioda.inetintel.cc.gatech.edu/asn/396982",
-   "alcance": "familia",
-   "seccion": "eeuu",
-   "hora_utc": "2026-12-06T16:00:31+00:00"
   }
  ],
  "ultimo_nivel": 2,
  "mil_caribe": [
-  1,
   1,
   1,
   0,
@@ -3278,7 +3278,8 @@
   1,
   1,
   0,
-  0
+  0,
+  2
  ],
  "medidores_base": {
   "telecom": [
@@ -3363,6 +3364,54 @@
   ]
  },
  "log_aviones": [
+  {
+   "hex": "ae53f6",
+   "callsign": "NH4",
+   "tipo": "V22",
+   "desc": "V-22 Osprey",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 26.58,
+   "lon": -80.03,
+   "alt": 1050,
+   "visto_utc": "2026-12-15T04:00+00:00",
+   "dist_pr_km": 1663,
+   "primera_vez_utc": "2026-12-10T19:40+00:00",
+   "trazas": [
+    {
+     "lat": 26.58,
+     "lon": -80.03,
+     "t": "2026-12-15T04:00+00:00",
+     "rumbo": 180.0,
+     "nudos": 175.0,
+     "alt": 1050
+    }
+   ]
+  },
+  {
+   "hex": "ae2fad",
+   "callsign": "RCH4189",
+   "tipo": "C17",
+   "desc": "C-17 (transporte)",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 27.46,
+   "lon": -80.16,
+   "alt": 12450,
+   "visto_utc": "2026-12-15T04:00+00:00",
+   "dist_pr_km": 1727,
+   "primera_vez_utc": "2026-12-15T04:00+00:00",
+   "trazas": [
+    {
+     "lat": 27.46,
+     "lon": -80.16,
+     "t": "2026-12-15T04:00+00:00",
+     "rumbo": 169.0,
+     "nudos": 275.0,
+     "alt": 12450
+    }
+   ]
+  },
   {
    "hex": "3b7542",
    "callsign": "CTM0021",
@@ -3490,14 +3539,6 @@
    "primera_vez_utc": "2026-12-15T00:00+00:00",
    "trazas": [
     {
-     "lat": 23.64,
-     "lon": -78.35,
-     "t": "2026-12-15T01:00+00:00",
-     "rumbo": 343.98,
-     "nudos": 413.0,
-     "alt": 42975
-    },
-    {
      "lat": 24.74,
      "lon": -78.59,
      "t": "2026-12-15T01:10+00:00",
@@ -3593,14 +3634,6 @@
    "dist_pr_km": 1676,
    "primera_vez_utc": "2026-12-13T21:50+00:00",
    "trazas": [
-    {
-     "lat": 26.29,
-     "lon": -80.16,
-     "t": "2026-12-15T01:00+00:00",
-     "rumbo": 324.0,
-     "nudos": 265.0,
-     "alt": 5025
-    },
     {
      "lat": 26.68,
      "lon": -80.11,
@@ -3759,21 +3792,6 @@
    "visto_utc": "2026-12-14T22:40+00:00",
    "dist_pr_km": 1689,
    "primera_vez_utc": "2026-12-12T19:20+00:00",
-   "trazas": []
-  },
-  {
-   "hex": "ae53f6",
-   "callsign": "168327",
-   "tipo": "V22",
-   "desc": "V-22 Osprey",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 26.63,
-   "lon": -80.19,
-   "alt": 1500,
-   "visto_utc": "2026-12-14T22:30+00:00",
-   "dist_pr_km": 1680,
-   "primera_vez_utc": "2026-12-10T19:40+00:00",
    "trazas": []
   },
   {
@@ -6505,21 +6523,6 @@
    "dist_pr_km": 1667,
    "primera_vez_utc": "2026-11-22T15:16+00:00",
    "trazas": []
-  },
-  {
-   "hex": "ae5361",
-   "callsign": "GAGE88",
-   "tipo": "H60",
-   "desc": "",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 25.91,
-   "lon": -80.28,
-   "alt": -125,
-   "visto_utc": "2026-12-10T00:20+00:00",
-   "dist_pr_km": 1648,
-   "primera_vez_utc": "2026-12-09T23:20+00:00",
-   "trazas": []
   }
  ],
  "log_buques": [
@@ -6950,7 +6953,6 @@
   0,
   0,
   0,
-  0,
   1,
   1,
   1,
@@ -7047,6 +7049,7 @@
   5,
   5,
   5,
+  6,
   6,
   6
  ],
@@ -15887,42 +15890,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "21875": {
-   "t": "2026-12-14T04:00+00:00",
-   "alt": 973,
-   "pasos_90d": 300,
-   "prom_dia": 3.33,
-   "pasos_48h": 6,
-   "min_dia_90d": 34.1,
-   "min_dia_48h": 32.0
-  },
-  "23092": {
-   "t": "2026-12-14T04:00+00:00",
-   "alt": 1010,
-   "pasos_90d": 316,
-   "prom_dia": 3.51,
-   "pasos_48h": 7,
-   "min_dia_90d": 35.4,
-   "min_dia_48h": 33.0
-  },
-  "40109": {
-   "t": "2026-12-14T04:00+00:00",
-   "alt": 943,
-   "pasos_90d": 328,
-   "prom_dia": 3.64,
-   "pasos_48h": 8,
-   "min_dia_90d": 36.7,
-   "min_dia_48h": 40.0
-  },
-  "40110": {
-   "t": "2026-12-14T04:00+00:00",
-   "alt": 900,
-   "pasos_90d": 317,
-   "prom_dia": 3.52,
-   "pasos_48h": 8,
-   "min_dia_90d": 34.7,
-   "min_dia_48h": 38.0
-  },
   "68827": {
    "t": "2026-12-14T04:10+00:00",
    "alt": 278,
@@ -19747,6 +19714,24 @@
    "pasos_48h": 5,
    "min_dia_90d": 23.0,
    "min_dia_48h": 27.0
+  },
+  "40555": {
+   "t": "2026-12-15T04:00+00:00",
+   "alt": 749,
+   "pasos_90d": 260,
+   "prom_dia": 2.89,
+   "pasos_48h": 5,
+   "min_dia_90d": 25.0,
+   "min_dia_48h": 23.0
+  },
+  "60458": {
+   "t": "2026-12-15T04:00+00:00",
+   "alt": 454,
+   "pasos_90d": 434,
+   "prom_dia": 4.82,
+   "pasos_48h": 9,
+   "min_dia_90d": 26.9,
+   "min_dia_48h": 28.5
   }
  },
  "diseno": {
@@ -19754,22 +19739,22 @@
   "fecha": "2026-12-13T00:13+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-15T03:50+00:00",
+  "t": "2026-12-15T04:00+00:00",
   "embalses": {
    "lista": [
     {
      "nombre": "La Plata",
      "municipio": "Toa Alta",
      "principal": true,
-     "nivel_m": 41.34,
+     "nivel_m": 41.33,
      "cambio_24h_m": -0.11,
-     "medido_utc": "2026-12-15T02:45+00:00",
+     "medido_utc": "2026-12-15T03:45+00:00",
      "categoria": "ajustes",
      "categoria_txt": "Ajustes operacionales",
      "categoria_aaa": "ajustes",
      "hasta_siguiente": {
       "nivel": "Control",
-      "metros": 0.84
+      "metros": 0.83
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50045000/"
     },
@@ -19778,8 +19763,8 @@
      "municipio": "Cidra",
      "principal": true,
      "nivel_m": 401.16,
-     "cambio_24h_m": 0.01,
-     "medido_utc": "2026-12-15T02:45+00:00",
+     "cambio_24h_m": 0.02,
+     "medido_utc": "2026-12-15T03:45+00:00",
      "categoria": "observacion",
      "categoria_txt": "Observación",
      "categoria_aaa": "observacion",
@@ -19795,7 +19780,7 @@
      "principal": true,
      "nivel_m": 61.66,
      "cambio_24h_m": 0.06,
-     "medido_utc": "2026-12-15T02:45+00:00",
+     "medido_utc": "2026-12-15T03:45+00:00",
      "categoria": "observacion",
      "categoria_txt": "Observación",
      "categoria_aaa": "observacion",
@@ -19811,7 +19796,7 @@
      "principal": true,
      "nivel_m": 251.78,
      "cambio_24h_m": 0.01,
-     "medido_utc": "2026-12-15T02:45+00:00",
+     "medido_utc": "2026-12-15T03:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -19827,7 +19812,7 @@
      "principal": true,
      "nivel_m": 40.92,
      "cambio_24h_m": 0.05,
-     "medido_utc": "2026-12-15T03:35+00:00",
+     "medido_utc": "2026-12-15T03:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -19841,15 +19826,15 @@
      "nombre": "Cerrillos",
      "municipio": "Ponce",
      "principal": true,
-     "nivel_m": 165.76,
+     "nivel_m": 165.75,
      "cambio_24h_m": -0.05,
-     "medido_utc": "2026-12-15T02:45+00:00",
+     "medido_utc": "2026-12-15T03:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 4.86
+      "metros": 4.85
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50113950/"
     },
@@ -19859,7 +19844,7 @@
      "principal": true,
      "nivel_m": 88.84,
      "cambio_24h_m": -0.22,
-     "medido_utc": "2026-12-15T03:15+00:00",
+     "medido_utc": "2026-12-15T03:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -19875,7 +19860,7 @@
      "principal": true,
      "nivel_m": 195.91,
      "cambio_24h_m": -0.02,
-     "medido_utc": "2026-12-15T02:45+00:00",
+     "medido_utc": "2026-12-15T03:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -19920,7 +19905,7 @@
      "principal": false,
      "nivel_m": 735.87,
      "cambio_24h_m": 0.0,
-     "medido_utc": "2026-12-15T02:45+00:00",
+     "medido_utc": "2026-12-15T03:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -19936,7 +19921,7 @@
      "principal": false,
      "nivel_m": 103.47,
      "cambio_24h_m": -0.02,
-     "medido_utc": "2026-12-15T02:45+00:00",
+     "medido_utc": "2026-12-15T03:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -19950,15 +19935,15 @@
      "nombre": "Guayo",
      "municipio": "Lares",
      "principal": false,
-     "nivel_m": 443.66,
-     "cambio_24h_m": -0.27,
-     "medido_utc": "2026-12-15T02:45+00:00",
+     "nivel_m": 443.65,
+     "cambio_24h_m": -0.28,
+     "medido_utc": "2026-12-15T03:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 1.7
+      "metros": 1.69
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50141500/"
     },
@@ -19968,7 +19953,7 @@
      "principal": false,
      "nivel_m": 902.43,
      "cambio_24h_m": 0.0,
-     "medido_utc": "2026-12-15T02:45+00:00",
+     "medido_utc": "2026-12-15T03:45+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -19979,15 +19964,15 @@
      "nombre": "Loco",
      "municipio": "Yauco",
      "principal": false,
-     "nivel_m": 69.79,
-     "cambio_24h_m": 0.22,
-     "medido_utc": "2026-12-15T02:45+00:00",
+     "nivel_m": 69.76,
+     "cambio_24h_m": 0.21,
+     "medido_utc": "2026-12-15T03:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 0.3
+      "metros": 0.27
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50128900/"
     },
@@ -19995,15 +19980,15 @@
      "nombre": "Lucchetti",
      "municipio": "Yauco",
      "principal": false,
-     "nivel_m": 172.47,
+     "nivel_m": 172.48,
      "cambio_24h_m": 0.2,
-     "medido_utc": "2026-12-15T02:45+00:00",
+     "medido_utc": "2026-12-15T03:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 1.78
+      "metros": 1.79
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50125780/"
     },
@@ -20013,7 +19998,7 @@
      "principal": false,
      "nivel_m": 736.23,
      "cambio_24h_m": 0.0,
-     "medido_utc": "2026-12-15T02:45+00:00",
+     "medido_utc": "2026-12-15T03:45+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
