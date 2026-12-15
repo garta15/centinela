@@ -181,9 +181,25 @@
   "c2850f6ab369": "2026-12-15T04:00:43+00:00",
   "2cc62728ddc9": "2026-12-15T05:00:50+00:00",
   "3abe47e5be1c": "2026-12-15T06:00:37+00:00",
-  "6de7bdc36135": "2026-12-15T07:00:38+00:00"
+  "6de7bdc36135": "2026-12-15T07:00:38+00:00",
+  "47e49fafb73f": "2026-12-15T07:20:26+00:00"
  },
  "historial": [
+  {
+   "id": "47e49fafb73f",
+   "fuente": "Páginas de estado",
+   "categoria": "Interrupción servicios",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "☁️ Gigantes de la tecnología: índice 76/100 · 14 de 44 con problemas: Box, Elastic Cloud, Meta",
+   "detalle": "Box: Caída grave; Elastic Cloud: Caída grave; Meta (WhatsApp, Instagram, Facebook): Problemas importantes; Cloudflare: Problemas menores; Akamai: Problemas menores",
+   "lat": null,
+   "lon": null,
+   "url": "https://status.box.com",
+   "alcance": "global",
+   "seccion": "medidores",
+   "hora_utc": "2026-12-15T07:20:26+00:00"
+  },
   {
    "id": "6de7bdc36135",
    "fuente": "FAA NAS (oficial)",
@@ -3168,26 +3184,10 @@
    "alcance": "global",
    "seccion": "medidores",
    "hora_utc": "2026-12-07T00:50:28+00:00"
-  },
-  {
-   "id": "7b2bd01b8075",
-   "fuente": "IODA",
-   "categoria": "Interrupción internet",
-   "nivel": 3,
-   "nivel_txt": "ALTO",
-   "titulo": "Caída del proveedor AS396982 (GOOGLE-CLOUD-PLATFORM) (US): -76%",
-   "detalle": "Fuente de datos: merit-nt",
-   "lat": null,
-   "lon": null,
-   "url": "https://ioda.inetintel.cc.gatech.edu/asn/396982",
-   "alcance": "familia",
-   "seccion": "eeuu",
-   "hora_utc": "2026-12-06T20:00:33+00:00"
   }
  ],
- "ultimo_nivel": 2,
+ "ultimo_nivel": 3,
  "mil_caribe": [
-  1,
   1,
   2,
   3,
@@ -3281,6 +3281,7 @@
   1,
   1,
   1,
+  0,
   0,
   0
  ],
@@ -3565,14 +3566,6 @@
    "dist_pr_km": 1590,
    "primera_vez_utc": "2026-12-13T22:10+00:00",
    "trazas": [
-    {
-     "lat": 26.68,
-     "lon": -80.11,
-     "t": "2026-12-15T04:20+00:00",
-     "rumbo": null,
-     "nudos": 29.5,
-     "alt": "ground"
-    },
     {
      "lat": 27.17,
      "lon": -79.29,
@@ -6910,7 +6903,6 @@
   0,
   0,
   0,
-  0,
   1,
   1,
   1,
@@ -7020,6 +7012,7 @@
   5,
   5,
   5,
+  4,
   4,
   4,
   4,
@@ -15009,7 +15002,7 @@
  },
  "log_buques_ais": {},
  "defcon_cache": {
-  "t": "2026-12-15T06:20+00:00",
+  "t": "2026-12-15T07:20+00:00",
   "d": {
    "defcon": 3,
    "codigo": "Round House",
@@ -15037,20 +15030,11 @@
     "Diplomático": 7
    },
    "cambio": "Dec 15, 2026",
-   "leido_utc": "2026-12-15T06:20+00:00"
+   "leido_utc": "2026-12-15T07:20+00:00"
   }
  },
  "med_ver": 4,
  "sat_pasos": {
-  "43446": {
-   "t": "2026-12-14T07:20+00:00",
-   "alt": 35294,
-   "pasos_90d": 3,
-   "prom_dia": 0.03,
-   "pasos_48h": 0,
-   "min_dia_90d": 522.4,
-   "min_dia_48h": 1440.0
-  },
   "63290": {
    "t": "2026-12-14T07:30+00:00",
    "alt": 1495,
@@ -18983,6 +18967,51 @@
    "pasos_48h": 12,
    "min_dia_90d": 31.2,
    "min_dia_48h": 31.0
+  },
+  "39410": {
+   "t": "2026-12-15T07:20+00:00",
+   "alt": 1211,
+   "pasos_90d": 350,
+   "prom_dia": 3.89,
+   "pasos_48h": 7,
+   "min_dia_90d": 44.2,
+   "min_dia_48h": 43.0
+  },
+  "40275": {
+   "t": "2026-12-15T07:20+00:00",
+   "alt": 1212,
+   "pasos_90d": 349,
+   "prom_dia": 3.88,
+   "pasos_48h": 8,
+   "min_dia_90d": 44.0,
+   "min_dia_48h": 41.0
+  },
+  "68758": {
+   "t": "2026-12-15T07:20+00:00",
+   "alt": 543,
+   "pasos_90d": 235,
+   "prom_dia": 2.61,
+   "pasos_48h": 6,
+   "min_dia_90d": 16.4,
+   "min_dia_48h": 17.5
+  },
+  "A1670": {
+   "t": "2026-12-15T07:20+00:00",
+   "alt": 925,
+   "pasos_90d": 407,
+   "prom_dia": 4.52,
+   "pasos_48h": 9,
+   "min_dia_90d": 44.2,
+   "min_dia_48h": 44.5
+  },
+  "43446": {
+   "t": "2026-12-15T07:20+00:00",
+   "alt": 35288,
+   "pasos_90d": 3,
+   "prom_dia": 0.03,
+   "pasos_48h": 0,
+   "min_dia_90d": 538.4,
+   "min_dia_48h": 1440.0
   }
  },
  "diseno": {
@@ -18990,7 +19019,7 @@
   "fecha": "2026-12-13T00:13+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-15T07:10+00:00",
+  "t": "2026-12-15T07:20+00:00",
   "embalses": {
    "lista": [
     {
