@@ -3198,7 +3198,6 @@
  ],
  "ultimo_nivel": 2,
  "mil_caribe": [
-  2,
   3,
   2,
   2,
@@ -3293,7 +3292,8 @@
   2,
   1,
   1,
-  2
+  2,
+  1
  ],
  "medidores_base": {
   "telecom": [
@@ -3379,6 +3379,38 @@
  },
  "log_aviones": [
   {
+   "hex": "ae6cf0",
+   "callsign": "C6062",
+   "tipo": "H60",
+   "desc": "",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 18.43,
+   "lon": -66.16,
+   "alt": 1625,
+   "visto_utc": "2026-12-15T17:05+00:00",
+   "dist_pr_km": 51,
+   "primera_vez_utc": "2026-12-15T00:20+00:00",
+   "trazas": [
+    {
+     "lat": 18.43,
+     "lon": -66.31,
+     "t": "2026-12-15T17:00+00:00",
+     "rumbo": 90.67,
+     "nudos": 85.0,
+     "alt": 2875
+    },
+    {
+     "lat": 18.43,
+     "lon": -66.16,
+     "t": "2026-12-15T17:05+00:00",
+     "rumbo": 92.39,
+     "nudos": 96.1,
+     "alt": 1625
+    }
+   ]
+  },
+  {
    "hex": "ae4ae1",
    "callsign": "C2709",
    "tipo": "C27J",
@@ -3407,30 +3439,6 @@
      "rumbo": null,
      "nudos": 0.0,
      "alt": "ground"
-    }
-   ]
-  },
-  {
-   "hex": "ae6cf0",
-   "callsign": "C6062",
-   "tipo": "H60",
-   "desc": "",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 18.43,
-   "lon": -66.31,
-   "alt": 2875,
-   "visto_utc": "2026-12-15T17:00+00:00",
-   "dist_pr_km": 38,
-   "primera_vez_utc": "2026-12-15T00:20+00:00",
-   "trazas": [
-    {
-     "lat": 18.43,
-     "lon": -66.31,
-     "t": "2026-12-15T17:00+00:00",
-     "rumbo": 90.67,
-     "nudos": 85.0,
-     "alt": 2875
     }
    ]
   },
@@ -7157,7 +7165,6 @@
   2,
   2,
   2,
-  2,
   3,
   3,
   3,
@@ -7218,6 +7225,7 @@
   5,
   5,
   5,
+  4,
   4,
   4,
   4,
@@ -19190,7 +19198,7 @@
   "fecha": "2026-12-13T00:13+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-15T17:00+00:00",
+  "t": "2026-12-15T17:05+00:00",
   "embalses": {
    "lista": [
     {
@@ -19246,8 +19254,8 @@
      "municipio": "Utuado",
      "principal": true,
      "nivel_m": 251.78,
-     "cambio_24h_m": 0.0,
-     "medido_utc": "2026-12-15T15:45+00:00",
+     "cambio_24h_m": 0.01,
+     "medido_utc": "2026-12-15T16:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
