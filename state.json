@@ -3194,7 +3194,6 @@
  ],
  "ultimo_nivel": 2,
  "mil_caribe": [
-  3,
   4,
   4,
   3,
@@ -3289,7 +3288,8 @@
   1,
   2,
   4,
-  2
+  2,
+  1
  ],
  "medidores_base": {
   "telecom": [
@@ -3374,6 +3374,30 @@
   ]
  },
  "log_aviones": [
+  {
+   "hex": "ae4ec9",
+   "callsign": "168764",
+   "tipo": "P8",
+   "desc": "P-8 Poseidon (patrulla marítima)",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 27.99,
+   "lon": -80.71,
+   "alt": 2075,
+   "visto_utc": "2026-12-15T13:40+00:00",
+   "dist_pr_km": 1804,
+   "primera_vez_utc": "2026-12-15T13:40+00:00",
+   "trazas": [
+    {
+     "lat": 27.99,
+     "lon": -80.71,
+     "t": "2026-12-15T13:40+00:00",
+     "rumbo": 266.34,
+     "nudos": 219.4,
+     "alt": 2075
+    }
+   ]
+  },
   {
    "hex": "ae0751",
    "callsign": "GTMO842",
@@ -6492,21 +6516,6 @@
    "dist_pr_km": 2226,
    "primera_vez_utc": "2026-12-10T15:01+00:00",
    "trazas": []
-  },
-  {
-   "hex": "adfe51",
-   "callsign": "PAT322",
-   "tipo": "BE20",
-   "desc": "",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 27.77,
-   "lon": -82.55,
-   "alt": 3350,
-   "visto_utc": "2026-12-10T06:10+00:00",
-   "dist_pr_km": 1945,
-   "primera_vez_utc": "2026-12-10T05:10+00:00",
-   "trazas": []
   }
  ],
  "log_buques": [
@@ -6929,7 +6938,6 @@
   2,
   2,
   2,
-  2,
   3,
   3,
   3,
@@ -6990,6 +6998,7 @@
   5,
   5,
   5,
+  4,
   4,
   4,
   4,
@@ -15049,33 +15058,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "37868": {
-   "t": "2026-12-14T13:40+00:00",
-   "alt": 19148,
-   "pasos_90d": 125,
-   "prom_dia": 1.39,
-   "pasos_48h": 4,
-   "min_dia_90d": 397.2,
-   "min_dia_48h": 385.0
-  },
-  "22184": {
-   "t": "2026-12-14T13:40+00:00",
-   "alt": 1429,
-   "pasos_90d": 352,
-   "prom_dia": 3.91,
-   "pasos_48h": 7,
-   "min_dia_90d": 52.3,
-   "min_dia_48h": 50.5
-  },
-  "21033": {
-   "t": "2026-12-14T13:40+00:00",
-   "alt": 1403,
-   "pasos_90d": 350,
-   "prom_dia": 3.89,
-   "pasos_48h": 8,
-   "min_dia_90d": 51.1,
-   "min_dia_48h": 50.0
-  },
   "03530": {
    "t": "2026-12-14T13:50+00:00",
    "alt": 1837,
@@ -18864,6 +18846,33 @@
    "pasos_48h": 6,
    "min_dia_90d": 33.7,
    "min_dia_48h": 30.5
+  },
+  "40420": {
+   "t": "2026-12-15T13:40+00:00",
+   "alt": 543,
+   "pasos_90d": 239,
+   "prom_dia": 2.66,
+   "pasos_48h": 4,
+   "min_dia_90d": 16.5,
+   "min_dia_48h": 15.5
+  },
+  "20550": {
+   "t": "2026-12-15T13:40+00:00",
+   "alt": 1476,
+   "pasos_90d": 365,
+   "prom_dia": 4.06,
+   "pasos_48h": 9,
+   "min_dia_90d": 56.4,
+   "min_dia_48h": 58.0
+  },
+  "65584": {
+   "t": "2026-12-15T13:40+00:00",
+   "alt": 958,
+   "pasos_90d": 307,
+   "prom_dia": 3.41,
+   "pasos_48h": 6,
+   "min_dia_90d": 33.4,
+   "min_dia_48h": 31.5
   }
  },
  "diseno": {
@@ -18871,7 +18880,7 @@
   "fecha": "2026-12-13T00:13+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-15T13:30+00:00",
+  "t": "2026-12-15T13:40+00:00",
   "embalses": {
    "lista": [
     {
@@ -19006,15 +19015,15 @@
      "nombre": "Carite",
      "municipio": "Guayama",
      "principal": false,
-     "nivel_m": 542.94,
-     "cambio_24h_m": 0.02,
-     "medido_utc": "2026-12-15T13:20+00:00",
+     "nivel_m": 542.95,
+     "cambio_24h_m": 0.03,
+     "medido_utc": "2026-12-15T13:30+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 1.78
+      "metros": 1.79
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50039995/"
     },
@@ -19024,7 +19033,7 @@
      "principal": false,
      "nivel_m": 52.54,
      "cambio_24h_m": -0.05,
-     "medido_utc": "2026-12-15T12:30+00:00",
+     "medido_utc": "2026-12-15T13:30+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -19142,8 +19151,8 @@
      "municipio": "Naguabo",
      "principal": false,
      "nivel_m": 28.76,
-     "cambio_24h_m": -0.01,
-     "medido_utc": "2026-12-15T12:30+00:00",
+     "cambio_24h_m": 0.01,
+     "medido_utc": "2026-12-15T13:30+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
