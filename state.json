@@ -3203,7 +3203,6 @@
  ],
  "ultimo_nivel": 3,
  "mil_caribe": [
-  0,
   2,
   3,
   1,
@@ -3298,7 +3297,8 @@
   1,
   1,
   3,
-  2
+  2,
+  3
  ],
  "medidores_base": {
   "telecom": [
@@ -3384,6 +3384,126 @@
  },
  "log_aviones": [
   {
+   "hex": "ae53ee",
+   "callsign": "NH10",
+   "tipo": "V22",
+   "desc": "V-22 Osprey",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 25.91,
+   "lon": -80.39,
+   "alt": 1600,
+   "visto_utc": "2026-12-15T19:50+00:00",
+   "dist_pr_km": 1658,
+   "primera_vez_utc": "2026-12-10T19:50+00:00",
+   "trazas": [
+    {
+     "lat": 26.52,
+     "lon": -80.38,
+     "t": "2026-12-15T19:40+00:00",
+     "rumbo": 239.9,
+     "nudos": 217.3,
+     "alt": 3000
+    },
+    {
+     "lat": 25.91,
+     "lon": -80.39,
+     "t": "2026-12-15T19:50+00:00",
+     "rumbo": 85.91,
+     "nudos": 126.3,
+     "alt": 1600
+    }
+   ]
+  },
+  {
+   "hex": "0be2b0",
+   "callsign": "EAGLE05",
+   "tipo": "B350",
+   "desc": "",
+   "clase": "militar",
+   "pais": "Jamaica",
+   "lat": 17.94,
+   "lon": -76.77,
+   "alt": "ground",
+   "visto_utc": "2026-12-15T19:50+00:00",
+   "dist_pr_km": 1077,
+   "primera_vez_utc": "2026-12-04T18:40+00:00",
+   "trazas": [
+    {
+     "lat": 17.56,
+     "lon": -76.36,
+     "t": "2026-12-15T18:00+00:00",
+     "rumbo": 308.4,
+     "nudos": 239.9,
+     "alt": 10525
+    },
+    {
+     "lat": 17.93,
+     "lon": -76.87,
+     "t": "2026-12-15T18:10+00:00",
+     "rumbo": 293.93,
+     "nudos": 175.0,
+     "alt": 2050
+    },
+    {
+     "lat": 17.94,
+     "lon": -76.77,
+     "t": "2026-12-15T18:20+00:00",
+     "rumbo": null,
+     "nudos": 1.4,
+     "alt": "ground"
+    },
+    {
+     "lat": 17.93,
+     "lon": -76.78,
+     "t": "2026-12-15T18:30+00:00",
+     "rumbo": null,
+     "nudos": 9.8,
+     "alt": "ground"
+    },
+    {
+     "lat": 17.94,
+     "lon": -76.78,
+     "t": "2026-12-15T18:40+00:00",
+     "rumbo": null,
+     "nudos": 0.0,
+     "alt": "ground"
+    },
+    {
+     "lat": 17.94,
+     "lon": -76.77,
+     "t": "2026-12-15T19:50+00:00",
+     "rumbo": null,
+     "nudos": 0.3,
+     "alt": "ground"
+    }
+   ]
+  },
+  {
+   "hex": "3b7544",
+   "callsign": "FAF4135",
+   "tipo": "A332",
+   "desc": "",
+   "clase": "militar",
+   "pais": "Francia",
+   "lat": 16.27,
+   "lon": -61.53,
+   "alt": "ground",
+   "visto_utc": "2026-12-15T19:50+00:00",
+   "dist_pr_km": 580,
+   "primera_vez_utc": "2026-12-08T16:40+00:00",
+   "trazas": [
+    {
+     "lat": 16.27,
+     "lon": -61.53,
+     "t": "2026-12-15T19:50+00:00",
+     "rumbo": 191.25,
+     "nudos": 12.2,
+     "alt": "ground"
+    }
+   ]
+  },
+  {
    "hex": "ae5dee",
    "callsign": "C2015",
    "tipo": "C30J",
@@ -3404,30 +3524,6 @@
      "rumbo": 313.36,
      "nudos": 320.5,
      "alt": 20000
-    }
-   ]
-  },
-  {
-   "hex": "ae53ee",
-   "callsign": "NH10",
-   "tipo": "V22",
-   "desc": "V-22 Osprey",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 26.52,
-   "lon": -80.38,
-   "alt": 3000,
-   "visto_utc": "2026-12-15T19:40+00:00",
-   "dist_pr_km": 1690,
-   "primera_vez_utc": "2026-12-10T19:50+00:00",
-   "trazas": [
-    {
-     "lat": 26.52,
-     "lon": -80.38,
-     "t": "2026-12-15T19:40+00:00",
-     "rumbo": 239.9,
-     "nudos": 217.3,
-     "alt": 3000
     }
    ]
   },
@@ -3628,62 +3724,6 @@
      "rumbo": 270.72,
      "nudos": 160.0,
      "alt": 600
-    }
-   ]
-  },
-  {
-   "hex": "0be2b0",
-   "callsign": "EAGLE05",
-   "tipo": "B350",
-   "desc": "",
-   "clase": "militar",
-   "pais": "Jamaica",
-   "lat": 17.94,
-   "lon": -76.78,
-   "alt": "ground",
-   "visto_utc": "2026-12-15T18:40+00:00",
-   "dist_pr_km": 1077,
-   "primera_vez_utc": "2026-12-04T18:40+00:00",
-   "trazas": [
-    {
-     "lat": 17.56,
-     "lon": -76.36,
-     "t": "2026-12-15T18:00+00:00",
-     "rumbo": 308.4,
-     "nudos": 239.9,
-     "alt": 10525
-    },
-    {
-     "lat": 17.93,
-     "lon": -76.87,
-     "t": "2026-12-15T18:10+00:00",
-     "rumbo": 293.93,
-     "nudos": 175.0,
-     "alt": 2050
-    },
-    {
-     "lat": 17.94,
-     "lon": -76.77,
-     "t": "2026-12-15T18:20+00:00",
-     "rumbo": null,
-     "nudos": 1.4,
-     "alt": "ground"
-    },
-    {
-     "lat": 17.93,
-     "lon": -76.78,
-     "t": "2026-12-15T18:30+00:00",
-     "rumbo": null,
-     "nudos": 9.8,
-     "alt": "ground"
-    },
-    {
-     "lat": 17.94,
-     "lon": -76.78,
-     "t": "2026-12-15T18:40+00:00",
-     "rumbo": null,
-     "nudos": 0.0,
-     "alt": "ground"
     }
    ]
   },
@@ -4158,14 +4198,6 @@
    "primera_vez_utc": "2026-11-24T17:08+00:00",
    "trazas": [
     {
-     "lat": 27.92,
-     "lon": -82.69,
-     "t": "2026-12-15T16:50+00:00",
-     "rumbo": 172.08,
-     "nudos": 69.5,
-     "alt": "ground"
-    },
-    {
      "lat": 27.91,
      "lon": -82.69,
      "t": "2026-12-15T17:00+00:00",
@@ -4188,16 +4220,7 @@
    "visto_utc": "2026-12-15T16:50+00:00",
    "dist_pr_km": 434,
    "primera_vez_utc": "2026-12-15T16:50+00:00",
-   "trazas": [
-    {
-     "lat": 19.56,
-     "lon": -70.46,
-     "t": "2026-12-15T16:50+00:00",
-     "rumbo": 144.41,
-     "nudos": 250.9,
-     "alt": 14900
-    }
-   ]
+   "trazas": []
   },
   {
    "hex": "ae2916",
@@ -4872,21 +4895,6 @@
    "visto_utc": "2026-12-14T03:30+00:00",
    "dist_pr_km": 1641,
    "primera_vez_utc": "2026-12-11T16:10+00:00",
-   "trazas": []
-  },
-  {
-   "hex": "3b7544",
-   "callsign": "CTM0021",
-   "tipo": "A332",
-   "desc": "",
-   "clase": "militar",
-   "pais": "Francia",
-   "lat": 16.27,
-   "lon": -61.52,
-   "alt": "ground",
-   "visto_utc": "2026-12-14T03:30+00:00",
-   "dist_pr_km": 580,
-   "primera_vez_utc": "2026-12-08T16:40+00:00",
    "trazas": []
   },
   {
@@ -7278,7 +7286,6 @@
   3,
   3,
   3,
-  3,
   4,
   4,
   5,
@@ -7330,6 +7337,7 @@
   5,
   5,
   5,
+  4,
   4,
   4,
   4,
@@ -15625,42 +15633,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "40920": {
-   "t": "2026-12-14T19:50+00:00",
-   "alt": 1510,
-   "pasos_90d": 358,
-   "prom_dia": 3.98,
-   "pasos_48h": 8,
-   "min_dia_90d": 55.6,
-   "min_dia_48h": 57.5
-  },
-  "A0078": {
-   "t": "2026-12-14T19:50+00:00",
-   "alt": 966,
-   "pasos_90d": 311,
-   "prom_dia": 3.46,
-   "pasos_48h": 7,
-   "min_dia_90d": 33.8,
-   "min_dia_48h": 34.0
-  },
-  "A0071": {
-   "t": "2026-12-14T19:50+00:00",
-   "alt": 967,
-   "pasos_90d": 312,
-   "prom_dia": 3.47,
-   "pasos_48h": 7,
-   "min_dia_90d": 33.8,
-   "min_dia_48h": 34.0
-  },
-  "A0068": {
-   "t": "2026-12-14T19:50+00:00",
-   "alt": 966,
-   "pasos_90d": 310,
-   "prom_dia": 3.44,
-   "pasos_48h": 7,
-   "min_dia_90d": 33.7,
-   "min_dia_48h": 33.0
-  },
   "21304": {
    "t": "2026-12-14T20:00+00:00",
    "alt": 1407,
@@ -19449,6 +19421,24 @@
    "pasos_48h": 8,
    "min_dia_90d": 34.3,
    "min_dia_48h": 36.5
+  },
+  "21784": {
+   "t": "2026-12-15T19:50+00:00",
+   "alt": 1425,
+   "pasos_90d": 351,
+   "prom_dia": 3.9,
+   "pasos_48h": 7,
+   "min_dia_90d": 52.2,
+   "min_dia_48h": 51.0
+  },
+  "63290": {
+   "t": "2026-12-15T19:50+00:00",
+   "alt": 1506,
+   "pasos_90d": 355,
+   "prom_dia": 3.94,
+   "pasos_48h": 7,
+   "min_dia_90d": 55.3,
+   "min_dia_48h": 53.5
   }
  },
  "diseno": {
@@ -19456,7 +19446,7 @@
   "fecha": "2026-12-13T00:13+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-15T19:40+00:00",
+  "t": "2026-12-15T19:50+00:00",
   "embalses": {
    "lista": [
     {
@@ -19591,15 +19581,15 @@
      "nombre": "Carite",
      "municipio": "Guayama",
      "principal": false,
-     "nivel_m": 542.96,
+     "nivel_m": 542.97,
      "cambio_24h_m": 0.04,
-     "medido_utc": "2026-12-15T19:15+00:00",
+     "medido_utc": "2026-12-15T19:35+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 1.8
+      "metros": 1.81
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50039995/"
     },
@@ -19609,7 +19599,7 @@
      "principal": false,
      "nivel_m": 52.56,
      "cambio_24h_m": -0.02,
-     "medido_utc": "2026-12-15T18:30+00:00",
+     "medido_utc": "2026-12-15T19:30+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
