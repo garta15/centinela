@@ -3204,7 +3204,6 @@
  "ultimo_nivel": 3,
  "mil_caribe": [
   0,
-  0,
   2,
   3,
   1,
@@ -3298,7 +3297,8 @@
   1,
   1,
   1,
-  3
+  3,
+  2
  ],
  "medidores_base": {
   "telecom": [
@@ -3383,6 +3383,54 @@
   ]
  },
  "log_aviones": [
+  {
+   "hex": "ae5dee",
+   "callsign": "C2015",
+   "tipo": "C30J",
+   "desc": "",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 17.29,
+   "lon": -83.11,
+   "alt": 20000,
+   "visto_utc": "2026-12-15T19:40+00:00",
+   "dist_pr_km": 1752,
+   "primera_vez_utc": "2026-11-27T13:30+00:00",
+   "trazas": [
+    {
+     "lat": 17.29,
+     "lon": -83.11,
+     "t": "2026-12-15T19:40+00:00",
+     "rumbo": 313.36,
+     "nudos": 320.5,
+     "alt": 20000
+    }
+   ]
+  },
+  {
+   "hex": "ae53ee",
+   "callsign": "NH10",
+   "tipo": "V22",
+   "desc": "V-22 Osprey",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 26.52,
+   "lon": -80.38,
+   "alt": 3000,
+   "visto_utc": "2026-12-15T19:40+00:00",
+   "dist_pr_km": 1690,
+   "primera_vez_utc": "2026-12-10T19:50+00:00",
+   "trazas": [
+    {
+     "lat": 26.52,
+     "lon": -80.38,
+     "t": "2026-12-15T19:40+00:00",
+     "rumbo": 239.9,
+     "nudos": 217.3,
+     "alt": 3000
+    }
+   ]
+  },
   {
    "hex": "ae2238",
    "callsign": "C2302",
@@ -6132,21 +6180,6 @@
    "trazas": []
   },
   {
-   "hex": "ae5dee",
-   "callsign": "OMNI15",
-   "tipo": "C30J",
-   "desc": "",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 9.1,
-   "lon": -79.37,
-   "alt": 15175,
-   "visto_utc": "2026-12-11T23:20+00:00",
-   "dist_pr_km": 1712,
-   "primera_vez_utc": "2026-11-27T13:30+00:00",
-   "trazas": []
-  },
-  {
    "hex": "ae04e7",
    "callsign": "60-0343",
    "tipo": "K35R",
@@ -6762,21 +6795,6 @@
    "trazas": []
   },
   {
-   "hex": "ae53ee",
-   "callsign": "NH34",
-   "tipo": "V22",
-   "desc": "V-22 Osprey",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 25.88,
-   "lon": -80.23,
-   "alt": 825,
-   "visto_utc": "2026-12-10T20:20+00:00",
-   "dist_pr_km": 1642,
-   "primera_vez_utc": "2026-12-10T19:50+00:00",
-   "trazas": []
-  },
-  {
    "hex": "0acbb2",
    "callsign": "PNC0277",
    "tipo": "E145",
@@ -7252,7 +7270,6 @@
   "6/3373": "2026-12-15T19:20+00:00"
  },
  "tfr_base": [
-  2,
   3,
   3,
   3,
@@ -7313,6 +7330,7 @@
   5,
   5,
   5,
+  4,
   4,
   4,
   4,
@@ -15607,69 +15625,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "63288": {
-   "t": "2026-12-14T19:40+00:00",
-   "alt": 1525,
-   "pasos_90d": 360,
-   "prom_dia": 4.0,
-   "pasos_48h": 8,
-   "min_dia_90d": 56.0,
-   "min_dia_48h": 57.0
-  },
-  "20740": {
-   "t": "2026-12-14T19:40+00:00",
-   "alt": 1395,
-   "pasos_90d": 348,
-   "prom_dia": 3.87,
-   "pasos_48h": 7,
-   "min_dia_90d": 51.1,
-   "min_dia_48h": 50.0
-  },
-  "38733": {
-   "t": "2026-12-14T19:40+00:00",
-   "alt": 1518,
-   "pasos_90d": 358,
-   "prom_dia": 3.98,
-   "pasos_48h": 8,
-   "min_dia_90d": 55.8,
-   "min_dia_48h": 56.0
-  },
-  "A0066": {
-   "t": "2026-12-14T19:40+00:00",
-   "alt": 967,
-   "pasos_90d": 311,
-   "prom_dia": 3.46,
-   "pasos_48h": 7,
-   "min_dia_90d": 33.8,
-   "min_dia_48h": 33.5
-  },
-  "A0076": {
-   "t": "2026-12-14T19:40+00:00",
-   "alt": 967,
-   "pasos_90d": 311,
-   "prom_dia": 3.46,
-   "pasos_48h": 7,
-   "min_dia_90d": 34.0,
-   "min_dia_48h": 33.5
-  },
-  "A0059": {
-   "t": "2026-12-14T19:40+00:00",
-   "alt": 967,
-   "pasos_90d": 310,
-   "prom_dia": 3.44,
-   "pasos_48h": 7,
-   "min_dia_90d": 34.0,
-   "min_dia_48h": 33.0
-  },
-  "A0075": {
-   "t": "2026-12-14T19:40+00:00",
-   "alt": 965,
-   "pasos_90d": 311,
-   "prom_dia": 3.46,
-   "pasos_48h": 7,
-   "min_dia_90d": 33.6,
-   "min_dia_48h": 33.5
-  },
   "40920": {
    "t": "2026-12-14T19:50+00:00",
    "alt": 1510,
@@ -19485,6 +19440,15 @@
    "pasos_48h": 2,
    "min_dia_90d": 347.6,
    "min_dia_48h": 350.0
+  },
+  "52202": {
+   "t": "2026-12-15T19:40+00:00",
+   "alt": 909,
+   "pasos_90d": 332,
+   "prom_dia": 3.69,
+   "pasos_48h": 8,
+   "min_dia_90d": 34.3,
+   "min_dia_48h": 36.5
   }
  },
  "diseno": {
@@ -19492,7 +19456,7 @@
   "fecha": "2026-12-13T00:13+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-15T19:30+00:00",
+  "t": "2026-12-15T19:40+00:00",
   "embalses": {
    "lista": [
     {
@@ -19597,7 +19561,7 @@
      "principal": true,
      "nivel_m": 88.91,
      "cambio_24h_m": -0.22,
-     "medido_utc": "2026-12-15T18:45+00:00",
+     "medido_utc": "2026-12-15T19:20+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -19629,7 +19593,7 @@
      "principal": false,
      "nivel_m": 542.96,
      "cambio_24h_m": 0.04,
-     "medido_utc": "2026-12-15T18:15+00:00",
+     "medido_utc": "2026-12-15T19:15+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -19762,9 +19726,9 @@
      "nombre": "Río Blanco",
      "municipio": "Naguabo",
      "principal": false,
-     "nivel_m": 28.78,
-     "cambio_24h_m": 0.01,
-     "medido_utc": "2026-12-15T18:30+00:00",
+     "nivel_m": 28.75,
+     "cambio_24h_m": -0.02,
+     "medido_utc": "2026-12-15T19:30+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -19777,7 +19741,7 @@
      "principal": false,
      "nivel_m": 148.28,
      "cambio_24h_m": -0.02,
-     "medido_utc": "2026-12-15T18:15+00:00",
+     "medido_utc": "2026-12-15T19:15+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
