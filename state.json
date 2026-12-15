@@ -3185,7 +3185,6 @@
  "mil_caribe": [
   0,
   0,
-  0,
   1,
   1,
   1,
@@ -3275,6 +3274,7 @@
   0,
   0,
   0,
+  1,
   1,
   1,
   1,
@@ -3370,21 +3370,13 @@
    "desc": "",
    "clase": "militar",
    "pais": "Francia",
-   "lat": 18.9,
-   "lon": -60.0,
-   "alt": 36000,
-   "visto_utc": "2026-12-15T03:20+00:00",
-   "dist_pr_km": 699,
+   "lat": 20.12,
+   "lon": -59.89,
+   "alt": 39125,
+   "visto_utc": "2026-12-15T03:30+00:00",
+   "dist_pr_km": 735,
    "primera_vez_utc": "2026-12-15T00:00+00:00",
    "trazas": [
-    {
-     "lat": 16.49,
-     "lon": -61.71,
-     "t": "2026-12-15T00:30+00:00",
-     "rumbo": 238.96,
-     "nudos": 269.6,
-     "alt": 3500
-    },
     {
      "lat": 16.29,
      "lon": -61.69,
@@ -3424,6 +3416,14 @@
      "rumbo": 359.87,
      "nudos": 448.0,
      "alt": 36000
+    },
+    {
+     "lat": 20.12,
+     "lon": -59.89,
+     "t": "2026-12-15T03:30+00:00",
+     "rumbo": 42.1,
+     "nudos": 434.0,
+     "alt": 39125
     }
    ]
   },
@@ -6968,7 +6968,6 @@
   0,
   0,
   0,
-  0,
   1,
   1,
   1,
@@ -7036,6 +7035,7 @@
   4,
   4,
   4,
+  5,
   5,
   5,
   5,
@@ -15902,15 +15902,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "25406": {
-   "t": "2026-12-14T03:30+00:00",
-   "alt": 852,
-   "pasos_90d": 181,
-   "prom_dia": 2.01,
-   "pasos_48h": 4,
-   "min_dia_90d": 22.8,
-   "min_dia_48h": 23.5
-  },
   "20149": {
    "t": "2026-12-14T03:40+00:00",
    "alt": 1017,
@@ -19789,6 +19780,15 @@
    "pasos_48h": 2,
    "min_dia_90d": 425.9,
    "min_dia_48h": 427.5
+  },
+  "25406": {
+   "t": "2026-12-15T03:30+00:00",
+   "alt": 859,
+   "pasos_90d": 182,
+   "prom_dia": 2.02,
+   "pasos_48h": 5,
+   "min_dia_90d": 23.0,
+   "min_dia_48h": 27.0
   }
  },
  "diseno": {
@@ -19796,7 +19796,7 @@
   "fecha": "2026-12-13T00:13+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-15T03:20+00:00",
+  "t": "2026-12-15T03:30+00:00",
   "embalses": {
    "lista": [
     {
@@ -19931,15 +19931,15 @@
      "nombre": "Carite",
      "municipio": "Guayama",
      "principal": false,
-     "nivel_m": 542.93,
+     "nivel_m": 542.92,
      "cambio_24h_m": 0.01,
-     "medido_utc": "2026-12-15T03:00+00:00",
+     "medido_utc": "2026-12-15T03:10+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 1.77
+      "metros": 1.76
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50039995/"
     },
