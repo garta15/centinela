@@ -3184,7 +3184,6 @@
  "mil_caribe": [
   0,
   0,
-  0,
   1,
   1,
   0,
@@ -3277,7 +3276,8 @@
   2,
   3,
   1,
-  1
+  1,
+  0
  ],
  "medidores_base": {
   "telecom": [
@@ -3785,14 +3785,6 @@
    "primera_vez_utc": "2026-12-04T18:40+00:00",
    "trazas": [
     {
-     "lat": 17.81,
-     "lon": -76.4,
-     "t": "2026-12-14T23:10+00:00",
-     "rumbo": 264.26,
-     "nudos": 190.0,
-     "alt": 10550
-    },
-    {
      "lat": 17.95,
      "lon": -76.82,
      "t": "2026-12-14T23:20+00:00",
@@ -3839,16 +3831,7 @@
    "visto_utc": "2026-12-14T23:10+00:00",
    "dist_pr_km": 720,
    "primera_vez_utc": "2026-12-10T19:00+00:00",
-   "trazas": [
-    {
-     "lat": 14.59,
-     "lon": -60.99,
-     "t": "2026-12-14T23:10+00:00",
-     "rumbo": 41.99,
-     "nudos": 13.5,
-     "alt": -25
-    }
-   ]
+   "trazas": []
   },
   {
    "hex": "af83fc",
@@ -7109,7 +7092,6 @@
   0,
   0,
   0,
-  0,
   1,
   1,
   1,
@@ -7177,6 +7159,7 @@
   4,
   4,
   4,
+  5,
   5,
   5,
   5,
@@ -16035,24 +16018,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "28114": {
-   "t": "2026-12-14T02:10+00:00",
-   "alt": 19093,
-   "pasos_90d": 132,
-   "prom_dia": 1.47,
-   "pasos_48h": 3,
-   "min_dia_90d": 397.1,
-   "min_dia_48h": 435.0
-  },
-  "49026": {
-   "t": "2026-12-14T02:10+00:00",
-   "alt": 562,
-   "pasos_90d": 510,
-   "prom_dia": 5.67,
-   "pasos_48h": 11,
-   "min_dia_90d": 37.0,
-   "min_dia_48h": 37.0
-  },
   "36413": {
    "t": "2026-12-14T02:20+00:00",
    "alt": 854,
@@ -19913,6 +19878,24 @@
    "pasos_48h": 7,
    "min_dia_90d": 52.1,
    "min_dia_48h": 50.5
+  },
+  "32954": {
+   "t": "2026-12-15T02:10+00:00",
+   "alt": 1497,
+   "pasos_90d": 356,
+   "prom_dia": 3.96,
+   "pasos_48h": 8,
+   "min_dia_90d": 55.1,
+   "min_dia_48h": 54.5
+  },
+  "20203": {
+   "t": "2026-12-15T02:10+00:00",
+   "alt": 36096,
+   "pasos_90d": 6,
+   "prom_dia": 0.07,
+   "pasos_48h": 0,
+   "min_dia_90d": 593.2,
+   "min_dia_48h": 1440.0
   }
  },
  "diseno": {
@@ -19920,7 +19903,7 @@
   "fecha": "2026-12-13T00:13+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-15T02:00+00:00",
+  "t": "2026-12-15T02:10+00:00",
   "embalses": {
    "lista": [
     {
@@ -20009,7 +19992,7 @@
      "principal": true,
      "nivel_m": 165.76,
      "cambio_24h_m": -0.05,
-     "medido_utc": "2026-12-15T01:10+00:00",
+     "medido_utc": "2026-12-15T01:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -20101,8 +20084,8 @@
      "municipio": "Juana Díaz",
      "principal": false,
      "nivel_m": 103.47,
-     "cambio_24h_m": -0.03,
-     "medido_utc": "2026-12-15T01:45+00:00",
+     "cambio_24h_m": -0.02,
+     "medido_utc": "2026-12-15T01:55+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -20116,15 +20099,15 @@
      "nombre": "Guayo",
      "municipio": "Lares",
      "principal": false,
-     "nivel_m": 443.69,
+     "nivel_m": 443.67,
      "cambio_24h_m": -0.27,
-     "medido_utc": "2026-12-15T00:45+00:00",
+     "medido_utc": "2026-12-15T01:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 1.73
+      "metros": 1.71
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50141500/"
     },
