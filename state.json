@@ -176,9 +176,25 @@
   "cff1a6dcbf9b": "2026-12-15T00:10:23+00:00",
   "71098e959684": "2026-12-15T01:00:43+00:00",
   "82a592a50574": "2026-12-15T01:00:43+00:00",
-  "07e169b44818": "2026-12-15T02:00:30+00:00"
+  "07e169b44818": "2026-12-15T02:00:30+00:00",
+  "afb1c2bca7dc": "2026-12-15T03:00:35+00:00"
  },
  "historial": [
+  {
+   "id": "afb1c2bca7dc",
+   "fuente": "FAA NAS (oficial)",
+   "categoria": "Espacio aéreo",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "Ground stop o cierre por motivo de seguridad/comunicaciones: FLL",
+   "detalle": "!FLL 12/108 FLL AD AP CLSD TO TRANSIENT ACFT EXC 48HR PPR CTC FBO NATIONAL JETS 954-359-9900, FOUNTAINBLEAU AVIATION 954",
+   "lat": null,
+   "lon": null,
+   "url": "https://nasstatus.faa.gov/",
+   "alcance": "global",
+   "seccion": "eeuu",
+   "hora_utc": "2026-12-15T03:00:35+00:00"
+  },
   {
    "id": "07e169b44818",
    "fuente": "FAA NAS (oficial)",
@@ -3163,26 +3179,10 @@
    "alcance": "familia",
    "seccion": "eeuu",
    "hora_utc": "2026-12-06T16:00:31+00:00"
-  },
-  {
-   "id": "6b1947824f3e",
-   "fuente": "IODA",
-   "categoria": "Interrupción internet",
-   "nivel": 3,
-   "nivel_txt": "ALTO",
-   "titulo": "Caída del proveedor AS396982 (GOOGLE-CLOUD-PLATFORM) (US): -80%",
-   "detalle": "Fuente de datos: merit-nt",
-   "lat": null,
-   "lon": null,
-   "url": "https://ioda.inetintel.cc.gatech.edu/asn/396982",
-   "alcance": "familia",
-   "seccion": "eeuu",
-   "hora_utc": "2026-12-06T15:00:31+00:00"
   }
  ],
  "ultimo_nivel": 2,
  "mil_caribe": [
-  0,
   0,
   0,
   0,
@@ -3277,6 +3277,7 @@
   0,
   0,
   0,
+  1,
   1
  ],
  "medidores_base": {
@@ -3369,21 +3370,13 @@
    "desc": "",
    "clase": "militar",
    "pais": "Francia",
-   "lat": 16.27,
-   "lon": -61.55,
-   "alt": "ground",
-   "visto_utc": "2026-12-15T02:50+00:00",
-   "dist_pr_km": 578,
+   "lat": 16.81,
+   "lon": -61.01,
+   "alt": 16825,
+   "visto_utc": "2026-12-15T03:00+00:00",
+   "dist_pr_km": 612,
    "primera_vez_utc": "2026-12-15T00:00+00:00",
    "trazas": [
-    {
-     "lat": 19.01,
-     "lon": -58.99,
-     "t": "2026-12-15T00:00+00:00",
-     "rumbo": 224.45,
-     "nudos": 438.4,
-     "alt": 41000
-    },
     {
      "lat": 18.12,
      "lon": -59.88,
@@ -3423,6 +3416,14 @@
      "rumbo": null,
      "nudos": 8.8,
      "alt": "ground"
+    },
+    {
+     "lat": 16.81,
+     "lon": -61.01,
+     "t": "2026-12-15T03:00+00:00",
+     "rumbo": 39.12,
+     "nudos": 393.1,
+     "alt": 16825
     }
    ]
   },
@@ -3641,14 +3642,6 @@
    "primera_vez_utc": "2026-12-09T00:30+00:00",
    "trazas": [
     {
-     "lat": 26.7,
-     "lon": -79.95,
-     "t": "2026-12-15T00:00+00:00",
-     "rumbo": 152.84,
-     "nudos": 256.3,
-     "alt": 5500
-    },
-    {
      "lat": 26.15,
      "lon": -80.22,
      "t": "2026-12-15T00:10+00:00",
@@ -3736,14 +3729,6 @@
    "dist_pr_km": 1018,
    "primera_vez_utc": "2026-11-24T17:20+00:00",
    "trazas": [
-    {
-     "lat": 10.61,
-     "lon": -61.52,
-     "t": "2026-12-15T00:00+00:00",
-     "rumbo": 151.93,
-     "nudos": 204.0,
-     "alt": 3400
-    },
     {
      "lat": 10.6,
      "lon": -61.34,
@@ -7047,7 +7032,6 @@
   0,
   0,
   0,
-  0,
   1,
   1,
   1,
@@ -7115,6 +7099,7 @@
   4,
   4,
   4,
+  5,
   5,
   5,
   5,
@@ -15978,15 +15963,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "25590": {
-   "t": "2026-12-14T03:00+00:00",
-   "alt": 1018,
-   "pasos_90d": 317,
-   "prom_dia": 3.52,
-   "pasos_48h": 6,
-   "min_dia_90d": 35.7,
-   "min_dia_48h": 36.0
-  },
   "53760": {
    "t": "2026-12-14T03:10+00:00",
    "alt": 503,
@@ -19872,7 +19848,7 @@
   "fecha": "2026-12-13T00:13+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-15T02:50+00:00",
+  "t": "2026-12-15T03:00+00:00",
   "embalses": {
    "lista": [
     {
@@ -19928,8 +19904,8 @@
      "municipio": "Utuado",
      "principal": true,
      "nivel_m": 251.78,
-     "cambio_24h_m": 0.0,
-     "medido_utc": "2026-12-15T01:45+00:00",
+     "cambio_24h_m": 0.01,
+     "medido_utc": "2026-12-15T02:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -20054,7 +20030,7 @@
      "principal": false,
      "nivel_m": 103.47,
      "cambio_24h_m": -0.02,
-     "medido_utc": "2026-12-15T01:55+00:00",
+     "medido_utc": "2026-12-15T02:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -20098,8 +20074,8 @@
      "municipio": "Yauco",
      "principal": false,
      "nivel_m": 69.79,
-     "cambio_24h_m": 0.2,
-     "medido_utc": "2026-12-15T01:45+00:00",
+     "cambio_24h_m": 0.22,
+     "medido_utc": "2026-12-15T02:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -20113,15 +20089,15 @@
      "nombre": "Lucchetti",
      "municipio": "Yauco",
      "principal": false,
-     "nivel_m": 172.45,
+     "nivel_m": 172.47,
      "cambio_24h_m": 0.2,
-     "medido_utc": "2026-12-15T01:45+00:00",
+     "medido_utc": "2026-12-15T02:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 1.76
+      "metros": 1.78
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50125780/"
     },
