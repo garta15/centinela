@@ -1,6 +1,5 @@
 {
  "enviadas": {
-  "a68a08f81c4c": "2026-12-09T23:00:35+00:00",
   "4f7e7703dc31": "2026-12-10T00:00:37+00:00",
   "b36b52307db6": "2026-12-10T01:00:32+00:00",
   "94a248d40f1d": "2026-12-10T10:20:28+00:00",
@@ -207,9 +206,41 @@
   "63f4133e0d08": "2026-12-16T21:20:32+00:00",
   "b9ce5e13208b": "2026-12-16T22:00:36+00:00",
   "8e690dd7af3f": "2026-12-16T22:00:36+00:00",
-  "ebc7415286f1": "2026-12-16T22:10:28+00:00"
+  "ebc7415286f1": "2026-12-16T22:10:28+00:00",
+  "d09af238975b": "2026-12-16T23:00:45+00:00",
+  "04a98f90e644": "2026-12-16T23:00:45+00:00"
  },
  "historial": [
+  {
+   "id": "04a98f90e644",
+   "fuente": "Páginas de estado",
+   "categoria": "Interrupción servicios",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "☁️ Gigantes de la tecnología: índice 76/100 · 14 de 44 con problemas: Box, Elastic Cloud, Meta",
+   "detalle": "Box: Caída grave; Elastic Cloud: Caída grave; Meta (WhatsApp, Instagram, Facebook): Problemas importantes; Cloudflare: Problemas menores; Akamai: Problemas menores",
+   "lat": null,
+   "lon": null,
+   "url": "https://status.box.com",
+   "alcance": "global",
+   "seccion": "medidores",
+   "hora_utc": "2026-12-16T23:00:45+00:00"
+  },
+  {
+   "id": "d09af238975b",
+   "fuente": "Energía PR",
+   "categoria": "Energía PR",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "Electricidad en Puerto Rico: Relevos de carga o apagones amplios",
+   "detalle": "145,000 clientes sin servicio. Apagón provoca la pérdida de vacunas valoradas en $10,000 en el Centro de Protección de Animales de San Juan",
+   "lat": null,
+   "lon": null,
+   "url": "https://miluma.lumapr.com/outages/outageMap",
+   "alcance": "familia",
+   "seccion": "pr",
+   "hora_utc": "2026-12-16T23:00:45+00:00"
+  },
   {
    "id": "ebc7415286f1",
    "fuente": "Energía PR",
@@ -3179,36 +3210,6 @@
    "alcance": "global",
    "seccion": "eeuu",
    "hora_utc": "2026-12-10T21:11:39+00:00"
-  },
-  {
-   "id": "6cf0e53e3bc3",
-   "fuente": "FAA NAS (oficial)",
-   "categoria": "Espacio aéreo",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "Ground stop o cierre por motivo de seguridad/comunicaciones: FLL",
-   "detalle": "!FLL 12/105 FLL AD AP CLSD TO TRANSIENT ACFT EXC 48HR PPR CTC NATIONAL JETS 954-359-990, FOUNTAINBLEAU AVIATION 954-887-",
-   "lat": null,
-   "lon": null,
-   "url": "https://nasstatus.faa.gov/",
-   "alcance": "global",
-   "seccion": "eeuu",
-   "hora_utc": "2026-12-10T20:40:25+00:00"
-  },
-  {
-   "id": "c1f37bbb1915",
-   "fuente": "ADS-B (adsb.lol)",
-   "categoria": "Militar Caribe",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "6 aeronave(s) militar(es) visibles sobre el Caribe (promedio 1)",
-   "detalle": "V-22 Osprey",
-   "lat": null,
-   "lon": null,
-   "url": "https://adsb.lol/?mil",
-   "alcance": "global",
-   "seccion": "militar",
-   "hora_utc": "2026-12-10T19:50:41+00:00"
   }
  ],
  "ultimo_nivel": 2,
@@ -3952,14 +3953,6 @@
    "primera_vez_utc": "2026-12-13T16:30+00:00",
    "trazas": [
     {
-     "lat": 24.91,
-     "lon": -81.14,
-     "t": "2026-12-16T20:00+00:00",
-     "rumbo": 242.82,
-     "nudos": 376.6,
-     "alt": 32000
-    },
-    {
      "lat": 24.5,
      "lon": -82.14,
      "t": "2026-12-16T20:10+00:00",
@@ -4015,14 +4008,6 @@
    "dist_pr_km": 494,
    "primera_vez_utc": "2026-11-24T17:20+00:00",
    "trazas": [
-    {
-     "lat": 15.71,
-     "lon": -60.99,
-     "t": "2026-12-16T20:00+00:00",
-     "rumbo": 316.43,
-     "nudos": 425.1,
-     "alt": 28000
-    },
     {
      "lat": 16.52,
      "lon": -61.8,
@@ -4103,14 +4088,6 @@
    "dist_pr_km": 1816,
    "primera_vez_utc": "2026-12-10T19:40+00:00",
    "trazas": [
-    {
-     "lat": 27.29,
-     "lon": -80.73,
-     "t": "2026-12-16T20:00+00:00",
-     "rumbo": 350.76,
-     "nudos": 249.2,
-     "alt": 6775
-    },
     {
      "lat": 27.98,
      "lon": -80.86,
@@ -7257,7 +7234,6 @@
   5,
   5,
   5,
-  5,
   1,
   1,
   1,
@@ -7384,6 +7360,7 @@
   3,
   3,
   3,
+  4,
   4,
   4,
   4,
@@ -16240,33 +16217,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "32289": {
-   "t": "2026-12-15T23:00+00:00",
-   "alt": 606,
-   "pasos_90d": 256,
-   "prom_dia": 2.84,
-   "pasos_48h": 6,
-   "min_dia_90d": 19.0,
-   "min_dia_48h": 20.0
-  },
-  "41038": {
-   "t": "2026-12-15T23:00+00:00",
-   "alt": 624,
-   "pasos_90d": 257,
-   "prom_dia": 2.86,
-   "pasos_48h": 6,
-   "min_dia_90d": 19.7,
-   "min_dia_48h": 20.0
-  },
-  "65577": {
-   "t": "2026-12-15T23:00+00:00",
-   "alt": 962,
-   "pasos_90d": 311,
-   "prom_dia": 3.46,
-   "pasos_48h": 7,
-   "min_dia_90d": 33.5,
-   "min_dia_48h": 33.0
-  },
   "23790": {
    "t": "2026-12-15T23:10+00:00",
    "alt": 1419,
@@ -20136,6 +20086,51 @@
    "pasos_48h": 7,
    "min_dia_90d": 33.8,
    "min_dia_48h": 33.0
+  },
+  "41394": {
+   "t": "2026-12-16T23:00+00:00",
+   "alt": 560,
+   "pasos_90d": 244,
+   "prom_dia": 2.71,
+   "pasos_48h": 5,
+   "min_dia_90d": 17.0,
+   "min_dia_48h": 16.0
+  },
+  "32289": {
+   "t": "2026-12-16T23:00+00:00",
+   "alt": 601,
+   "pasos_90d": 254,
+   "prom_dia": 2.82,
+   "pasos_48h": 5,
+   "min_dia_90d": 18.7,
+   "min_dia_48h": 18.0
+  },
+  "43642": {
+   "t": "2026-12-16T23:00+00:00",
+   "alt": 697,
+   "pasos_90d": 274,
+   "prom_dia": 3.04,
+   "pasos_48h": 6,
+   "min_dia_90d": 22.7,
+   "min_dia_48h": 24.0
+  },
+  "43643": {
+   "t": "2026-12-16T23:00+00:00",
+   "alt": 697,
+   "pasos_90d": 273,
+   "prom_dia": 3.03,
+   "pasos_48h": 6,
+   "min_dia_90d": 22.7,
+   "min_dia_48h": 22.0
+  },
+  "21799": {
+   "t": "2026-12-16T23:00+00:00",
+   "alt": 1182,
+   "pasos_90d": 377,
+   "prom_dia": 4.19,
+   "pasos_48h": 8,
+   "min_dia_90d": 45.0,
+   "min_dia_48h": 44.5
   }
  },
  "diseno": {
@@ -20143,7 +20138,7 @@
   "fecha": "2026-12-13T00:13+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-16T22:50+00:00",
+  "t": "2026-12-16T23:00+00:00",
   "embalses": {
    "lista": [
     {
