@@ -190,9 +190,25 @@
   "819fc9838421": "2026-12-15T22:00:49+00:00",
   "c0d8165ac601": "2026-12-15T23:00:34+00:00",
   "4c402cacafc8": "2026-12-15T23:10:29+00:00",
-  "486ff12b0b2b": "2026-12-16T00:00:34+00:00"
+  "486ff12b0b2b": "2026-12-16T00:00:34+00:00",
+  "b84b8b4d0c9e": "2026-12-16T12:50:48+00:00"
  },
  "historial": [
+  {
+   "id": "b84b8b4d0c9e",
+   "fuente": "IODA",
+   "categoria": "Interrupción internet",
+   "nivel": 3,
+   "nivel_txt": "ALTO",
+   "titulo": "Caída del proveedor AS396982 (GOOGLE-CLOUD-PLATFORM) (US): -86%",
+   "detalle": "Fuente de datos: merit-nt",
+   "lat": null,
+   "lon": null,
+   "url": "https://ioda.inetintel.cc.gatech.edu/asn/396982",
+   "alcance": "familia",
+   "seccion": "eeuu",
+   "hora_utc": "2026-12-16T12:50:48+00:00"
+  },
   {
    "id": "486ff12b0b2b",
    "fuente": "ADS-B (adsb.lol)",
@@ -3177,26 +3193,10 @@
    "alcance": "familia",
    "seccion": "pr",
    "hora_utc": "2026-12-09T03:00:37+00:00"
-  },
-  {
-   "id": "66bdb3450527",
-   "fuente": "Páginas de estado",
-   "categoria": "Interrupción servicios",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "☁️ Gigantes de la tecnología: índice 97/100 · 14 de 44 con problemas: Apple, Microsoft 365, Outlook y Teams, Google",
-   "detalle": "Apple (iCloud, iMessage, App Store): Caída grave; Microsoft 365, Outlook y Teams: Problemas importantes; Google (Gmail, YouTube, Drive): Problemas menores; Cloudflare: Problemas menores; Akamai: Problemas menores",
-   "lat": null,
-   "lon": null,
-   "url": "https://www.apple.com/support/systemstatus/",
-   "alcance": "global",
-   "seccion": "medidores",
-   "hora_utc": "2026-12-09T02:20:28+00:00"
   }
  ],
- "ultimo_nivel": 1,
+ "ultimo_nivel": 3,
  "mil_caribe": [
-  5,
   3,
   3,
   1,
@@ -3291,6 +3291,7 @@
   0,
   0,
   0,
+  1,
   1
  ],
  "medidores_base": {
@@ -3383,11 +3384,11 @@
    "desc": "",
    "clase": "militar",
    "pais": "Francia",
-   "lat": 16.17,
-   "lon": -61.49,
-   "alt": 875,
-   "visto_utc": "2026-12-16T12:40+00:00",
-   "dist_pr_km": 588,
+   "lat": 15.89,
+   "lon": -61.31,
+   "alt": 500,
+   "visto_utc": "2026-12-16T12:50+00:00",
+   "dist_pr_km": 618,
    "primera_vez_utc": "2026-11-25T20:10+00:00",
    "trazas": [
     {
@@ -3397,6 +3398,14 @@
      "rumbo": 155.36,
      "nudos": 119.9,
      "alt": 875
+    },
+    {
+     "lat": 15.89,
+     "lon": -61.31,
+     "t": "2026-12-16T12:50+00:00",
+     "rumbo": 63.43,
+     "nudos": 49.2,
+     "alt": 500
     }
    ]
   },
@@ -6835,7 +6844,6 @@
   4,
   4,
   4,
-  4,
   5,
   5,
   5,
@@ -6918,6 +6926,7 @@
   1,
   1,
   1,
+  2,
   2,
   2,
   2,
@@ -16160,42 +16169,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "21980": {
-   "t": "2026-12-15T12:50+00:00",
-   "alt": 1496,
-   "pasos_90d": 365,
-   "prom_dia": 4.06,
-   "pasos_48h": 8,
-   "min_dia_90d": 57.3,
-   "min_dia_48h": 58.5
-  },
-  "A1552": {
-   "t": "2026-12-15T12:50+00:00",
-   "alt": 1116,
-   "pasos_90d": 337,
-   "prom_dia": 3.74,
-   "pasos_48h": 8,
-   "min_dia_90d": 40.2,
-   "min_dia_48h": 44.0
-  },
-  "18010": {
-   "t": "2026-12-15T12:50+00:00",
-   "alt": 965,
-   "pasos_90d": 348,
-   "prom_dia": 3.87,
-   "pasos_48h": 9,
-   "min_dia_90d": 36.1,
-   "min_dia_48h": 37.5
-  },
-  "65581": {
-   "t": "2026-12-15T12:50+00:00",
-   "alt": 967,
-   "pasos_90d": 310,
-   "prom_dia": 3.44,
-   "pasos_48h": 6,
-   "min_dia_90d": 33.7,
-   "min_dia_48h": 28.5
-  },
   "22487": {
    "t": "2026-12-15T13:00+00:00",
    "alt": 965,
@@ -19903,6 +19876,33 @@
    "pasos_48h": 6,
    "min_dia_90d": 34.1,
    "min_dia_48h": 28.5
+  },
+  "54109": {
+   "t": "2026-12-16T12:50+00:00",
+   "alt": 412,
+   "pasos_90d": 207,
+   "prom_dia": 2.3,
+   "pasos_48h": 6,
+   "min_dia_90d": 11.2,
+   "min_dia_48h": 12.5
+  },
+  "A1552": {
+   "t": "2026-12-16T12:50+00:00",
+   "alt": 1116,
+   "pasos_90d": 336,
+   "prom_dia": 3.73,
+   "pasos_48h": 7,
+   "min_dia_90d": 40.1,
+   "min_dia_48h": 41.0
+  },
+  "65579": {
+   "t": "2026-12-16T12:50+00:00",
+   "alt": 970,
+   "pasos_90d": 310,
+   "prom_dia": 3.44,
+   "pasos_48h": 6,
+   "min_dia_90d": 33.8,
+   "min_dia_48h": 29.5
   }
  },
  "diseno": {
@@ -19910,7 +19910,7 @@
   "fecha": "2026-12-13T00:13+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-16T12:40+00:00",
+  "t": "2026-12-16T12:50+00:00",
   "embalses": {
    "lista": [
     {
