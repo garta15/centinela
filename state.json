@@ -3196,9 +3196,8 @@
    "hora_utc": "2026-12-09T05:00:37+00:00"
   }
  ],
- "ultimo_nivel": 3,
+ "ultimo_nivel": 1,
  "mil_caribe": [
-  4,
   3,
   2,
   2,
@@ -3293,7 +3292,8 @@
   4,
   5,
   6,
-  5
+  5,
+  3
  ],
  "medidores_base": {
   "telecom": [
@@ -4000,14 +4000,6 @@
    "dist_pr_km": 1795,
    "primera_vez_utc": "2026-12-12T16:41+00:00",
    "trazas": [
-    {
-     "lat": 27.91,
-     "lon": -82.69,
-     "t": "2026-12-16T13:00+00:00",
-     "rumbo": null,
-     "nudos": 9.2,
-     "alt": "ground"
-    },
     {
      "lat": 27.86,
      "lon": -82.76,
@@ -7261,7 +7253,6 @@
   4,
   4,
   4,
-  4,
   5,
   5,
   5,
@@ -7361,6 +7352,7 @@
   2,
   2,
   2,
+  3,
   3,
   3,
   3,
@@ -17166,51 +17158,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "28521": {
-   "t": "2026-12-15T16:00+00:00",
-   "alt": 920,
-   "pasos_90d": 302,
-   "prom_dia": 3.36,
-   "pasos_48h": 7,
-   "min_dia_90d": 31.5,
-   "min_dia_48h": 33.5
-  },
-  "48860": {
-   "t": "2026-12-15T16:00+00:00",
-   "alt": 565,
-   "pasos_90d": 519,
-   "prom_dia": 5.77,
-   "pasos_48h": 12,
-   "min_dia_90d": 37.3,
-   "min_dia_48h": 38.5
-  },
-  "43083": {
-   "t": "2026-12-15T16:00+00:00",
-   "alt": 562,
-   "pasos_90d": 515,
-   "prom_dia": 5.72,
-   "pasos_48h": 12,
-   "min_dia_90d": 36.8,
-   "min_dia_48h": 39.5
-  },
-  "23908": {
-   "t": "2026-12-15T16:00+00:00",
-   "alt": 1025,
-   "pasos_90d": 363,
-   "prom_dia": 4.03,
-   "pasos_48h": 7,
-   "min_dia_90d": 39.2,
-   "min_dia_48h": 35.5
-  },
-  "22014": {
-   "t": "2026-12-15T16:00+00:00",
-   "alt": 21374,
-   "pasos_90d": 106,
-   "prom_dia": 1.18,
-   "pasos_48h": 2,
-   "min_dia_90d": 429.7,
-   "min_dia_48h": 332.5
-  },
   "20045": {
    "t": "2026-12-15T16:10+00:00",
    "alt": 959,
@@ -20954,6 +20901,60 @@
    "pasos_48h": 5,
    "min_dia_90d": 14.7,
    "min_dia_48h": 15.0
+  },
+  "21782": {
+   "t": "2026-12-16T16:00+00:00",
+   "alt": 1402,
+   "pasos_90d": 350,
+   "prom_dia": 3.89,
+   "pasos_48h": 7,
+   "min_dia_90d": 51.4,
+   "min_dia_48h": 50.5
+  },
+  "21029": {
+   "t": "2026-12-16T16:00+00:00",
+   "alt": 1421,
+   "pasos_90d": 348,
+   "prom_dia": 3.87,
+   "pasos_48h": 7,
+   "min_dia_90d": 52.1,
+   "min_dia_48h": 50.0
+  },
+  "62902": {
+   "t": "2026-12-16T16:00+00:00",
+   "alt": 581,
+   "pasos_90d": 242,
+   "prom_dia": 2.69,
+   "pasos_48h": 4,
+   "min_dia_90d": 17.8,
+   "min_dia_48h": 16.0
+  },
+  "62904": {
+   "t": "2026-12-16T16:00+00:00",
+   "alt": 581,
+   "pasos_90d": 241,
+   "prom_dia": 2.68,
+   "pasos_48h": 4,
+   "min_dia_90d": 17.9,
+   "min_dia_48h": 16.0
+  },
+  "10893": {
+   "t": "2026-12-16T16:00+00:00",
+   "alt": 19340,
+   "pasos_90d": 122,
+   "prom_dia": 1.36,
+   "pasos_48h": 2,
+   "min_dia_90d": 399.4,
+   "min_dia_48h": 317.5
+  },
+  "23027": {
+   "t": "2026-12-16T16:00+00:00",
+   "alt": 21576,
+   "pasos_90d": 104,
+   "prom_dia": 1.16,
+   "pasos_48h": 4,
+   "min_dia_90d": 437.4,
+   "min_dia_48h": 465.0
   }
  },
  "diseno": {
@@ -20961,7 +20962,7 @@
   "fecha": "2026-12-13T00:13+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-16T15:50+00:00",
+  "t": "2026-12-16T16:00+00:00",
   "embalses": {
    "lista": [
     {
@@ -21109,9 +21110,9 @@
      "nombre": "Fajardo",
      "municipio": "Fajardo",
      "principal": false,
-     "nivel_m": 52.58,
+     "nivel_m": 52.59,
      "cambio_24h_m": 0.04,
-     "medido_utc": "2026-12-16T14:30+00:00",
+     "medido_utc": "2026-12-16T15:30+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -21228,9 +21229,9 @@
      "nombre": "Río Blanco",
      "municipio": "Naguabo",
      "principal": false,
-     "nivel_m": 28.76,
-     "cambio_24h_m": -0.0,
-     "medido_utc": "2026-12-16T14:50+00:00",
+     "nivel_m": 28.75,
+     "cambio_24h_m": -0.01,
+     "medido_utc": "2026-12-16T15:30+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
