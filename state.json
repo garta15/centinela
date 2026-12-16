@@ -3198,7 +3198,6 @@
  ],
  "ultimo_nivel": 1,
  "mil_caribe": [
-  3,
   5,
   5,
   6,
@@ -3283,6 +3282,7 @@
   1,
   1,
   1,
+  0,
   0,
   0,
   0,
@@ -3392,14 +3392,6 @@
    "dist_pr_km": 1176,
    "primera_vez_utc": "2026-12-10T09:00+00:00",
    "trazas": [
-    {
-     "lat": 16.99,
-     "lon": -66.37,
-     "t": "2026-12-16T06:40+00:00",
-     "rumbo": 151.13,
-     "nudos": 488.8,
-     "alt": 35000
-    },
     {
      "lat": 14.66,
      "lon": -65.15,
@@ -6895,7 +6887,6 @@
   4,
   4,
   4,
-  4,
   5,
   5,
   5,
@@ -6924,6 +6915,7 @@
   2,
   2,
   2,
+  1,
   1,
   1,
   1,
@@ -16041,51 +16033,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "59728": {
-   "t": "2026-12-15T09:40+00:00",
-   "alt": 611,
-   "pasos_90d": 256,
-   "prom_dia": 2.84,
-   "pasos_48h": 5,
-   "min_dia_90d": 19.0,
-   "min_dia_48h": 17.0
-  },
-  "23189": {
-   "t": "2026-12-15T09:40+00:00",
-   "alt": 988,
-   "pasos_90d": 321,
-   "prom_dia": 3.57,
-   "pasos_48h": 7,
-   "min_dia_90d": 35.9,
-   "min_dia_48h": 36.5
-  },
-  "63600": {
-   "t": "2026-12-15T09:40+00:00",
-   "alt": 1056,
-   "pasos_90d": 332,
-   "prom_dia": 3.69,
-   "pasos_48h": 7,
-   "min_dia_90d": 37.8,
-   "min_dia_48h": 37.0
-  },
-  "20556": {
-   "t": "2026-12-15T09:40+00:00",
-   "alt": 1463,
-   "pasos_90d": 364,
-   "prom_dia": 4.04,
-   "pasos_48h": 8,
-   "min_dia_90d": 56.0,
-   "min_dia_48h": 57.5
-  },
-  "15071": {
-   "t": "2026-12-15T09:40+00:00",
-   "alt": 536,
-   "pasos_90d": 238,
-   "prom_dia": 2.64,
-   "pasos_48h": 6,
-   "min_dia_90d": 16.1,
-   "min_dia_48h": 16.5
-  },
   "58559": {
    "t": "2026-12-15T09:50+00:00",
    "alt": 523,
@@ -19829,6 +19776,42 @@
    "pasos_48h": 7,
    "min_dia_90d": 52.1,
    "min_dia_48h": 50.5
+  },
+  "63604": {
+   "t": "2026-12-16T09:40+00:00",
+   "alt": 1059,
+   "pasos_90d": 330,
+   "prom_dia": 3.67,
+   "pasos_48h": 7,
+   "min_dia_90d": 37.8,
+   "min_dia_48h": 38.0
+  },
+  "39762": {
+   "t": "2026-12-16T09:40+00:00",
+   "alt": 1491,
+   "pasos_90d": 358,
+   "prom_dia": 3.98,
+   "pasos_48h": 9,
+   "min_dia_90d": 55.1,
+   "min_dia_48h": 59.5
+  },
+  "53318": {
+   "t": "2026-12-16T09:40+00:00",
+   "alt": 491,
+   "pasos_90d": 461,
+   "prom_dia": 5.12,
+   "pasos_48h": 11,
+   "min_dia_90d": 30.3,
+   "min_dia_48h": 33.5
+  },
+  "15071": {
+   "t": "2026-12-16T09:40+00:00",
+   "alt": 530,
+   "pasos_90d": 237,
+   "prom_dia": 2.63,
+   "pasos_48h": 6,
+   "min_dia_90d": 15.8,
+   "min_dia_48h": 17.0
   }
  },
  "diseno": {
@@ -19836,7 +19819,7 @@
   "fecha": "2026-12-13T00:13+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-16T09:30+00:00",
+  "t": "2026-12-16T09:40+00:00",
   "embalses": {
    "lista": [
     {
@@ -19925,7 +19908,7 @@
      "principal": true,
      "nivel_m": 165.69,
      "cambio_24h_m": -0.05,
-     "medido_utc": "2026-12-16T08:45+00:00",
+     "medido_utc": "2026-12-16T09:15+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -19973,7 +19956,7 @@
      "principal": false,
      "nivel_m": 542.97,
      "cambio_24h_m": 0.04,
-     "medido_utc": "2026-12-16T08:15+00:00",
+     "medido_utc": "2026-12-16T09:15+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -20117,8 +20100,8 @@
      "municipio": "Villalba",
      "principal": false,
      "nivel_m": 148.27,
-     "cambio_24h_m": -0.01,
-     "medido_utc": "2026-12-16T08:15+00:00",
+     "cambio_24h_m": -0.02,
+     "medido_utc": "2026-12-16T09:15+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
