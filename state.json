@@ -3196,7 +3196,6 @@
  ],
  "ultimo_nivel": 1,
  "mil_caribe": [
-  7,
   5,
   5,
   2,
@@ -3291,7 +3290,8 @@
   6,
   6,
   5,
-  3
+  3,
+  1
  ],
  "medidores_base": {
   "telecom": [
@@ -3376,6 +3376,54 @@
   ]
  },
  "log_aviones": [
+  {
+   "hex": "71be43",
+   "callsign": "KAF001",
+   "tipo": "B748",
+   "desc": "",
+   "clase": "militar",
+   "pais": "otro",
+   "lat": 21.82,
+   "lon": -79.63,
+   "alt": 36550,
+   "visto_utc": "2026-12-16T15:00+00:00",
+   "dist_pr_km": 1419,
+   "primera_vez_utc": "2026-12-13T20:50+00:00",
+   "trazas": [
+    {
+     "lat": 25.49,
+     "lon": -80.39,
+     "t": "2026-12-16T14:20+00:00",
+     "rumbo": null,
+     "nudos": 0.0,
+     "alt": "ground"
+    },
+    {
+     "lat": 25.47,
+     "lon": -80.32,
+     "t": "2026-12-16T14:30+00:00",
+     "rumbo": 166.21,
+     "nudos": 226.5,
+     "alt": 3500
+    },
+    {
+     "lat": 24.56,
+     "lon": -79.97,
+     "t": "2026-12-16T14:40+00:00",
+     "rumbo": 170.3,
+     "nudos": 439.3,
+     "alt": 24425
+    },
+    {
+     "lat": 21.82,
+     "lon": -79.63,
+     "t": "2026-12-16T15:00+00:00",
+     "rumbo": 182.03,
+     "nudos": 479.3,
+     "alt": 36550
+    }
+   ]
+  },
   {
    "hex": "3b775c",
    "callsign": "CTM2075",
@@ -3525,46 +3573,6 @@
      "rumbo": 14.04,
      "nudos": 8.3,
      "alt": -200
-    }
-   ]
-  },
-  {
-   "hex": "71be43",
-   "callsign": "KAF001",
-   "tipo": "B748",
-   "desc": "",
-   "clase": "militar",
-   "pais": "otro",
-   "lat": 24.56,
-   "lon": -79.97,
-   "alt": 24425,
-   "visto_utc": "2026-12-16T14:40+00:00",
-   "dist_pr_km": 1554,
-   "primera_vez_utc": "2026-12-13T20:50+00:00",
-   "trazas": [
-    {
-     "lat": 25.49,
-     "lon": -80.39,
-     "t": "2026-12-16T14:20+00:00",
-     "rumbo": null,
-     "nudos": 0.0,
-     "alt": "ground"
-    },
-    {
-     "lat": 25.47,
-     "lon": -80.32,
-     "t": "2026-12-16T14:30+00:00",
-     "rumbo": 166.21,
-     "nudos": 226.5,
-     "alt": 3500
-    },
-    {
-     "lat": 24.56,
-     "lon": -79.97,
-     "t": "2026-12-16T14:40+00:00",
-     "rumbo": 170.3,
-     "nudos": 439.3,
-     "alt": 24425
     }
    ]
   },
@@ -7113,7 +7121,6 @@
   4,
   4,
   4,
-  4,
   5,
   5,
   5,
@@ -7213,6 +7220,7 @@
   2,
   2,
   2,
+  3,
   3,
   3,
   3,
@@ -16590,6 +16598,182 @@
    "motivo": "Temporary flight restrictions for Special Security Reasons",
    "texto": "!FDC 6/3522 ZDC MD..AIRSPACE ANNAPOLIS, MD..TEMPORARY FLIGHT RESTRICTIONS. DECEMBER 18, 2026 LOCAL. PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. ANY PERSON WHO KNOWINGLY OR WILLFULLY VIOLATES THE RULES CONCERNING OPS IN THIS AIRSPACE MAY BE SUBJECT TO CERTAIN CRIMINAL PENALTIES UNDER 49 USC 40103(B)(3). PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. \nPURSUANT TO 14 CFR 99.7, SPECIAL SECURITY INSTRUCTIONS (SSI), ALL UNMANNED ACFT SYSTEM (UAS) FLT OPS ARE PROHIBITED: WI AN AREA DEFINED AS 2NM RADIUS OF 385919N0762927W (BAL155013.5) SFC-400FT AGL EFFECTIVE 2612181000 UTC (0500 LOCAL 12/18/26) UNTIL 2612190230 UTC (2130 LOCAL 12/18/26). EXC AS SPECIFIED BLW: A. UAS OPS MAY BE AUTH WI THE DEFINED SSI AIRSPACE IF IN COMPLIANCE WITH THE RQMNTS LISTED BLW: 1) UAS OPS IN DCT SUPPORT OF AN ACT NTL DEFENSE, HOMELAND SECURITY, LAW ENFORCEMENT, FIREFIGHTING, SAR, OR DISASTER RESPONSE MISSION; 2) UAS OPS IN SUPPORT OF EVENT OPS; 3) COMMERCIAL UAS OPS WITH A VALID STATEMENT OF WORK; 4) MUST BE IN POSSESSION OF AN ",
    "altitud": ""
+  },
+  "6/3544": {
+   "areas": [
+    {
+     "tipo": "poligono",
+     "puntos": [
+      [
+       47.45803773,
+       -93.04972222
+      ],
+      [
+       47.45753128,
+       -93.0411923
+      ],
+      [
+       47.45602733,
+       -93.03292204
+      ],
+      [
+       47.45357168,
+       -93.02516313
+      ],
+      [
+       47.45023906,
+       -93.01815166
+      ],
+      [
+       47.44613087,
+       -93.01210082
+      ],
+      [
+       47.44137212,
+       -93.00719447
+      ],
+      [
+       47.43610754,
+       -93.00358151
+      ],
+      [
+       47.43049722,
+       -93.0013714
+      ],
+      [
+       47.42471171,
+       -93.00063089
+      ],
+      [
+       47.41892683,
+       -93.001382
+      ],
+      [
+       47.41331832,
+       -93.00360142
+      ],
+      [
+       47.40805651,
+       -93.00722129
+      ],
+      [
+       47.40330116,
+       -93.01213133
+      ],
+      [
+       47.39919659,
+       -93.01818216
+      ],
+      [
+       47.39586736,
+       -93.02518996
+      ],
+      [
+       47.39341448,
+       -93.03294195
+      ],
+      [
+       47.39191234,
+       -93.04120289
+      ],
+      [
+       47.39140652,
+       -93.04972222
+      ],
+      [
+       47.39191234,
+       -93.05824155
+      ],
+      [
+       47.39341448,
+       -93.0665025
+      ],
+      [
+       47.39586736,
+       -93.07425449
+      ],
+      [
+       47.39919659,
+       -93.08126228
+      ],
+      [
+       47.40330116,
+       -93.08731312
+      ],
+      [
+       47.40805651,
+       -93.09222315
+      ],
+      [
+       47.41331832,
+       -93.09584303
+      ],
+      [
+       47.41892683,
+       -93.09806245
+      ],
+      [
+       47.42471171,
+       -93.09881355
+      ],
+      [
+       47.43049722,
+       -93.09807304
+      ],
+      [
+       47.43610754,
+       -93.09586294
+      ],
+      [
+       47.44137212,
+       -93.09224998
+      ],
+      [
+       47.44613087,
+       -93.08734362
+      ],
+      [
+       47.45023906,
+       -93.08129278
+      ],
+      [
+       47.45357168,
+       -93.07428131
+      ],
+      [
+       47.45602733,
+       -93.06652241
+      ],
+      [
+       47.45753128,
+       -93.05825214
+      ],
+      [
+       47.45803773,
+       -93.04972222
+      ],
+      [
+       47.42472222,
+       -93.04972222
+      ],
+      [
+       47.42472222,
+       -93.04972222
+      ],
+      [
+       47.30153131,
+       -92.70404317
+      ],
+      [
+       47.30153131,
+       -92.70404317
+      ]
+     ]
+    }
+   ],
+   "motivo": "Temporary flight restrictions",
+   "texto": "!FDC 6/3544 ZMP MN..AIRSPACE KEEWATIN, MN..TEMPORARY FLIGHT RESTRICTION. PURSUANT TO 14 CFR SECTION 91.137(A)(1), TEMPORARY FLIGHT RESTRICTIONS ARE IN EFFECT WI AN AREA DEFINED AS 2NM RADIUS OF 472529N0930259W (HIB296015.9) SFC-4500FT MSL EFFECTIVE 2612171730 UTC UNTIL 2612171930 UTC. KEETAC MINE CONTROL, TEL 218-778-8730, IS IN CHARGE OF THE OPS. THE MINNEAPOLIS /ZMP/ ARTCC, TEL 651-463-5580, IS THE CDN FAC. 2612171730-2612171930",
+   "altitud": ""
   }
  },
  "log_buques_ais": {
@@ -16643,24 +16827,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "20149": {
-   "t": "2026-12-15T15:00+00:00",
-   "alt": 1020,
-   "pasos_90d": 322,
-   "prom_dia": 3.58,
-   "pasos_48h": 6,
-   "min_dia_90d": 35.9,
-   "min_dia_48h": 36.5
-  },
-  "03158": {
-   "t": "2026-12-15T15:00+00:00",
-   "alt": 932,
-   "pasos_90d": 332,
-   "prom_dia": 3.69,
-   "pasos_48h": 8,
-   "min_dia_90d": 35.6,
-   "min_dia_48h": 33.5
-  },
   "25363": {
    "t": "2026-12-15T15:10+00:00",
    "alt": 1394,
@@ -20440,6 +20606,42 @@
    "pasos_48h": 13,
    "min_dia_90d": 31.7,
    "min_dia_48h": 34.5
+  },
+  "47691": {
+   "t": "2026-12-16T15:00+00:00",
+   "alt": 981,
+   "pasos_90d": 337,
+   "prom_dia": 3.74,
+   "pasos_48h": 8,
+   "min_dia_90d": 38.7,
+   "min_dia_48h": 42.0
+  },
+  "47695": {
+   "t": "2026-12-16T15:00+00:00",
+   "alt": 980,
+   "pasos_90d": 335,
+   "prom_dia": 3.72,
+   "pasos_48h": 8,
+   "min_dia_90d": 38.6,
+   "min_dia_48h": 43.0
+  },
+  "47693": {
+   "t": "2026-12-16T15:00+00:00",
+   "alt": 981,
+   "pasos_90d": 337,
+   "prom_dia": 3.74,
+   "pasos_48h": 8,
+   "min_dia_90d": 38.7,
+   "min_dia_48h": 42.5
+  },
+  "62903": {
+   "t": "2026-12-16T15:00+00:00",
+   "alt": 590,
+   "pasos_90d": 244,
+   "prom_dia": 2.71,
+   "pasos_48h": 4,
+   "min_dia_90d": 18.1,
+   "min_dia_48h": 16.5
   }
  },
  "diseno": {
@@ -20447,7 +20649,7 @@
   "fecha": "2026-12-13T00:13+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-16T14:50+00:00",
+  "t": "2026-12-16T15:00+00:00",
   "embalses": {
    "lista": [
     {
@@ -20597,7 +20799,7 @@
      "principal": false,
      "nivel_m": 52.58,
      "cambio_24h_m": 0.04,
-     "medido_utc": "2026-12-16T13:30+00:00",
+     "medido_utc": "2026-12-16T14:30+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -20714,9 +20916,9 @@
      "nombre": "Río Blanco",
      "municipio": "Naguabo",
      "principal": false,
-     "nivel_m": 28.76,
-     "cambio_24h_m": 0.0,
-     "medido_utc": "2026-12-16T13:30+00:00",
+     "nivel_m": 28.75,
+     "cambio_24h_m": -0.02,
+     "medido_utc": "2026-12-16T14:30+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
