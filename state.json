@@ -3237,7 +3237,6 @@
   0,
   0,
   0,
-  0,
   1,
   1,
   1,
@@ -3311,7 +3310,8 @@
   5,
   2,
   2,
-  3
+  3,
+  1
  ],
  "medidores_base": {
   "telecom": [
@@ -3396,6 +3396,30 @@
   ]
  },
  "log_aviones": [
+  {
+   "hex": "ae206d",
+   "callsign": "SAM201",
+   "tipo": "GLF5",
+   "desc": "",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 27.91,
+   "lon": -79.84,
+   "alt": 35900,
+   "visto_utc": "2026-12-17T01:40+00:00",
+   "dist_pr_km": 1730,
+   "primera_vez_utc": "2026-12-16T17:30+00:00",
+   "trazas": [
+    {
+     "lat": 27.91,
+     "lon": -79.84,
+     "t": "2026-12-17T01:40+00:00",
+     "rumbo": 147.86,
+     "nudos": 501.9,
+     "alt": 35900
+    }
+   ]
+  },
   {
    "hex": "ae4bef",
    "callsign": "C2315",
@@ -3867,14 +3891,6 @@
    "primera_vez_utc": "2026-12-10T15:10+00:00",
    "trazas": [
     {
-     "lat": 25.47,
-     "lon": -80.39,
-     "t": "2026-12-16T22:40+00:00",
-     "rumbo": 230.36,
-     "nudos": 90.9,
-     "alt": 350
-    },
-    {
      "lat": 25.61,
      "lon": -80.31,
      "t": "2026-12-16T22:50+00:00",
@@ -4117,21 +4133,6 @@
    "visto_utc": "2026-12-16T21:20+00:00",
    "dist_pr_km": 1969,
    "primera_vez_utc": "2026-12-16T16:10+00:00",
-   "trazas": []
-  },
-  {
-   "hex": "ae206d",
-   "callsign": "SAM226",
-   "tipo": "GLF5",
-   "desc": "",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 26.87,
-   "lon": -78.93,
-   "alt": 29625,
-   "visto_utc": "2026-12-16T21:10+00:00",
-   "dist_pr_km": 1590,
-   "primera_vez_utc": "2026-12-16T17:30+00:00",
    "trazas": []
   },
   {
@@ -7194,7 +7195,6 @@
  "tfr_base": [
   2,
   2,
-  2,
   1,
   1,
   1,
@@ -7325,6 +7325,7 @@
   4,
   4,
   4,
+  3,
   3,
   3,
   3,
@@ -15513,42 +15514,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "19921": {
-   "t": "2026-12-16T01:40+00:00",
-   "alt": 1016,
-   "pasos_90d": 318,
-   "prom_dia": 3.53,
-   "pasos_48h": 7,
-   "min_dia_90d": 35.7,
-   "min_dia_48h": 38.0
-  },
-  "60945": {
-   "t": "2026-12-16T01:40+00:00",
-   "alt": 340,
-   "pasos_90d": 346,
-   "prom_dia": 3.84,
-   "pasos_48h": 9,
-   "min_dia_90d": 17.3,
-   "min_dia_48h": 19.0
-  },
-  "23953": {
-   "t": "2026-12-16T01:40+00:00",
-   "alt": 21369,
-   "pasos_90d": 108,
-   "prom_dia": 1.2,
-   "pasos_48h": 3,
-   "min_dia_90d": 424.6,
-   "min_dia_48h": 297.5
-  },
-  "18009": {
-   "t": "2026-12-16T01:40+00:00",
-   "alt": 1400,
-   "pasos_90d": 423,
-   "prom_dia": 4.7,
-   "pasos_48h": 8,
-   "min_dia_90d": 55.1,
-   "min_dia_48h": 52.0
-  },
   "66649": {
    "t": "2026-12-16T01:50+00:00",
    "alt": 1500,
@@ -19400,6 +19365,24 @@
    "pasos_48h": 4,
    "min_dia_90d": 14.5,
    "min_dia_48h": 14.5
+  },
+  "36413": {
+   "t": "2026-12-17T01:40+00:00",
+   "alt": 857,
+   "pasos_90d": 307,
+   "prom_dia": 3.41,
+   "pasos_48h": 7,
+   "min_dia_90d": 32.4,
+   "min_dia_48h": 33.0
+  },
+  "20724": {
+   "t": "2026-12-17T01:40+00:00",
+   "alt": 21347,
+   "pasos_90d": 103,
+   "prom_dia": 1.14,
+   "pasos_48h": 3,
+   "min_dia_90d": 430.5,
+   "min_dia_48h": 332.5
   }
  },
  "diseno": {
@@ -19407,7 +19390,7 @@
   "fecha": "2026-12-13T00:13+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-17T01:30+00:00",
+  "t": "2026-12-17T01:40+00:00",
   "embalses": {
    "lista": [
     {
@@ -19494,15 +19477,15 @@
      "nombre": "Cerrillos",
      "municipio": "Ponce",
      "principal": true,
-     "nivel_m": 165.66,
+     "nivel_m": 165.67,
      "cambio_24h_m": -0.05,
-     "medido_utc": "2026-12-17T00:45+00:00",
+     "medido_utc": "2026-12-17T01:20+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 4.76
+      "metros": 4.77
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50113950/"
     },
@@ -19544,7 +19527,7 @@
      "principal": false,
      "nivel_m": 542.97,
      "cambio_24h_m": -0.01,
-     "medido_utc": "2026-12-17T00:15+00:00",
+     "medido_utc": "2026-12-17T01:15+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
