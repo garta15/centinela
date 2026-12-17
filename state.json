@@ -3221,7 +3221,6 @@
  "ultimo_nivel": 1,
  "mil_caribe": [
   7,
-  7,
   8,
   7,
   7,
@@ -3315,6 +3314,7 @@
   0,
   1,
   1,
+  1,
   1
  ],
  "medidores_base": {
@@ -3402,7 +3402,7 @@
  "log_aviones": [
   {
    "hex": "ae07e4",
-   "callsign": "RCH4158",
+   "callsign": "94-0070",
    "tipo": "C17",
    "desc": "C-17 (transporte)",
    "clase": "militar",
@@ -3410,8 +3410,8 @@
    "lat": 26.68,
    "lon": -80.09,
    "alt": "ground",
-   "visto_utc": "2026-12-17T11:30+00:00",
-   "dist_pr_km": 1674,
+   "visto_utc": "2026-12-17T11:40+00:00",
+   "dist_pr_km": 1675,
    "primera_vez_utc": "2026-12-17T11:10+00:00",
    "trazas": [
     {
@@ -3436,6 +3436,14 @@
      "t": "2026-12-17T11:30+00:00",
      "rumbo": null,
      "nudos": 6.8,
+     "alt": "ground"
+    },
+    {
+     "lat": 26.68,
+     "lon": -80.09,
+     "t": "2026-12-17T11:40+00:00",
+     "rumbo": null,
+     "nudos": 0.9,
      "alt": "ground"
     }
    ]
@@ -6841,7 +6849,6 @@
   2,
   2,
   2,
-  2,
   3,
   3,
   3,
@@ -6916,6 +6923,7 @@
   3,
   3,
   3,
+  4,
   4,
   4,
   4,
@@ -14661,24 +14669,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "23000": {
-   "t": "2026-12-16T11:40+00:00",
-   "alt": 1427,
-   "pasos_90d": 352,
-   "prom_dia": 3.91,
-   "pasos_48h": 7,
-   "min_dia_90d": 52.2,
-   "min_dia_48h": 50.0
-  },
-  "57727": {
-   "t": "2026-12-16T11:40+00:00",
-   "alt": 505,
-   "pasos_90d": 471,
-   "prom_dia": 5.23,
-   "pasos_48h": 11,
-   "min_dia_90d": 31.4,
-   "min_dia_48h": 33.5
-  },
   "20804": {
    "t": "2026-12-16T11:50+00:00",
    "alt": 1023,
@@ -18926,6 +18916,24 @@
    "pasos_48h": 2,
    "min_dia_90d": 428.6,
    "min_dia_48h": 272.5
+  },
+  "46808": {
+   "t": "2026-12-17T11:40+00:00",
+   "alt": 564,
+   "pasos_90d": 514,
+   "prom_dia": 5.71,
+   "pasos_48h": 11,
+   "min_dia_90d": 37.1,
+   "min_dia_48h": 39.0
+  },
+  "57727": {
+   "t": "2026-12-17T11:40+00:00",
+   "alt": 500,
+   "pasos_90d": 466,
+   "prom_dia": 5.18,
+   "pasos_48h": 10,
+   "min_dia_90d": 30.8,
+   "min_dia_48h": 30.5
   }
  },
  "diseno": {
@@ -18933,7 +18941,7 @@
   "fecha": "2026-12-13T00:13+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-17T11:30+00:00",
+  "t": "2026-12-17T11:40+00:00",
   "embalses": {
    "lista": [
     {
@@ -19036,15 +19044,15 @@
      "nombre": "Dos Bocas",
      "municipio": "Arecibo",
      "principal": true,
-     "nivel_m": 89.18,
-     "cambio_24h_m": 0.51,
-     "medido_utc": "2026-12-17T10:45+00:00",
+     "nivel_m": 89.21,
+     "cambio_24h_m": 0.53,
+     "medido_utc": "2026-12-17T11:25+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 1.09
+      "metros": 1.12
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50027100/"
     },
@@ -19200,9 +19208,9 @@
      "nombre": "Río Blanco",
      "municipio": "Naguabo",
      "principal": false,
-     "nivel_m": 28.78,
-     "cambio_24h_m": 0.0,
-     "medido_utc": "2026-12-17T10:30+00:00",
+     "nivel_m": 28.77,
+     "cambio_24h_m": -0.0,
+     "medido_utc": "2026-12-17T11:30+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -19215,7 +19223,7 @@
      "principal": false,
      "nivel_m": 148.25,
      "cambio_24h_m": -0.02,
-     "medido_utc": "2026-12-17T10:15+00:00",
+     "medido_utc": "2026-12-17T11:15+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
