@@ -216,9 +216,25 @@
   "f01879a4d548": "2026-12-17T05:00:34+00:00",
   "3036adc524e1": "2026-12-17T06:00:38+00:00",
   "72a2cd981148": "2026-12-17T13:40:28+00:00",
-  "8d58b1b454b3": "2026-12-17T14:00:45+00:00"
+  "8d58b1b454b3": "2026-12-17T14:00:45+00:00",
+  "2226f81ec3bd": "2026-12-17T15:00:44+00:00"
  },
  "historial": [
+  {
+   "id": "2226f81ec3bd",
+   "fuente": "Medidor de riesgo",
+   "categoria": "Medidor: Red eléctrica",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "⚡ Red eléctrica: riesgo 40/100 (1 evento(s) de riesgo)",
+   "detalle": "4 medios publicando sobre lo mismo durante 1.0 h · Salida de unidad de EcoEléctrica provoca relevos de carga y deja a más de 28 mil abonados sin luz",
+   "lat": null,
+   "lon": null,
+   "url": "https://radioisla.tv/salida-de-unidad-de-ecoelectrica-provoca-relevos-de-carga-y-deja-a-mas-de-28-mil-abonados-sin-luz/",
+   "alcance": "global",
+   "seccion": "medidores",
+   "hora_utc": "2026-12-17T15:00:44+00:00"
+  },
   {
    "id": "8d58b1b454b3",
    "fuente": "Medidor de riesgo",
@@ -3203,26 +3219,10 @@
    "alcance": "global",
    "seccion": "eeuu",
    "hora_utc": "2026-12-11T08:00:36+00:00"
-  },
-  {
-   "id": "1f8c5b7a90a3",
-   "fuente": "FAA NAS (oficial)",
-   "categoria": "Espacio aéreo",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "Ground stop o cierre por motivo de seguridad/comunicaciones: FLL",
-   "detalle": "!FLL 12/105 FLL AD AP CLSD TO TRANSIENT ACFT EXC 48HR PPR CTC NATIONAL JETS 954-359-990, FOUNTAINBLEAU AVIATION 954-887-",
-   "lat": null,
-   "lon": null,
-   "url": "https://nasstatus.faa.gov/",
-   "alcance": "global",
-   "seccion": "eeuu",
-   "hora_utc": "2026-12-11T07:00:35+00:00"
   }
  ],
  "ultimo_nivel": 2,
  "mil_caribe": [
-  2,
   2,
   3,
   3,
@@ -3317,7 +3317,8 @@
   1,
   3,
   2,
-  1
+  1,
+  2
  ],
  "medidores_base": {
   "telecom": [
@@ -3409,11 +3410,11 @@
    "desc": "",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 25.5,
-   "lon": -81.44,
-   "alt": 8150,
-   "visto_utc": "2026-12-17T14:50+00:00",
-   "dist_pr_km": 1731,
+   "lat": 25.78,
+   "lon": -80.82,
+   "alt": 2775,
+   "visto_utc": "2026-12-17T15:00+00:00",
+   "dist_pr_km": 1689,
    "primera_vez_utc": "2026-12-17T14:10+00:00",
    "trazas": [
     {
@@ -3455,6 +3456,38 @@
      "rumbo": 87.63,
      "nudos": 242.2,
      "alt": 8150
+    },
+    {
+     "lat": 25.78,
+     "lon": -80.82,
+     "t": "2026-12-17T15:00+00:00",
+     "rumbo": 27.89,
+     "nudos": 252.3,
+     "alt": 2775
+    }
+   ]
+  },
+  {
+   "hex": "ae07e4",
+   "callsign": "RCH4158",
+   "tipo": "C17",
+   "desc": "C-17 (transporte)",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 26.68,
+   "lon": -80.09,
+   "alt": "ground",
+   "visto_utc": "2026-12-17T15:00+00:00",
+   "dist_pr_km": 1675,
+   "primera_vez_utc": "2026-12-17T11:10+00:00",
+   "trazas": [
+    {
+     "lat": 26.68,
+     "lon": -80.09,
+     "t": "2026-12-17T15:00+00:00",
+     "rumbo": null,
+     "nudos": 18.5,
+     "alt": "ground"
     }
    ]
   },
@@ -3721,21 +3754,6 @@
      "alt": 9475
     }
    ]
-  },
-  {
-   "hex": "ae07e4",
-   "callsign": "94-0070",
-   "tipo": "C17",
-   "desc": "C-17 (transporte)",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 26.68,
-   "lon": -80.09,
-   "alt": "ground",
-   "visto_utc": "2026-12-17T11:40+00:00",
-   "dist_pr_km": 1675,
-   "primera_vez_utc": "2026-12-17T11:10+00:00",
-   "trazas": []
   },
   {
    "hex": "710392",
@@ -7037,7 +7055,6 @@
   3,
   3,
   3,
-  3,
   4,
   4,
   4,
@@ -7133,6 +7150,7 @@
   4,
   4,
   4,
+  5,
   5,
   5,
   5,
@@ -14979,23 +14997,7 @@
    "altitud": ""
   }
  },
- "log_buques_ais": {
-  "303925000": {
-   "mmsi": "303925000",
-   "nombre": "USNS PATHFINDER",
-   "clase": "militar",
-   "trazas": [
-    {
-     "lat": 25.724605,
-     "lon": -79.94138666666666,
-     "t": "2026-12-17T12:00+00:00",
-     "rumbo": 206.3,
-     "nudos": 7.5
-    }
-   ],
-   "visto_utc": "2026-12-17T12:00+00:00"
-  }
- },
+ "log_buques_ais": {},
  "defcon_cache": {
   "t": "2026-12-17T14:20+00:00",
   "d": {
@@ -15031,42 +15033,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "47691": {
-   "t": "2026-12-16T15:00+00:00",
-   "alt": 981,
-   "pasos_90d": 337,
-   "prom_dia": 3.74,
-   "pasos_48h": 8,
-   "min_dia_90d": 38.7,
-   "min_dia_48h": 42.0
-  },
-  "47695": {
-   "t": "2026-12-16T15:00+00:00",
-   "alt": 980,
-   "pasos_90d": 335,
-   "prom_dia": 3.72,
-   "pasos_48h": 8,
-   "min_dia_90d": 38.6,
-   "min_dia_48h": 43.0
-  },
-  "47693": {
-   "t": "2026-12-16T15:00+00:00",
-   "alt": 981,
-   "pasos_90d": 337,
-   "prom_dia": 3.74,
-   "pasos_48h": 8,
-   "min_dia_90d": 38.7,
-   "min_dia_48h": 42.5
-  },
-  "62903": {
-   "t": "2026-12-16T15:00+00:00",
-   "alt": 590,
-   "pasos_90d": 244,
-   "prom_dia": 2.71,
-   "pasos_48h": 4,
-   "min_dia_90d": 18.1,
-   "min_dia_48h": 16.5
-  },
   "21031": {
    "t": "2026-12-16T15:10+00:00",
    "alt": 1408,
@@ -19269,6 +19235,24 @@
    "pasos_48h": 6,
    "min_dia_90d": 19.5,
    "min_dia_48h": 20.5
+  },
+  "43082": {
+   "t": "2026-12-17T15:00+00:00",
+   "alt": 568,
+   "pasos_90d": 519,
+   "prom_dia": 5.77,
+   "pasos_48h": 12,
+   "min_dia_90d": 37.3,
+   "min_dia_48h": 39.0
+  },
+  "39490": {
+   "t": "2026-12-17T15:00+00:00",
+   "alt": 557,
+   "pasos_90d": 242,
+   "prom_dia": 2.69,
+   "pasos_48h": 6,
+   "min_dia_90d": 17.1,
+   "min_dia_48h": 16.5
   }
  },
  "diseno": {
@@ -19276,7 +19260,7 @@
   "fecha": "2026-12-13T00:13+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-17T14:50+00:00",
+  "t": "2026-12-17T15:00+00:00",
   "embalses": {
    "lista": [
     {
