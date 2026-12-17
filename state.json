@@ -3221,7 +3221,6 @@
  "ultimo_nivel": 1,
  "mil_caribe": [
   7,
-  7,
   6,
   7,
   5,
@@ -3315,7 +3314,8 @@
   1,
   1,
   0,
-  0
+  0,
+  2
  ],
  "medidores_base": {
   "telecom": [
@@ -3400,6 +3400,54 @@
   ]
  },
  "log_aviones": [
+  {
+   "hex": "0be2b0",
+   "callsign": "EAGLE06",
+   "tipo": "B350",
+   "desc": "",
+   "clase": "militar",
+   "pais": "Jamaica",
+   "lat": 17.93,
+   "lon": -76.78,
+   "alt": "ground",
+   "visto_utc": "2026-12-17T12:10+00:00",
+   "dist_pr_km": 1077,
+   "primera_vez_utc": "2026-12-04T18:40+00:00",
+   "trazas": [
+    {
+     "lat": 17.93,
+     "lon": -76.78,
+     "t": "2026-12-17T12:10+00:00",
+     "rumbo": null,
+     "nudos": 0.0,
+     "alt": "ground"
+    }
+   ]
+  },
+  {
+   "hex": "0c4054",
+   "callsign": "FAD7503",
+   "tipo": "TUCR",
+   "desc": "",
+   "clase": "militar",
+   "pais": "Rep. Dominicana",
+   "lat": 19.35,
+   "lon": -70.67,
+   "alt": 10300,
+   "visto_utc": "2026-12-17T12:10+00:00",
+   "dist_pr_km": 447,
+   "primera_vez_utc": "2026-12-17T12:10+00:00",
+   "trazas": [
+    {
+     "lat": 19.35,
+     "lon": -70.67,
+     "t": "2026-12-17T12:10+00:00",
+     "rumbo": 307.95,
+     "nudos": 138.2,
+     "alt": 10300
+    }
+   ]
+  },
   {
    "hex": "ae07e4",
    "callsign": "94-0070",
@@ -3776,21 +3824,6 @@
    "visto_utc": "2026-12-16T23:50+00:00",
    "dist_pr_km": 1979,
    "primera_vez_utc": "2026-12-16T16:40+00:00",
-   "trazas": []
-  },
-  {
-   "hex": "0be2b0",
-   "callsign": "EAGLE06",
-   "tipo": "B350",
-   "desc": "",
-   "clase": "militar",
-   "pais": "Jamaica",
-   "lat": 17.94,
-   "lon": -76.77,
-   "alt": "ground",
-   "visto_utc": "2026-12-16T23:40+00:00",
-   "dist_pr_km": 1077,
-   "primera_vez_utc": "2026-12-04T18:40+00:00",
    "trazas": []
   },
   {
@@ -6417,21 +6450,6 @@
    "dist_pr_km": 367,
    "primera_vez_utc": "2026-12-11T21:00+00:00",
    "trazas": []
-  },
-  {
-   "hex": "ae68b8",
-   "callsign": "11-3097",
-   "tipo": "D328",
-   "desc": "",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 27.94,
-   "lon": -82.48,
-   "alt": 24000,
-   "visto_utc": "2026-12-11T20:30+00:00",
-   "dist_pr_km": 1949,
-   "primera_vez_utc": "2026-11-25T19:40+00:00",
-   "trazas": []
   }
  ],
  "log_buques": [
@@ -6834,7 +6852,8 @@
   "6/3549": "2026-12-16T15:40+00:00",
   "6/3555": "2026-12-16T16:30+00:00",
   "6/3715": "2026-12-16T20:40+00:00",
-  "6/3909": "2026-12-17T02:20+00:00"
+  "6/3909": "2026-12-17T02:20+00:00",
+  "6/3916": "2026-12-17T12:10+00:00"
  },
  "tfr_base": [
   2,
@@ -6846,7 +6865,6 @@
   2,
   2,
   2,
-  2,
   3,
   3,
   3,
@@ -6980,7 +6998,8 @@
   4,
   4,
   4,
-  4
+  4,
+  5
  ],
  "tfr_geo": {
   "6/6925": {
@@ -14631,6 +14650,182 @@
    "motivo": "Temporary flight restrictions for VIP Movement",
    "texto": "!FDC 6/3909 ZMA FL..AIRSPACE WEST PALM BEACH, FLORIDA..TEMPORARY FLIGHT RESTRICTIONS. THIS NOTAM REPLACES NOTAM 6/2992 DUE TO CHANGE IN TIMES. PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. ANY OF THE FOLLOWING ADDITIONAL ACTIONS MAY ALSO BE TAKEN AGAINST A PILOT WHO DOES NOT COMPLY WITH THE RQMNTS OR ANY SPECIAL INSTRUCTIONS OR PROC ANNOUNCED IN THIS NOTAM:\nA) THE FAA MAY TAKE ADMINISTRATIVE ACTION, INCLUDING IMPOSING CIVIL PENALTIES AND THE SUSPENSION OR REVOCATION OF AIRMEN CERTIFICATES; OR \nB) THE UNITED STATES GOVERNMENT MAY PURSUE CRIMINAL CHARGES, INCLUDING CHARGES UNDER 49 USC SECTION 46307; OR \nC) THE UNITED STATES GOVERNMENT MAY USE DEADLY FORCE AGAINST THE AIRBORNE ACFT, IF IT IS DETERMINED THAT THE ACFT POSES AN IMMINENT SECURITY THREAT. \nPURSUANT TO 14 CFR 91.141, ALL ACFT FLT OPS INCLUDING REMOTE CONTROLLED ACFT OPS ARE PROHIBITED: WI AN AREA DEFINED AS 30NM RADIUS OF 264047N0800327W (PBI094001.6) SFC-17999FT MSL; EXCLUDING AN AREA DEFINED A",
    "altitud": ""
+  },
+  "6/3916": {
+   "areas": [
+    {
+     "tipo": "poligono",
+     "puntos": [
+      [
+       32.7818321,
+       -117.21305556
+      ],
+      [
+       32.7805624,
+       -117.19589165
+      ],
+      [
+       32.77679198,
+       -117.17925068
+      ],
+      [
+       32.77063572,
+       -117.16363953
+      ],
+      [
+       32.76228111,
+       -117.14953346
+      ],
+      [
+       32.75198259,
+       -117.13736158
+      ],
+      [
+       32.74005367,
+       -117.12749371
+      ],
+      [
+       32.72685737,
+       -117.12022918
+      ],
+      [
+       32.71279511,
+       -117.1157878
+      ],
+      [
+       32.69829446,
+       -117.11430326
+      ],
+      [
+       32.68379612,
+       -117.11581925
+      ],
+      [
+       32.66974051,
+       -117.12028829
+      ],
+      [
+       32.6565544,
+       -117.12757334
+      ],
+      [
+       32.64463798,
+       -117.13745213
+      ],
+      [
+       32.63435277,
+       -117.14962401
+      ],
+      [
+       32.62601067,
+       -117.16371916
+      ],
+      [
+       32.6198646,
+       -117.17930978
+      ],
+      [
+       32.61610084,
+       -117.1959231
+      ],
+      [
+       32.61483345,
+       -117.21305556
+      ],
+      [
+       32.61610084,
+       -117.23018802
+      ],
+      [
+       32.6198646,
+       -117.24680134
+      ],
+      [
+       32.62601067,
+       -117.26239196
+      ],
+      [
+       32.63435277,
+       -117.27648711
+      ],
+      [
+       32.64463798,
+       -117.28865899
+      ],
+      [
+       32.6565544,
+       -117.29853778
+      ],
+      [
+       32.66974051,
+       -117.30582283
+      ],
+      [
+       32.68379612,
+       -117.31029187
+      ],
+      [
+       32.69829446,
+       -117.31180786
+      ],
+      [
+       32.71279511,
+       -117.31032332
+      ],
+      [
+       32.72685737,
+       -117.30588194
+      ],
+      [
+       32.74005367,
+       -117.29861741
+      ],
+      [
+       32.75198259,
+       -117.28874954
+      ],
+      [
+       32.76228111,
+       -117.27657766
+      ],
+      [
+       32.77063572,
+       -117.26247159
+      ],
+      [
+       32.77679198,
+       -117.24686044
+      ],
+      [
+       32.7805624,
+       -117.23021947
+      ],
+      [
+       32.7818321,
+       -117.21305556
+      ],
+      [
+       32.69833333,
+       -117.21305556
+      ],
+      [
+       32.69833333,
+       -117.21305556
+      ],
+      [
+       32.78220742,
+       -117.22542139
+      ],
+      [
+       32.78220742,
+       -117.22542139
+      ]
+     ]
+    }
+   ],
+   "motivo": "Temporary flight restrictions for VIP Movement",
+   "texto": "!FDC 6/3916 ZLA CA..AIRSPACE SAN DIEGO, CALIFORNIA..TEMPORARY FLIGHT RESTRICTIONS. DECEMBER 19-22, 2026 LOCAL. PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. ANY OF THE FOLLOWING ADDITIONAL ACTIONS MAY ALSO BE TAKEN AGAINST A PILOT WHO DOES NOT COMPLY WITH THE RQMNTS OR ANY SPECIAL INSTRUCTIONS OR PROC ANNOUNCED IN THIS NOTAM:\nA) THE FAA MAY TAKE ADMINISTRATIVE ACTION, INCLUDING IMPOSING CIVIL PENALTIES AND THE SUSPENSION OR REVOCATION OF AIRMEN CERTIFICATES; OR \nB) THE UNITED STATES GOVERNMENT MAY PURSUE CRIMINAL CHARGES, INCLUDING CHARGES UNDER 49 USC SECTION 46307; OR \nC) THE UNITED STATES GOVERNMENT MAY USE DEADLY FORCE AGAINST THE AIRBORNE ACFT, IF IT IS DETERMINED THAT THE ACFT POSES AN IMMINENT SECURITY THREAT. \nPURSUANT TO 14 CFR 91.141, ALL ACFT FLT OPS INCLUDING REMOTE CONTROLLED ACFT OPS ARE PROHIBITED: WI AN AREA DEFINED AS 5NM RADIUS OF 324154N1171247W (MZB158005.1) SFC-4999FT AGL EFFECTIVE 2612192045 UTC (1245 LOCAL 12/19/26) UNTIL 261222220",
+   "altitud": ""
   }
  },
  "log_buques_ais": {
@@ -14685,33 +14880,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "66547": {
-   "t": "2026-12-16T12:10+00:00",
-   "alt": 527,
-   "pasos_90d": 300,
-   "prom_dia": 3.33,
-   "pasos_48h": 5,
-   "min_dia_90d": 20.8,
-   "min_dia_48h": 17.0
-  },
-  "66545": {
-   "t": "2026-12-16T12:10+00:00",
-   "alt": 525,
-   "pasos_90d": 302,
-   "prom_dia": 3.36,
-   "pasos_48h": 6,
-   "min_dia_90d": 20.9,
-   "min_dia_48h": 18.0
-  },
-  "65568": {
-   "t": "2026-12-16T12:10+00:00",
-   "alt": 969,
-   "pasos_90d": 300,
-   "prom_dia": 3.33,
-   "pasos_48h": 6,
-   "min_dia_90d": 33.1,
-   "min_dia_48h": 32.0
-  },
   "66546": {
    "t": "2026-12-16T12:20+00:00",
    "alt": 520,
@@ -18977,6 +19145,15 @@
    "pasos_48h": 6,
    "min_dia_90d": 12.9,
    "min_dia_48h": 14.0
+  },
+  "28420": {
+   "t": "2026-12-17T12:10+00:00",
+   "alt": 1488,
+   "pasos_90d": 356,
+   "prom_dia": 3.96,
+   "pasos_48h": 8,
+   "min_dia_90d": 54.8,
+   "min_dia_48h": 56.0
   }
  },
  "diseno": {
@@ -18984,7 +19161,7 @@
   "fecha": "2026-12-13T00:13+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-17T12:00+00:00",
+  "t": "2026-12-17T12:10+00:00",
   "embalses": {
    "lista": [
     {
@@ -19071,15 +19248,15 @@
      "nombre": "Cerrillos",
      "municipio": "Ponce",
      "principal": true,
-     "nivel_m": 165.65,
+     "nivel_m": 165.64,
      "cambio_24h_m": -0.05,
-     "medido_utc": "2026-12-17T10:45+00:00",
+     "medido_utc": "2026-12-17T11:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 4.75
+      "metros": 4.74
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50113950/"
     },
@@ -19179,7 +19356,7 @@
      "principal": false,
      "nivel_m": 443.64,
      "cambio_24h_m": 0.05,
-     "medido_utc": "2026-12-17T10:45+00:00",
+     "medido_utc": "2026-12-17T11:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
