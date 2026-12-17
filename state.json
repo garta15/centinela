@@ -3226,7 +3226,6 @@
   0,
   0,
   0,
-  0,
   1,
   1,
   0,
@@ -3314,6 +3313,7 @@
   4,
   3,
   3,
+  1,
   1
  ],
  "medidores_base": {
@@ -3399,6 +3399,30 @@
   ]
  },
  "log_aviones": [
+  {
+   "hex": "adfeb9",
+   "callsign": "SAM163",
+   "tipo": "B752",
+   "desc": "",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 27.06,
+   "lon": -79.92,
+   "alt": 5850,
+   "visto_utc": "2026-12-17T20:10+00:00",
+   "dist_pr_km": 1682,
+   "primera_vez_utc": "2026-12-14T21:30+00:00",
+   "trazas": [
+    {
+     "lat": 27.06,
+     "lon": -79.92,
+     "t": "2026-12-17T20:10+00:00",
+     "rumbo": 209.0,
+     "nudos": 267.0,
+     "alt": 5850
+    }
+   ]
+  },
   {
    "hex": "ae4afa",
    "callsign": "SHARK55",
@@ -4092,16 +4116,7 @@
    "visto_utc": "2026-12-17T17:10+00:00",
    "dist_pr_km": 1779,
    "primera_vez_utc": "2026-12-17T14:10+00:00",
-   "trazas": [
-    {
-     "lat": 27.46,
-     "lon": -80.8,
-     "t": "2026-12-17T17:10+00:00",
-     "rumbo": 336.26,
-     "nudos": 263.3,
-     "alt": 19000
-    }
-   ]
+   "trazas": []
   },
   {
    "hex": "43c6f8",
@@ -5814,21 +5829,6 @@
    "trazas": []
   },
   {
-   "hex": "adfeb9",
-   "callsign": "AF2",
-   "tipo": "B752",
-   "desc": "",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 27.11,
-   "lon": -79.81,
-   "alt": 16925,
-   "visto_utc": "2026-12-15T05:40+00:00",
-   "dist_pr_km": 1676,
-   "primera_vez_utc": "2026-12-14T21:30+00:00",
-   "trazas": []
-  },
-  {
    "hex": "8960b1",
    "callsign": "AUH11",
    "tipo": "B738",
@@ -7286,7 +7286,6 @@
   4,
   4,
   4,
-  4,
   3,
   3,
   3,
@@ -7362,6 +7361,7 @@
   4,
   4,
   4,
+  5,
   5,
   5,
   5,
@@ -14635,15 +14635,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "63429": {
-   "t": "2026-12-16T20:10+00:00",
-   "alt": 512,
-   "pasos_90d": 280,
-   "prom_dia": 3.11,
-   "pasos_48h": 4,
-   "min_dia_90d": 19.1,
-   "min_dia_48h": 15.0
-  },
   "20577": {
    "t": "2026-12-16T20:20+00:00",
    "alt": 1017,
@@ -18684,6 +18675,15 @@
    "pasos_48h": 2,
    "min_dia_90d": 428.9,
    "min_dia_48h": 270.0
+  },
+  "63429": {
+   "t": "2026-12-17T20:10+00:00",
+   "alt": 501,
+   "pasos_90d": 279,
+   "prom_dia": 3.1,
+   "pasos_48h": 5,
+   "min_dia_90d": 18.8,
+   "min_dia_48h": 19.0
   }
  },
  "diseno": {
@@ -18691,7 +18691,7 @@
   "fecha": "2026-12-13T00:13+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-17T20:00+00:00",
+  "t": "2026-12-17T20:10+00:00",
   "embalses": {
    "lista": [
     {
@@ -18763,8 +18763,8 @@
      "municipio": "Trujillo Alto",
      "principal": true,
      "nivel_m": 40.87,
-     "cambio_24h_m": 0.01,
-     "medido_utc": "2026-12-17T18:45+00:00",
+     "cambio_24h_m": 0.02,
+     "medido_utc": "2026-12-17T19:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
