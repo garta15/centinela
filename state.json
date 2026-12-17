@@ -3220,7 +3220,6 @@
  ],
  "ultimo_nivel": 1,
  "mil_caribe": [
-  6,
   8,
   5,
   6,
@@ -3299,6 +3298,7 @@
   0,
   1,
   1,
+  0,
   0,
   0,
   0,
@@ -3413,16 +3413,7 @@
    "visto_utc": "2026-12-17T07:40+00:00",
    "dist_pr_km": 1615,
    "primera_vez_utc": "2026-12-14T00:20+00:00",
-   "trazas": [
-    {
-     "lat": 27.43,
-     "lon": -78.79,
-     "t": "2026-12-17T07:40+00:00",
-     "rumbo": 13.18,
-     "nudos": 451.9,
-     "alt": 29775
-    }
-   ]
+   "trazas": []
   },
   {
    "hex": "710391",
@@ -6814,7 +6805,6 @@
  },
  "tfr_base": [
   1,
-  1,
   2,
   2,
   2,
@@ -6906,6 +6896,7 @@
   3,
   3,
   3,
+  4,
   4,
   4,
   4,
@@ -15258,23 +15249,7 @@
    "altitud": ""
   }
  },
- "log_buques_ais": {
-  "303925000": {
-   "mmsi": "303925000",
-   "nombre": "USNS PATHFINDER",
-   "clase": "militar",
-   "trazas": [
-    {
-     "lat": 26.210536666666666,
-     "lon": -79.91534499999999,
-     "t": "2026-12-17T07:40+00:00",
-     "rumbo": 185.6,
-     "nudos": 7.2
-    }
-   ],
-   "visto_utc": "2026-12-17T07:40+00:00"
-  }
- },
+ "log_buques_ais": {},
  "defcon_cache": {
   "t": "2026-12-17T10:20+00:00",
   "d": {
@@ -15310,24 +15285,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "03129": {
-   "t": "2026-12-16T10:40+00:00",
-   "alt": 1199,
-   "pasos_90d": 344,
-   "prom_dia": 3.82,
-   "pasos_48h": 7,
-   "min_dia_90d": 44.7,
-   "min_dia_48h": 42.5
-  },
-  "63599": {
-   "t": "2026-12-16T10:40+00:00",
-   "alt": 1060,
-   "pasos_90d": 330,
-   "prom_dia": 3.67,
-   "pasos_48h": 6,
-   "min_dia_90d": 37.8,
-   "min_dia_48h": 35.5
-  },
   "23526": {
    "t": "2026-12-16T10:50+00:00",
    "alt": 1020,
@@ -19503,6 +19460,33 @@
    "pasos_48h": 10,
    "min_dia_90d": 31.5,
    "min_dia_48h": 33.0
+  },
+  "03129": {
+   "t": "2026-12-17T10:40+00:00",
+   "alt": 1193,
+   "pasos_90d": 343,
+   "prom_dia": 3.81,
+   "pasos_48h": 6,
+   "min_dia_90d": 44.6,
+   "min_dia_48h": 39.5
+  },
+  "60458": {
+   "t": "2026-12-17T10:40+00:00",
+   "alt": 455,
+   "pasos_90d": 436,
+   "prom_dia": 4.84,
+   "pasos_48h": 11,
+   "min_dia_90d": 26.8,
+   "min_dia_48h": 29.0
+  },
+  "15071": {
+   "t": "2026-12-17T10:40+00:00",
+   "alt": 537,
+   "pasos_90d": 238,
+   "prom_dia": 2.64,
+   "pasos_48h": 6,
+   "min_dia_90d": 16.0,
+   "min_dia_48h": 15.5
   }
  },
  "diseno": {
@@ -19510,7 +19494,7 @@
   "fecha": "2026-12-13T00:13+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-17T10:30+00:00",
+  "t": "2026-12-17T10:40+00:00",
   "embalses": {
    "lista": [
     {
@@ -19647,7 +19631,7 @@
      "principal": false,
      "nivel_m": 542.97,
      "cambio_24h_m": -0.0,
-     "medido_utc": "2026-12-17T09:15+00:00",
+     "medido_utc": "2026-12-17T10:15+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -19658,9 +19642,9 @@
      "nombre": "Fajardo",
      "municipio": "Fajardo",
      "principal": false,
-     "nivel_m": 52.6,
+     "nivel_m": 52.61,
      "cambio_24h_m": 0.03,
-     "medido_utc": "2026-12-17T09:30+00:00",
+     "medido_utc": "2026-12-17T10:30+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -19777,9 +19761,9 @@
      "nombre": "Río Blanco",
      "municipio": "Naguabo",
      "principal": false,
-     "nivel_m": 28.77,
+     "nivel_m": 28.78,
      "cambio_24h_m": 0.0,
-     "medido_utc": "2026-12-17T09:30+00:00",
+     "medido_utc": "2026-12-17T10:30+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -19791,8 +19775,8 @@
      "municipio": "Villalba",
      "principal": false,
      "nivel_m": 148.25,
-     "cambio_24h_m": -0.01,
-     "medido_utc": "2026-12-17T09:15+00:00",
+     "cambio_24h_m": -0.02,
+     "medido_utc": "2026-12-17T10:15+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
