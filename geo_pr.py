@@ -251,7 +251,10 @@ def geo_noticias(noticias_pr, titulares, limite_pr=120, externos=(), mundo=()):
         return "baja"
     for i, a in enumerate(noticias_pr[:limite_pr]):
         txt = a["titulo"] + " " + a.get("desc", "")
-        lat, lon, lugar, prec = ubicar(txt, medio=a.get("medio") or "")
+        # el titular manda: si dice dónde pasó, se usa eso; el resumen solo si el titular no dice nada
+        lat, lon, lugar, prec = ubicar(a["titulo"].rsplit(" - ", 1)[0], medio=a.get("medio") or "")
+        if prec == "noticiero":
+            lat, lon, lugar, prec = ubicar(txt, medio=a.get("medio") or "")
         if prec == "noticiero":
             f = _fuera_de_pr(txt, a.get("url", ""), externas(a["titulo"]) + en_otros(a["titulo"]))
             if f == "sin_lugar": continue          # noticia de afuera sin lugar claro: no va al mapa (sigue en las listas)

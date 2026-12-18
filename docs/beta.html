@@ -739,8 +739,8 @@ function pintar(){if(!D)return;if(MODO==="clima"){pintarClima();return}document.
   PAISGV=paisesGV(geo);
   if(ON.noticias||ON.alertas)geo.forEach(n=>{if(n.tipo==="pr"&&!ON.noticias||n.tipo==="mundo"&&!ON.alertas)return;
     let a,b,c2,d2;
-    if(n.tipo==="pr"&&n.precision==="estado"){a=PR.lat;b=PR.lng;c2=n.lat;d2=n.lon}
-    else if(n.tipo==="mundo"&&(n.precision==="pais"||n.precision==="estado")){a=n.lat;b=n.lon;c2=PR.lat;d2=PR.lng}else return;
+    /* noticias de medios de PR sobre otro lugar: solo el punto en ese lugar, sin línea que salga de PR */
+    if(n.tipo==="mundo"&&(n.precision==="pais"||n.precision==="estado")){a=n.lat;b=n.lon;c2=PR.lat;d2=PR.lng}else return;
     const eco=(n.eco_medios||0)>=3&&(n.eco_horas||0)>=2, edad=(Date.now()-new Date(n.hora_utc))/60000;
     if(!eco&&edad>30)return;
     const col=gravedad(n)===2?C.grave:gravedad(n)===1?C.am:"#B9C6D6";
