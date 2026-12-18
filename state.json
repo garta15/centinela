@@ -1,6 +1,5 @@
 {
  "enviadas": {
-  "2b24efca7ed7": "2026-12-11T18:06:21+00:00",
   "649bf3cbf9d8": "2026-12-11T19:00:34+00:00",
   "2a27b23a5e46": "2026-12-11T19:10:24+00:00",
   "c9401ea8c11d": "2026-12-11T20:00:39+00:00",
@@ -3195,7 +3194,6 @@
  "ultimo_nivel": 1,
  "mil_caribe": [
   1,
-  1,
   0,
   0,
   0,
@@ -3289,7 +3287,8 @@
   3,
   2,
   1,
-  2
+  2,
+  3
  ],
  "medidores_base": {
   "telecom": [
@@ -3375,6 +3374,94 @@
  },
  "log_aviones": [
   {
+   "hex": "ae51ad",
+   "callsign": "R20361",
+   "tipo": "H60",
+   "desc": "",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 26.08,
+   "lon": -80.46,
+   "alt": 5775,
+   "visto_utc": "2026-12-18T18:10+00:00",
+   "dist_pr_km": 1672,
+   "primera_vez_utc": "2026-12-18T18:00+00:00",
+   "trazas": [
+    {
+     "lat": 25.89,
+     "lon": -80.22,
+     "t": "2026-12-18T18:00+00:00",
+     "rumbo": 90.0,
+     "nudos": 75.0,
+     "alt": 1250
+    },
+    {
+     "lat": 26.08,
+     "lon": -80.46,
+     "t": "2026-12-18T18:10+00:00",
+     "rumbo": 345.56,
+     "nudos": 136.3,
+     "alt": 5775
+    }
+   ]
+  },
+  {
+   "hex": "3b7b7e",
+   "callsign": "DRAG972",
+   "tipo": "EC45",
+   "desc": "",
+   "clase": "militar",
+   "pais": "Francia",
+   "lat": 16.04,
+   "lon": -61.44,
+   "alt": 4050,
+   "visto_utc": "2026-12-18T18:10+00:00",
+   "dist_pr_km": 598,
+   "primera_vez_utc": "2026-12-10T19:00+00:00",
+   "trazas": [
+    {
+     "lat": 16.21,
+     "lon": -61.53,
+     "t": "2026-12-18T17:10+00:00",
+     "rumbo": 346.28,
+     "nudos": 130.7,
+     "alt": 1025
+    },
+    {
+     "lat": 16.04,
+     "lon": -61.44,
+     "t": "2026-12-18T18:10+00:00",
+     "rumbo": 163.55,
+     "nudos": 109.5,
+     "alt": 4050
+    }
+   ]
+  },
+  {
+   "hex": "48d982",
+   "callsign": "PLF101",
+   "tipo": "B738",
+   "desc": "",
+   "clase": "militar",
+   "pais": "otro",
+   "lat": 25.91,
+   "lon": -80.29,
+   "alt": "ground",
+   "visto_utc": "2026-12-18T18:10+00:00",
+   "dist_pr_km": 1649,
+   "primera_vez_utc": "2026-12-12T23:30+00:00",
+   "trazas": [
+    {
+     "lat": 25.91,
+     "lon": -80.29,
+     "t": "2026-12-18T18:10+00:00",
+     "rumbo": null,
+     "nudos": 28.5,
+     "alt": "ground"
+    }
+   ]
+  },
+  {
    "hex": "ae4bf1",
    "callsign": "C2317",
    "tipo": "CN35",
@@ -3435,30 +3522,6 @@
      "rumbo": 199.26,
      "nudos": 197.0,
      "alt": 1500
-    }
-   ]
-  },
-  {
-   "hex": "ae51ad",
-   "callsign": "R20361",
-   "tipo": "H60",
-   "desc": "",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 25.89,
-   "lon": -80.22,
-   "alt": 1250,
-   "visto_utc": "2026-12-18T18:00+00:00",
-   "dist_pr_km": 1642,
-   "primera_vez_utc": "2026-12-18T18:00+00:00",
-   "trazas": [
-    {
-     "lat": 25.89,
-     "lon": -80.22,
-     "t": "2026-12-18T18:00+00:00",
-     "rumbo": 90.0,
-     "nudos": 75.0,
-     "alt": 1250
     }
    ]
   },
@@ -3651,30 +3714,6 @@
      "rumbo": 175.7,
      "nudos": 186.5,
      "alt": 7325
-    }
-   ]
-  },
-  {
-   "hex": "3b7b7e",
-   "callsign": "DRAG972",
-   "tipo": "EC45",
-   "desc": "",
-   "clase": "militar",
-   "pais": "Francia",
-   "lat": 16.21,
-   "lon": -61.53,
-   "alt": 1025,
-   "visto_utc": "2026-12-18T17:10+00:00",
-   "dist_pr_km": 582,
-   "primera_vez_utc": "2026-12-10T19:00+00:00",
-   "trazas": [
-    {
-     "lat": 16.21,
-     "lon": -61.53,
-     "t": "2026-12-18T17:10+00:00",
-     "rumbo": 346.28,
-     "nudos": 130.7,
-     "alt": 1025
     }
    ]
   },
@@ -4029,14 +4068,6 @@
    "primera_vez_utc": "2026-12-14T22:00+00:00",
    "trazas": [
     {
-     "lat": 18.45,
-     "lon": -66.0,
-     "t": "2026-12-18T15:10+00:00",
-     "rumbo": 247.5,
-     "nudos": 10.8,
-     "alt": "ground"
-    },
-    {
      "lat": 18.57,
      "lon": -66.22,
      "t": "2026-12-18T15:20+00:00",
@@ -4059,16 +4090,7 @@
    "visto_utc": "2026-12-18T15:10+00:00",
    "dist_pr_km": 1750,
    "primera_vez_utc": "2026-12-11T23:00+00:00",
-   "trazas": [
-    {
-     "lat": 27.29,
-     "lon": -80.57,
-     "t": "2026-12-18T15:10+00:00",
-     "rumbo": 359.85,
-     "nudos": 380.0,
-     "alt": 19025
-    }
-   ]
+   "trazas": []
   },
   {
    "hex": "ae27f7",
@@ -4083,16 +4105,7 @@
    "visto_utc": "2026-12-18T15:10+00:00",
    "dist_pr_km": 1966,
    "primera_vez_utc": "2026-11-18T13:44+00:00",
-   "trazas": [
-    {
-     "lat": 27.91,
-     "lon": -82.7,
-     "t": "2026-12-18T15:10+00:00",
-     "rumbo": 327.01,
-     "nudos": 68.0,
-     "alt": 250
-    }
-   ]
+   "trazas": []
   },
   {
    "hex": "ae61ca",
@@ -6480,21 +6493,6 @@
    "trazas": []
   },
   {
-   "hex": "48d982",
-   "callsign": "PLF101",
-   "tipo": "B738",
-   "desc": "",
-   "clase": "militar",
-   "pais": "otro",
-   "lat": 25.91,
-   "lon": -80.42,
-   "alt": 1750,
-   "visto_utc": "2026-12-13T01:40+00:00",
-   "dist_pr_km": 1660,
-   "primera_vez_utc": "2026-12-12T23:30+00:00",
-   "trazas": []
-  },
-  {
    "hex": "e401ae",
    "callsign": "PRHCL",
    "tipo": "PA34",
@@ -7153,7 +7151,7 @@
   5,
   5,
   5,
-  5,
+  2,
   2,
   2,
   2,
@@ -14938,33 +14936,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "37154": {
-   "t": "2026-12-17T18:10+00:00",
-   "alt": 1499,
-   "pasos_90d": 355,
-   "prom_dia": 3.94,
-   "pasos_48h": 8,
-   "min_dia_90d": 55.1,
-   "min_dia_48h": 57.0
-  },
-  "25933": {
-   "t": "2026-12-17T18:10+00:00",
-   "alt": 20449,
-   "pasos_90d": 91,
-   "prom_dia": 1.01,
-   "pasos_48h": 2,
-   "min_dia_90d": 413.0,
-   "min_dia_48h": 420.0
-  },
-  "22108": {
-   "t": "2026-12-17T18:10+00:00",
-   "alt": 21359,
-   "pasos_90d": 106,
-   "prom_dia": 1.18,
-   "pasos_48h": 2,
-   "min_dia_90d": 430.3,
-   "min_dia_48h": 345.0
-  },
   "58141": {
    "t": "2026-12-17T18:20+00:00",
    "alt": 503,
@@ -18690,6 +18661,15 @@
    "pasos_48h": 6,
    "min_dia_90d": 15.7,
    "min_dia_48h": 19.0
+  },
+  "25933": {
+   "t": "2026-12-18T18:10+00:00",
+   "alt": 20451,
+   "pasos_90d": 91,
+   "prom_dia": 1.01,
+   "pasos_48h": 2,
+   "min_dia_90d": 412.9,
+   "min_dia_48h": 420.0
   }
  },
  "diseno": {
@@ -18697,7 +18677,7 @@
   "fecha": "2026-12-13T00:13+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-18T18:00+00:00",
+  "t": "2026-12-18T18:10+00:00",
   "embalses": {
    "lista": [
     {
@@ -18784,15 +18764,15 @@
      "nombre": "Cerrillos",
      "municipio": "Ponce",
      "principal": true,
-     "nivel_m": 165.59,
-     "cambio_24h_m": -0.04,
-     "medido_utc": "2026-12-18T16:45+00:00",
+     "nivel_m": 165.58,
+     "cambio_24h_m": -0.05,
+     "medido_utc": "2026-12-18T17:30+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 4.69
+      "metros": 4.68
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50113950/"
     },
@@ -18801,8 +18781,8 @@
      "municipio": "Arecibo",
      "principal": true,
      "nivel_m": 89.03,
-     "cambio_24h_m": -0.24,
-     "medido_utc": "2026-12-18T16:45+00:00",
+     "cambio_24h_m": -0.26,
+     "medido_utc": "2026-12-18T17:15+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -18834,7 +18814,7 @@
      "principal": false,
      "nivel_m": 542.95,
      "cambio_24h_m": -0.01,
-     "medido_utc": "2026-12-18T16:15+00:00",
+     "medido_utc": "2026-12-18T17:15+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -18847,7 +18827,7 @@
      "principal": false,
      "nivel_m": 52.59,
      "cambio_24h_m": -0.02,
-     "medido_utc": "2026-12-18T16:30+00:00",
+     "medido_utc": "2026-12-18T17:30+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -18964,9 +18944,9 @@
      "nombre": "Río Blanco",
      "municipio": "Naguabo",
      "principal": false,
-     "nivel_m": 28.75,
+     "nivel_m": 28.76,
      "cambio_24h_m": -0.01,
-     "medido_utc": "2026-12-18T16:30+00:00",
+     "medido_utc": "2026-12-18T17:30+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -18979,7 +18959,7 @@
      "principal": false,
      "nivel_m": 148.22,
      "cambio_24h_m": -0.02,
-     "medido_utc": "2026-12-18T16:15+00:00",
+     "medido_utc": "2026-12-18T17:15+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
