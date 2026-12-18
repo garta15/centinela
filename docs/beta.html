@@ -468,6 +468,9 @@ function nivelPais(nombre,x){const pr=nombre==="Puerto Rico";
     const ult=Math.min(...(D.geo||[]).filter(n=>n.tipo==="pr").map(n=>(Date.now()-new Date(n.hora_utc))/60000),9999);
     if((D.nivel>=4)||(x&&x.gv===2&&(ult>120||caidos>=.5)))return "rojo"}
   return x&&x.gv>=1?"amarillo":"verde"}
+/* Aviones en vivo: solo los vistos en los últimos 30 min (drones, 60 min). Los más viejos se quedaban quietos en el mapa. */
+function avVivos(m){const ahora=Date.now();return (m.aviones||[]).filter(a=>{const tr=a.trazas||[];if(!tr.length)return false;
+  const t=new Date(tr[tr.length-1].t).getTime();return ahora-t<=(tipoNave(a)==="dron"?60:30)*60000})}
 let FL=0;
 function bordeColor(f){if(f.properties.polvo)return false;const nm=f.properties.name,base=f.properties.pr?"#4DA3FF":"#283349";if(!D)return base;
   const mostrar=nm==="Puerto Rico"||(PAISGV[nm]&&(PAISGV[nm].gv>=1||AMERICAS.has(nm)));if(!mostrar)return base;
@@ -747,7 +750,7 @@ function pintar(){if(!D)return;if(MODO==="clima"){pintarClima();return}document.
     arcs.push({a,b,c:c2,d:d2,col:rgba(col,al*.22),w:eco?.42:.32,dl:eco?.16:.1,dg:1.6,ig,tm,g});
     arcs.push({a,b,c:c2,d:d2,col:rgba(eco?"#FFFFFF":col,al),w:eco?.1:.08,dl:eco?.07:.04,dg:1.66,ig:(ig+.03)%1,tm,g});
   });
-  if(ON.aviones)(m.aviones||[]).forEach(a=>{const tn=tipoNave(a),c=tn==="dron"?"#E5484D":a.clase==="no identificada"?C.am:COLPAIS(a.pais),tr=a.trazas||[];if(!tr.length)return;const u=tr[tr.length-1];
+  if(ON.aviones)avVivos(m).forEach(a=>{const tn=tipoNave(a),c=tn==="dron"?"#E5484D":a.clase==="no identificada"?C.am:COLPAIS(a.pais),tr=a.trazas||[];if(!tr.length)return;const u=tr[tr.length-1];
     pts.push({lat:u.lat,lng:u.lon,c,alt:.02,etq:`${tn==="dron"?"Dron militar":tn==="noid"?"No identificado":""} ${a.callsign||a.hex} · ${a.pais||""}`.trim(),tipo:"avion",a,tn,rumbo:u.rumbo||0});
     if(tr.length>1){if(tn!=="avion"){const pp=tr.map(t=>[t.lat,t.lon,.02]);paths.push({p:pp,c,a:.5,w:2.6});paths.push({p:pp,c:tn==="dron"?"#FFC2C4":"#FFE27A",a:1,w:1,dl:.06,dg:.025,tm:4000})}
       else paths.push({p:tr.map(t=>[t.lat,t.lon,.02]),c,a:.9,w:.5})}});
@@ -768,7 +771,7 @@ function pintar(){if(!D)return;if(MODO==="clima"){pintarClima();return}document.
   pintarRanking(prN);
   const cnt=(id,v)=>{const el=document.getElementById(id),de=+el.textContent||0;if(reduce||de===v){el.textContent=v;return}
     const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/900);el.textContent=Math.round(de+(v-de)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)};
-  cnt("cNot",prN.length);cnt("cPre",preoc.length);cnt("cAv",(m.aviones||[]).length);cnt("cSat",(m.satelites||[]).length);
+  cnt("cNot",prN.length);cnt("cPre",preoc.length);cnt("cAv",avVivos(m).length);cnt("cSat",(m.satelites||[]).length);
   document.getElementById("hace").textContent=hace(D.actualizado_utc);
   pintarTiempo();
   if(!feed.hidden)pintarFeed();
