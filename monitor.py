@@ -617,7 +617,9 @@ def _geo_seguro(senales=()):
         import geo_pr
         externos = [t["titulo"] for t in TITULARES] + [f'{s.get("titulo","")} {s.get("detalle","")}' for s in senales
                                                         if not str(s.get("fuente", "")).startswith("Noticieros")]
-        return geo_pr.geo_noticias(NOTICIAS_PR, TITULARES, externos=externos)
+        prs = set(DOMINIO_PR)
+        mundo = [x["titulo"] for x in (_POOL["items"] or []) if x["medio"] not in prs]
+        return geo_pr.geo_noticias(NOTICIAS_PR, TITULARES, externos=externos, mundo=mundo)
     except Exception as e:
         print("  ! geo noticias", e); return []
 

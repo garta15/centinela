@@ -81,7 +81,7 @@ PAISES = {
  "Surinam": (5.85, -55.2),
  "España": (40.42, -3.7), "Spain": (40.42, -3.7), "Madrid": (40.42, -3.7), "Barcelona": (41.39, 2.17), "Italia": (41.9, 12.5), "Italy": (41.9, 12.5),
  "Roma": (41.9, 12.5), "Rome": (41.9, 12.5), "Vaticano": (41.9, 12.45), "Vatican": (41.9, 12.45), "Portugal": (38.72, -9.14), "París": (48.85, 2.35),
- "Paris": (48.85, 2.35), "Berlín": (52.5, 13.4), "Moscú": (55.75, 37.6), "Kiev": (50.45, 30.5), "Grecia": (37.98, 23.73), "Suiza": (46.95, 7.45),
+ "Paris": (48.85, 2.35), "Berlín": (52.5, 13.4), "Moscú": (55.75, 37.6), "Kiev": (50.45, 30.5), "Kyiv": (50.45, 30.5), "Crimea": (45.0, 34.1), "Jet Set": (18.47, -69.93), "Grecia": (37.98, 23.73), "Suiza": (46.95, 7.45),
  "Países Bajos": (52.37, 4.9), "Bélgica": (50.85, 4.35), "Suecia": (59.33, 18.07), "Noruega": (59.91, 10.75), "Dinamarca": (55.68, 12.57),
  "Irlanda": (53.35, -6.26), "Escocia": (55.95, -3.19), "Austria": (48.2, 16.37), "Hungría": (47.5, 19.04), "Rumania": (44.43, 26.1),
  "Jerusalén": (31.77, 35.21), "Teherán": (35.7, 51.4), "Cisjordania": (31.95, 35.3), "Jordania": (31.95, 35.93), "Emiratos": (24.45, 54.38),
@@ -104,7 +104,7 @@ PAIS_DE = {"EE. UU.": "Estados Unidos", "EE.UU.": "Estados Unidos", "EEUU": "Est
   "Santiago de Chile": "Chile", "Panama": "Panamá", "Virgin Islands": "Islas Vírgenes", "St. Thomas": "Islas Vírgenes", "St. Croix": "Islas Vírgenes",
   "Spain": "España", "Madrid": "España", "Barcelona": "España", "Italy": "Italia", "Roma": "Italia", "Rome": "Italia", "Vaticano": "Italia",
   "Vatican": "Italia", "París": "Francia", "Paris": "Francia", "France": "Francia", "Berlín": "Alemania", "Germany": "Alemania",
-  "Moscú": "Rusia", "Russia": "Rusia", "Kiev": "Ucrania", "Ukraine": "Ucrania", "Londres": "Reino Unido", "London": "Reino Unido",
+  "Moscú": "Rusia", "Russia": "Rusia", "Kiev": "Ucrania", "Kyiv": "Ucrania", "Crimea": "Ucrania", "Jet Set": "República Dominicana", "Ukraine": "Ucrania", "Londres": "Reino Unido", "London": "Reino Unido",
   "United Kingdom": "Reino Unido", "Escocia": "Reino Unido", "Jerusalén": "Israel", "Teherán": "Irán", "Iran": "Irán", "Dubái": "Emiratos",
   "Tokio": "Japón", "Japan": "Japón", "Pekín": "China", "Beijing": "China", "Hong Kong": "China", "Thailand": "Tailandia",
   "Lebanon": "Líbano", "Syria": "Siria", "Iraq": "Irak", "Taiwan": "Taiwán", "North Korea": "Corea del Norte", "South Korea": "Corea del Sur",
@@ -212,8 +212,34 @@ def extracto(txt, maximo=160):
     if 40 <= len(f) <= maximo: return f
     return t[:maximo].rsplit(" ", 1)[0].rstrip(",;:") + "…"
 
-def geo_noticias(noticias_pr, titulares, limite_pr=120, externos=()):
+# Noticias de medios de PR que no dicen dónde pasaron: la sección de la URL y las palabras locales
+# deciden si son de PR (se quedan en la sede del noticiero) o de afuera (se ubican fuera de PR o no van al mapa)
+_SECC_EEUU = re.compile(r"/(estados-unidos|eeuu|ee-uu|nacion|washington|corresponsalias/washington)")
+_SECC_FUERA = re.compile(r"/(mundo|internacional|internacionales|world|entretenimiento|farandula|deportes|estilo-vida|cine-tv|musica|tecnologia|ciencia)(/|$)")
+_RX_LOCAL = re.compile(r"gobernador|jenniffer gonzalez|fortaleza|\bluma\b|\baee\b|\baaa\b|genera pr|hacienda|negociado de energia|nmead|"
+                       r"alcalde|alcaldesa|legislatura|camara de representantes|senado de puerto|rivera schatz|\bdrna\b|\bdtop\b|"
+                       r"departamento de (salud|educacion|justicia|la vivienda|recursos naturales|la familia|seguridad publica)|"
+                       r"policia de puerto rico|negociado de la policia|tribunal de primera|tren urbano|\bla isla\b|boricua|hipodromo|\bbsn\b|cangrejer")
+def _fuera_de_pr(txt, url, externas):
+    """None si la noticia es de PR; si es de afuera, (lat, lon, lugar, precision) o "sin_lugar"."""
+    t = _n(txt)
+    if menciona_pr(txt) or _RX_LOCAL.search(t): return None
+    eeuu = bool(_SECC_EEUU.search(url or "")) or bool(_RX_EEUU.search(t))
+    if not (eeuu or _SECC_FUERA.search(url or "") or externas >= 1): return None
+    lat, lon, lugar, prec = ubicar(txt, preferir_pr=False)
+    if prec in ("pais", "estado"): return lat, lon, lugar, prec
+    if eeuu: return 38.9, -77.04, "Estados Unidos", "pais"
+    return "sin_lugar"
+
+_RX_EEUU = re.compile(r"\bee\.?\s?uu\b|estados unidos|\btrump\b|casa blanca|congreso federal|congreso de (ee|los estados)|"
+                      r"\bfbi\b|nueva york|manhattan|brooklyn|florida|texas|california|mangione|epstein|kamala|vance\b")
+
+def geo_noticias(noticias_pr, titulares, limite_pr=120, externos=(), mundo=()):
     out = []
+    mundo_tok = [_tokens(t) for t in mundo]
+    def en_otros(titulo):   # la misma historia sale en medios de afuera (EE. UU. o el mundo)
+        a = _tokens(titulo)
+        return sum(1 for b in mundo_tok if len(a & b) >= 3 or (len(a & b) >= 2 and len(a & b) / max(1, min(len(a), len(b))) >= 0.4))
     ecos = _ecos(noticias_pr[:limite_pr])
     ext_tok = [_tokens(t) for t in externos]
     def externas(titulo):
@@ -226,7 +252,11 @@ def geo_noticias(noticias_pr, titulares, limite_pr=120, externos=()):
     for i, a in enumerate(noticias_pr[:limite_pr]):
         txt = a["titulo"] + " " + a.get("desc", "")
         lat, lon, lugar, prec = ubicar(txt, medio=a.get("medio") or "")
-        lat, lon = _jit(a["titulo"], lat, lon, .05 if prec == "noticiero" else .03)
+        if prec == "noticiero":
+            f = _fuera_de_pr(txt, a.get("url", ""), externas(a["titulo"]) + en_otros(a["titulo"]))
+            if f == "sin_lugar": continue          # noticia de afuera sin lugar claro: no va al mapa (sigue en las listas)
+            if f: lat, lon, lugar, prec = f
+        lat, lon = _jit(a["titulo"], lat, lon, .05 if prec == "noticiero" else (.3 if prec == "pais" else .03))
         out.append({"tipo": "pr", "lat": round(lat, 4), "lon": round(lon, 4), "lugar": lugar, "precision": prec,
                     "titulo": a["titulo"].rsplit(" - ", 1)[0][:200], "url": a.get("url", ""), "medio": a.get("medio", ""),
                     "areas": a.get("areas", []), "hora_utc": a["t"].isoformat(timespec="minutes"),
