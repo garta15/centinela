@@ -1,15 +1,23 @@
 name: Resumen semanal por correo
 
 # Viernes 5:16 pm de Puerto Rico = 21:16 UTC (Puerto Rico no cambia de hora).
+# El reloj de GitHub a veces se atrasa horas o se salta una corrida. Por eso hay varios intentos
+# desde las 5:16 pm del viernes hasta las 8:16 am del sábado: el primero que llegue envía el
+# resumen y los demás ven que ya salió y no hacen nada. Nunca sale antes de las 5:16 pm.
 on:
   schedule:
-    - cron: "16 21 * * 5"
+    - cron: "16,46 21-23 * * 5"   # viernes 5:16 pm a 7:46 pm de PR, cada 30 min
+    - cron: "16 0-12 * * 6"       # viernes 8:16 pm a sábado 8:16 am de PR, cada hora (respaldo)
   workflow_dispatch:
     inputs:
       prueba:
         description: "Enviar ahora (prueba)"
         type: boolean
         default: true
+
+permissions:
+  contents: read
+  actions: read
 
 concurrency:
   group: resumen-semanal
@@ -20,12 +28,31 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: ¿Ya salió el resumen de esta semana?
+        id: turno
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then echo "enviar=si" >> "$GITHUB_OUTPUT"; exit 0; fi
+          dia=$(date -u +%u); hm=$(date -u +%H%M)
+          if [ "$dia" = "5" ] && [ "$hm" -ge 2116 ]; then viernes=$(date -u +%Y-%m-%d)
+          elif [ "$dia" = "6" ]; then viernes=$(date -u -d "yesterday" +%Y-%m-%d)
+          else echo "Todavía no es la hora (viernes 5:16 pm de PR)."; echo "enviar=no" >> "$GITHUB_OUTPUT"; exit 0; fi
+          # solo cuenta como enviado si existe la copia del correo (se guarda únicamente cuando se envía)
+          n=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=resumen-semanal&per_page=20" \
+              --jq "[.artifacts[] | select(.created_at >= \"${viernes}T21:00:00Z\")] | length")
+          if [ "$n" != "0" ]; then echo "El resumen de esta semana ya salió."; echo "enviar=no" >> "$GITHUB_OUTPUT"
+          else echo "enviar=si" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.turno.outputs.enviar == 'si'
+        uses: actions/checkout@v4
+      - if: steps.turno.outputs.enviar == 'si'
+        uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install requests
+      - if: steps.turno.outputs.enviar == 'si'
+        run: pip install requests
       - name: Armar y enviar el resumen
+        if: steps.turno.outputs.enviar == 'si'
         env:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           RESUMEN_PARA: ${{ secrets.RESUMEN_PARA }}
@@ -33,7 +60,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: python3 resumen_semanal.py --enviar --vista resumen.html
       - name: Guardar copia del correo enviado
-        if: always()
+        if: success() && steps.turno.outputs.enviar == 'si'
         uses: actions/upload-artifact@v4
         with:
           name: resumen-semanal
