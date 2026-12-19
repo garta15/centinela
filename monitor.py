@@ -1103,15 +1103,21 @@ def f_aeronaves_pr():
         prev = vistos_hex.get(hx)
         if prev is None or (a.get("seen_pos") or 99) < (prev[0].get("seen_pos") or 99) or (clase == "militar" and prev[1] != "militar"):
             vistos_hex[hx] = (a, clase if prev is None or clase == "militar" else prev[1])
+    def _get_ac(url):
+        """adsb.lol a veces responde 429 (demasiadas consultas seguidas): espera y reintenta una vez."""
+        try: return get(url).json().get("ac", []) or []
+        except Exception as e:
+            if "429" not in str(e): raise
+            time.sleep(20); return get(url).json().get("ac", []) or []
     for url in FUENTES_MIL:
         try:
-            for a in get(url).json().get("ac", []) or []:
+            for a in _get_ac(url):
                 if en_caja(a.get("lat"), a.get("lon"), CARIBE): _tomar(a, "militar")
         except Exception as e:
             print("  ! adsb mil", url.split("/")[2], str(e)[:60])
     for url in FUENTES_PR:
         try:
-            for a in get(url).json().get("ac", []) or []:
+            for a in _get_ac(url):
                 cs = (a.get("flight") or "").strip()
                 mil = bool((a.get("dbFlags") or 0) & 1) or (a.get("t") or "") in TIPOS_CLAVE
                 # sin nombre de vuelo ni matrícula, o con código anónimo (~): no se puede saber quién es
