@@ -171,9 +171,25 @@
   "dcda8e6eeb56": "2026-12-17T16:00:43+00:00",
   "262f91e6dcd3": "2026-12-17T22:40:27+00:00",
   "124c6fbf16e6": "2026-12-18T15:50:31+00:00",
-  "638e6e125a37": "2026-12-18T17:10:43+00:00"
+  "638e6e125a37": "2026-12-18T17:10:43+00:00",
+  "607793b1b17f": "2026-12-19T02:30:37+00:00"
  },
  "historial": [
+  {
+   "id": "607793b1b17f",
+   "fuente": "FAA NAS (oficial)",
+   "categoria": "Espacio aéreo",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "Ground stop o cierre por motivo de seguridad/comunicaciones: LAX",
+   "detalle": "equipment outage",
+   "lat": null,
+   "lon": null,
+   "url": "https://nasstatus.faa.gov/",
+   "alcance": "global",
+   "seccion": "eeuu",
+   "hora_utc": "2026-12-19T02:30:37+00:00"
+  },
   {
    "id": "638e6e125a37",
    "fuente": "ADS-B (adsb.lol)",
@@ -3158,24 +3174,9 @@
    "alcance": "global",
    "seccion": "medidores",
    "hora_utc": "2026-12-11T12:00:33+00:00"
-  },
-  {
-   "id": "629eb621a3ce",
-   "fuente": "FAA NAS (oficial)",
-   "categoria": "Espacio aéreo",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "Ground stop o cierre por motivo de seguridad/comunicaciones: FLL",
-   "detalle": "!FLL 12/105 FLL AD AP CLSD TO TRANSIENT ACFT EXC 48HR PPR CTC NATIONAL JETS 954-359-990, FOUNTAINBLEAU AVIATION 954-887-",
-   "lat": null,
-   "lon": null,
-   "url": "https://nasstatus.faa.gov/",
-   "alcance": "global",
-   "seccion": "eeuu",
-   "hora_utc": "2026-12-11T12:00:33+00:00"
   }
  ],
- "ultimo_nivel": 1,
+ "ultimo_nivel": 2,
  "mil_caribe": [
   0,
   0,
@@ -3184,7 +3185,6 @@
   0,
   0,
   0,
-  0,
   1,
   1,
   1,
@@ -3265,6 +3265,7 @@
   2,
   2,
   1,
+  0,
   0,
   0,
   0,
@@ -3524,14 +3525,6 @@
    "primera_vez_utc": "2026-12-17T21:00+00:00",
    "trazas": [
     {
-     "lat": 19.48,
-     "lon": -84.98,
-     "t": "2026-12-18T23:24+00:00",
-     "rumbo": 334.12,
-     "nudos": 410.1,
-     "alt": 36000
-    },
-    {
      "lat": 25.87,
      "lon": -84.93,
      "t": "2026-12-19T00:20+00:00",
@@ -3563,22 +3556,6 @@
    "dist_pr_km": 1965,
    "primera_vez_utc": "2026-12-15T23:30+00:00",
    "trazas": [
-    {
-     "lat": 27.76,
-     "lon": -82.81,
-     "t": "2026-12-18T23:24+00:00",
-     "rumbo": 175.31,
-     "nudos": 122.4,
-     "alt": 1925
-    },
-    {
-     "lat": 27.78,
-     "lon": -82.67,
-     "t": "2026-12-18T23:30+00:00",
-     "rumbo": 351.94,
-     "nudos": 114.1,
-     "alt": 1900
-    },
     {
      "lat": 27.91,
      "lon": -82.71,
@@ -3619,22 +3596,6 @@
    "dist_pr_km": 1077,
    "primera_vez_utc": "2026-12-04T18:40+00:00",
    "trazas": [
-    {
-     "lat": 17.91,
-     "lon": -76.8,
-     "t": "2026-12-18T23:24+00:00",
-     "rumbo": 302.47,
-     "nudos": 143.4,
-     "alt": 1575
-    },
-    {
-     "lat": 17.94,
-     "lon": -76.77,
-     "t": "2026-12-18T23:30+00:00",
-     "rumbo": null,
-     "nudos": 8.2,
-     "alt": "ground"
-    },
     {
      "lat": 17.94,
      "lon": -76.77,
@@ -7020,7 +6981,7 @@
   2,
   2,
   2,
-  2,
+  0,
   0,
   0,
   0,
@@ -14193,23 +14154,7 @@
    "altitud": "From the surface  up to Unlimited"
   }
  },
- "log_buques_ais": {
-  "366999619": {
-   "mmsi": "366999619",
-   "nombre": "USCGC KING FISHER",
-   "clase": "militar",
-   "trazas": [
-    {
-     "lat": 27.60652,
-     "lon": -80.23787333333333,
-     "t": "2026-12-18T23:30+00:00",
-     "rumbo": 346.7,
-     "nudos": 17.3
-    }
-   ],
-   "visto_utc": "2026-12-18T23:30+00:00"
-  }
- },
+ "log_buques_ais": {},
  "defcon_cache": {
   "t": "2026-12-19T01:40+00:00",
   "d": {
@@ -14244,33 +14189,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "32052": {
-   "t": "2026-12-18T02:30+00:00",
-   "alt": 1001,
-   "pasos_90d": 314,
-   "prom_dia": 3.49,
-   "pasos_48h": 6,
-   "min_dia_90d": 34.9,
-   "min_dia_48h": 35.0
-  },
-  "54214": {
-   "t": "2026-12-18T02:30+00:00",
-   "alt": 820,
-   "pasos_90d": 333,
-   "prom_dia": 3.7,
-   "pasos_48h": 6,
-   "min_dia_90d": 32.5,
-   "min_dia_48h": 28.5
-  },
-  "A1525": {
-   "t": "2026-12-18T02:30+00:00",
-   "alt": 548,
-   "pasos_90d": 244,
-   "prom_dia": 2.71,
-   "pasos_48h": 7,
-   "min_dia_90d": 16.6,
-   "min_dia_48h": 18.5
-  },
   "39491": {
    "t": "2026-12-18T02:40+00:00",
    "alt": 565,
@@ -18176,6 +18094,33 @@
    "pasos_48h": 3,
    "min_dia_90d": 407.8,
    "min_dia_48h": 277.5
+  },
+  "60459": {
+   "t": "2026-12-19T02:30+00:00",
+   "alt": 443,
+   "pasos_90d": 420,
+   "prom_dia": 4.67,
+   "pasos_48h": 11,
+   "min_dia_90d": 25.8,
+   "min_dia_48h": 28.5
+  },
+  "A1525": {
+   "t": "2026-12-19T02:30+00:00",
+   "alt": 540,
+   "pasos_90d": 242,
+   "prom_dia": 2.69,
+   "pasos_48h": 7,
+   "min_dia_90d": 16.4,
+   "min_dia_48h": 19.5
+  },
+  "20959": {
+   "t": "2026-12-19T02:30+00:00",
+   "alt": 21360,
+   "pasos_90d": 107,
+   "prom_dia": 1.19,
+   "pasos_48h": 2,
+   "min_dia_90d": 426.7,
+   "min_dia_48h": 260.0
   }
  },
  "diseno": {
@@ -18183,7 +18128,7 @@
   "fecha": "2026-12-18T23:35+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-19T02:20+00:00",
+  "t": "2026-12-19T02:30+00:00",
   "embalses": {
    "lista": [
     {
