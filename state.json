@@ -3171,7 +3171,6 @@
  ],
  "ultimo_nivel": 1,
  "mil_caribe": [
-  4,
   1,
   1,
   1,
@@ -3266,7 +3265,8 @@
   0,
   0,
   0,
-  0
+  0,
+  1
  ],
  "medidores_base": {
   "telecom": [
@@ -3351,6 +3351,30 @@
   ]
  },
  "log_aviones": [
+  {
+   "hex": "0be2b0",
+   "callsign": "EAGLE06",
+   "tipo": "B350",
+   "desc": "",
+   "clase": "militar",
+   "pais": "Jamaica",
+   "lat": 17.94,
+   "lon": -76.77,
+   "alt": "ground",
+   "visto_utc": "2026-12-19T10:40+00:00",
+   "dist_pr_km": 1077,
+   "primera_vez_utc": "2026-12-04T18:40+00:00",
+   "trazas": [
+    {
+     "lat": 17.94,
+     "lon": -76.77,
+     "t": "2026-12-19T10:40+00:00",
+     "rumbo": null,
+     "nudos": 0.0,
+     "alt": "ground"
+    }
+   ]
+  },
   {
    "hex": "3b7b7e",
    "callsign": "DRAG972",
@@ -3439,21 +3463,6 @@
    "visto_utc": "2026-12-19T00:20+00:00",
    "dist_pr_km": 1965,
    "primera_vez_utc": "2026-12-15T23:30+00:00",
-   "trazas": []
-  },
-  {
-   "hex": "0be2b0",
-   "callsign": "EAGLE06",
-   "tipo": "B350",
-   "desc": "",
-   "clase": "militar",
-   "pais": "Jamaica",
-   "lat": 17.94,
-   "lon": -76.78,
-   "alt": "ground",
-   "visto_utc": "2026-12-18T23:40+00:00",
-   "dist_pr_km": 1077,
-   "primera_vez_utc": "2026-12-04T18:40+00:00",
    "trazas": []
   },
   {
@@ -6767,7 +6776,7 @@
   2,
   2,
   2,
-  2,
+  0,
   0,
   0,
   0,
@@ -13817,7 +13826,7 @@
  },
  "log_buques_ais": {},
  "defcon_cache": {
-  "t": "2026-12-19T09:40+00:00",
+  "t": "2026-12-19T10:40+00:00",
   "d": {
    "defcon": 3,
    "codigo": "Round House",
@@ -13840,52 +13849,16 @@
    },
    "motivo": "U.S.-Iran Ceasefire, Blockade & Nuclear Standoff",
    "ult_24h": {
-    "Militar": 24,
-    "Ciber": 8,
+    "Militar": 22,
+    "Ciber": 6,
     "Diplomático": 3
    },
    "cambio": "Dec 19, 2026",
-   "leido_utc": "2026-12-19T09:40+00:00"
+   "leido_utc": "2026-12-19T10:40+00:00"
   }
  },
  "med_ver": 4,
  "sat_pasos": {
-  "60458": {
-   "t": "2026-12-18T10:40+00:00",
-   "alt": 443,
-   "pasos_90d": 425,
-   "prom_dia": 4.72,
-   "pasos_48h": 9,
-   "min_dia_90d": 25.9,
-   "min_dia_48h": 26.5
-  },
-  "22646": {
-   "t": "2026-12-18T10:40+00:00",
-   "alt": 1409,
-   "pasos_90d": 349,
-   "prom_dia": 3.88,
-   "pasos_48h": 7,
-   "min_dia_90d": 51.5,
-   "min_dia_48h": 48.5
-  },
-  "21729": {
-   "t": "2026-12-18T10:40+00:00",
-   "alt": 1423,
-   "pasos_90d": 353,
-   "prom_dia": 3.92,
-   "pasos_48h": 7,
-   "min_dia_90d": 52.0,
-   "min_dia_48h": 50.5
-  },
-  "15071": {
-   "t": "2026-12-18T10:40+00:00",
-   "alt": 533,
-   "pasos_90d": 235,
-   "prom_dia": 2.61,
-   "pasos_48h": 5,
-   "min_dia_90d": 15.9,
-   "min_dia_48h": 14.5
-  },
   "A1520": {
    "t": "2026-12-18T10:50+00:00",
    "alt": 955,
@@ -17989,6 +17962,33 @@
    "pasos_48h": 8,
    "min_dia_90d": 34.1,
    "min_dia_48h": 32.5
+  },
+  "47230": {
+   "t": "2026-12-19T10:40+00:00",
+   "alt": 1515,
+   "pasos_90d": 358,
+   "prom_dia": 3.98,
+   "pasos_48h": 9,
+   "min_dia_90d": 55.9,
+   "min_dia_48h": 60.5
+  },
+  "22649": {
+   "t": "2026-12-19T10:40+00:00",
+   "alt": 1416,
+   "pasos_90d": 360,
+   "prom_dia": 4.0,
+   "pasos_48h": 7,
+   "min_dia_90d": 52.2,
+   "min_dia_48h": 51.0
+  },
+  "15071": {
+   "t": "2026-12-19T10:40+00:00",
+   "alt": 526,
+   "pasos_90d": 237,
+   "prom_dia": 2.63,
+   "pasos_48h": 5,
+   "min_dia_90d": 15.6,
+   "min_dia_48h": 13.5
   }
  },
  "diseno": {
@@ -17996,7 +17996,7 @@
   "fecha": "2026-12-18T23:35+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-19T10:30+00:00",
+  "t": "2026-12-19T10:40+00:00",
   "embalses": {
    "lista": [
     {
