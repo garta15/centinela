@@ -1,6 +1,5 @@
 {
  "enviadas": {
-  "7e2601cdf40a": "2026-12-13T16:00:32+00:00",
   "67c79bc5da89": "2026-12-13T16:30:33+00:00",
   "fc4995acfe5c": "2026-12-13T17:00:35+00:00",
   "b03547f7383c": "2026-12-13T17:26:30+00:00",
@@ -139,9 +138,25 @@
   "5984d07b0a4c": "2026-12-19T17:00:39+00:00",
   "60d663f1d88d": "2026-12-19T18:00:42+00:00",
   "30d669dba367": "2026-12-19T21:30:36+00:00",
-  "9fbb93ef3a2e": "2026-12-20T15:05:32+00:00"
+  "9fbb93ef3a2e": "2026-12-20T15:05:32+00:00",
+  "d1333f249a70": "2026-12-20T16:00:53+00:00"
  },
  "historial": [
+  {
+   "id": "d1333f249a70",
+   "fuente": "IODA",
+   "categoria": "Interrupción internet",
+   "nivel": 3,
+   "nivel_txt": "ALTO",
+   "titulo": "Caída del proveedor AS396982 (GOOGLE-CLOUD-PLATFORM) (US): -79%",
+   "detalle": "Fuente de datos: merit-nt",
+   "lat": null,
+   "lon": null,
+   "url": "https://ioda.inetintel.cc.gatech.edu/asn/396982",
+   "alcance": "familia",
+   "seccion": "eeuu",
+   "hora_utc": "2026-12-20T16:00:53+00:00"
+  },
   {
    "id": "9fbb93ef3a2e",
    "fuente": "IODA",
@@ -3126,21 +3141,6 @@
    "alcance": "global",
    "seccion": "militar",
    "hora_utc": "2026-12-11T16:10:28+00:00"
-  },
-  {
-   "id": "d6bc26082412",
-   "fuente": "FAA NAS (oficial)",
-   "categoria": "Espacio aéreo",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "Ground stop o cierre por motivo de seguridad/comunicaciones: FLL",
-   "detalle": "!FLL 12/108 FLL AD AP CLSD TO TRANSIENT ACFT EXC 48HR PPR CTC FBO NATIONAL JETS 954-359-9900, FOUNTAINBLEAU AVIATION 954",
-   "lat": null,
-   "lon": null,
-   "url": "https://nasstatus.faa.gov/",
-   "alcance": "global",
-   "seccion": "eeuu",
-   "hora_utc": "2026-12-11T16:00:32+00:00"
   }
  ],
  "ultimo_nivel": 3,
@@ -6864,7 +6864,6 @@
   0,
   0,
   0,
-  0,
   1,
   1,
   1,
@@ -6980,6 +6979,7 @@
   1,
   1,
   1,
+  2,
   2,
   2,
   2,
@@ -12970,7 +12970,7 @@
  },
  "log_buques_ais": {},
  "defcon_cache": {
-  "t": "2026-12-20T14:53+00:00",
+  "t": "2026-12-20T16:00+00:00",
   "d": {
    "defcon": 3,
    "codigo": "Round House",
@@ -12993,53 +12993,16 @@
    },
    "motivo": "U.S.-Iran Ceasefire, Blockade & Nuclear Standoff",
    "ult_24h": {
-    "Militar": 6,
-    "Ciber": 1,
+    "Militar": 7,
     "Terrorismo": 1,
     "Diplomático": 1
    },
    "cambio": "Dec 20, 2026",
-   "leido_utc": "2026-12-20T14:53+00:00"
+   "leido_utc": "2026-12-20T16:00+00:00"
   }
  },
  "med_ver": 4,
  "sat_pasos": {
-  "48865": {
-   "t": "2026-12-19T16:00+00:00",
-   "alt": 474,
-   "pasos_90d": 234,
-   "prom_dia": 2.6,
-   "pasos_48h": 5,
-   "min_dia_90d": 15.0,
-   "min_dia_48h": 14.5
-  },
-  "61619": {
-   "t": "2026-12-19T16:00+00:00",
-   "alt": 500,
-   "pasos_90d": 472,
-   "prom_dia": 5.24,
-   "pasos_48h": 11,
-   "min_dia_90d": 31.0,
-   "min_dia_48h": 35.5
-  },
-  "60946": {
-   "t": "2026-12-19T16:00+00:00",
-   "alt": 508,
-   "pasos_90d": 475,
-   "prom_dia": 5.28,
-   "pasos_48h": 12,
-   "min_dia_90d": 31.7,
-   "min_dia_48h": 35.5
-  },
-  "61617": {
-   "t": "2026-12-19T16:00+00:00",
-   "alt": 502,
-   "pasos_90d": 471,
-   "prom_dia": 5.23,
-   "pasos_48h": 11,
-   "min_dia_90d": 31.3,
-   "min_dia_48h": 34.0
-  },
   "54748": {
    "t": "2026-12-19T16:10+00:00",
    "alt": 498,
@@ -16891,6 +16854,33 @@
    "pasos_48h": 6,
    "min_dia_90d": 23.3,
    "min_dia_48h": 24.0
+  },
+  "61730": {
+   "t": "2026-12-20T16:00+00:00",
+   "alt": 498,
+   "pasos_90d": 229,
+   "prom_dia": 2.54,
+   "pasos_48h": 5,
+   "min_dia_90d": 14.7,
+   "min_dia_48h": 15.5
+  },
+  "65851": {
+   "t": "2026-12-20T16:00+00:00",
+   "alt": 596,
+   "pasos_90d": 544,
+   "prom_dia": 6.04,
+   "pasos_48h": 13,
+   "min_dia_90d": 40.3,
+   "min_dia_48h": 39.5
+  },
+  "21775": {
+   "t": "2026-12-20T16:00+00:00",
+   "alt": 11600,
+   "pasos_90d": 348,
+   "prom_dia": 3.87,
+   "pasos_48h": 9,
+   "min_dia_90d": 414.7,
+   "min_dia_48h": 420.0
   }
  },
  "diseno": {
@@ -16898,7 +16888,7 @@
   "fecha": "2026-12-18T23:35+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-20T15:50+00:00",
+  "t": "2026-12-20T16:00+00:00",
   "embalses": {
    "lista": [
     {
@@ -17035,7 +17025,7 @@
      "principal": false,
      "nivel_m": 542.94,
      "cambio_24h_m": -0.01,
-     "medido_utc": "2026-12-20T14:15+00:00",
+     "medido_utc": "2026-12-20T15:15+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -17049,9 +17039,9 @@
      "nombre": "Fajardo",
      "municipio": "Fajardo",
      "principal": false,
-     "nivel_m": 52.56,
-     "cambio_24h_m": -0.01,
-     "medido_utc": "2026-12-20T14:30+00:00",
+     "nivel_m": 52.57,
+     "cambio_24h_m": 0.0,
+     "medido_utc": "2026-12-20T15:30+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -17063,8 +17053,8 @@
      "municipio": "Adjuntas",
      "principal": false,
      "nivel_m": 735.95,
-     "cambio_24h_m": 0.05,
-     "medido_utc": "2026-12-20T14:45+00:00",
+     "cambio_24h_m": 0.04,
+     "medido_utc": "2026-12-20T15:15+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -17169,8 +17159,8 @@
      "municipio": "Naguabo",
      "principal": false,
      "nivel_m": 28.75,
-     "cambio_24h_m": 0.01,
-     "medido_utc": "2026-12-20T14:30+00:00",
+     "cambio_24h_m": 0.0,
+     "medido_utc": "2026-12-20T15:30+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -17181,9 +17171,9 @@
      "nombre": "Toa Vaca",
      "municipio": "Villalba",
      "principal": false,
-     "nivel_m": 148.2,
-     "cambio_24h_m": -0.01,
-     "medido_utc": "2026-12-20T14:00+00:00",
+     "nivel_m": 148.19,
+     "cambio_24h_m": -0.02,
+     "medido_utc": "2026-12-20T15:15+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
