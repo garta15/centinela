@@ -1,7 +1,5 @@
 {
  "enviadas": {
-  "bbdbf1834c2e": "2026-12-13T22:00:37+00:00",
-  "f50ed89d4452": "2026-12-13T22:00:37+00:00",
   "02f21b94811a": "2026-12-13T23:00:36+00:00",
   "16078d66e273": "2026-12-13T23:00:36+00:00",
   "94d81cca0005": "2026-12-14T00:00:35+00:00",
@@ -3134,7 +3132,6 @@
  ],
  "ultimo_nivel": 1,
  "mil_caribe": [
-  0,
   1,
   0,
   0,
@@ -3229,7 +3226,8 @@
   0,
   0,
   0,
-  0
+  0,
+  1
  ],
  "medidores_base": {
   "telecom": [
@@ -3314,6 +3312,30 @@
   ]
  },
  "log_aviones": [
+  {
+   "hex": "0c2178",
+   "callsign": "AN402",
+   "tipo": "BE20",
+   "desc": "",
+   "clase": "militar",
+   "pais": "otro",
+   "lat": 8.91,
+   "lon": -79.41,
+   "alt": 12650,
+   "visto_utc": "2026-12-20T22:00+00:00",
+   "dist_pr_km": 1728,
+   "primera_vez_utc": "2026-12-20T06:30+00:00",
+   "trazas": [
+    {
+     "lat": 8.91,
+     "lon": -79.41,
+     "t": "2026-12-20T22:00+00:00",
+     "rumbo": 142.13,
+     "nudos": 182.4,
+     "alt": 12650
+    }
+   ]
+  },
   {
    "hex": "ae6c26",
    "callsign": "OTIS27",
@@ -3593,14 +3615,6 @@
    "primera_vez_utc": "2026-12-19T19:00+00:00",
    "trazas": [
     {
-     "lat": 25.86,
-     "lon": -79.99,
-     "t": "2026-12-20T19:00+00:00",
-     "rumbo": 291.92,
-     "nudos": 176.8,
-     "alt": 1375
-    },
-    {
      "lat": 25.9,
      "lon": -80.27,
      "t": "2026-12-20T19:10+00:00",
@@ -3773,21 +3787,6 @@
    "visto_utc": "2026-12-20T13:10+00:00",
    "dist_pr_km": 509,
    "primera_vez_utc": "2026-12-20T13:10+00:00",
-   "trazas": []
-  },
-  {
-   "hex": "0c2178",
-   "callsign": "AN402",
-   "tipo": "BE20",
-   "desc": "",
-   "clase": "militar",
-   "pais": "otro",
-   "lat": 9.33,
-   "lon": -79.58,
-   "alt": 11175,
-   "visto_utc": "2026-12-20T06:30+00:00",
-   "dist_pr_km": 1715,
-   "primera_vez_utc": "2026-12-20T06:30+00:00",
    "trazas": []
   },
   {
@@ -6833,10 +6832,11 @@
   "6/4313": "2026-12-19T20:50+00:00",
   "6/4460": "2026-12-20T15:20+00:00",
   "6/4537": "2026-12-20T20:40+00:00",
-  "6/4538": "2026-12-20T21:00+00:00"
+  "6/4538": "2026-12-20T21:00+00:00",
+  "6/4613": "2026-12-20T22:00+00:00",
+  "6/4612": "2026-12-20T22:00+00:00"
  },
  "tfr_base": [
-  1,
   1,
   1,
   1,
@@ -6974,6 +6974,7 @@
   2,
   3,
   2,
+  3,
   3,
   3,
   3,
@@ -12681,11 +12682,315 @@
    "motivo": "Temporary flight restrictions for Special Security Reasons",
    "texto": "!FDC 6/4538 ZAB AZ..AIRSPACE LIBBY AAF, AZ..TEMPORARY FLIGHT RESTRICTIONS. DECEMBER 20-24, 2026 LOCAL. PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. ANY PERSON WHO KNOWINGLY OR WILLFULLY VIOLATES THE RULES CONCERNING OPS IN THIS AIRSPACE MAY BE SUBJECT TO CERTAIN CRIMINAL PENALTIES UNDER 49 USC 40103(B)(3). PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. \nPURSUANT TO 14 CFR 99.7, SPECIAL SECURITY INSTRUCTIONS, ALL ACFT FLT OPS ARE PROHIBITED: WI AN AREA DEFINED AS 313405N1101136W (FHU086008.4) TO 313513N1103020W (FHU256007.7) THEN CLOCKWISE ON A 8 NM ARC CENTERED ON 313439N1102058W (FHU146000.8) TO THE POINT OF ORIGIN 9000FT MSL-17999FT MSL EFFECTIVE 2612210600 UTC (2300 LOCAL 12/20/26) UNTIL 2612231400 UTC (0700 LOCAL 12/23/26) DLY 0600-1400 (2300-0700 LOCAL). WI AN AREA DEFINED AS 313405N1101136W (FHU086008.4) TO 313513N1103020W (FHU256007.7) THEN CLOCKWISE ON A 8 NM ARC CENTERED ON 313439N1102058W (FHU146000.8) TO THE POINT OF ORIGIN 9000FT MSL-17999FT MSL EFFECTIVE 2612240600 UTC (2300 LOCAL 12/23",
    "altitud": "From and including 9000 feet MSL  up to and including 17999 feet MSL"
+  },
+  "6/4613": {
+   "areas": [
+    {
+     "tipo": "poligono",
+     "puntos": [
+      [
+       25.93333333,
+       -97.16666667
+      ],
+      [
+       26.01666667,
+       -97.2
+      ],
+      [
+       26.06666667,
+       -97.11666667
+      ],
+      [
+       26.1,
+       -96.91666667
+      ],
+      [
+       26.0,
+       -96.91666667
+      ],
+      [
+       26.0,
+       -97.0
+      ],
+      [
+       25.93333333,
+       -97.16666667
+      ],
+      [
+       25.93333333,
+       -97.16666667
+      ],
+      [
+       25.93333333,
+       -97.16666667
+      ],
+      [
+       25.93333333,
+       -97.16666667
+      ],
+      [
+       25.93333333,
+       -97.16666667
+      ],
+      [
+       26.01666667,
+       -97.2
+      ],
+      [
+       26.01666667,
+       -97.2
+      ],
+      [
+       26.01666667,
+       -97.2
+      ],
+      [
+       26.01666667,
+       -97.2
+      ],
+      [
+       26.06666667,
+       -97.11666667
+      ],
+      [
+       26.06666667,
+       -97.11666667
+      ],
+      [
+       26.06666667,
+       -97.11666667
+      ],
+      [
+       26.06666667,
+       -97.11666667
+      ],
+      [
+       26.1,
+       -96.91666667
+      ],
+      [
+       26.1,
+       -96.91666667
+      ],
+      [
+       26.1,
+       -96.91666667
+      ],
+      [
+       26.1,
+       -96.91666667
+      ],
+      [
+       26.0,
+       -96.91666667
+      ],
+      [
+       26.0,
+       -96.91666667
+      ],
+      [
+       26.0,
+       -96.91666667
+      ],
+      [
+       26.0,
+       -96.91666667
+      ],
+      [
+       26.0,
+       -97.0
+      ],
+      [
+       26.0,
+       -97.0
+      ],
+      [
+       26.0,
+       -97.0
+      ],
+      [
+       26.0,
+       -97.0
+      ],
+      [
+       25.93333333,
+       -97.16666667
+      ],
+      [
+       25.93333333,
+       -97.16666667
+      ],
+      [
+       25.93333333,
+       -97.16666667
+      ],
+      [
+       25.93333333,
+       -97.16666667
+      ]
+     ]
+    }
+   ],
+   "motivo": "Space Operations Area",
+   "texto": "!FDC 6/4613 ZHU TX..AIRSPACE STARBASE, TX..TEMPORARY FLIGHT RESTRICTIONS. PURSUANT TO 14 CFR SECTION 91.143, SPACE OPS AREA, ACFT OPS ARE PROHIBITED WI AN AREA DEFINED AS 255600N0971000W (BRO078011.3) TO 260100N0971200W (BRO051011) TO 260400N0970700W (BRO050016.4) TO 260600N0965500W (BRO058026.9) TO 260000N0965500W (BRO071025.2) TO 260000N0970000W (BRO068020.8) TO THE POINT OF ORIGIN SFC-UNL EFFECTIVE 2612222045 UTC (1445 LOCAL 12/22/26) UNTIL 2612222255 UTC (1655 LOCAL 12/22/26). SPACE OPS AREA: ACFT OPS ARE PROHIBITIED. EXCLUDING AIRSPACE OVER INTERNATIONAL WATERS. UAS OPR WHO DO NOT COMPLY WITH APPLICABLE AIRSPACE RESTRICTIONS ARE WARNED THAT PURSUANT TO 10 U.S.C.SECTION 130I AND 6 U.S.C.SECTION 124N, THE DEPARTMENT OF DEFENSE (DOD), THE DEPARTMENT OF HOMELAND SECURITY (DHS) OR THE DEPARTMENT OF JUSTICE (DOJ) MAY TAKE SECURITY ACTION THAT RESULTS IN THE INTERFERENCE, DISRUPTION, SEIZURE, DAMAGING, OR DESTRUCTION OF UNMANNED ACFT DEEMED TO POSE A CREDIBLE SAFETY OR SECURITY THREAT TO PROTECTED PERSONNEL, FAC, OR ASSETS. THE HOUSTON /ZHU/ ARTCC, TEL 281-230-5560, IS THE CDN FAC. 2612222045-2612222255",
+   "altitud": "From the surface  up to Unlimited"
+  },
+  "6/4612": {
+   "areas": [
+    {
+     "tipo": "poligono",
+     "puntos": [
+      [
+       25.93333333,
+       -97.16666667
+      ],
+      [
+       26.01666667,
+       -97.2
+      ],
+      [
+       26.06666667,
+       -97.11666667
+      ],
+      [
+       26.1,
+       -96.91666667
+      ],
+      [
+       26.0,
+       -96.91666667
+      ],
+      [
+       26.0,
+       -97.0
+      ],
+      [
+       25.93333333,
+       -97.16666667
+      ],
+      [
+       25.93333333,
+       -97.16666667
+      ],
+      [
+       25.93333333,
+       -97.16666667
+      ],
+      [
+       25.93333333,
+       -97.16666667
+      ],
+      [
+       25.93333333,
+       -97.16666667
+      ],
+      [
+       26.01666667,
+       -97.2
+      ],
+      [
+       26.01666667,
+       -97.2
+      ],
+      [
+       26.01666667,
+       -97.2
+      ],
+      [
+       26.01666667,
+       -97.2
+      ],
+      [
+       26.06666667,
+       -97.11666667
+      ],
+      [
+       26.06666667,
+       -97.11666667
+      ],
+      [
+       26.06666667,
+       -97.11666667
+      ],
+      [
+       26.06666667,
+       -97.11666667
+      ],
+      [
+       26.1,
+       -96.91666667
+      ],
+      [
+       26.1,
+       -96.91666667
+      ],
+      [
+       26.1,
+       -96.91666667
+      ],
+      [
+       26.1,
+       -96.91666667
+      ],
+      [
+       26.0,
+       -96.91666667
+      ],
+      [
+       26.0,
+       -96.91666667
+      ],
+      [
+       26.0,
+       -96.91666667
+      ],
+      [
+       26.0,
+       -96.91666667
+      ],
+      [
+       26.0,
+       -97.0
+      ],
+      [
+       26.0,
+       -97.0
+      ],
+      [
+       26.0,
+       -97.0
+      ],
+      [
+       26.0,
+       -97.0
+      ],
+      [
+       25.93333333,
+       -97.16666667
+      ],
+      [
+       25.93333333,
+       -97.16666667
+      ],
+      [
+       25.93333333,
+       -97.16666667
+      ],
+      [
+       25.93333333,
+       -97.16666667
+      ]
+     ]
+    }
+   ],
+   "motivo": "Space Operations Area",
+   "texto": "!FDC 6/4612 ZHU TX..AIRSPACE STARBASE, TX..TEMPORARY FLIGHT RESTRICTIONS. PURSUANT TO 14 CFR SECTION 91.143, SPACE OPS AREA, ACFT OPS ARE PROHIBITED WI AN AREA DEFINED AS 255600N0971000W (BRO078011.3) TO 260100N0971200W (BRO051011) TO 260400N0970700W (BRO050016.4) TO 260600N0965500W (BRO058026.9) TO 260000N0965500W (BRO071025.2) TO 260000N0970000W (BRO068020.8) TO THE POINT OF ORIGIN SFC-UNL EFFECTIVE 2612231908 UTC (1308 LOCAL 12/23/26) UNTIL 2612232229 UTC (1629 LOCAL 12/23/26). SPACE OPS AREA: ACFT OPS ARE PROHIBITIED. EXCLUDING AIRSPACE OVER INTERNATIONAL WATERS. UAS OPR WHO DO NOT COMPLY WITH APPLICABLE AIRSPACE RESTRICTIONS ARE WARNED THAT PURSUANT TO 10 U.S.C.SECTION 130I AND 6 U.S.C.SECTION 124N, THE DEPARTMENT OF DEFENSE (DOD), THE DEPARTMENT OF HOMELAND SECURITY (DHS) OR THE DEPARTMENT OF JUSTICE (DOJ) MAY TAKE SECURITY ACTION THAT RESULTS IN THE INTERFERENCE, DISRUPTION, SEIZURE, DAMAGING, OR DESTRUCTION OF UNMANNED ACFT DEEMED TO POSE A CREDIBLE SAFETY OR SECURITY THREAT TO PROTECTED PERSONNEL, FAC, OR ASSETS. THE HOUSTON /ZHU/ ARTCC, TEL 281-230-5560, IS THE CDN FAC. 2612231908-2612232229",
+   "altitud": "From the surface  up to Unlimited"
   }
  },
  "log_buques_ais": {},
  "defcon_cache": {
-  "t": "2026-12-20T21:00+00:00",
+  "t": "2026-12-20T22:00+00:00",
   "d": {
    "defcon": 3,
    "codigo": "Round House",
@@ -12713,56 +13018,11 @@
     "Diplomático": 1
    },
    "cambio": "Dec 20, 2026",
-   "leido_utc": "2026-12-20T21:00+00:00"
+   "leido_utc": "2026-12-20T22:00+00:00"
   }
  },
  "med_ver": 4,
  "sat_pasos": {
-  "21299": {
-   "t": "2026-12-19T22:00+00:00",
-   "alt": 1404,
-   "pasos_90d": 351,
-   "prom_dia": 3.9,
-   "pasos_48h": 8,
-   "min_dia_90d": 51.4,
-   "min_dia_48h": 51.0
-  },
-  "54699": {
-   "t": "2026-12-19T22:00+00:00",
-   "alt": 804,
-   "pasos_90d": 329,
-   "prom_dia": 3.66,
-   "pasos_48h": 6,
-   "min_dia_90d": 31.8,
-   "min_dia_48h": 28.0
-  },
-  "22590": {
-   "t": "2026-12-19T22:00+00:00",
-   "alt": 990,
-   "pasos_90d": 312,
-   "prom_dia": 3.47,
-   "pasos_48h": 6,
-   "min_dia_90d": 34.5,
-   "min_dia_48h": 31.5
-  },
-  "19908": {
-   "t": "2026-12-19T22:00+00:00",
-   "alt": 1494,
-   "pasos_90d": 366,
-   "prom_dia": 4.07,
-   "pasos_48h": 9,
-   "min_dia_90d": 57.4,
-   "min_dia_48h": 62.0
-  },
-  "43029": {
-   "t": "2026-12-19T22:00+00:00",
-   "alt": 565,
-   "pasos_90d": 515,
-   "prom_dia": 5.72,
-   "pasos_48h": 12,
-   "min_dia_90d": 37.1,
-   "min_dia_48h": 38.5
-  },
   "57988": {
    "t": "2026-12-19T22:10+00:00",
    "alt": 521,
@@ -16686,6 +16946,33 @@
    "pasos_48h": 4,
    "min_dia_90d": 19.2,
    "min_dia_48h": 15.0
+  },
+  "47230": {
+   "t": "2026-12-20T22:00+00:00",
+   "alt": 1511,
+   "pasos_90d": 358,
+   "prom_dia": 3.98,
+   "pasos_48h": 9,
+   "min_dia_90d": 55.7,
+   "min_dia_48h": 59.0
+  },
+  "39358": {
+   "t": "2026-12-20T22:00+00:00",
+   "alt": 585,
+   "pasos_90d": 250,
+   "prom_dia": 2.78,
+   "pasos_48h": 5,
+   "min_dia_90d": 18.6,
+   "min_dia_48h": 18.5
+  },
+  "39208": {
+   "t": "2026-12-20T22:00+00:00",
+   "alt": 664,
+   "pasos_90d": 268,
+   "prom_dia": 2.98,
+   "pasos_48h": 6,
+   "min_dia_90d": 21.2,
+   "min_dia_48h": 19.5
   }
  },
  "diseno": {
@@ -16693,7 +16980,7 @@
   "fecha": "2026-12-18T23:35+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-20T21:50+00:00",
+  "t": "2026-12-20T22:00+00:00",
   "embalses": {
    "lista": [
     {
@@ -16749,8 +17036,8 @@
      "municipio": "Utuado",
      "principal": true,
      "nivel_m": 251.0,
-     "cambio_24h_m": 0.01,
-     "medido_utc": "2026-12-20T20:45+00:00",
+     "cambio_24h_m": 0.03,
+     "medido_utc": "2026-12-20T21:35+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -16846,7 +17133,7 @@
      "principal": false,
      "nivel_m": 52.56,
      "cambio_24h_m": -0.0,
-     "medido_utc": "2026-12-20T20:30+00:00",
+     "medido_utc": "2026-12-20T21:30+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
