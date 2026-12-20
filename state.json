@@ -3146,7 +3146,6 @@
  "ultimo_nivel": 3,
  "mil_caribe": [
   2,
-  2,
   3,
   1,
   1,
@@ -3240,7 +3239,8 @@
   3,
   2,
   3,
-  3
+  3,
+  1
  ],
  "medidores_base": {
   "telecom": [
@@ -3332,21 +3332,13 @@
    "desc": "",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 25.48,
+   "lat": 25.47,
    "lon": -80.39,
-   "alt": 100,
-   "visto_utc": "2026-12-20T15:10+00:00",
-   "dist_pr_km": 1636,
+   "alt": 425,
+   "visto_utc": "2026-12-20T15:20+00:00",
+   "dist_pr_km": 1635,
    "primera_vez_utc": "2026-11-19T02:49+00:00",
    "trazas": [
-    {
-     "lat": 25.77,
-     "lon": -80.14,
-     "t": "2026-12-20T14:33+00:00",
-     "rumbo": 264.14,
-     "nudos": 78.4,
-     "alt": 50
-    },
     {
      "lat": 25.75,
      "lon": -80.18,
@@ -3386,6 +3378,14 @@
      "rumbo": 49.82,
      "nudos": 58.9,
      "alt": 100
+    },
+    {
+     "lat": 25.47,
+     "lon": -80.39,
+     "t": "2026-12-20T15:20+00:00",
+     "rumbo": 229.25,
+     "nudos": 85.8,
+     "alt": 425
     }
    ]
   },
@@ -6827,7 +6827,8 @@
   "6/4158": "2026-12-18T12:10+00:00",
   "6/4156": "2026-12-18T12:10+00:00",
   "6/4306": "2026-12-19T17:20+00:00",
-  "6/4313": "2026-12-19T20:50+00:00"
+  "6/4313": "2026-12-19T20:50+00:00",
+  "6/4460": "2026-12-20T15:20+00:00"
  },
  "tfr_base": [
   0,
@@ -6858,7 +6859,6 @@
   0,
   0,
   0,
-  0,
   1,
   1,
   1,
@@ -6973,7 +6973,8 @@
   1,
   1,
   1,
-  1
+  1,
+  2
  ],
  "tfr_geo": {
   "6/6925": {
@@ -12442,6 +12443,520 @@
    "motivo": "Temporary flight restrictions for VIP Movement",
    "texto": "!FDC 6/4313 ZLC MT..AIRSPACE BELGRADE, MT..BIG SKY, MT..TEMPORARY FLIGHT RESTRICTIONS. DECEMBER 21-22, 2026 LOCAL. PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. ANY OF THE FOLLOWING ADDITIONAL ACTIONS MAY ALSO BE TAKEN AGAINST A PILOT WHO DOES NOT COMPLY WITH THE RQMNTS OR ANY SPECIAL INSTRUCTIONS OR PROC ANNOUNCED IN THIS NOTAM:\nA) THE FAA MAY TAKE ADMINISTRATIVE ACTION, INCLUDING IMPOSING CIVIL PENALTIES AND THE SUSPENSION OR REVOCATION OF AIRMEN CERTIFICATES; OR \nB) THE UNITED STATES GOVERNMENT MAY PURSUE CRIMINAL CHARGES, INCLUDING CHARGES UNDER 49 USC SECTION 46307; OR \nC) THE UNITED STATES GOVERNMENT MAY USE DEADLY FORCE AGAINST THE AIRBORNE ACFT, IF IT IS DETERMINED THAT THE ACFT POSES AN IMMINENT SECURITY THREAT. \nPURSUANT TO 14 CFR 91.141, ALL ACFT FLT OPS INCLUDING REMOTE CONTROLLED ACFT OPS ARE PROHIBITED: WI AN AREA DEFINED AS 5NM RADIUS OF 454638N1110901W (BZN134000.5) SFC-4999FT AGL EFFECTIVE 2612220145 UTC (1845 LOCAL 12/21/26) UNTIL 26122",
    "altitud": ""
+  },
+  "6/4460": {
+   "areas": [
+    {
+     "tipo": "poligono",
+     "puntos": [
+      [
+       45.86053473,
+       -111.15027778
+      ],
+      [
+       45.85926716,
+       -111.12957223
+      ],
+      [
+       45.85550313,
+       -111.10949856
+      ],
+      [
+       45.8493575,
+       -111.09066911
+      ],
+      [
+       45.84101774,
+       -111.07365779
+      ],
+      [
+       45.83073816,
+       -111.05898243
+      ],
+      [
+       45.81883205,
+       -111.04708893
+      ],
+      [
+       45.8056621,
+       -111.03833769
+      ],
+      [
+       45.79162919,
+       -111.03299282
+      ],
+      [
+       45.77716019,
+       -111.03121432
+      ],
+      [
+       45.76269489,
+       -111.03305347
+      ],
+      [
+       45.74867264,
+       -111.03845166
+      ],
+      [
+       45.73551903,
+       -111.04724248
+      ],
+      [
+       45.72363297,
+       -111.05915705
+      ],
+      [
+       45.71337472,
+       -111.07383241
+      ],
+      [
+       45.70505501,
+       -111.09082266
+      ],
+      [
+       45.69892572,
+       -111.10961253
+      ],
+      [
+       45.69517236,
+       -111.12963288
+      ],
+      [
+       45.69390849,
+       -111.15027778
+      ],
+      [
+       45.69517236,
+       -111.17092268
+      ],
+      [
+       45.69892572,
+       -111.19094303
+      ],
+      [
+       45.70505501,
+       -111.2097329
+      ],
+      [
+       45.71337472,
+       -111.22672315
+      ],
+      [
+       45.72363297,
+       -111.24139851
+      ],
+      [
+       45.73551903,
+       -111.25331308
+      ],
+      [
+       45.74867264,
+       -111.2621039
+      ],
+      [
+       45.76269489,
+       -111.26750209
+      ],
+      [
+       45.77716019,
+       -111.26934124
+      ],
+      [
+       45.79162919,
+       -111.26756274
+      ],
+      [
+       45.8056621,
+       -111.26221787
+      ],
+      [
+       45.81883205,
+       -111.25346663
+      ],
+      [
+       45.83073816,
+       -111.24157313
+      ],
+      [
+       45.84101774,
+       -111.22689777
+      ],
+      [
+       45.8493575,
+       -111.20988645
+      ],
+      [
+       45.85550313,
+       -111.191057
+      ],
+      [
+       45.85926716,
+       -111.17098333
+      ],
+      [
+       45.86053473,
+       -111.15027778
+      ],
+      [
+       45.77722222,
+       -111.15027778
+      ],
+      [
+       45.77722222,
+       -111.15027778
+      ],
+      [
+       45.78389892,
+       -111.15545489
+      ],
+      [
+       45.78389892,
+       -111.15545489
+      ]
+     ]
+    },
+    {
+     "tipo": "poligono",
+     "puntos": [
+      [
+       45.34831502,
+       -111.38666667
+      ],
+      [
+       45.34653928,
+       -111.35794177
+      ],
+      [
+       45.34126634,
+       -111.3300949
+      ],
+      [
+       45.33265735,
+       -111.30397679
+      ],
+      [
+       45.32097531,
+       -111.28038444
+      ],
+      [
+       45.30657693,
+       -111.26003648
+      ],
+      [
+       45.28990154,
+       -111.24355115
+      ],
+      [
+       45.27145758,
+       -111.23142751
+      ],
+      [
+       45.25180685,
+       -111.22403049
+      ],
+      [
+       45.23154736,
+       -111.22158024
+      ],
+      [
+       45.21129499,
+       -111.22414599
+      ],
+      [
+       45.19166478,
+       -111.23164458
+      ],
+      [
+       45.17325223,
+       -111.24384361
+      ],
+      [
+       45.1566154,
+       -111.26036905
+      ],
+      [
+       45.14225803,
+       -111.28071701
+      ],
+      [
+       45.13061454,
+       -111.30426925
+      ],
+      [
+       45.12203697,
+       -111.33031198
+      ],
+      [
+       45.11678454,
+       -111.35805727
+      ],
+      [
+       45.11501592,
+       -111.38666667
+      ],
+      [
+       45.11678454,
+       -111.41527607
+      ],
+      [
+       45.12203697,
+       -111.44302136
+      ],
+      [
+       45.13061454,
+       -111.46906409
+      ],
+      [
+       45.14225803,
+       -111.49261633
+      ],
+      [
+       45.1566154,
+       -111.51296429
+      ],
+      [
+       45.17325223,
+       -111.52948973
+      ],
+      [
+       45.19166478,
+       -111.54168876
+      ],
+      [
+       45.21129499,
+       -111.54918735
+      ],
+      [
+       45.23154736,
+       -111.5517531
+      ],
+      [
+       45.25180685,
+       -111.54930285
+      ],
+      [
+       45.27145758,
+       -111.54190583
+      ],
+      [
+       45.28990154,
+       -111.52978219
+      ],
+      [
+       45.30657693,
+       -111.51329686
+      ],
+      [
+       45.32097531,
+       -111.4929489
+      ],
+      [
+       45.33265735,
+       -111.46935655
+      ],
+      [
+       45.34126634,
+       -111.44323844
+      ],
+      [
+       45.34653928,
+       -111.41539157
+      ],
+      [
+       45.34831502,
+       -111.38666667
+      ],
+      [
+       45.23166667,
+       -111.38666667
+      ],
+      [
+       45.23166667,
+       -111.38666667
+      ],
+      [
+       45.78389892,
+       -111.15545489
+      ],
+      [
+       45.78389892,
+       -111.15545489
+      ]
+     ]
+    },
+    {
+     "tipo": "poligono",
+     "puntos": [
+      [
+       45.86053473,
+       -111.15027778
+      ],
+      [
+       45.85926716,
+       -111.12957223
+      ],
+      [
+       45.85550313,
+       -111.10949856
+      ],
+      [
+       45.8493575,
+       -111.09066911
+      ],
+      [
+       45.84101774,
+       -111.07365779
+      ],
+      [
+       45.83073816,
+       -111.05898243
+      ],
+      [
+       45.81883205,
+       -111.04708893
+      ],
+      [
+       45.8056621,
+       -111.03833769
+      ],
+      [
+       45.79162919,
+       -111.03299282
+      ],
+      [
+       45.77716019,
+       -111.03121432
+      ],
+      [
+       45.76269489,
+       -111.03305347
+      ],
+      [
+       45.74867264,
+       -111.03845166
+      ],
+      [
+       45.73551903,
+       -111.04724248
+      ],
+      [
+       45.72363297,
+       -111.05915705
+      ],
+      [
+       45.71337472,
+       -111.07383241
+      ],
+      [
+       45.70505501,
+       -111.09082266
+      ],
+      [
+       45.69892572,
+       -111.10961253
+      ],
+      [
+       45.69517236,
+       -111.12963288
+      ],
+      [
+       45.69390849,
+       -111.15027778
+      ],
+      [
+       45.69517236,
+       -111.17092268
+      ],
+      [
+       45.69892572,
+       -111.19094303
+      ],
+      [
+       45.70505501,
+       -111.2097329
+      ],
+      [
+       45.71337472,
+       -111.22672315
+      ],
+      [
+       45.72363297,
+       -111.24139851
+      ],
+      [
+       45.73551903,
+       -111.25331308
+      ],
+      [
+       45.74867264,
+       -111.2621039
+      ],
+      [
+       45.76269489,
+       -111.26750209
+      ],
+      [
+       45.77716019,
+       -111.26934124
+      ],
+      [
+       45.79162919,
+       -111.26756274
+      ],
+      [
+       45.8056621,
+       -111.26221787
+      ],
+      [
+       45.81883205,
+       -111.25346663
+      ],
+      [
+       45.83073816,
+       -111.24157313
+      ],
+      [
+       45.84101774,
+       -111.22689777
+      ],
+      [
+       45.8493575,
+       -111.20988645
+      ],
+      [
+       45.85550313,
+       -111.191057
+      ],
+      [
+       45.85926716,
+       -111.17098333
+      ],
+      [
+       45.86053473,
+       -111.15027778
+      ],
+      [
+       45.77722222,
+       -111.15027778
+      ],
+      [
+       45.77722222,
+       -111.15027778
+      ],
+      [
+       45.78389892,
+       -111.15545489
+      ],
+      [
+       45.78389892,
+       -111.15545489
+      ]
+     ]
+    }
+   ],
+   "motivo": "Temporary flight restrictions for VIP Movement",
+   "texto": "!FDC 6/4460 ZLC MT..AIRSPACE BELGRADE, MT..BIG SKY, MT..TEMPORARY FLIGHT RESTRICTIONS. DECEMBER 22-27, 2026 LOCAL. PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. ANY OF THE FOLLOWING ADDITIONAL ACTIONS MAY ALSO BE TAKEN AGAINST A PILOT WHO DOES NOT COMPLY WITH THE RQMNTS OR ANY SPECIAL INSTRUCTIONS OR PROC ANNOUNCED IN THIS NOTAM:\nA) THE FAA MAY TAKE ADMINISTRATIVE ACTION, INCLUDING IMPOSING CIVIL PENALTIES AND THE SUSPENSION OR REVOCATION OF AIRMEN CERTIFICATES; OR \nB) THE UNITED STATES GOVERNMENT MAY PURSUE CRIMINAL CHARGES, INCLUDING CHARGES UNDER 49 USC SECTION 46307; OR \nC) THE UNITED STATES GOVERNMENT MAY USE DEADLY FORCE AGAINST THE AIRBORNE ACFT, IF IT IS DETERMINED THAT THE ACFT POSES AN IMMINENT SECURITY THREAT. \nPURSUANT TO 14 CFR 91.141, ALL ACFT FLT OPS INCLUDING REMOTE CONTROLLED ACFT OPS ARE PROHIBITED: WI AN AREA DEFINED AS 5NM RADIUS OF 454638N1110901W (BZN134000.5) SFC-4999FT AGL EFFECTIVE 2612230515 UTC (2215 LOCAL 12/22/26) UNTIL 26122",
+   "altitud": ""
   }
  },
  "log_buques_ais": {},
@@ -12480,60 +12995,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "68827": {
-   "t": "2026-12-19T15:20+00:00",
-   "alt": 297,
-   "pasos_90d": 168,
-   "prom_dia": 1.87,
-   "pasos_48h": 4,
-   "min_dia_90d": 7.2,
-   "min_dia_48h": 9.5
-  },
-  "39490": {
-   "t": "2026-12-19T15:20+00:00",
-   "alt": 565,
-   "pasos_90d": 243,
-   "prom_dia": 2.7,
-   "pasos_48h": 4,
-   "min_dia_90d": 17.4,
-   "min_dia_48h": 14.5
-  },
-  "28220": {
-   "t": "2026-12-19T15:20+00:00",
-   "alt": 468,
-   "pasos_90d": 221,
-   "prom_dia": 2.46,
-   "pasos_48h": 5,
-   "min_dia_90d": 13.4,
-   "min_dia_48h": 13.0
-  },
-  "21783": {
-   "t": "2026-12-19T15:20+00:00",
-   "alt": 1408,
-   "pasos_90d": 361,
-   "prom_dia": 4.01,
-   "pasos_48h": 7,
-   "min_dia_90d": 52.0,
-   "min_dia_48h": 50.5
-  },
-  "25615": {
-   "t": "2026-12-19T15:20+00:00",
-   "alt": 736,
-   "pasos_90d": 281,
-   "prom_dia": 3.12,
-   "pasos_48h": 6,
-   "min_dia_90d": 24.2,
-   "min_dia_48h": 25.0
-  },
-  "20547": {
-   "t": "2026-12-19T15:20+00:00",
-   "alt": 433,
-   "pasos_90d": 216,
-   "prom_dia": 2.4,
-   "pasos_48h": 5,
-   "min_dia_90d": 12.1,
-   "min_dia_48h": 14.0
-  },
   "20562": {
    "t": "2026-12-19T15:30+00:00",
    "alt": 612,
@@ -16358,6 +16819,42 @@
    "pasos_48h": 2,
    "min_dia_90d": 439.7,
    "min_dia_48h": 445.0
+  },
+  "28521": {
+   "t": "2026-12-20T15:20+00:00",
+   "alt": 920,
+   "pasos_90d": 303,
+   "prom_dia": 3.37,
+   "pasos_48h": 7,
+   "min_dia_90d": 31.8,
+   "min_dia_48h": 34.5
+  },
+  "21030": {
+   "t": "2026-12-20T15:20+00:00",
+   "alt": 1416,
+   "pasos_90d": 352,
+   "prom_dia": 3.91,
+   "pasos_48h": 8,
+   "min_dia_90d": 52.0,
+   "min_dia_48h": 52.5
+  },
+  "25615": {
+   "t": "2026-12-20T15:20+00:00",
+   "alt": 748,
+   "pasos_90d": 284,
+   "prom_dia": 3.16,
+   "pasos_48h": 5,
+   "min_dia_90d": 24.7,
+   "min_dia_48h": 22.5
+  },
+  "20547": {
+   "t": "2026-12-20T15:20+00:00",
+   "alt": 456,
+   "pasos_90d": 232,
+   "prom_dia": 2.58,
+   "pasos_48h": 4,
+   "min_dia_90d": 12.9,
+   "min_dia_48h": 9.5
   }
  },
  "diseno": {
@@ -16365,7 +16862,7 @@
   "fecha": "2026-12-18T23:35+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-20T15:10+00:00",
+  "t": "2026-12-20T15:20+00:00",
   "embalses": {
    "lista": [
     {
@@ -16500,15 +16997,15 @@
      "nombre": "Carite",
      "municipio": "Guayama",
      "principal": false,
-     "nivel_m": 542.93,
+     "nivel_m": 542.94,
      "cambio_24h_m": -0.01,
-     "medido_utc": "2026-12-20T13:15+00:00",
+     "medido_utc": "2026-12-20T14:15+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 1.77
+      "metros": 1.78
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50039995/"
     },
@@ -16516,9 +17013,9 @@
      "nombre": "Fajardo",
      "municipio": "Fajardo",
      "principal": false,
-     "nivel_m": 52.57,
+     "nivel_m": 52.56,
      "cambio_24h_m": -0.01,
-     "medido_utc": "2026-12-20T13:30+00:00",
+     "medido_utc": "2026-12-20T14:30+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -16635,9 +17132,9 @@
      "nombre": "Río Blanco",
      "municipio": "Naguabo",
      "principal": false,
-     "nivel_m": 28.76,
+     "nivel_m": 28.75,
      "cambio_24h_m": 0.01,
-     "medido_utc": "2026-12-20T13:30+00:00",
+     "medido_utc": "2026-12-20T14:30+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -16650,7 +17147,7 @@
      "principal": false,
      "nivel_m": 148.2,
      "cambio_24h_m": -0.01,
-     "medido_utc": "2026-12-20T13:15+00:00",
+     "medido_utc": "2026-12-20T14:00+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
