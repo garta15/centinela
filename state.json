@@ -3110,7 +3110,6 @@
  ],
  "ultimo_nivel": 1,
  "mil_caribe": [
-  1,
   2,
   4,
   2,
@@ -3205,7 +3204,8 @@
   0,
   1,
   0,
-  0
+  0,
+  1
  ],
  "medidores_base": {
   "telecom": [
@@ -3290,6 +3290,46 @@
   ]
  },
  "log_aviones": [
+  {
+   "hex": "ae036d",
+   "callsign": "PAT007",
+   "tipo": "C560",
+   "desc": "",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 26.89,
+   "lon": -79.76,
+   "alt": 11775,
+   "visto_utc": "2026-12-21T15:40+00:00",
+   "dist_pr_km": 1658,
+   "primera_vez_utc": "2026-12-21T14:20+00:00",
+   "trazas": [
+    {
+     "lat": 27.26,
+     "lon": -80.15,
+     "t": "2026-12-21T14:20+00:00",
+     "rumbo": 172.69,
+     "nudos": 275.2,
+     "alt": 10150
+    },
+    {
+     "lat": 26.69,
+     "lon": -80.16,
+     "t": "2026-12-21T14:30+00:00",
+     "rumbo": 97.31,
+     "nudos": 118.0,
+     "alt": 750
+    },
+    {
+     "lat": 26.89,
+     "lon": -79.76,
+     "t": "2026-12-21T15:40+00:00",
+     "rumbo": 49.81,
+     "nudos": 320.7,
+     "alt": 11775
+    }
+   ]
+  },
   {
    "hex": "ae6c26",
    "callsign": "OTIS32",
@@ -3403,38 +3443,6 @@
    ]
   },
   {
-   "hex": "ae036d",
-   "callsign": "PAT007",
-   "tipo": "C560",
-   "desc": "",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 26.69,
-   "lon": -80.16,
-   "alt": 750,
-   "visto_utc": "2026-12-21T14:30+00:00",
-   "dist_pr_km": 1680,
-   "primera_vez_utc": "2026-12-21T14:20+00:00",
-   "trazas": [
-    {
-     "lat": 27.26,
-     "lon": -80.15,
-     "t": "2026-12-21T14:20+00:00",
-     "rumbo": 172.69,
-     "nudos": 275.2,
-     "alt": 10150
-    },
-    {
-     "lat": 26.69,
-     "lon": -80.16,
-     "t": "2026-12-21T14:30+00:00",
-     "rumbo": 97.31,
-     "nudos": 118.0,
-     "alt": 750
-    }
-   ]
-  },
-  {
    "hex": "adff10",
    "callsign": "63-7995",
    "tipo": "K35R",
@@ -3448,14 +3456,6 @@
    "dist_pr_km": 1945,
    "primera_vez_utc": "2026-12-16T21:50+00:00",
    "trazas": [
-    {
-     "lat": 27.86,
-     "lon": -82.5,
-     "t": "2026-12-21T12:40+00:00",
-     "rumbo": 0.0,
-     "nudos": 0.7,
-     "alt": -150
-    },
     {
      "lat": 27.86,
      "lon": -82.5,
@@ -3535,16 +3535,7 @@
    "visto_utc": "2026-12-21T12:40+00:00",
    "dist_pr_km": 1682,
    "primera_vez_utc": "2026-12-21T11:50+00:00",
-   "trazas": [
-    {
-     "lat": 26.65,
-     "lon": -80.19,
-     "t": "2026-12-21T12:40+00:00",
-     "rumbo": 193.89,
-     "nudos": 379.1,
-     "alt": 23000
-    }
-   ]
+   "trazas": []
   },
   {
    "hex": "0c4059",
@@ -6797,7 +6788,6 @@
   2,
   2,
   2,
-  2,
   3,
   2,
   3,
@@ -6819,6 +6809,7 @@
   3,
   3,
   3,
+  2,
   2,
   2,
   2,
@@ -12941,15 +12932,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "60948": {
-   "t": "2026-12-20T15:40+00:00",
-   "alt": 504,
-   "pasos_90d": 472,
-   "prom_dia": 5.24,
-   "pasos_48h": 11,
-   "min_dia_90d": 31.4,
-   "min_dia_48h": 36.0
-  },
   "57797": {
    "t": "2026-12-20T15:50+00:00",
    "alt": 711,
@@ -16945,6 +16927,24 @@
    "pasos_48h": 5,
    "min_dia_90d": 22.0,
    "min_dia_48h": 21.0
+  },
+  "39490": {
+   "t": "2026-12-21T15:40+00:00",
+   "alt": 576,
+   "pasos_90d": 249,
+   "prom_dia": 2.77,
+   "pasos_48h": 4,
+   "min_dia_90d": 17.9,
+   "min_dia_48h": 16.0
+  },
+  "68827": {
+   "t": "2026-12-21T15:40+00:00",
+   "alt": 306,
+   "pasos_90d": 170,
+   "prom_dia": 1.89,
+   "pasos_48h": 4,
+   "min_dia_90d": 7.5,
+   "min_dia_48h": 9.0
   }
  },
  "diseno": {
@@ -16952,7 +16952,7 @@
   "fecha": "2026-12-18T23:35+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-21T15:30+00:00",
+  "t": "2026-12-21T15:40+00:00",
   "embalses": {
    "lista": [
     {
@@ -16991,15 +16991,15 @@
      "nombre": "Patillas",
      "municipio": "Patillas",
      "principal": true,
-     "nivel_m": 62.04,
-     "cambio_24h_m": -0.01,
-     "medido_utc": "2026-12-21T14:45+00:00",
+     "nivel_m": 62.05,
+     "cambio_24h_m": 0.01,
+     "medido_utc": "2026-12-21T15:05+00:00",
      "categoria": "observacion",
      "categoria_txt": "Observación",
      "categoria_aaa": "observacion",
      "hasta_siguiente": {
       "nivel": "Ajustes operacionales",
-      "metros": 3.22
+      "metros": 3.23
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50093045/"
     },
@@ -17222,9 +17222,9 @@
      "nombre": "Río Blanco",
      "municipio": "Naguabo",
      "principal": false,
-     "nivel_m": 28.76,
-     "cambio_24h_m": 0.0,
-     "medido_utc": "2026-12-21T14:30+00:00",
+     "nivel_m": 28.75,
+     "cambio_24h_m": -0.0,
+     "medido_utc": "2026-12-21T15:10+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
