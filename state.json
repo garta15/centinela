@@ -3136,7 +3136,6 @@
   0,
   0,
   0,
-  0,
   1,
   0,
   0,
@@ -3224,7 +3223,8 @@
   0,
   0,
   1,
-  2
+  2,
+  4
  ],
  "medidores_base": {
   "telecom": [
@@ -3316,11 +3316,11 @@
    "desc": "",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 10.11,
-   "lon": -84.52,
+   "lat": 9.84,
+   "lon": -83.81,
    "alt": 27000,
-   "visto_utc": "2026-12-21T00:00+00:00",
-   "dist_pr_km": 2130,
+   "visto_utc": "2026-12-21T00:10+00:00",
+   "dist_pr_km": 2076,
    "primera_vez_utc": "2026-12-19T21:20+00:00",
    "trazas": [
     {
@@ -3338,6 +3338,14 @@
      "rumbo": 115.38,
      "nudos": 280.0,
      "alt": 27000
+    },
+    {
+     "lat": 9.84,
+     "lon": -83.81,
+     "t": "2026-12-21T00:10+00:00",
+     "rumbo": 108.82,
+     "nudos": 282.1,
+     "alt": 27000
     }
    ]
   },
@@ -3348,11 +3356,11 @@
    "desc": "",
    "clase": "militar",
    "pais": "Jamaica",
-   "lat": 17.88,
+   "lat": 17.94,
    "lon": -76.78,
-   "alt": 1525,
-   "visto_utc": "2026-12-21T00:00+00:00",
-   "dist_pr_km": 1078,
+   "alt": "ground",
+   "visto_utc": "2026-12-21T00:10+00:00",
+   "dist_pr_km": 1077,
    "primera_vez_utc": "2026-12-04T18:40+00:00",
    "trazas": [
     {
@@ -3362,6 +3370,62 @@
      "rumbo": 290.65,
      "nudos": 147.5,
      "alt": 1525
+    },
+    {
+     "lat": 17.94,
+     "lon": -76.78,
+     "t": "2026-12-21T00:10+00:00",
+     "rumbo": null,
+     "nudos": 0.5,
+     "alt": "ground"
+    }
+   ]
+  },
+  {
+   "hex": "ae0628",
+   "callsign": "2DVJ5NTN",
+   "tipo": "K35R",
+   "desc": "KC-135 (reabastecimiento)",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 27.64,
+   "lon": -82.63,
+   "alt": 1825,
+   "visto_utc": "2026-12-21T00:10+00:00",
+   "dist_pr_km": 1945,
+   "primera_vez_utc": "2026-12-21T00:10+00:00",
+   "trazas": [
+    {
+     "lat": 27.64,
+     "lon": -82.63,
+     "t": "2026-12-21T00:10+00:00",
+     "rumbo": 306.0,
+     "nudos": 247.0,
+     "alt": 1825
+    }
+   ]
+  },
+  {
+   "hex": "ae07a6",
+   "callsign": "TH05B4H",
+   "tipo": "K35R",
+   "desc": "KC-135 (reabastecimiento)",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 27.99,
+   "lon": -82.3,
+   "alt": 5350,
+   "visto_utc": "2026-12-21T00:10+00:00",
+   "dist_pr_km": 1937,
+   "primera_vez_utc": "2026-12-21T00:10+00:00",
+   "trazas": [
+    {
+     "lat": 27.99,
+     "lon": -82.3,
+     "t": "2026-12-21T00:10+00:00",
+     "rumbo": 192.0,
+     "nudos": 253.0,
+     "alt": 5350
     }
    ]
   },
@@ -6339,36 +6403,6 @@
    "dist_pr_km": 1900,
    "primera_vez_utc": "2026-12-11T19:50+00:00",
    "trazas": []
-  },
-  {
-   "hex": "ae6d49",
-   "callsign": "EB623",
-   "tipo": "A119",
-   "desc": "",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 27.76,
-   "lon": -81.94,
-   "alt": 425,
-   "visto_utc": "2026-12-13T14:40+00:00",
-   "dist_pr_km": 1893,
-   "primera_vez_utc": "2026-12-11T19:40+00:00",
-   "trazas": []
-  },
-  {
-   "hex": "ae73f6",
-   "callsign": "EB030",
-   "tipo": "A119",
-   "desc": "",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 27.87,
-   "lon": -81.94,
-   "alt": 500,
-   "visto_utc": "2026-12-13T14:40+00:00",
-   "dist_pr_km": 1899,
-   "primera_vez_utc": "2026-12-11T19:20+00:00",
-   "trazas": []
   }
  ],
  "log_buques": [
@@ -6787,7 +6821,6 @@
   1,
   1,
   1,
-  1,
   2,
   2,
   2,
@@ -6842,6 +6875,7 @@
   3,
   3,
   3,
+  2,
   2
  ],
  "tfr_geo": {
@@ -12901,15 +12935,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "65582": {
-   "t": "2026-12-20T00:10+00:00",
-   "alt": 947,
-   "pasos_90d": 308,
-   "prom_dia": 3.42,
-   "pasos_48h": 7,
-   "min_dia_90d": 33.1,
-   "min_dia_48h": 33.0
-  },
   "25367": {
    "t": "2026-12-20T00:20+00:00",
    "alt": 1648,
@@ -16903,7 +16928,7 @@
   "fecha": "2026-12-18T23:35+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-21T00:00+00:00",
+  "t": "2026-12-21T00:10+00:00",
   "embalses": {
    "lista": [
     {
@@ -17024,7 +17049,7 @@
      "principal": true,
      "nivel_m": 195.75,
      "cambio_24h_m": -0.03,
-     "medido_utc": "2026-12-20T22:45+00:00",
+     "medido_utc": "2026-12-20T23:25+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -17040,7 +17065,7 @@
      "principal": false,
      "nivel_m": 542.93,
      "cambio_24h_m": -0.01,
-     "medido_utc": "2026-12-20T22:15+00:00",
+     "medido_utc": "2026-12-20T23:15+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -17055,8 +17080,8 @@
      "municipio": "Fajardo",
      "principal": false,
      "nivel_m": 52.56,
-     "cambio_24h_m": -0.0,
-     "medido_utc": "2026-12-20T22:30+00:00",
+     "cambio_24h_m": -0.01,
+     "medido_utc": "2026-12-20T23:30+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -17174,8 +17199,8 @@
      "municipio": "Naguabo",
      "principal": false,
      "nivel_m": 28.76,
-     "cambio_24h_m": -0.01,
-     "medido_utc": "2026-12-20T23:10+00:00",
+     "cambio_24h_m": -0.0,
+     "medido_utc": "2026-12-20T23:30+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -17188,7 +17213,7 @@
      "principal": false,
      "nivel_m": 148.19,
      "cambio_24h_m": -0.01,
-     "medido_utc": "2026-12-20T22:15+00:00",
+     "medido_utc": "2026-12-20T23:15+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
