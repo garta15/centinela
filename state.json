@@ -68,9 +68,25 @@
   "febb0b3d465d": "2026-12-20T17:00:40+00:00",
   "b7d16b37f995": "2026-12-21T16:00:58+00:00",
   "f9c36f302a9f": "2026-12-21T17:40:48+00:00",
-  "6cc91cdca306": "2026-12-21T19:30:38+00:00"
+  "6cc91cdca306": "2026-12-21T19:30:38+00:00",
+  "591488e081f7": "2026-12-22T15:35:51+00:00"
  },
  "historial": [
+  {
+   "id": "591488e081f7",
+   "fuente": "ADS-B (adsb.lol)",
+   "categoria": "Militar Caribe",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "6 aeronave(s) militar(es) visibles sobre el Caribe (promedio 0)",
+   "detalle": "KC-135 (reabastecimiento)",
+   "lat": null,
+   "lon": null,
+   "url": "https://adsb.lol/?mil",
+   "alcance": "global",
+   "seccion": "militar",
+   "hora_utc": "2026-12-22T15:35:51+00:00"
+  },
   {
    "id": "6cc91cdca306",
    "fuente": "ADS-B (adsb.lol)",
@@ -3055,26 +3071,10 @@
    "alcance": "global",
    "seccion": "militar",
    "hora_utc": "2026-12-11T19:10:24+00:00"
-  },
-  {
-   "id": "649bf3cbf9d8",
-   "fuente": "FAA NAS (oficial)",
-   "categoria": "Espacio aéreo",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "Ground stop o cierre por motivo de seguridad/comunicaciones: FLL",
-   "detalle": "!FLL 12/108 FLL AD AP CLSD TO TRANSIENT ACFT EXC 48HR PPR CTC FBO NATIONAL JETS 954-359-9900, FOUNTAINBLEAU AVIATION 954",
-   "lat": null,
-   "lon": null,
-   "url": "https://nasstatus.faa.gov/",
-   "alcance": "global",
-   "seccion": "eeuu",
-   "hora_utc": "2026-12-11T19:00:34+00:00"
   }
  ],
- "ultimo_nivel": 1,
+ "ultimo_nivel": 2,
  "mil_caribe": [
-  1,
   2,
   3,
   4,
@@ -3169,7 +3169,8 @@
   5,
   3,
   5,
-  5
+  5,
+  6
  ],
  "medidores_base": {
   "telecom": [
@@ -3261,21 +3262,13 @@
    "desc": "",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 25.47,
-   "lon": -80.39,
-   "alt": 425,
-   "visto_utc": "2026-12-22T15:30+00:00",
-   "dist_pr_km": 1635,
+   "lat": 25.52,
+   "lon": -80.33,
+   "alt": 375,
+   "visto_utc": "2026-12-22T15:35+00:00",
+   "dist_pr_km": 1632,
    "primera_vez_utc": "2026-12-10T15:10+00:00",
    "trazas": [
-    {
-     "lat": 25.31,
-     "lon": -80.3,
-     "t": "2026-12-22T14:46+00:00",
-     "rumbo": 207.16,
-     "nudos": 129.3,
-     "alt": 2900
-    },
     {
      "lat": 25.24,
      "lon": -80.48,
@@ -3315,6 +3308,14 @@
      "rumbo": 210.61,
      "nudos": 82.5,
      "alt": 425
+    },
+    {
+     "lat": 25.52,
+     "lon": -80.33,
+     "t": "2026-12-22T15:35+00:00",
+     "rumbo": 54.07,
+     "nudos": 85.2,
+     "alt": 375
     }
    ]
   },
@@ -3325,21 +3326,13 @@
    "desc": "",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 25.78,
-   "lon": -79.38,
-   "alt": 7275,
-   "visto_utc": "2026-12-22T15:30+00:00",
-   "dist_pr_km": 1562,
+   "lat": 25.9,
+   "lon": -79.73,
+   "alt": 3850,
+   "visto_utc": "2026-12-22T15:35+00:00",
+   "dist_pr_km": 1600,
    "primera_vez_utc": "2026-12-16T16:20+00:00",
    "trazas": [
-    {
-     "lat": 24.6,
-     "lon": -76.58,
-     "t": "2026-12-22T14:46+00:00",
-     "rumbo": 301.95,
-     "nudos": 209.8,
-     "alt": 25950
-    },
     {
      "lat": 24.77,
      "lon": -76.89,
@@ -3379,6 +3372,14 @@
      "rumbo": 289.0,
      "nudos": 254.9,
      "alt": 7275
+    },
+    {
+     "lat": 25.9,
+     "lon": -79.73,
+     "t": "2026-12-22T15:35+00:00",
+     "rumbo": 294.56,
+     "nudos": 204.5,
+     "alt": 3850
     }
    ]
   },
@@ -3392,18 +3393,10 @@
    "lat": 27.86,
    "lon": -82.49,
    "alt": "ground",
-   "visto_utc": "2026-12-22T15:30+00:00",
+   "visto_utc": "2026-12-22T15:35+00:00",
    "dist_pr_km": 1945,
    "primera_vez_utc": "2026-12-21T17:00+00:00",
    "trazas": [
-    {
-     "lat": 27.86,
-     "lon": -82.49,
-     "t": "2026-12-22T14:46+00:00",
-     "rumbo": null,
-     "nudos": 0.0,
-     "alt": "ground"
-    },
     {
      "lat": 27.86,
      "lon": -82.49,
@@ -3443,6 +3436,14 @@
      "rumbo": null,
      "nudos": 0.0,
      "alt": "ground"
+    },
+    {
+     "lat": 27.86,
+     "lon": -82.49,
+     "t": "2026-12-22T15:35+00:00",
+     "rumbo": null,
+     "nudos": 0.0,
+     "alt": "ground"
     }
    ]
   },
@@ -3453,21 +3454,13 @@
    "desc": "",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 26.52,
-   "lon": -81.22,
-   "alt": 3400,
-   "visto_utc": "2026-12-22T15:30+00:00",
-   "dist_pr_km": 1762,
+   "lat": 26.75,
+   "lon": -81.2,
+   "alt": 1400,
+   "visto_utc": "2026-12-22T15:35+00:00",
+   "dist_pr_km": 1774,
    "primera_vez_utc": "2026-12-19T19:00+00:00",
    "trazas": [
-    {
-     "lat": 25.4,
-     "lon": -80.28,
-     "t": "2026-12-22T14:40+00:00",
-     "rumbo": 251.46,
-     "nudos": 179.3,
-     "alt": 1375
-    },
     {
      "lat": 25.39,
      "lon": -80.55,
@@ -3507,6 +3500,14 @@
      "rumbo": 27.03,
      "nudos": 165.0,
      "alt": 3400
+    },
+    {
+     "lat": 26.75,
+     "lon": -81.2,
+     "t": "2026-12-22T15:35+00:00",
+     "rumbo": null,
+     "nudos": null,
+     "alt": 1400
     }
    ]
   },
@@ -3517,11 +3518,11 @@
    "desc": "",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 27.77,
-   "lon": -82.9,
-   "alt": 7475,
-   "visto_utc": "2026-12-22T15:30+00:00",
-   "dist_pr_km": 1975,
+   "lat": 27.54,
+   "lon": -82.73,
+   "alt": 8875,
+   "visto_utc": "2026-12-22T15:35+00:00",
+   "dist_pr_km": 1949,
    "primera_vez_utc": "2026-12-22T15:00+00:00",
    "trazas": [
     {
@@ -3547,6 +3548,54 @@
      "rumbo": 147.43,
      "nudos": 128.2,
      "alt": 7475
+    },
+    {
+     "lat": 27.54,
+     "lon": -82.73,
+     "t": "2026-12-22T15:35+00:00",
+     "rumbo": 147.99,
+     "nudos": 217.0,
+     "alt": 8875
+    }
+   ]
+  },
+  {
+   "hex": "3b7b6a",
+   "callsign": "DRAG972",
+   "tipo": "EC45",
+   "desc": "",
+   "clase": "militar",
+   "pais": "Francia",
+   "lat": 16.0,
+   "lon": -61.71,
+   "alt": 1375,
+   "visto_utc": "2026-12-22T15:35+00:00",
+   "dist_pr_km": 574,
+   "primera_vez_utc": "2026-12-18T20:40+00:00",
+   "trazas": [
+    {
+     "lat": 16.02,
+     "lon": -61.56,
+     "t": "2026-12-22T13:50+00:00",
+     "rumbo": 190.59,
+     "nudos": 125.1,
+     "alt": 900
+    },
+    {
+     "lat": 16.0,
+     "lon": -61.73,
+     "t": "2026-12-22T14:46+00:00",
+     "rumbo": 108.43,
+     "nudos": 3.2,
+     "alt": 175
+    },
+    {
+     "lat": 16.0,
+     "lon": -61.71,
+     "t": "2026-12-22T15:35+00:00",
+     "rumbo": 105.19,
+     "nudos": 72.5,
+     "alt": 1375
     }
    ]
   },
@@ -3595,38 +3644,6 @@
      "rumbo": null,
      "nudos": 10.8,
      "alt": "ground"
-    }
-   ]
-  },
-  {
-   "hex": "3b7b6a",
-   "callsign": "DRAG972",
-   "tipo": "EC45",
-   "desc": "",
-   "clase": "militar",
-   "pais": "Francia",
-   "lat": 16.0,
-   "lon": -61.73,
-   "alt": 175,
-   "visto_utc": "2026-12-22T14:46+00:00",
-   "dist_pr_km": 572,
-   "primera_vez_utc": "2026-12-18T20:40+00:00",
-   "trazas": [
-    {
-     "lat": 16.02,
-     "lon": -61.56,
-     "t": "2026-12-22T13:50+00:00",
-     "rumbo": 190.59,
-     "nudos": 125.1,
-     "alt": 900
-    },
-    {
-     "lat": 16.0,
-     "lon": -61.73,
-     "t": "2026-12-22T14:46+00:00",
-     "rumbo": 108.43,
-     "nudos": 3.2,
-     "alt": 175
     }
    ]
   },
@@ -7012,34 +7029,34 @@
   2,
   2,
   2,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
   2,
-  3,
-  3,
-  3,
-  3,
-  3,
-  3,
-  3,
-  3,
-  3,
-  3,
-  3,
-  1,
-  1,
-  1,
-  1,
-  1,
-  1,
-  1,
-  1,
-  1,
-  1,
-  1,
-  1,
-  1,
-  1,
-  1,
-  1,
   2,
   2,
   2,
@@ -17050,6 +17067,24 @@
    "pasos_48h": 7,
    "min_dia_90d": 20.1,
    "min_dia_48h": 25.5
+  },
+  "57797": {
+   "t": "2026-12-22T15:35+00:00",
+   "alt": 711,
+   "pasos_90d": 276,
+   "prom_dia": 3.07,
+   "pasos_48h": 6,
+   "min_dia_90d": 23.3,
+   "min_dia_48h": 23.5
+  },
+  "43032": {
+   "t": "2026-12-22T15:35+00:00",
+   "alt": 914,
+   "pasos_90d": 326,
+   "prom_dia": 3.62,
+   "pasos_48h": 8,
+   "min_dia_90d": 34.6,
+   "min_dia_48h": 39.0
   }
  },
  "diseno": {
@@ -17057,7 +17092,7 @@
   "fecha": "2026-12-22T15:30+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-22T15:30+00:00",
+  "t": "2026-12-22T15:35+00:00",
   "embalses": {
    "lista": [
     {
