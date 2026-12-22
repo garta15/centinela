@@ -3265,6 +3265,61 @@ _V_ISO_GDACS = {"CUB": "Cuba", "JAM": "Jamaica", "HTI": "Haití", "DOM": "Repúb
                 "BMU": "Bermudas", "USA": "Estados Unidos", "COL": "Colombia", "PAN": "Panamá", "VEN": "Venezuela", "CRI": "Costa Rica",
                 "ESP": "España", "PRT": "Portugal", "ITA": "Italia", "FRA": "Francia", "GBR": "Reino Unido", "DEU": "Alemania", "GRC": "Grecia"}
 
+def viaje_clima():
+    """Pronóstico de 24 h para los lugares del modo viaje: temperatura y cielo (MET Norway, CC BY 4.0) y oleaje
+    (NOAA WaveWatch III vía ERDDAP, de uso libre). Se renueva cada 3 horas; entre medio se usa el guardado."""
+    c = ESTADO_REF.get("viaje_clima") or {}
+    lugares = json.load(open(os.path.join(DOCS, "viaje-lugares.json")))
+    vv = f"{len(lugares)}-{sum(len(x[0]) for x in lugares)}"
+    if c.get("v") == vv and c.get("t") and (NOW - datetime.fromisoformat(c["t"])).total_seconds() < 3 * 3600:
+        return c
+    from concurrent.futures import ThreadPoolExecutor
+    MET_H = {"User-Agent": "AlertaPR/1.0 (www.alertapr.com; issues@alertapr.com)"}
+    def cielo(sym):
+        s = sym or ""
+        if "thunder" in s: return 5
+        if "snow" in s or "sleet" in s: return 6
+        if "heavyrain" in s: return 4
+        if "rain" in s: return 3
+        if "fog" in s: return 7
+        if s.startswith("cloudy"): return 2
+        if s.startswith("partlycloudy"): return 1
+        return 0 if s else ""
+    def met(x):
+        try:
+            ts = requests.get("https://api.met.no/weatherapi/locationforecast/2.0/compact", params={"lat": round(x[1], 3), "lon": round(x[2], 3)},
+                              headers=MET_H, timeout=TIMEOUT).json()["properties"]["timeseries"]
+            lim = NOW + timedelta(hours=24)
+            tt = [t["data"]["instant"]["details"]["air_temperature"] for t in ts if datetime.fromisoformat(t["time"].replace("Z", "+00:00")) <= lim]
+            sym = ((ts[0]["data"].get("next_12_hours") or ts[0]["data"].get("next_6_hours") or {}).get("summary") or {}).get("symbol_code")
+            return [round(max(tt) * 9 / 5 + 32), round(min(tt) * 9 / 5 + 32), cielo(sym)]
+        except Exception:
+            return None
+    def ola(x):
+        if x[3] is None: return ""
+        t0, t1 = NOW.strftime("%Y-%m-%dT%H:00:00Z"), (NOW + timedelta(hours=24)).strftime("%Y-%m-%dT%H:00:00Z")
+        for dla, dlo in ((0, 0), (0.5, 0), (-0.5, 0), (0, 0.5), (0, -0.5)):
+            la, lo = x[3] + dla, (x[4] + dlo) % 360
+            try:
+                txt = requests.get(f"https://coastwatch.pfeg.noaa.gov/erddap/griddap/NWW3_Global_Best.csv?Thgt[({t0}):3:({t1})][(0.0)][({la})][({lo})]",
+                                   headers=UA, timeout=TIMEOUT).text.splitlines()[2:]
+                v = [float(l.split(",")[-1]) for l in txt if l and l.split(",")[-1] not in ("NaN", "")]
+                if v: return f"{max(1, round(min(v) * 3.281))}-{max(1, round(max(v) * 3.281))}"
+            except Exception:
+                continue
+        return ""
+    with ThreadPoolExecutor(6) as ex:
+        tiempos = list(ex.map(met, lugares))
+        olas = list(ex.map(ola, lugares))
+    partes = [",".join(map(str, t + [o])) if t else "" for t, o in zip(tiempos, olas)]
+    buenos = sum(1 for t in tiempos if t)
+    print(f"✓ Tiempo para viajeros: {buenos} de {len(lugares)} lugares, oleaje en {sum(1 for o in olas if o)}")
+    if buenos < len(lugares) // 2 and c.get("w"):
+        return c   # la fuente falló: mejor el pronóstico de hace unas horas que nada
+    c = {"t": NOW.isoformat(timespec="minutes"), "v": vv, "w": "|".join(partes)}
+    ESTADO_REF["viaje_clima"] = c
+    return c
+
 def viaje_mundo():
     import geo_pr
     lim = NOW - timedelta(hours=24)
@@ -3327,7 +3382,7 @@ def viaje_mundo():
     except Exception as e:
         print("  ! viaje estado", str(e)[:80])
     print(f"✓ Modo viaje: {sum(1 for v in out.values() if v.get('n') or v.get('d'))} países con algo que avisar")
-    return {"t": NOW.isoformat(timespec="minutes"), "p": out}
+    return {"t": NOW.isoformat(timespec="minutes"), "p": out, "clima": _seguro(viaje_clima, {})}
 
 def _seguro(fn, defecto):
     try:

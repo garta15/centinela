@@ -3,6 +3,8 @@
 // cada aviso trae lo grave de muchos países y aquí se escoge lo de la ruta de la persona.
 (function (g) {
   const DB = "aprViaje", ST = "kv";
+  // Lugares con pronóstico (mismo orden que docs/viaje-lugares.json; el aviso trae el tiempo en ese orden)
+  const LUGARES = ["St. Thomas", "St. Croix", "Tórtola", "St. Maarten", "Antigua", "St. Kitts", "Barbados", "Santa Lucía", "Dominica", "Martinica", "Guadalupe", "Granada", "Aruba", "Curazao", "Bonaire", "La Romana", "Samaná", "Puerto Plata", "Cozumel", "Costa Maya", "Progreso", "Roatán", "Belice", "Gran Caimán", "Ocho Ríos", "Montego Bay", "Falmouth", "Nassau", "Freeport", "Cayo privado (Bahamas)", "Gran Turca", "Bermudas", "Cartagena", "Colón", "Puerto Limón", "San Juan", "Miami", "Fort Lauderdale", "Port Canaveral", "Tampa", "Galveston", "Florida", "Nueva York", "Texas", "Pensilvania", "Massachusetts", "Nueva Jersey", "Connecticut", "Illinois", "Carolina del Norte", "Carolina del Sur", "Georgia", "Ohio", "Virginia", "Washington D.C.", "California", "Nevada", "Arizona", "Colorado", "Hawái", "Luisiana", "Michigan", "Minnesota", "Tennessee", "Washington (estado)", "Estados Unidos", "República Dominicana", "México", "Colombia", "Panamá", "Costa Rica", "Jamaica", "Bahamas", "Cuba", "Islas Vírgenes", "Venezuela", "Perú", "Ecuador", "Argentina", "Chile", "Brasil", "Canadá", "Japón", "Corea del Sur", "Israel", "Egipto", "Marruecos", "Europa", "Europa (sur)", "Europa (oeste)", "Europa (centro y norte)", "Europa (este)"];
   function abrir() {
     return new Promise((ok, mal) => {
       const r = indexedDB.open(DB, 1);
@@ -53,8 +55,23 @@
     return dd === 0 ? hh : dd === 1 ? "ayer " + hh : d.toLocaleDateString("es", { day: "numeric", month: "short" }) + " " + hh;
   }
 
-  // Arma el aviso del viaje. v = viaje guardado, V = bloque "v" del aviso, pr = "Nivel 1: Atención"
-  function componer(v, V, pr, ahora) {
+  const CIELO = ["despejado", "parcialmente nublado", "nublado", "aguaceros", "lluvia fuerte", "tormentas eléctricas", "nieve", "niebla"];
+  // Tiempo de las próximas 24 h para un destino. W = { w: "84,80,1,2-5|...", wv } (viene en cada aviso y en estado.json)
+  function tiempo(W, nombres) {
+    if (!W || !W.w || W.wv !== `${LUGARES.length}-${LUGARES.reduce((a, n) => a + n.length, 0)}`) return null;
+    const partes = W.w.split("|");
+    for (const n of nombres) {
+      const i = LUGARES.indexOf(n); if (i < 0 || !partes[i]) continue;
+      const [mx, mn, ci, ol] = partes[i].split(",");
+      const [o1, o2] = (ol || "").split("-");
+      return { n, mx: +mx, mn: +mn, cielo: CIELO[ci] || "", ola: o1 ? (o1 === o2 ? `olas de ${o1} pies` : `olas de ${o1} a ${o2} pies`) : "",
+        txt: `${n}: ${mx}°/${mn}°F${CIELO[ci] ? ", " + CIELO[ci] : ""}${o1 ? ", " + (o1 === o2 ? `olas de ${o1} pies` : `olas de ${o1} a ${o2} pies`) : ""}` };
+    }
+    return null;
+  }
+
+  // Arma el aviso del viaje. v = viaje guardado, V = bloque "v" del aviso, pr = "Nivel 1: Atención", W = tiempo
+  function componer(v, V, pr, ahora, W) {
     ahora = ahora || new Date();
     const w = donde(v, hoy(ahora)); if (!w) return null;
     const lugares = [];
@@ -78,14 +95,17 @@
     if (!top.length) cuerpo = `Sin noticias graves para ${lugares.map(nombre).join(" ni ") || "tu destino"}.`;
     else if (sinNada.length) cuerpo += ` ${sinNada.join(" y ")}: sin alertas graves.`;
     const c0 = top.length && top[0].c[0] > 2 ? ` ${top[0].c[0]} noticias de ${top[0].p} hoy.` : "";
-    cuerpo += c0 + (pr ? ` PR: ${pr}.` : "");
     const h = hoy(ahora);
+    // el tiempo del lugar donde está hoy (o hacia donde va el barco)
+    const dondeT = w.act && (w.act.f === h || v.tipo !== "crucero" || !w.sig) ? w.act : w.sig || w.act;
+    const ti = dondeT ? tiempo(W, [dondeT.n, ...(dondeT.p || [])]) : null;
+    cuerpo += c0 + (ti ? ` Tiempo en ${ti.txt}.` : "") + (pr ? ` PR: ${pr}.` : "");
     const aqui = w.act && w.act.f === h ? w.act.n : v.tipo === "crucero" && w.sig ? `rumbo a ${w.sig.n}` : (w.act || w.sig || {}).n || "";
     return {
       titulo: `Modo viaje${aqui ? " · " + aqui : ""} · Día ${w.dia} de ${w.total}`,
-      cuerpo: cuerpo.slice(0, 380), urgente: top.some(f => f.gr >= 3)
+      cuerpo: cuerpo.slice(0, 440), urgente: top.some(f => f.gr >= 3)
     };
   }
 
-  g.APRViaje = { leer, guardar, borrar, hoy, donde, corto, componer };
+  g.APRViaje = { leer, guardar, borrar, hoy, donde, corto, componer, tiempo, LUGARES };
 })(typeof self !== "undefined" ? self : window);

@@ -49,7 +49,7 @@ input[type=date]{color-scheme:dark}
 .resumen{list-style:none;padding:0;margin:8px 0 0}
 .resumen li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
 .resumen li:first-child{border-top:0}.resumen li span:last-child{color:var(--mut);white-space:nowrap}
-.resumen li.hoy{color:var(--te)}.resumen li.hoy span:last-child{color:var(--te)}
+.resumen li .tie{display:block;color:var(--mut);font-size:13px}.resumen li.hoy{color:var(--te)}.resumen li.hoy span:last-child{color:var(--te)}
 .avisos{display:flex;gap:10px;align-items:flex-start;font-size:14.5px}
 .avisos svg{width:20px;height:20px;flex:none;margin-top:2px}
 .avisos.mal svg{color:#F2D08A}.avisos.ok svg{color:var(--ok)}
@@ -119,15 +119,16 @@ input[type=date]{color-scheme:dark}
 
 <h2>Cómo cambian los avisos</h2>
 <ul class="inc">
-  <li>Mismos avisos de siempre, otro contenido<small>Siguen llegando a las 6 am, 11 am y 9 pm (hora de PR). Durante el viaje traen hasta 2 cosas graves de tu destino de hoy o del próximo, a qué hora pasó (en la hora de tu teléfono) y cuántos medios lo publican. Al final, una línea de cómo está PR.</small></li>
+  <li>Mismos avisos de siempre, otro contenido<small>Siguen llegando a las 6 am, 11 am y 9 pm (hora de PR). Durante el viaje traen hasta 2 cosas graves de tu destino de hoy o del próximo, a qué hora pasó (en la hora de tu teléfono) y cuántos medios lo publican; luego el tiempo y el oleaje de donde estás, y al final una línea de cómo está PR.</small></li>
   <li>Qué cuenta como grave<small>Huracanes y tormentas, terremotos, tsunamis, volcanes, ataques, despliegues militares, disturbios, toques de queda, apagones, cierres de aeropuertos o puertos, y las alertas de viaje del Departamento de Estado de EE. UU. de nivel 3 o 4.</small></li>
   <li>Las emergencias de PR llegan igual<small>Si hay una emergencia oficial en Puerto Rico (huracán, tsunami, sismo fuerte), te llega como siempre, marcada como "Puerto Rico".</small></li>
   <li>Se apaga solo<small>El día después de tu regreso, los avisos vuelven a ser los de siempre y el viaje se borra del teléfono.</small></li>
-  <li>Fuentes<small>Los medios que ya usa Alerta PR, desastres de GDACS (ONU y Comisión Europea) y alertas de viaje del Departamento de Estado de EE. UU. Todas son públicas.</small></li>
+  <li>El tiempo de cada destino<small>Temperatura máxima y mínima de las próximas 24 horas, cómo estará el cielo y, en los puertos y costas, el oleaje en pies.</small></li>
+  <li>Fuentes<small>Los medios que ya usa Alerta PR, desastres de GDACS (ONU y Comisión Europea), alertas de viaje del Departamento de Estado de EE. UU., el pronóstico del Instituto Meteorológico de Noruega (MET Norway, licencia CC BY 4.0) y el oleaje del modelo WaveWatch III de NOAA. Todas son públicas.</small></li>
 </ul>
 <p class="peq mut">El modo viaje necesita que los avisos estén activados en este teléfono. En iPhone, primero instala Alerta PR en tu pantalla de inicio (Compartir › Añadir a pantalla de inicio). Para recibir los avisos el teléfono necesita algo de conexión (wifi del barco o del hotel, o datos).</p>
 </main>
-<script src="/viaje-comun.js?v=1"></script>
+<script src="/viaje-comun.js?v=2"></script>
 <script src="/instalar.js" defer></script>
 <script src="/avisos.js" defer></script>
 <script>
@@ -277,11 +278,13 @@ async function mostrar(v) {
   $("aTit").textContent = (v.tipo === "crucero" ? "Crucero" : "Viaje") + (v.nombre ? " · " + v.nombre : "");
   $("aFechas").textContent = `Del ${fmt(v.desde)} al ${fmt(v.hasta)}. ` + (h < v.desde ? "El modo viaje empieza solo el día que sales." : w ? `Hoy es el día ${w.dia} de ${w.total}: tus avisos ya son los del viaje.` : "");
   const hoyN = w && (w.act && w.act.f === h ? w.act.n : null);
-  $("aLista").innerHTML = v.destinos.map(d => `<li class="${d.n === hoyN ? "hoy" : ""}"><span>${esc(d.n)}</span><span>${esc(fmt(d.f))}${d.n === hoyN ? " · hoy" : ""}</span></li>`).join("");
+  const lista = W => { $("aLista").innerHTML = v.destinos.map(d => { const t = W && APRViaje.tiempo(W, [d.n, ...(d.p || [])]);
+    return `<li class="${d.n === hoyN ? "hoy" : ""}"><span>${esc(d.n)}${t ? `<small class="tie">${esc(t.mx)}°/${esc(t.mn)}°F${t.cielo ? " · " + esc(t.cielo) : ""}${t.ola ? " · " + esc(t.ola) : ""}</small>` : ""}</span><span>${esc(fmt(d.f))}${d.n === hoyN ? " · hoy" : ""}</span></li>`; }).join(""); };
+  lista(null);
   try {
     const d = await (await fetch("/estado.json", { cache: "no-store" })).json();
     const ref = h < v.desde ? new Date(v.desde + "T12:00:00") : new Date();
-    const a = APRViaje.componer(v, APRViaje.corto((d.viaje || {}).p), `Nivel ${Math.min(d.nivel, 5)}: ${["Normal", "Atención", "Elevado", "Alto", "Crítico", "Riesgo global"][Math.min(d.nivel, 5)]}`, ref);
+    const W = (d.viaje || {}).clima; if (W) lista({ w: W.w, wv: W.v }); const a = APRViaje.componer(v, APRViaje.corto((d.viaje || {}).p), `Nivel ${Math.min(d.nivel, 5)}: ${["Normal", "Atención", "Elevado", "Alto", "Crítico", "Riesgo global"][Math.min(d.nivel, 5)]}`, ref, W && { w: W.w, wv: W.v });
     $("nTit").textContent = a ? a.titulo : "Modo viaje";
     $("nTxt").textContent = a ? a.cuerpo : "";
     $("nNota").textContent = (h < v.desde ? "Ejemplo del primer día con las noticias de ahora. " : "Con las noticias de ahora. ") + "El aviso real llega a las 6 am, 11 am y 9 pm (hora de PR).";

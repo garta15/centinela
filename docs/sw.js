@@ -1,7 +1,7 @@
 // Alerta PR: permite instalar la página como app y abrirla aunque falle la señal.
 // Siempre busca primero la versión nueva en la red; la copia guardada solo se usa sin conexión.
-importScripts("/viaje-comun.js?v=1");
-const CACHE = "alertapr-v3";
+importScripts("/viaje-comun.js?v=2");
+const CACHE = "alertapr-v4";
 const BASE = ["/", "/index.html", "/beta.html", "/mapa.html", "/clima.html", "/radar.svg",
   "/favicon-v3.svg", "/icono-192.png", "/manifest.webmanifest", "/viaje.html", "/viaje-comun.js"];
 self.addEventListener("install", e => {
@@ -42,7 +42,7 @@ async function avisoDe(d) {
     const v = await APRViaje.leer("viaje");
     if (v && v.hasta && APRViaje.hoy() > v.hasta) await APRViaje.borrar("viaje");     // el viaje terminó: se borra solo
     else if (v && !d.importante && d.v) {
-      const a = APRViaje.componer(v, d.v, d.pr);
+      const a = APRViaje.componer(v, d.v, d.pr, undefined, d);
       if (a) { titulo = a.titulo; body = a.cuerpo; tag = "viaje"; url = "/viaje"; }
     } else if (v && d.importante && APRViaje.donde(v)) titulo = "Puerto Rico · " + titulo;
   } catch (x) {}

@@ -235,7 +235,9 @@ def main():
     enviados = borrados = 0
     nivel = int(d.get("nivel") or 0)
     for _, p in nuevos[:MAX_POR_CORRIDA]:
+        cl = (d.get("viaje") or {}).get("clima") or {}
         base = {**{k: v for k, v in p.items() if not k.startswith("_")}, "pr": f"Nivel {min(nivel, 5)}: {NIVTXT[min(nivel, 5)]}"}
+        if cl.get("w"): base.update({"w": cl["w"], "wv": cl.get("v", "")})   # tiempo y oleaje de los lugares del modo viaje
         datos = json.dumps({**base, "v": bloque_viaje(d, 3800 - len(json.dumps(base, ensure_ascii=False).encode()))}, ensure_ascii=False)
         for clave, sub in subs:
             try:
