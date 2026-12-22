@@ -424,6 +424,7 @@ path.polvo{filter:blur(12px)}
 #intro .ibt.prim{--g:#3EE0C8;font-size:18px;padding:16px;background:color-mix(in srgb,var(--g) 16%,rgba(9,22,40,.85));border:1px solid var(--g);
   box-shadow:0 0 18px color-mix(in srgb,var(--g) 55%,transparent),inset 0 0 14px color-mix(in srgb,var(--g) 22%,transparent);animation:ilate 2.6s ease-in-out infinite}
 #intro .ibt.prim small{color:var(--g)}
+#intro .ibt.via{text-decoration:none;padding:10px 16px;border-color:rgba(62,224,200,.22);background:rgba(9,22,40,.55)}#intro .ibt.via span{display:flex;gap:8px;align-items:center;font-size:15px}#intro .ibt.via svg{width:17px;height:17px;color:#3EE0C8}
 @keyframes ilate{50%{box-shadow:0 0 34px color-mix(in srgb,var(--g) 75%,transparent),inset 0 0 20px color-mix(in srgb,var(--g) 30%,transparent)}}
 #intro .iscan{position:absolute;left:0;right:0;top:-4px;height:3px;background:#3EE0C8;box-shadow:0 0 18px 4px #3EE0C8,0 0 60px 12px rgba(62,224,200,.45);opacity:0;pointer-events:none}
 #intro.escaneo{animation:iesc 1.2s cubic-bezier(.65,0,.35,1) forwards}
@@ -437,7 +438,7 @@ path.polvo{filter:blur(12px)}
 #intro.alejar .iui,#intro.alejar .isaltar{transition:opacity .45s,transform .45s;opacity:0;transform:scale(.9)}
 @media (prefers-reduced-motion:reduce){#intro.escaneo,#intro.escaneo .iscan,#intro .ibt.prim{animation:none}#intro.alejar canvas{transition:none}}
 </style>
-<link rel="icon" type="image/svg+xml" href="favicon-v3.svg"><link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="apple-touch-icon.png"><script src="/i18n.js?v=20261212"></script><script src="/tsunami.js"></script><link rel="manifest" href="/manifest.webmanifest"><script src="/instalar.js" defer></script><script src="/avisos.js" defer></script>
+<link rel="icon" type="image/svg+xml" href="favicon-v3.svg"><link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="apple-touch-icon.png"><script src="/i18n.js?v=20261212"></script><script src="/tsunami.js"></script><link rel="manifest" href="/manifest.webmanifest"><script src="/instalar.js" defer></script><script src="/avisos.js" defer></script><script src="/viaje-comun.js?v=2" defer></script><script>addEventListener("load",async()=>{try{const v=await APRViaje.leer("viaje"),w=APRViaje.donde(v),el=document.getElementById("ibViajeT");if(!el||!v)return;el.textContent=w?`Activo · día ${w.dia} de ${w.total}${w.act?", "+w.act.n:""}`:"Viaje guardado";el.style.color="#3EE0C8"}catch(e){}})</script>
 <style>
 .irintro{cursor:pointer;text-decoration:none;color:inherit;-webkit-tap-highlight-color:transparent;border-radius:12px}
 .irintro img{transition:filter .35s ease,transform .35s ease}
@@ -458,7 +459,8 @@ function reducirIr(){try{return matchMedia("(prefers-reduced-motion: reduce)").m
   <div class="iui"><div class="imarca" id="imarca"><span class="iwm"><span class="iwm-a">ALERTA</span><span class="iwm-o">OSINT</span><span class="iwm-pr">PR</span></span></div>
     <div class="icarga" id="icarga"><div class="iest" id="iest" data-noi18n>Encendiendo el radar…</div><div class="ibarra"><i id="ifill"></i><b id="ipunta"></b></div></div>
     <div class="iop" id="iop" hidden><button type="button" class="ibt prim" id="ibPanel" onclick="entrarPanel()"><span>Panel de noticias</span><small id="ibNivel">Nivel de alerta</small></button>
-      <button type="button" class="ibt" onclick="entrarMapa()"><span>Ver el mapa</span><small>Moderno, en 3D</small></button></div><div class="iver" id="iver" data-noi18n></div></div>
+      <button type="button" class="ibt" onclick="entrarMapa()"><span>Ver el mapa</span><small>Moderno, en 3D</small></button>
+      <a class="ibt via" href="/viaje" id="ibViaje"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20h20"/><path d="M4 17l1.5-5h13L20 17"/><path d="M9 12V7h6v5"/></svg>Modo viaje</span><small id="ibViajeT">Crucero o avión</small></a></div><div class="iver" id="iver" data-noi18n></div></div>
   <div class="iscan" id="iscan"></div></div>
 <script>
 // Pantalla de inicio: sale al abrir el panel (una vez por visita). Al terminar la carga ofrece entrar al panel o al mapa.
@@ -474,7 +476,7 @@ function introOpciones(){if(INTRO_OP||INTRO_FIN)return;INTRO_OP=true;
     const n=d.nivel||0,b=document.getElementById("ibPanel");b.style.setProperty("--g",COL[n]);
     document.getElementById("ibNivel").textContent=`Nivel ${n} · ${FR[n]}`};pintar()}
 // abajo: cuándo se actualizó el diseño, escrito como en una terminal
-   let DISENO={"hash": "14fe8b9", "fecha": "2026-12-22T15:30+00:00"};
+   let DISENO={"hash": "6f11054", "fecha": "2026-12-22T16:27+00:00"};
    function escribirVersion(){const el=document.getElementById("iver");if(!el||!DISENO.fecha)return;
      const en=window.APR_LANG==="en",f=new Date(DISENO.fecha),p=x=>String(x).padStart(2,"0");
      const pr=new Date(f.toLocaleString("en-US",{timeZone:"America/Puerto_Rico"}));
@@ -1262,7 +1264,7 @@ function pintar(d){window.__ESTADO=d;
       (nb?fila("netblocks","sinred","Cortes de internet en el mundo","Reportes de NetBlocks",null,`<ul class="lista">${nb}</ul>`):""))}
     ${grupo("Más",
       (d.defcon&&d.defcon.defcon?fila("defcon","alerta","Estimación DEFCON",`No oficial · ${d.defcon.nuclear?"riesgo nuclear "+d.defcon.nuclear+" · ":""}${Object.values(d.defcon.comandos||{}).filter(v=>v<5).length} comandos en alerta`,Math.max(0,Math.min(4,5-d.defcon.defcon)),defconHTML(d),"DEFCON "+d.defcon.defcon):"")+
-      fila("avisos","alerta","Avisos en este dispositivo","6 am, 11 am y 9 pm, y solo lo urgente entre medio",null,`<div id="avisosCtl" class="det"></div><p class="det" style="margin-top:10px">Recibes un resumen a las 6:00 am, 11:00 am y 9:00 pm con el nivel de alerta y cuántas noticias nuevas hubo. Entre esas horas solo te avisamos una vez si una noticia lleva 3 horas o más en casi todos los noticieros de PR, o si hay una emergencia oficial (huracán, tsunami, apagón general confirmado o sismo de 4.5 o más cerca de la isla). En iPhone funcionan después de instalar Alerta PR en la pantalla de inicio.</p>`)+
+      fila("avisos","alerta","Avisos en este dispositivo","6 am, 11 am y 9 pm, y solo lo urgente entre medio",null,`<div id="avisosCtl" class="det"></div><p class="det" style="margin-top:10px"><a href="/viaje">Modo viaje</a>: si te vas de crucero o en avión, cambia estos avisos por unos sobre los lugares de tu ruta mientras dure el viaje. Tu viaje se queda solo en este teléfono.</p><p class="det" style="margin-top:10px">Recibes un resumen a las 6:00 am, 11:00 am y 9:00 pm con el nivel de alerta y cuántas noticias nuevas hubo. Entre esas horas solo te avisamos una vez si una noticia lleva 3 horas o más en casi todos los noticieros de PR, o si hay una emergencia oficial (huracán, tsunami, apagón general confirmado o sismo de 4.5 o más cerca de la isla). En iPhone funcionan después de instalar Alerta PR en la pantalla de inicio.</p>`)+
       fila("historial","reloj","Historial de alertas","",null,`<ul class="lista">${hist}</ul>`)+
       fila("fuentes","base","Fuentes",fallas?`${fallas} sin responder ahora`:"Todas responden",null,`<ul class="cols">${fu}</ul><h3 style="margin-top:14px">Consulta manual</h3><ul class="cols">${man}</ul>`))}
     <footer class="legal"><p>Cada noticia pertenece a su medio y periodista; aquí solo se enlaza a la fuente original.</p><nav aria-label="Enlaces del sitio"><a href="/apoyo">Apoya a Alerta PR</a> · <a href="/fuentes">Fuentes y derechos de autor</a> · <a href="/privacidad">Privacidad</a> · <a href="/terminos">Términos</a></nav><br><span class="firma">Design by <a href="https://www.wd3.dev" target="_blank" rel="noopener">WD3 LLC</a></span></footer>`;
