@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modo viaje · Alerta PR</title>
+<meta name="description" content="Si vas de crucero o de viaje en avión, Alerta PR cambia tus avisos por unos cortos sobre lo grave en los lugares de tu ruta. Tu viaje se queda solo en tu teléfono.">
+<link rel="canonical" href="https://www.alertapr.com/viaje">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0A1626">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="cuenta.css">
+<link rel="icon" type="image/svg+xml" href="favicon-v3.svg"><link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{--te:#3EE0C8}
+.ic-viaje{display:block;width:46px;height:46px;color:var(--te);margin-bottom:8px}
+.priv{display:flex;gap:12px;align-items:flex-start;border-color:color-mix(in srgb,var(--te) 45%,var(--line));background:color-mix(in srgb,var(--te) 7%,var(--card))}
+.priv svg{width:26px;height:26px;flex:none;color:var(--te);margin-top:2px}
+.priv b{display:block;margin-bottom:4px}
+.priv p{margin:0;font-size:14.5px}
+.tabs{display:flex;gap:6px;background:#0D1C30;border:1px solid var(--line);border-radius:12px;padding:4px;margin:4px 0 14px}
+.tabs button{all:unset;box-sizing:border-box;flex:1;display:flex;gap:8px;justify-content:center;align-items:center;min-height:44px;border-radius:9px;
+  font:600 15px "IBM Plex Sans",sans-serif;color:var(--mut);cursor:pointer}
+.tabs button[aria-selected=true]{background:#17345A;color:var(--fg)}
+.tabs svg{width:18px;height:18px}
+.campo{margin:12px 0 0}
+input[type=text],input[type=date],select{width:100%;min-height:46px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:#0D1C30;color:var(--fg);font:16px "IBM Plex Sans",sans-serif}
+input[type=date]{color-scheme:dark}
+.dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{all:unset;box-sizing:border-box;font:14px "IBM Plex Sans",sans-serif;color:var(--fg);background:#0D1C30;border:1px solid var(--line);border-radius:99px;padding:9px 13px;cursor:pointer}
+.chip[aria-pressed=true]{border-color:var(--te);background:#0F2E33;color:#BFF5EC}
+.chip:focus-visible{outline:2px solid var(--azul);outline-offset:2px}
+.dest{display:grid;grid-template-columns:minmax(0,1fr) 150px 44px;gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.dest:first-child{border-top:0}
+.dest .nom{font-weight:500}.dest .nom small{display:block;color:var(--mut);font-size:12.5px;font-weight:400}
+.quitar{all:unset;box-sizing:border-box;width:44px;height:44px;display:grid;place-items:center;border-radius:10px;color:var(--mut);cursor:pointer}
+.quitar:hover,.quitar:focus-visible{background:#17345A;color:var(--fg)}
+.quitar svg{width:18px;height:18px}
+.otro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:10px}
+.otro button{width:auto;margin:0;padding:0 16px}
+.avd{display:grid;gap:8px;padding:12px 0;border-top:1px solid var(--line)}
+.avd:first-child{border-top:0}
+.avd .fila{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;align-items:center}
+.vacio{color:var(--mut);font-size:14px;padding:8px 0}
+.noti{background:rgba(230,238,248,.1);border:1px solid var(--line);border-radius:18px;padding:12px 14px;font-size:14.5px;line-height:1.38}
+.noti .cab{display:flex;gap:8px;align-items:center;font-size:12.5px;color:#C9D6E6;margin-bottom:4px}
+.noti .cab svg{width:16px;height:16px;color:var(--te)}
+.noti b{display:block;font-weight:600}
+.resumen{list-style:none;padding:0;margin:8px 0 0}
+.resumen li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.resumen li:first-child{border-top:0}.resumen li span:last-child{color:var(--mut);white-space:nowrap}
+.resumen li.hoy{color:var(--te)}.resumen li.hoy span:last-child{color:var(--te)}
+.avisos{display:flex;gap:10px;align-items:flex-start;font-size:14.5px}
+.avisos svg{width:20px;height:20px;flex:none;margin-top:2px}
+.avisos.mal svg{color:#F2D08A}.avisos.ok svg{color:var(--ok)}
+.botones{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.botones button{margin-top:0}
+[hidden]{display:none!important}
+</style></head><body><main class="texto">
+<a class="volver" href="./">‹ Volver al panel</a>
+<svg class="ic-viaje" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="20" opacity=".3"/><path d="M8 32h32" /><path d="M12 29l2.5-7h19l2.5 7"/><path d="M19 22v-6h10v6"/><path d="M24 16v-4"/></svg>
+<h1>Modo viaje</h1>
+<p>¿Te vas de crucero o en avión? Pon tu viaje y, desde el día que sales hasta el día que regresas, los avisos de Alerta PR en este teléfono cambian: en vez de los generales de Puerto Rico, te llegan cortos con lo más grave de los lugares donde vas a estar.</p>
+
+<div class="caja priv" role="note">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+  <div><b>Tu viaje no se guarda en ningún lado.</b>
+  <p>Lo que escribas aquí se queda solo en este teléfono, dentro del navegador. No se envía a Alerta PR ni a nadie más: todas las personas reciben la misma información y es tu teléfono el que escoge lo de tu ruta. Se borra solo el día después de tu regreso, o cuando toques "Borrar viaje". Si borras los datos del navegador, también se borra.</p></div>
+</div>
+
+<!-- Viaje activo -->
+<section id="activo" hidden>
+  <h2 id="aTit">Tu viaje</h2>
+  <p class="mut" id="aFechas"></p>
+  <ul class="resumen" id="aLista"></ul>
+  <h2>Así te llegará el aviso</h2>
+  <div class="noti" aria-label="Ejemplo de aviso con la información de ahora">
+    <div class="cab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg><span>ALERTA PR</span></div>
+    <b id="nTit">…</b><span id="nTxt">Buscando la información de ahora…</span>
+  </div>
+  <p class="peq mut" id="nNota" style="margin-top:8px"></p>
+  <div class="botones"><button type="button" class="sec" id="editar">Cambiar viaje</button><button type="button" class="sec" id="borrar">Borrar viaje</button></div>
+</section>
+
+<!-- Formulario -->
+<section id="forma">
+  <h2>Tu viaje</h2>
+  <div class="tabs" role="tablist" aria-label="Tipo de viaje">
+    <button type="button" role="tab" id="tC" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20h20"/><path d="M4 17l1.5-5h13L20 17"/><path d="M9 12V7h6v5"/></svg>Crucero</button>
+    <button type="button" role="tab" id="tA" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>Avión</button>
+  </div>
+
+  <div class="campo"><label for="nombre" id="lNombre">Nombre del barco (opcional)</label><input type="text" id="nombre" autocomplete="off" placeholder="Ejemplo: Wonder of the Seas"></div>
+  <div class="dos campo">
+    <div><label for="desde" id="lDesde">Zarpa</label><input type="date" id="desde"></div>
+    <div><label for="hasta">Regresas a casa</label><input type="date" id="hasta"></div>
+  </div>
+
+  <div id="pC">
+    <div class="campo"><label>Destinos del crucero</label>
+      <p class="peq mut" style="margin:0">Toca los puertos de tu itinerario (están en tu pasaje o en la app de la naviera) y pon qué día llegas a cada uno.</p>
+      <div class="chips" id="chips"></div>
+      <div class="otro"><input type="text" id="otroP" placeholder="Otro puerto o país" aria-label="Otro puerto o país" autocomplete="off"><button type="button" class="sec" id="otroB">Añadir</button></div>
+    </div>
+    <div class="caja" style="padding:6px 14px"><div id="listaC"><p class="vacio">Todavía no has escogido destinos.</p></div></div>
+  </div>
+
+  <div id="pA" hidden>
+    <div class="campo"><label>Destinos</label>
+      <p class="peq mut" style="margin:0">Si vas a más de un lugar, añade cada uno con el día que llegas.</p></div>
+    <div class="caja" style="padding:6px 14px"><div id="listaA"></div></div>
+    <button type="button" class="sec" id="masA">Añadir otro destino</button>
+  </div>
+
+  <div class="caja" style="margin-top:18px"><div class="avisos" id="avisos"></div></div>
+  <button type="button" id="guardar">Activar modo viaje</button>
+  <div class="msg" id="msg" role="status" aria-live="polite"></div>
+</section>
+
+<h2>Cómo cambian los avisos</h2>
+<ul class="inc">
+  <li>Mismos avisos de siempre, otro contenido<small>Siguen llegando a las 6 am, 11 am y 9 pm (hora de PR). Durante el viaje traen hasta 2 cosas graves de tu destino de hoy o del próximo, a qué hora pasó (en la hora de tu teléfono) y cuántos medios lo publican. Al final, una línea de cómo está PR.</small></li>
+  <li>Qué cuenta como grave<small>Huracanes y tormentas, terremotos, tsunamis, volcanes, ataques, despliegues militares, disturbios, toques de queda, apagones, cierres de aeropuertos o puertos, y las alertas de viaje del Departamento de Estado de EE. UU. de nivel 3 o 4.</small></li>
+  <li>Las emergencias de PR llegan igual<small>Si hay una emergencia oficial en Puerto Rico (huracán, tsunami, sismo fuerte), te llega como siempre, marcada como "Puerto Rico".</small></li>
+  <li>Se apaga solo<small>El día después de tu regreso, los avisos vuelven a ser los de siempre y el viaje se borra del teléfono.</small></li>
+  <li>Fuentes<small>Los medios que ya usa Alerta PR, desastres de GDACS (ONU y Comisión Europea) y alertas de viaje del Departamento de Estado de EE. UU. Todas son públicas.</small></li>
+</ul>
+<p class="peq mut">El modo viaje necesita que los avisos estén activados en este teléfono. En iPhone, primero instala Alerta PR en tu pantalla de inicio (Compartir › Añadir a pantalla de inicio). Para recibir los avisos el teléfono necesita algo de conexión (wifi del barco o del hotel, o datos).</p>
+</main>
+<script src="/viaje-comun.js?v=1"></script>
+<script src="/instalar.js" defer></script>
+<script src="/avisos.js" defer></script>
+<script>
+{
+const $ = i => document.getElementById(i);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+
+// Puertos de crucero -> cómo los llaman las noticias
+const PUERTOS = [
+  ["St. Thomas", ["Islas Vírgenes"]], ["St. Croix", ["Islas Vírgenes"]], ["Tórtola", ["Islas Vírgenes Británicas"]],
+  ["St. Maarten", ["San Martín"]], ["Antigua", ["Antigua"]], ["St. Kitts", ["San Cristóbal y Nieves"]], ["Barbados", ["Barbados"]],
+  ["Santa Lucía", ["Santa Lucía"]], ["Dominica", ["Dominica"]], ["Martinica", ["Martinica"]], ["Guadalupe", ["Guadalupe"]],
+  ["Granada", ["Granada"]], ["Aruba", ["Aruba"]], ["Curazao", ["Curazao"]], ["Bonaire", ["Bonaire"]],
+  ["La Romana", ["República Dominicana"]], ["Samaná", ["República Dominicana"]], ["Puerto Plata", ["República Dominicana"]],
+  ["Cozumel", ["México"]], ["Costa Maya", ["México"]], ["Progreso", ["México"]], ["Roatán", ["Honduras"]], ["Belice", ["Belice"]],
+  ["Gran Caimán", ["Islas Caimán"]], ["Ocho Ríos", ["Jamaica"]], ["Montego Bay", ["Jamaica"]], ["Falmouth", ["Jamaica"]],
+  ["Nassau", ["Bahamas"]], ["Freeport", ["Bahamas"]], ["Cayo privado (Bahamas)", ["Bahamas"]], ["Gran Turca", ["Turcas y Caicos"]],
+  ["Bermudas", ["Bermudas"]], ["Cartagena", ["Colombia"]], ["Colón", ["Panamá"]], ["Puerto Limón", ["Costa Rica"]],
+  ["San Juan", ["Puerto Rico"]], ["Miami", ["Florida", "Miami", "Estados Unidos"]], ["Fort Lauderdale", ["Florida", "Miami", "Estados Unidos"]],
+  ["Port Canaveral", ["Florida", "Orlando", "Estados Unidos"]], ["Tampa", ["Florida", "Estados Unidos"]], ["Galveston", ["Texas", "Estados Unidos"]]
+];
+const MAPA = Object.fromEntries(PUERTOS);
+const PAISES = ["Estados Unidos", "Europa", "República Dominicana", "México", "Colombia", "Panamá", "Costa Rica", "Jamaica", "Bahamas", "Cuba",
+  "Islas Vírgenes", "Aruba", "Curazao", "Venezuela", "Perú", "Ecuador", "Argentina", "Chile", "Brasil", "Canadá", "Japón", "Corea del Sur", "Israel", "Egipto", "Marruecos"];
+const ESTADOS = { "Florida": ["Florida", "Miami", "Orlando"], "Nueva York": ["Nueva York", "New York"], "Texas": ["Texas"], "Pensilvania": ["Pensilvania", "Pennsylvania"],
+  "Massachusetts": ["Massachusetts"], "Nueva Jersey": ["Nueva Jersey", "New Jersey"], "Connecticut": ["Connecticut"], "Illinois": ["Illinois"],
+  "Carolina del Norte": ["Carolina del Norte", "North Carolina"], "Carolina del Sur": ["Carolina del Sur", "South Carolina"], "Georgia": ["Georgia"],
+  "Ohio": ["Ohio"], "Virginia": ["Virginia"], "Washington D.C.": ["Washington D.C.", "Casa Blanca", "White House", "Pentágono", "Pentagon"],
+  "California": ["California"], "Nevada": ["Nevada"], "Arizona": ["Arizona"], "Colorado": ["Colorado"], "Hawái": ["Hawaii"], "Luisiana": ["Louisiana"],
+  "Michigan": ["Michigan"], "Minnesota": ["Minnesota"], "Tennessee": ["Tennessee"], "Washington (estado)": ["Washington"] };
+const ZONAS = { "Sur (España, Portugal, Italia, Grecia)": ["España", "Portugal", "Italia", "Grecia"],
+  "Oeste (Francia, Reino Unido, Irlanda, Bélgica, Países Bajos)": ["Francia", "Reino Unido", "Irlanda", "Bélgica", "Países Bajos"],
+  "Centro y norte (Alemania, Suiza, Austria, Escandinavia)": ["Alemania", "Suiza", "Austria", "Suecia", "Noruega", "Dinamarca"],
+  "Este (Polonia, Chequia, Hungría, Rumania)": ["Polonia", "Chequia", "Hungría", "Rumania"] };
+const EUROPA = [...new Set(Object.values(ZONAS).flat())];
+
+let tipo = "crucero", destC = [], destA = [];
+const fmt = f => f ? new Date(f + "T12:00:00").toLocaleDateString("es", { weekday: "short", day: "numeric", month: "short" }) : "";
+const sumar = (f, n) => { const d = new Date(f + "T12:00:00"); d.setDate(d.getDate() + n); return APRViaje.hoy(d); };
+
+// ---------- Crucero ----------
+$("chips").innerHTML = PUERTOS.map(([n]) => `<button type="button" class="chip" aria-pressed="false">${esc(n)}</button>`).join("");
+function pintarChips() { $("chips").querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed", destC.some(d => d.n === b.textContent))); }
+function siguienteFecha() {
+  const fs = destC.map(d => d.f).filter(Boolean).sort(); const base = fs.length ? fs[fs.length - 1] : $("desde").value;
+  return base ? sumar(base, 1) : "";
+}
+function anadirC(n, p) {
+  if (destC.some(d => d.n === n)) { destC = destC.filter(d => d.n !== n); } else destC.push({ n, p, f: siguienteFecha() });
+  pintarC();
+}
+$("chips").onclick = e => { const b = e.target.closest(".chip"); if (b) anadirC(b.textContent, MAPA[b.textContent]); };
+$("otroB").onclick = () => {
+  const t = $("otroP").value.trim(); if (!t) return;
+  const pais = PAISES.concat(EUROPA, Object.values(MAPA).flat()).find(x => t.toLowerCase().includes(x.toLowerCase()));
+  anadirC(t, pais ? [pais] : [t]); $("otroP").value = "";
+};
+$("otroP").onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); $("otroB").click(); } };
+function pintarC() {
+  destC.sort((a, b) => (a.f || "9") < (b.f || "9") ? -1 : 1);
+  $("listaC").innerHTML = destC.length ? destC.map((d, i) => `<div class="dest"><span class="nom">${esc(d.n)}${d.p[0] !== d.n ? `<small>${esc(d.p[0])}</small>` : ""}</span>
+    <input type="date" data-i="${i}" value="${esc(d.f)}" aria-label="Día que llegas a ${esc(d.n)}"><button type="button" class="quitar" data-q="${i}" aria-label="Quitar ${esc(d.n)}">${X}</button></div>`).join("")
+    : '<p class="vacio">Todavía no has escogido destinos.</p>';
+  pintarChips();
+}
+$("listaC").addEventListener("change", e => { const i = e.target.dataset.i; if (i != null) { destC[i].f = e.target.value; pintarC(); } });
+$("listaC").addEventListener("click", e => { const b = e.target.closest("[data-q]"); if (b) { destC.splice(+b.dataset.q, 1); pintarC(); } });
+
+// ---------- Avión ----------
+function filaA(d, i) {
+  const pais = d.pais || "Estados Unidos";
+  const sub = pais === "Estados Unidos" ? `<select data-s="${i}" aria-label="Estado (opcional)"><option value="">Todo EE. UU. (estado opcional)</option>${Object.keys(ESTADOS).map(e => `<option ${e === d.sub ? "selected" : ""}>${esc(e)}</option>`).join("")}</select>`
+    : pais === "Europa" ? `<select data-s="${i}" aria-label="Zona de Europa (opcional)"><option value="">Toda Europa (lo decide la herramienta)</option>${Object.keys(ZONAS).map(z => `<option ${z === d.sub ? "selected" : ""}>${esc(z)}</option>`).join("")}</select>`
+    : pais === "Otro" ? `<input type="text" data-s="${i}" value="${esc(d.sub || "")}" placeholder="¿Qué país?" aria-label="¿Qué país?">` : "";
+  return `<div class="avd"><div class="fila"><select data-p="${i}" aria-label="País">${PAISES.concat("Otro").map(p => `<option ${p === pais ? "selected" : ""}>${esc(p)}</option>`).join("")}</select>
+    ${destA.length > 1 ? `<button type="button" class="quitar" data-q="${i}" aria-label="Quitar destino">${X}</button>` : "<span></span>"}</div>
+    ${sub}<input type="date" data-f="${i}" value="${esc(d.f || "")}" aria-label="Día que llegas"></div>`;
+}
+function pintarA() { $("listaA").innerHTML = destA.map(filaA).join(""); }
+$("listaA").addEventListener("change", e => {
+  const t = e.target, d = t.dataset;
+  if (d.p != null) { destA[d.p].pais = t.value; destA[d.p].sub = ""; pintarA(); }
+  if (d.s != null) destA[d.s].sub = t.value;
+  if (d.f != null) destA[d.f].f = t.value;
+});
+$("listaA").addEventListener("input", e => { if (e.target.dataset.s != null && e.target.tagName === "INPUT") destA[e.target.dataset.s].sub = e.target.value; });
+$("listaA").addEventListener("click", e => { const b = e.target.closest("[data-q]"); if (b) { destA.splice(+b.dataset.q, 1); pintarA(); } });
+$("masA").onclick = () => { destA.push({ pais: "Estados Unidos", sub: "", f: destA.length ? (destA[destA.length - 1].f ? sumar(destA[destA.length - 1].f, 1) : "") : $("desde").value }); pintarA(); };
+function destinoA(d) {
+  if (d.pais === "Estados Unidos") return d.sub ? { n: d.sub, p: [...ESTADOS[d.sub], "Estados Unidos"], f: d.f } : { n: "Estados Unidos", p: ["Estados Unidos"], f: d.f };
+  if (d.pais === "Europa") return d.sub ? { n: "Europa (" + d.sub.split(" (")[0].toLowerCase() + ")", p: ZONAS[d.sub], f: d.f } : { n: "Europa", p: EUROPA, f: d.f };
+  if (d.pais === "Otro") return { n: d.sub.trim(), p: [d.sub.trim()], f: d.f };
+  return { n: d.pais, p: [d.pais], f: d.f };
+}
+
+// ---------- Pestañas ----------
+function tab(t) {
+  tipo = t; $("tC").setAttribute("aria-selected", t === "crucero"); $("tA").setAttribute("aria-selected", t === "avion");
+  $("pC").hidden = t !== "crucero"; $("pA").hidden = t !== "avion";
+  $("lNombre").textContent = t === "crucero" ? "Nombre del barco (opcional)" : "Aerolínea (opcional)";
+  $("nombre").placeholder = t === "crucero" ? "Ejemplo: Wonder of the Seas" : "Ejemplo: JetBlue";
+  $("lDesde").textContent = t === "crucero" ? "Zarpa" : "Sales de PR";
+  if (t === "avion" && !destA.length) { destA = [{ pais: "Estados Unidos", sub: "", f: $("desde").value }]; pintarA(); }
+}
+$("tC").onclick = () => tab("crucero"); $("tA").onclick = () => tab("avion");
+$("desde").addEventListener("change", () => { if (destA.length === 1 && !destA[0].f) { destA[0].f = $("desde").value; pintarA(); } });
+
+// ---------- Avisos del teléfono ----------
+async function pintarAvisos() {
+  const el = $("avisos"); let s = "no";
+  try { s = window.aprAvisos ? await aprAvisos.estado() : "no"; } catch (e) {}
+  const ok = s === "activo";
+  el.className = "avisos " + (ok ? "ok" : "mal");
+  const ic = ok ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>'
+    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>';
+  const txt = { activo: "Los avisos están activados en este teléfono.", apagado: "Los avisos están apagados. Actívalos para que el modo viaje te avise.",
+    bloqueado: "Los avisos están bloqueados en este navegador. Actívalos en la configuración del sitio.",
+    no: /iphone|ipad/i.test(navigator.userAgent) ? "En iPhone, primero instala Alerta PR en tu pantalla de inicio y ábrelo desde ahí." : "Este navegador no permite avisos." }[s];
+  el.innerHTML = ic + `<div>${txt}${s === "apagado" ? '<button type="button" id="actAv" style="margin-top:10px">Activar avisos</button>' : ""}</div>`;
+  const b = $("actAv"); if (b) b.onclick = async () => { b.disabled = true; try { await aprAvisos.activar(); } catch (e) {} pintarAvisos(); };
+}
+addEventListener("load", () => setTimeout(pintarAvisos, 300));
+
+// ---------- Guardar ----------
+const msg = (t, err) => { $("msg").textContent = t; $("msg").className = "msg " + (err ? "err" : "ok"); };
+$("guardar").onclick = async () => {
+  const desde = $("desde").value, hasta = $("hasta").value;
+  if (!desde || !hasta) return msg("Pon el día que sales y el día que regresas.", true);
+  if (hasta < desde) return msg("El regreso no puede ser antes de la salida.", true);
+  if (hasta < APRViaje.hoy()) return msg("Ese viaje ya terminó. Revisa las fechas.", true);
+  let destinos = tipo === "crucero" ? destC.map(d => ({ ...d })) : destA.map(destinoA);
+  if (destinos.some(d => !d.n)) return msg("Escribe el país de cada destino.", true);
+  if (!destinos.length) return msg(tipo === "crucero" ? "Escoge al menos un destino del crucero." : "Añade al menos un destino.", true);
+  if (destinos.some(d => !d.f)) return msg("Pon qué día llegas a cada destino.", true);
+  if (destinos.some(d => d.f < desde || d.f > hasta)) return msg("Cada destino tiene que estar entre la salida y el regreso.", true);
+  const v = { tipo, nombre: $("nombre").value.trim().slice(0, 60), desde, hasta, destinos: destinos.sort((a, b) => a.f < b.f ? -1 : 1),
+    forma: tipo === "crucero" ? destC : destA, creado: Date.now() };
+  try { await APRViaje.guardar("viaje", v); } catch (e) { return msg("Este navegador no dejó guardar el viaje. Prueba de nuevo.", true); }
+  msg(""); mostrar(v); scrollTo({ top: 0, behavior: "smooth" });
+};
+
+// ---------- Viaje activo ----------
+async function mostrar(v) {
+  $("forma").hidden = true; $("activo").hidden = false;
+  const h = APRViaje.hoy(), w = APRViaje.donde(v, h);
+  $("aTit").textContent = (v.tipo === "crucero" ? "Crucero" : "Viaje") + (v.nombre ? " · " + v.nombre : "");
+  $("aFechas").textContent = `Del ${fmt(v.desde)} al ${fmt(v.hasta)}. ` + (h < v.desde ? "El modo viaje empieza solo el día que sales." : w ? `Hoy es el día ${w.dia} de ${w.total}: tus avisos ya son los del viaje.` : "");
+  const hoyN = w && (w.act && w.act.f === h ? w.act.n : null);
+  $("aLista").innerHTML = v.destinos.map(d => `<li class="${d.n === hoyN ? "hoy" : ""}"><span>${esc(d.n)}</span><span>${esc(fmt(d.f))}${d.n === hoyN ? " · hoy" : ""}</span></li>`).join("");
+  try {
+    const d = await (await fetch("/estado.json", { cache: "no-store" })).json();
+    const ref = h < v.desde ? new Date(v.desde + "T12:00:00") : new Date();
+    const a = APRViaje.componer(v, APRViaje.corto((d.viaje || {}).p), `Nivel ${Math.min(d.nivel, 5)}: ${["Normal", "Atención", "Elevado", "Alto", "Crítico", "Riesgo global"][Math.min(d.nivel, 5)]}`, ref);
+    $("nTit").textContent = a ? a.titulo : "Modo viaje";
+    $("nTxt").textContent = a ? a.cuerpo : "";
+    $("nNota").textContent = (h < v.desde ? "Ejemplo del primer día con las noticias de ahora. " : "Con las noticias de ahora. ") + "El aviso real llega a las 6 am, 11 am y 9 pm (hora de PR).";
+  } catch (e) { $("nTxt").textContent = "Sin conexión ahora mismo: el aviso llegará cuando el teléfono tenga señal."; }
+}
+$("editar").onclick = async () => {
+  const v = await APRViaje.leer("viaje"); if (!v) return;
+  $("activo").hidden = true; $("forma").hidden = false;
+  $("nombre").value = v.nombre || ""; $("desde").value = v.desde; $("hasta").value = v.hasta;
+  if (v.tipo === "crucero") { destC = v.forma || v.destinos; tab("crucero"); pintarC(); } else { destA = v.forma || []; tab("avion"); pintarA(); }
+};
+$("borrar").onclick = async () => {
+  await APRViaje.borrar("viaje").catch(() => {});
+  destC = []; destA = []; pintarC(); $("activo").hidden = true; $("forma").hidden = false; tab("crucero");
+  msg("Viaje borrado. Tus avisos vuelven a ser los de siempre.");
+};
+
+(async () => {
+  pintarC();
+  const v = await APRViaje.leer("viaje");
+  if (v && v.hasta < APRViaje.hoy()) { await APRViaje.borrar("viaje"); return; }
+  if (v) mostrar(v);
+})();
+}
+</script>
+</body></html>

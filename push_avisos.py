@@ -178,6 +178,41 @@ def decidir(d, est):
     return [a for a in avisos if a[0] not in vistos]
 
 
+# ---------------- Modo viaje ----------------
+# Cada aviso lleva, además de su texto normal, lo grave por país (público, igual para todos). Si la persona tiene un
+# viaje guardado en su teléfono, el teléfono arma con esto un aviso de su ruta en vez del general. El sitio no sabe
+# quién viaja ni a dónde: el viaje nunca sale del teléfono.
+MAX_VIAJE = 2900   # bytes: un aviso del navegador no puede pasar de ~4 KB
+_PRIORIDAD = ["Cuba", "Jamaica", "Bahamas", "República Dominicana", "Haití", "México", "Islas Caimán", "Islas Vírgenes", "Islas Vírgenes Británicas",
+              "San Martín", "Antigua", "San Cristóbal y Nieves", "Santa Lucía", "Barbados", "Dominica", "Martinica", "Guadalupe", "Granada",
+              "Aruba", "Curazao", "Bonaire", "Belice", "Honduras", "Turcas y Caicos", "Bermudas", "Estados Unidos", "Florida", "Nueva York",
+              "Texas", "España", "Italia", "Francia", "Reino Unido", "Portugal", "Grecia", "Alemania", "Colombia", "Panamá", "Costa Rica"]
+
+def bloque_viaje(d, presupuesto=MAX_VIAJE):
+    v = (d.get("viaje") or {}).get("p") or {}
+    def ep(iso):
+        try: return int(datetime.fromisoformat(iso.replace("Z", "+00:00")).timestamp() // 60)
+        except Exception: return 0
+    filas = []
+    for pais, x in v.items():
+        it = [[t[:95], ep(h), 0, 3] for t, h in (x.get("d") or [])[:1]] + [[t[:95], ep(h), m, g] for t, h, m, g in (x.get("n") or [])[:2]]
+        a = x.get("a") or []
+        # la alerta del Departamento de Estado solo cuenta si es nivel 3-4 o cambió en la última semana
+        if a and not (a[0] >= 3 or (a[1] and (datetime.now(timezone.utc).date() - datetime.fromisoformat(a[1]).date()).days <= 7)): a = []
+        if not it and not a: continue
+        # primero los destinos de viaje habituales desde PR; luego el resto del mundo por gravedad
+        pri = (1000 - _PRIORIDAD.index(pais) if pais in _PRIORIDAD else 0) + (3 if x.get("d") else max([g for *_, g in it] or [0])) * 100
+        filas.append((pri, pais, {"i": it[:2], "c": x.get("c") or [0, 0], "a": a}))
+    out, tam = {}, 2
+    for _, pais, x in sorted(filas, key=lambda f: -f[0]):
+        if not x["i"]: x.pop("i"); x.pop("c")
+        if not x["a"]: x.pop("a", None)
+        n = len(json.dumps({pais: x}, ensure_ascii=False).encode())
+        if tam + n > presupuesto: continue
+        out[pais] = x; tam += n
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--simular", action="store_true"); a = ap.parse_args()
     d = json.load(open(os.path.join(AQUI, "docs", "estado.json")))
@@ -198,8 +233,10 @@ def main():
     from pywebpush import webpush, WebPushException
     subs = suscripciones(kv)
     enviados = borrados = 0
+    nivel = int(d.get("nivel") or 0)
     for _, p in nuevos[:MAX_POR_CORRIDA]:
-        datos = json.dumps({k: v for k, v in p.items() if not k.startswith("_")}, ensure_ascii=False)
+        base = {**{k: v for k, v in p.items() if not k.startswith("_")}, "pr": f"Nivel {min(nivel, 5)}: {NIVTXT[min(nivel, 5)]}"}
+        datos = json.dumps({**base, "v": bloque_viaje(d, 3800 - len(json.dumps(base, ensure_ascii=False).encode()))}, ensure_ascii=False)
         for clave, sub in subs:
             try:
                 webpush(sub, datos, vapid_private_key=priv, vapid_claims={"sub": CONTACTO},

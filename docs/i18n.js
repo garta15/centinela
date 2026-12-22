@@ -14,7 +14,7 @@
     "Encendiendo el radar…": "Powering up the radar…", "Escuchando satélites…": "Listening to satellites…",
     "Rastreando aviones y barcos…": "Tracking aircraft and ships…", "Leyendo sismos…": "Reading earthquakes…",
     "Midiendo temperaturas por pueblo…": "Measuring temperatures by town…", "Listo": "Ready", "Saltar": "Skip",
-    "Panel de noticias": "News dashboard", "Ver el mapa": "Open the map", "Moderno, en 3D": "Modern, in 3D",
+    "Panel de noticias": "News dashboard", "Ver el mapa": "Open the map", "Moderno, en 3D": "Modern, in 3D", "Modo viaje": "Travel mode", "Crucero o avión": "Cruise or flight",
     "Nivel de alerta": "Alert level", "Introducción: radar sobre Puerto Rico": "Intro: radar over Puerto Rico",
     "Ir al inicio": "Go to start", "Cargando…": "Loading…",
     // panel

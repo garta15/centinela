@@ -3242,6 +3242,93 @@ def fecha_diseno(tpl):
         ESTADO_REF["diseno"] = d
     return d
 
+# ---------------- Modo viaje ----------------
+# Lo grave por país (y estado de EE. UU.) para quien está de viaje. El sitio no sabe quién viaja ni a dónde:
+# esto es público y va dentro de cada aviso; el teléfono de la persona escoge lo de su ruta.
+_V_GRAVE = re.compile(r"hurac|tormenta tropical|terremoto|sismo|tsunami|terroris|atentado|\bataques?\b|\bbomba|explosi|evacua|tirador|"
+                      r"tiroteo|guerra|misil|bombardeo|estado de emergencia|toque de queda|apag[oó]n|colaps|golpe de estado|"
+                      r"hurricane|tropical storm|earthquake|\battacks?\b|\battacked\b|terror|missile|evacuat|state of emergency|curfew|blackout|"
+                      r"shooting|gunman|coup|riot|warship|despliegue militar|invasi|invasion|airstrike|bombard", re.I)
+_V_PREOC = re.compile(r"militar|ej[eé]rcito|marines|tropas|troops|military|navy|naval|portaaviones|bloqueo|blockade|sanciones|sanctions|"
+                      r"protestas?|protests?|disturbios|huelga|strike|tensi[oó]n|tension|inunda|flood|incendio|wildfire|volc[aá]n|volcano|"
+                      r"brote|outbreak|epidemi|c[oó]lera|cholera|dengue|secuestr|kidnap|crimen|crime|homicid|asesinat|murder|cancel|"
+                      r"suspend|cierre|closed|closure|aeropuerto|airport|vuelos|flights|crucero|cruise|alerta|warning|advierte|warns|amenaza|threat|"
+                      r"intervenci|interven|intervention|ejercicios|exercises|guant[aá]namo|tormenta|storm|nevada|snow", re.I)
+_V_NO = re.compile(r"\b(f[uú]tbol|soccer|nba|nfl|mlb|b[eé]isbol|baseball|tenis|golf|f1|premios|awards|grammy|oscar|box office|taquilla|"
+                   r"concierto|concert|album|serie de|netflix|celebrity|celebridad|reality|estrella de|star of|hip hop|gasto fiscal|en vivo)\b", re.I)
+_V_ES = {"Infobae", "El País", "Europa Press", "BBC Mundo"} | set(DOMINIO_PR)
+_V_ISO_GDACS = {"CUB": "Cuba", "JAM": "Jamaica", "HTI": "Haití", "DOM": "República Dominicana", "BHS": "Bahamas", "MEX": "México",
+                "BLZ": "Belice", "HND": "Honduras", "GTM": "Guatemala", "CYM": "Islas Caimán", "VGB": "Islas Vírgenes Británicas",
+                "VIR": "Islas Vírgenes", "PRI": "Puerto Rico", "ABW": "Aruba", "CUW": "Curazao", "BRB": "Barbados", "LCA": "Santa Lucía",
+                "MTQ": "Martinica", "GLP": "Guadalupe", "DMA": "Dominica", "ATG": "Antigua", "KNA": "San Cristóbal y Nieves",
+                "SXM": "San Martín", "MAF": "San Martín", "GRD": "Granada", "VCT": "San Vicente", "TTO": "Trinidad", "TCA": "Turcas y Caicos",
+                "BMU": "Bermudas", "USA": "Estados Unidos", "COL": "Colombia", "PAN": "Panamá", "VEN": "Venezuela", "CRI": "Costa Rica",
+                "ESP": "España", "PRT": "Portugal", "ITA": "Italia", "FRA": "Francia", "GBR": "Reino Unido", "DEU": "Alemania", "GRC": "Grecia"}
+
+def viaje_mundo():
+    import geo_pr
+    lim = NOW - timedelta(hours=24)
+    grupos = {}   # país -> lista de historias
+    for a in (_pool() or []):
+        if a["t"] < lim: continue
+        tit = a["titulo"].rsplit(" - ", 1)[0].strip()
+        if _V_NO.search(tit): continue
+        g = 2 if _V_GRAVE.search(tit) else 1 if _V_PREOC.search(tit) else 0
+        if not g: continue
+        _, _, lugar, prec = geo_pr.ubicar(tit, preferir_pr=False)
+        if prec not in ("pais", "estado") or lugar == "Puerto Rico": continue
+        tk = geo_pr._tokens(tit)
+        for h in grupos.setdefault(lugar, []):
+            if len(tk & h["tk"]) / max(1, len(tk | h["tk"])) >= 0.3:
+                h["medios"].add(a["medio"]); h["tk"] |= tk; h["g"] = max(h["g"], g)
+                if a["t"] < h["t"]: h["t"] = a["t"]
+                if a["medio"] in _V_ES and not h["es"]: h["tit"], h["es"] = tit, True
+                break
+        else:
+            grupos[lugar].append({"tit": tit, "es": a["medio"] in _V_ES, "t": a["t"], "g": g, "medios": {a["medio"]}, "tk": tk})
+    out = {}
+    for lugar, hs in grupos.items():
+        # lo más grave primero (lo que está en español sube un escalón: la mayoría no lee inglés), luego lo que más medios publican
+        hs.sort(key=lambda h: (-(h["g"] + h["es"]), -h["es"], -h["g"], -len(h["medios"]), -h["t"].timestamp()))
+        medios = set().union(*(h["medios"] for h in hs))
+        out[lugar] = {"n": [[h["tit"][:120], h["t"].isoformat(timespec="minutes"), len(h["medios"]), h["g"]] for h in hs[:2]],
+                      "c": [len(hs), len(medios)]}
+    # Desastres naturales en curso (GDACS: ONU y Comisión Europea, dominio público): naranja o rojo, y ciclones en el Caribe
+    try:
+        r = ET.fromstring(get("https://www.gdacs.org/xml/rss.xml").content)
+        ns = {"g": "http://www.gdacs.org"}
+        for it in r.iter("item"):
+            tipo = it.findtext("g:eventtype", "", ns); nivel = it.findtext("g:alertlevel", "", ns)
+            if tipo == "DR" or it.findtext("g:iscurrent", "true", ns) != "true": continue
+            t = parsedate_to_datetime(it.findtext("g:datemodified", "", ns) or it.findtext("pubDate", ""))
+            if NOW - t > timedelta(days=3): continue
+            caribe = tipo == "TC" and any(_V_ISO_GDACS.get(c.strip()) for c in (it.findtext("g:iso3", "", ns) or "").split(","))
+            if nivel not in ("Orange", "Red") and not caribe: continue
+            txt = {"TC": "Ciclón tropical", "EQ": "Terremoto", "TS": "Tsunami", "VO": "Volcán", "FL": "Inundaciones", "WF": "Incendio forestal"}.get(tipo, "Desastre")
+            sev = it.findtext("g:severity", "", ns).split("(")[0].strip()
+            nom = it.findtext("g:eventname", "", ns)
+            frase = f"{txt}{' ' + nom if nom and tipo == 'TC' else ''}: alerta {'roja' if nivel == 'Red' else 'naranja' if nivel == 'Orange' else 'verde'} de GDACS{(' · ' + sev) if sev and tipo != 'TC' else ''}"
+            for c in (it.findtext("g:iso3", "", ns) or "").split(","):
+                p = _V_ISO_GDACS.get(c.strip())
+                if p: out.setdefault(p, {}).setdefault("d", []).append([frase[:120], t.isoformat(timespec="minutes")])
+    except Exception as e:
+        print("  ! viaje gdacs", str(e)[:80])
+    # Alertas de viaje del Departamento de Estado de EE. UU. (dominio público): nivel 1 a 4
+    try:
+        r = ET.fromstring(get("https://travel.state.gov/_res/rss/TAsTWs.xml").content)
+        for it in r.iter("item"):
+            m = re.match(r"(.+?)\s+-\s+Level\s+(\d)", it.findtext("title", ""))
+            if not m: continue
+            _, _, p, prec = geo_pr.ubicar(m.group(1), preferir_pr=False)
+            if prec != "pais": continue
+            try: f = datetime.strptime(it.findtext("pubDate", "").strip()[:16], "%a, %d %b %Y").date().isoformat()
+            except Exception: f = ""
+            out.setdefault(p, {})["a"] = [int(m.group(2)), f]
+    except Exception as e:
+        print("  ! viaje estado", str(e)[:80])
+    print(f"✓ Modo viaje: {sum(1 for v in out.values() if v.get('n') or v.get('d'))} países con algo que avisar")
+    return {"t": NOW.isoformat(timespec="minutes"), "p": out}
+
 def _seguro(fn, defecto):
     try:
         return fn()
@@ -3319,7 +3406,7 @@ def escribir_salidas(nivel, resumen, senales, estado_fuentes, historial):
                          "url": a["url"], "medio": a["medio"], "autor": a.get("autor", ""), "areas": a.get("areas", [])} for a in NOTICIAS_PR[:40]],
         "noticieros_pr": _NPR["fuentes"],
         "geo": _geo_seguro(senales) + _seguro(geo_internacional, []),
-        "internacional": sorted([x for x in INTERNACIONAL if x["confirmada"]] + [x for x in INTERNACIONAL if not x["confirmada"]][:max(0, 40 - sum(x["confirmada"] for x in INTERNACIONAL))], key=lambda x: x["hora_utc"], reverse=True), "tambien_en": TAMBIEN_EN, "internacionales_fuentes": _INTL_FUENTES,
+        "internacional": sorted([x for x in INTERNACIONAL if x["confirmada"]] + [x for x in INTERNACIONAL if not x["confirmada"]][:max(0, 40 - sum(x["confirmada"] for x in INTERNACIONAL))], key=lambda x: x["hora_utc"], reverse=True), "tambien_en": TAMBIEN_EN, "viaje": _seguro(viaje_mundo, {}), "internacionales_fuentes": _INTL_FUENTES,
         "aviones_militares": AVIONES[:60],
         "medidores": MEDIDORES,
         "grupos": agrupar_medidores(),

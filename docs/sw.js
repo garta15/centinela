@@ -1,8 +1,9 @@
 // Alerta PR: permite instalar la página como app y abrirla aunque falle la señal.
 // Siempre busca primero la versión nueva en la red; la copia guardada solo se usa sin conexión.
-const CACHE = "alertapr-v2";
+importScripts("/viaje-comun.js?v=1");
+const CACHE = "alertapr-v3";
 const BASE = ["/", "/index.html", "/beta.html", "/mapa.html", "/clima.html", "/radar.svg",
-  "/favicon-v3.svg", "/icono-192.png", "/manifest.webmanifest"];
+  "/favicon-v3.svg", "/icono-192.png", "/manifest.webmanifest", "/viaje.html", "/viaje-comun.js"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(BASE)).catch(() => {}).then(() => self.skipWaiting()));
 });
@@ -33,16 +34,28 @@ self.addEventListener("fetch", e => {
 });
 
 // Avisos importantes (Web Push). Solo llegan si la persona los activó.
+// Modo viaje: si hay un viaje guardado en este teléfono y hoy (según su reloj) está entre la salida y el regreso,
+// el aviso general se cambia por uno de la ruta. Las emergencias oficiales de PR siempre llegan tal cual.
+async function avisoDe(d) {
+  let titulo = d.titulo || "Alerta PR", body = d.cuerpo || "Hay una actualización importante.", tag = d.tag || "alertapr", url = d.url || "/";
+  try {
+    const v = await APRViaje.leer("viaje");
+    if (v && v.hasta && APRViaje.hoy() > v.hasta) await APRViaje.borrar("viaje");     // el viaje terminó: se borra solo
+    else if (v && !d.importante && d.v) {
+      const a = APRViaje.componer(v, d.v, d.pr);
+      if (a) { titulo = a.titulo; body = a.cuerpo; tag = "viaje"; url = "/viaje"; }
+    } else if (v && d.importante && APRViaje.donde(v)) titulo = "Puerto Rico · " + titulo;
+  } catch (x) {}
+  return self.registration.showNotification(titulo, {
+    body, icon: "/icono-192.png", badge: "/icono-192.png",
+    tag, renotify: true, requireInteraction: !!d.importante,
+    data: { url }
+  });
+}
 self.addEventListener("push", e => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch (x) { d = { cuerpo: e.data && e.data.text() }; }
-  const titulo = d.titulo || "Alerta PR";
-  e.waitUntil(self.registration.showNotification(titulo, {
-    body: d.cuerpo || "Hay una actualización importante.",
-    icon: "/icono-192.png", badge: "/icono-192.png",
-    tag: d.tag || "alertapr", renotify: true, requireInteraction: !!d.importante,
-    data: { url: d.url || "/" }
-  }));
+  e.waitUntil(avisoDe(d));
 });
 self.addEventListener("notificationclick", e => {
   e.notification.close();
