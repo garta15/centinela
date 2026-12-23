@@ -3077,7 +3077,6 @@
  ],
  "ultimo_nivel": 4,
  "mil_caribe": [
-  0,
   1,
   1,
   2,
@@ -3172,7 +3171,8 @@
   0,
   0,
   0,
-  0
+  0,
+  1
  ],
  "medidores_base": {
   "telecom": [
@@ -3257,6 +3257,30 @@
   ]
  },
  "log_aviones": [
+  {
+   "hex": "3b7b7e",
+   "callsign": "DRAG972",
+   "tipo": "EC45",
+   "desc": "",
+   "clase": "militar",
+   "pais": "Francia",
+   "lat": 14.63,
+   "lon": -61.04,
+   "alt": 400,
+   "visto_utc": "2026-12-23T14:59+00:00",
+   "dist_pr_km": 714,
+   "primera_vez_utc": "2026-12-10T19:00+00:00",
+   "trazas": [
+    {
+     "lat": 14.63,
+     "lon": -61.04,
+     "t": "2026-12-23T14:59+00:00",
+     "rumbo": 116.57,
+     "nudos": 6.7,
+     "alt": 400
+    }
+   ]
+  },
   {
    "hex": "ae023c",
    "callsign": "63-8888",
@@ -3465,21 +3489,6 @@
    "visto_utc": "2026-12-22T22:40+00:00",
    "dist_pr_km": 1799,
    "primera_vez_utc": "2026-12-22T22:33+00:00",
-   "trazas": []
-  },
-  {
-   "hex": "3b7b7e",
-   "callsign": "DRAG972",
-   "tipo": "EC45",
-   "desc": "",
-   "clase": "militar",
-   "pais": "Francia",
-   "lat": 14.59,
-   "lon": -60.99,
-   "alt": -50,
-   "visto_utc": "2026-12-22T22:33+00:00",
-   "dist_pr_km": 720,
-   "primera_vez_utc": "2026-12-10T19:00+00:00",
    "trazas": []
   },
   {
@@ -6678,7 +6687,6 @@
   2,
   2,
   2,
-  2,
   1,
   1,
   1,
@@ -6712,6 +6720,7 @@
   1,
   1,
   2,
+  1,
   1,
   1,
   1,
@@ -12094,15 +12103,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "19802": {
-   "t": "2026-12-22T14:51+00:00",
-   "alt": 21715,
-   "pasos_90d": 103,
-   "prom_dia": 1.14,
-   "pasos_48h": 2,
-   "min_dia_90d": 431.7,
-   "min_dia_48h": 295.0
-  },
   "60949": {
    "t": "2026-12-22T15:00+00:00",
    "alt": 504,
@@ -14865,6 +14865,42 @@
    "pasos_48h": 2,
    "min_dia_90d": 465.9,
    "min_dia_48h": 462.5
+  },
+  "40111": {
+   "t": "2026-12-23T14:59+00:00",
+   "alt": 1400,
+   "pasos_90d": 414,
+   "prom_dia": 4.6,
+   "pasos_48h": 10,
+   "min_dia_90d": 58.1,
+   "min_dia_48h": 62.0
+  },
+  "53947": {
+   "t": "2026-12-23T14:59+00:00",
+   "alt": 442,
+   "pasos_90d": 423,
+   "prom_dia": 4.7,
+   "pasos_48h": 10,
+   "min_dia_90d": 25.8,
+   "min_dia_48h": 27.5
+  },
+  "48865": {
+   "t": "2026-12-23T14:59+00:00",
+   "alt": 473,
+   "pasos_90d": 242,
+   "prom_dia": 2.69,
+   "pasos_48h": 6,
+   "min_dia_90d": 15.0,
+   "min_dia_48h": 15.5
+  },
+  "22657": {
+   "t": "2026-12-23T14:59+00:00",
+   "alt": 21454,
+   "pasos_90d": 105,
+   "prom_dia": 1.17,
+   "pasos_48h": 3,
+   "min_dia_90d": 432.3,
+   "min_dia_48h": 337.5
   }
  },
  "diseno": {
@@ -14872,7 +14908,7 @@
   "fecha": "2026-12-22T16:33+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-23T14:49+00:00",
+  "t": "2026-12-23T14:59+00:00",
   "embalses": {
    "lista": [
     {
@@ -15041,7 +15077,7 @@
      "principal": false,
      "nivel_m": 52.57,
      "cambio_24h_m": 0.0,
-     "medido_utc": "2026-12-23T13:30+00:00",
+     "medido_utc": "2026-12-23T14:30+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -15142,9 +15178,9 @@
      "nombre": "Río Blanco",
      "municipio": "Naguabo",
      "principal": false,
-     "nivel_m": 28.76,
-     "cambio_24h_m": 0.0,
-     "medido_utc": "2026-12-23T13:30+00:00",
+     "nivel_m": 28.75,
+     "cambio_24h_m": -0.01,
+     "medido_utc": "2026-12-23T14:30+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
