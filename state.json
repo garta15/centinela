@@ -72,9 +72,25 @@
   "b2f961a5bade": "2026-12-23T14:49:58+00:00",
   "7b5180d440c4": "2026-12-23T15:07:41+00:00",
   "bd26c9498cf6": "2026-12-23T15:07:41+00:00",
-  "407fb9ee6937": "2026-12-23T15:07:41+00:00"
+  "407fb9ee6937": "2026-12-23T15:07:41+00:00",
+  "f75c64a46c06": "2026-12-23T16:00:44+00:00"
  },
  "historial": [
+  {
+   "id": "f75c64a46c06",
+   "fuente": "IODA",
+   "categoria": "Interrupción internet",
+   "nivel": 3,
+   "nivel_txt": "ALTO",
+   "titulo": "Caída del proveedor AS396982 (GOOGLE-CLOUD-PLATFORM) (US): -80%",
+   "detalle": "Fuente de datos: merit-nt",
+   "lat": null,
+   "lon": null,
+   "url": "https://ioda.inetintel.cc.gatech.edu/asn/396982",
+   "alcance": "familia",
+   "seccion": "eeuu",
+   "hora_utc": "2026-12-23T16:00:44+00:00"
+  },
   {
    "id": "407fb9ee6937",
    "fuente": "Energía PR",
@@ -3059,28 +3075,12 @@
    "alcance": "global",
    "seccion": "eeuu",
    "hora_utc": "2026-12-12T13:00:37+00:00"
-  },
-  {
-   "id": "0be0ab7794a7",
-   "fuente": "FAA NAS (oficial)",
-   "categoria": "Espacio aéreo",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "Ground stop o cierre por motivo de seguridad/comunicaciones: FLL",
-   "detalle": "!FLL 12/108 FLL AD AP CLSD TO TRANSIENT ACFT EXC 48HR PPR CTC FBO NATIONAL JETS 954-359-9900, FOUNTAINBLEAU AVIATION 954",
-   "lat": null,
-   "lon": null,
-   "url": "https://nasstatus.faa.gov/",
-   "alcance": "global",
-   "seccion": "eeuu",
-   "hora_utc": "2026-12-12T12:00:36+00:00"
   }
  ],
  "ultimo_nivel": 3,
  "mil_caribe": [
   0,
   0,
-  0,
   1,
   2,
   2,
@@ -3173,7 +3173,8 @@
   1,
   3,
   2,
-  3
+  3,
+  2
  ],
  "medidores_base": {
   "telecom": [
@@ -3259,6 +3260,86 @@
  },
  "log_aviones": [
   {
+   "hex": "ae66d7",
+   "callsign": "sin identificar",
+   "tipo": "P8",
+   "desc": "P-8 Poseidon (patrulla marítima)",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 27.33,
+   "lon": -82.63,
+   "alt": 3000,
+   "visto_utc": "2026-12-23T16:00+00:00",
+   "dist_pr_km": 1928,
+   "primera_vez_utc": "2026-12-23T15:15+00:00",
+   "trazas": [
+    {
+     "lat": 27.73,
+     "lon": -82.39,
+     "t": "2026-12-23T15:15+00:00",
+     "rumbo": 237.0,
+     "nudos": 243.0,
+     "alt": 5275
+    },
+    {
+     "lat": 27.54,
+     "lon": -82.66,
+     "t": "2026-12-23T15:20+00:00",
+     "rumbo": 236.0,
+     "nudos": 158.0,
+     "alt": 2000
+    },
+    {
+     "lat": 27.58,
+     "lon": -82.59,
+     "t": "2026-12-23T15:30+00:00",
+     "rumbo": 313.0,
+     "nudos": 274.0,
+     "alt": 2000
+    },
+    {
+     "lat": 27.55,
+     "lon": -82.71,
+     "t": "2026-12-23T15:50+00:00",
+     "rumbo": 95.0,
+     "nudos": 170.0,
+     "alt": 2000
+    },
+    {
+     "lat": 27.33,
+     "lon": -82.63,
+     "t": "2026-12-23T16:00+00:00",
+     "rumbo": 302.0,
+     "nudos": 215.0,
+     "alt": 3000
+    }
+   ]
+  },
+  {
+   "hex": "ae67ed",
+   "callsign": "sin identificar",
+   "tipo": "P8",
+   "desc": "P-8 Poseidon (patrulla marítima)",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 27.3,
+   "lon": -80.64,
+   "alt": 32000,
+   "visto_utc": "2026-12-23T16:00+00:00",
+   "dist_pr_km": 1757,
+   "primera_vez_utc": "2026-12-23T16:00+00:00",
+   "trazas": [
+    {
+     "lat": 27.3,
+     "lon": -80.64,
+     "t": "2026-12-23T16:00+00:00",
+     "rumbo": 199.0,
+     "nudos": 431.0,
+     "alt": 32000
+    }
+   ]
+  },
+  {
    "hex": "ae749f",
    "callsign": "170480",
    "tipo": "P8",
@@ -3335,54 +3416,6 @@
      "rumbo": 90.0,
      "nudos": 2.1,
      "alt": 25
-    }
-   ]
-  },
-  {
-   "hex": "ae66d7",
-   "callsign": "sin identificar",
-   "tipo": "P8",
-   "desc": "P-8 Poseidon (patrulla marítima)",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 27.55,
-   "lon": -82.71,
-   "alt": 2000,
-   "visto_utc": "2026-12-23T15:50+00:00",
-   "dist_pr_km": 1947,
-   "primera_vez_utc": "2026-12-23T15:15+00:00",
-   "trazas": [
-    {
-     "lat": 27.73,
-     "lon": -82.39,
-     "t": "2026-12-23T15:15+00:00",
-     "rumbo": 237.0,
-     "nudos": 243.0,
-     "alt": 5275
-    },
-    {
-     "lat": 27.54,
-     "lon": -82.66,
-     "t": "2026-12-23T15:20+00:00",
-     "rumbo": 236.0,
-     "nudos": 158.0,
-     "alt": 2000
-    },
-    {
-     "lat": 27.58,
-     "lon": -82.59,
-     "t": "2026-12-23T15:30+00:00",
-     "rumbo": 313.0,
-     "nudos": 274.0,
-     "alt": 2000
-    },
-    {
-     "lat": 27.55,
-     "lon": -82.71,
-     "t": "2026-12-23T15:50+00:00",
-     "rumbo": 95.0,
-     "nudos": 170.0,
-     "alt": 2000
     }
    ]
   },
@@ -6351,21 +6384,6 @@
    "dist_pr_km": 1785,
    "primera_vez_utc": "2026-12-13T16:50+00:00",
    "trazas": []
-  },
-  {
-   "hex": "4ca448",
-   "callsign": "IRL290",
-   "tipo": "FA6X",
-   "desc": "",
-   "clase": "militar",
-   "pais": "otro",
-   "lat": 27.79,
-   "lon": -81.0,
-   "alt": 35325,
-   "visto_utc": "2026-12-15T22:00+00:00",
-   "dist_pr_km": 1817,
-   "primera_vez_utc": "2026-12-13T18:00+00:00",
-   "trazas": []
   }
  ],
  "log_buques": [
@@ -6781,7 +6799,6 @@
   2,
   2,
   2,
-  2,
   1,
   1,
   1,
@@ -6815,6 +6832,7 @@
   1,
   1,
   2,
+  1,
   1,
   1,
   1,
@@ -12204,15 +12222,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "68827": {
-   "t": "2026-12-22T16:00+00:00",
-   "alt": 304,
-   "pasos_90d": 170,
-   "prom_dia": 1.89,
-   "pasos_48h": 4,
-   "min_dia_90d": 7.6,
-   "min_dia_48h": 8.5
-  },
   "43752": {
    "t": "2026-12-22T16:10+00:00",
    "alt": 1497,
@@ -15056,6 +15065,42 @@
    "pasos_48h": 4,
    "min_dia_90d": 438.2,
    "min_dia_48h": 507.5
+  },
+  "43753": {
+   "t": "2026-12-23T16:00+00:00",
+   "alt": 1494,
+   "pasos_90d": 356,
+   "prom_dia": 3.96,
+   "pasos_48h": 8,
+   "min_dia_90d": 55.0,
+   "min_dia_48h": 57.5
+  },
+  "39057": {
+   "t": "2026-12-23T16:00+00:00",
+   "alt": 1486,
+   "pasos_90d": 354,
+   "prom_dia": 3.93,
+   "pasos_48h": 9,
+   "min_dia_90d": 54.7,
+   "min_dia_48h": 56.5
+  },
+  "45460": {
+   "t": "2026-12-23T16:00+00:00",
+   "alt": 563,
+   "pasos_90d": 515,
+   "prom_dia": 5.72,
+   "pasos_48h": 12,
+   "min_dia_90d": 36.9,
+   "min_dia_48h": 38.5
+  },
+  "21930": {
+   "t": "2026-12-23T16:00+00:00",
+   "alt": 21314,
+   "pasos_90d": 106,
+   "prom_dia": 1.18,
+   "pasos_48h": 4,
+   "min_dia_90d": 430.7,
+   "min_dia_48h": 382.5
   }
  },
  "diseno": {
@@ -15063,7 +15108,7 @@
   "fecha": "2026-12-22T16:33+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-23T15:50+00:00",
+  "t": "2026-12-23T16:00+00:00",
   "embalses": {
    "lista": [
     {
@@ -15075,44 +15120,12 @@
      "medido_utc": "2026-12-23T14:45+00:00",
      "categoria": "control",
      "categoria_txt": "Control",
-     "categoria_aaa": "ajustes",
+     "categoria_aaa": null,
      "hasta_siguiente": {
       "nivel": "Fuera de servicio",
       "metros": 10.48
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50045000/"
-    },
-    {
-     "nombre": "Cidra",
-     "municipio": "Cidra",
-     "principal": true,
-     "nivel_m": 401.13,
-     "cambio_24h_m": -0.02,
-     "medido_utc": "2026-12-23T14:45+00:00",
-     "categoria": "observacion",
-     "categoria_txt": "Observación",
-     "categoria_aaa": "observacion",
-     "hasta_siguiente": {
-      "nivel": "Ajustes operacionales",
-      "metros": 0.9
-     },
-     "usgs": "https://waterdata.usgs.gov/monitoring-location/50047550/"
-    },
-    {
-     "nombre": "Patillas",
-     "municipio": "Patillas",
-     "principal": true,
-     "nivel_m": 62.09,
-     "cambio_24h_m": 0.02,
-     "medido_utc": "2026-12-23T15:05+00:00",
-     "categoria": "observacion",
-     "categoria_txt": "Observación",
-     "categoria_aaa": "observacion",
-     "hasta_siguiente": {
-      "nivel": "Ajustes operacionales",
-      "metros": 3.27
-     },
-     "usgs": "https://waterdata.usgs.gov/monitoring-location/50093045/"
     },
     {
      "nombre": "Loco",
@@ -15123,7 +15136,7 @@
      "medido_utc": "2026-12-23T14:45+00:00",
      "categoria": "observacion",
      "categoria_txt": "Observación",
-     "categoria_aaa": "seguridad",
+     "categoria_aaa": null,
      "hasta_siguiente": {
       "nivel": "Ajustes operacionales",
       "metros": 0.56
@@ -15139,7 +15152,7 @@
      "medido_utc": "2026-12-23T14:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
-     "categoria_aaa": "seguridad",
+     "categoria_aaa": null,
      "hasta_siguiente": {
       "nivel": "Observación",
       "metros": 3.04
@@ -15155,7 +15168,7 @@
      "medido_utc": "2026-12-23T14:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
-     "categoria_aaa": "seguridad",
+     "categoria_aaa": null,
      "hasta_siguiente": {
       "nivel": "Observación",
       "metros": 1.07
@@ -15171,12 +15184,25 @@
      "medido_utc": "2026-12-23T14:55+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
-     "categoria_aaa": "seguridad",
+     "categoria_aaa": null,
      "hasta_siguiente": {
       "nivel": "Observación",
       "metros": 4.45
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50113950/"
+    },
+    {
+     "nombre": "Cidra",
+     "municipio": "Cidra",
+     "principal": true,
+     "nivel_m": 401.13,
+     "cambio_24h_m": -0.02,
+     "medido_utc": "2026-12-23T14:45+00:00",
+     "categoria": "seguridad",
+     "categoria_txt": "Seguridad",
+     "categoria_aaa": null,
+     "hasta_siguiente": null,
+     "usgs": "https://waterdata.usgs.gov/monitoring-location/50047550/"
     },
     {
      "nombre": "Dos Bocas",
@@ -15187,7 +15213,7 @@
      "medido_utc": "2026-12-23T14:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
-     "categoria_aaa": "seguridad",
+     "categoria_aaa": null,
      "hasta_siguiente": {
       "nivel": "Observación",
       "metros": 0.71
@@ -15203,12 +15229,25 @@
      "medido_utc": "2026-12-23T14:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
-     "categoria_aaa": "seguridad",
+     "categoria_aaa": null,
      "hasta_siguiente": {
       "nivel": "Observación",
       "metros": 1.68
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50010800/"
+    },
+    {
+     "nombre": "Patillas",
+     "municipio": "Patillas",
+     "principal": true,
+     "nivel_m": 62.09,
+     "cambio_24h_m": 0.02,
+     "medido_utc": "2026-12-23T15:05+00:00",
+     "categoria": "seguridad",
+     "categoria_txt": "Seguridad",
+     "categoria_aaa": null,
+     "hasta_siguiente": null,
+     "usgs": "https://waterdata.usgs.gov/monitoring-location/50093045/"
     },
     {
      "nombre": "Carite",
@@ -15219,7 +15258,7 @@
      "medido_utc": "2026-12-23T15:15+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
-     "categoria_aaa": "seguridad",
+     "categoria_aaa": null,
      "hasta_siguiente": {
       "nivel": "Observación",
       "metros": 1.75
@@ -15233,10 +15272,13 @@
      "nivel_m": 52.57,
      "cambio_24h_m": 0.0,
      "medido_utc": "2026-12-23T14:30+00:00",
-     "categoria": "desborde",
-     "categoria_txt": "Desborde",
-     "categoria_aaa": "desborde",
-     "hasta_siguiente": null,
+     "categoria": "seguridad",
+     "categoria_txt": "Seguridad",
+     "categoria_aaa": null,
+     "hasta_siguiente": {
+      "nivel": "Observación",
+      "metros": 4.27
+     },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50071225/"
     },
     {
@@ -15248,7 +15290,7 @@
      "medido_utc": "2026-12-23T14:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
-     "categoria_aaa": "seguridad",
+     "categoria_aaa": null,
      "hasta_siguiente": {
       "nivel": "Observación",
       "metros": 2.98
@@ -15264,7 +15306,7 @@
      "medido_utc": "2026-12-23T14:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
-     "categoria_aaa": "seguridad",
+     "categoria_aaa": null,
      "hasta_siguiente": {
       "nivel": "Observación",
       "metros": 0.57
@@ -15280,7 +15322,7 @@
      "medido_utc": "2026-12-23T14:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
-     "categoria_aaa": "seguridad",
+     "categoria_aaa": null,
      "hasta_siguiente": {
       "nivel": "Observación",
       "metros": 1.99
@@ -15294,10 +15336,13 @@
      "nivel_m": 902.42,
      "cambio_24h_m": 0.0,
      "medido_utc": "2026-12-23T14:45+00:00",
-     "categoria": "desborde",
-     "categoria_txt": "Desborde",
-     "categoria_aaa": "desborde",
-     "hasta_siguiente": null,
+     "categoria": "seguridad",
+     "categoria_txt": "Seguridad",
+     "categoria_aaa": null,
+     "hasta_siguiente": {
+      "nivel": "Observación",
+      "metros": 3.26
+     },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50032290/"
     },
     {
@@ -15309,7 +15354,7 @@
      "medido_utc": "2026-12-23T14:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
-     "categoria_aaa": "seguridad",
+     "categoria_aaa": null,
      "hasta_siguiente": {
       "nivel": "Observación",
       "metros": 0.96
@@ -15323,10 +15368,13 @@
      "nivel_m": 736.23,
      "cambio_24h_m": 0.0,
      "medido_utc": "2026-12-23T14:45+00:00",
-     "categoria": "desborde",
-     "categoria_txt": "Desborde",
-     "categoria_aaa": "desborde",
-     "hasta_siguiente": null,
+     "categoria": "seguridad",
+     "categoria_txt": "Seguridad",
+     "categoria_aaa": null,
+     "hasta_siguiente": {
+      "nivel": "Observación",
+      "metros": 3.19
+     },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50032590/"
     },
     {
@@ -15336,10 +15384,13 @@
      "nivel_m": 28.75,
      "cambio_24h_m": -0.01,
      "medido_utc": "2026-12-23T14:30+00:00",
-     "categoria": "desborde",
-     "categoria_txt": "Desborde",
-     "categoria_aaa": "desborde",
-     "hasta_siguiente": null,
+     "categoria": "seguridad",
+     "categoria_txt": "Seguridad",
+     "categoria_aaa": null,
+     "hasta_siguiente": {
+      "nivel": "Observación",
+      "metros": 2.25
+     },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50076800/"
     },
     {
@@ -15351,24 +15402,24 @@
      "medido_utc": "2026-12-23T14:15+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
-     "categoria_aaa": "seguridad",
+     "categoria_aaa": null,
      "hasta_siguiente": null,
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50111210/"
     }
    ],
-   "indice": 12,
+   "indice": 7,
    "nivel": 2,
    "conteo": {
-    "desborde": 4,
-    "seguridad": 11,
-    "observacion": 3,
+    "desborde": 0,
+    "seguridad": 17,
+    "observacion": 1,
     "ajustes": 0,
     "control": 1,
     "fuera": 0
    },
-   "motivo": "3 en observación, 1 en control",
-   "grafica_aaa": "http://appweb.acueductospr.com/AAA_Embalses/ImageFiles/current_chart_20261223045505905.png",
-   "fecha_grafica": "2026-12-23",
+   "motivo": "1 en observación, 1 en control",
+   "grafica_aaa": "",
+   "fecha_grafica": "",
    "fuentes": [
     {
      "nombre": "USGS Water Data (nivel en tiempo real)",
@@ -15384,13 +15435,13 @@
    "clave": "embalses",
    "icono": "💧",
    "nombre": "Embalses de Puerto Rico",
-   "indice": 12,
+   "indice": 7,
    "nivel": 2,
    "n3": 1,
    "n24": 19,
    "base": null,
    "medios3": 0,
-   "motivo": "3 en observación, 1 en control",
+   "motivo": "1 en observación, 1 en control",
    "titulares": [],
    "embalses": true
   }
