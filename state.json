@@ -71,9 +71,57 @@
   "d1b579440806": "2026-12-23T14:49:58+00:00",
   "479679f89c4e": "2026-12-23T14:49:58+00:00",
   "5fd42a4e70bd": "2026-12-23T14:49:58+00:00",
-  "b2f961a5bade": "2026-12-23T14:49:58+00:00"
+  "b2f961a5bade": "2026-12-23T14:49:58+00:00",
+  "7b5180d440c4": "2026-12-23T15:07:41+00:00",
+  "bd26c9498cf6": "2026-12-23T15:07:41+00:00",
+  "407fb9ee6937": "2026-12-23T15:07:41+00:00"
  },
  "historial": [
+  {
+   "id": "407fb9ee6937",
+   "fuente": "Energía PR",
+   "categoria": "Energía PR",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "Electricidad en Puerto Rico: Relevos de carga o apagones amplios",
+   "detalle": "LUMA Energy cifra en $1,241 millones la deficiencia en sus cuentas de servicio al iniciar transición",
+   "lat": null,
+   "lon": null,
+   "url": "https://miluma.lumapr.com/outages/outageMap",
+   "alcance": "familia",
+   "seccion": "pr",
+   "hora_utc": "2026-12-23T15:07:41+00:00"
+  },
+  {
+   "id": "bd26c9498cf6",
+   "fuente": "IODA",
+   "categoria": "Interrupción internet",
+   "nivel": 3,
+   "nivel_txt": "ALTO",
+   "titulo": "Caída del proveedor AS396982 (GOOGLE-CLOUD-PLATFORM) (US): -80%",
+   "detalle": "Fuente de datos: merit-nt",
+   "lat": null,
+   "lon": null,
+   "url": "https://ioda.inetintel.cc.gatech.edu/asn/396982",
+   "alcance": "familia",
+   "seccion": "eeuu",
+   "hora_utc": "2026-12-23T15:07:41+00:00"
+  },
+  {
+   "id": "7b5180d440c4",
+   "fuente": "IODA",
+   "categoria": "Internet",
+   "nivel": 4,
+   "nivel_txt": "CRÍTICO",
+   "titulo": "Caída de internet en Puerto Rico: -84% (merit-nt)",
+   "detalle": "Medido por IODA (Georgia Tech) en las últimas 3 h.",
+   "lat": null,
+   "lon": null,
+   "url": "https://ioda.inetintel.cc.gatech.edu/country/PR",
+   "alcance": "familia",
+   "seccion": "pr",
+   "hora_utc": "2026-12-23T15:07:41+00:00"
+  },
   {
    "id": "b2f961a5bade",
    "fuente": "Energía PR",
@@ -3028,57 +3076,11 @@
    "alcance": "global",
    "seccion": "eeuu",
    "hora_utc": "2026-12-12T12:00:36+00:00"
-  },
-  {
-   "id": "682a7332b17d",
-   "fuente": "FAA NAS (oficial)",
-   "categoria": "Espacio aéreo",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "Ground stop o cierre por motivo de seguridad/comunicaciones: FLL",
-   "detalle": "!FLL 12/108 FLL AD AP CLSD TO TRANSIENT ACFT EXC 48HR PPR CTC FBO NATIONAL JETS 954-359-9900, FOUNTAINBLEAU AVIATION 954",
-   "lat": null,
-   "lon": null,
-   "url": "https://nasstatus.faa.gov/",
-   "alcance": "global",
-   "seccion": "eeuu",
-   "hora_utc": "2026-12-12T11:00:37+00:00"
-  },
-  {
-   "id": "efbac9375615",
-   "fuente": "FAA NAS (oficial)",
-   "categoria": "Espacio aéreo",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "Ground stop o cierre por motivo de seguridad/comunicaciones: FLL",
-   "detalle": "!FLL 12/108 FLL AD AP CLSD TO TRANSIENT ACFT EXC 48HR PPR CTC FBO NATIONAL JETS 954-359-9900, FOUNTAINBLEAU AVIATION 954",
-   "lat": null,
-   "lon": null,
-   "url": "https://nasstatus.faa.gov/",
-   "alcance": "global",
-   "seccion": "eeuu",
-   "hora_utc": "2026-12-12T10:00:28+00:00"
-  },
-  {
-   "id": "db74a5373f86",
-   "fuente": "FAA NAS (oficial)",
-   "categoria": "Espacio aéreo",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "Ground stop o cierre por motivo de seguridad/comunicaciones: FLL",
-   "detalle": "!FLL 12/108 FLL AD AP CLSD TO TRANSIENT ACFT EXC 48HR PPR CTC FBO NATIONAL JETS 954-359-9900, FOUNTAINBLEAU AVIATION 954",
-   "lat": null,
-   "lon": null,
-   "url": "https://nasstatus.faa.gov/",
-   "alcance": "global",
-   "seccion": "eeuu",
-   "hora_utc": "2026-12-12T09:00:33+00:00"
   }
  ],
  "ultimo_nivel": 4,
  "mil_caribe": [
   1,
-  1,
   2,
   0,
   0,
@@ -3172,6 +3174,7 @@
   0,
   0,
   0,
+  1,
   1
  ],
  "medidores_base": {
@@ -3257,6 +3260,30 @@
   ]
  },
  "log_aviones": [
+  {
+   "hex": "ae4008",
+   "callsign": "sin identificar",
+   "tipo": "E6",
+   "desc": "E-6B Mercury (mando nuclear)",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 27.77,
+   "lon": -82.57,
+   "alt": 11875,
+   "visto_utc": "2026-12-23T15:07+00:00",
+   "dist_pr_km": 1947,
+   "primera_vez_utc": "2026-12-23T15:07+00:00",
+   "trazas": [
+    {
+     "lat": 27.77,
+     "lon": -82.57,
+     "t": "2026-12-23T15:07+00:00",
+     "rumbo": 248.0,
+     "nudos": 350.0,
+     "alt": 11875
+    }
+   ]
+  },
   {
    "hex": "3b7b7e",
    "callsign": "DRAG972",
@@ -6250,21 +6277,6 @@
    "dist_pr_km": 1539,
    "primera_vez_utc": "2026-12-15T20:40+00:00",
    "trazas": []
-  },
-  {
-   "hex": "ae0197",
-   "callsign": "SPAR701",
-   "tipo": "LJ35",
-   "desc": "",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 27.72,
-   "lon": -82.65,
-   "alt": 11500,
-   "visto_utc": "2026-12-15T21:00+00:00",
-   "dist_pr_km": 1951,
-   "primera_vez_utc": "2026-12-15T17:11+00:00",
-   "trazas": []
   }
  ],
  "log_buques": [
@@ -6686,7 +6698,6 @@
   2,
   2,
   2,
-  2,
   1,
   1,
   1,
@@ -6720,6 +6731,7 @@
   1,
   1,
   2,
+  1,
   1,
   1,
   1,
@@ -12103,24 +12115,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "60949": {
-   "t": "2026-12-22T15:00+00:00",
-   "alt": 504,
-   "pasos_90d": 471,
-   "prom_dia": 5.23,
-   "pasos_48h": 11,
-   "min_dia_90d": 31.3,
-   "min_dia_48h": 34.5
-  },
-  "48860": {
-   "t": "2026-12-22T15:00+00:00",
-   "alt": 563,
-   "pasos_90d": 515,
-   "prom_dia": 5.72,
-   "pasos_48h": 11,
-   "min_dia_90d": 36.8,
-   "min_dia_48h": 35.0
-  },
   "20560": {
    "t": "2026-12-22T15:10+00:00",
    "alt": 672,
@@ -14901,6 +14895,24 @@
    "pasos_48h": 3,
    "min_dia_90d": 432.3,
    "min_dia_48h": 337.5
+  },
+  "20235": {
+   "t": "2026-12-23T15:07+00:00",
+   "alt": 1413,
+   "pasos_90d": 350,
+   "prom_dia": 3.89,
+   "pasos_48h": 8,
+   "min_dia_90d": 51.8,
+   "min_dia_48h": 51.5
+  },
+  "21029": {
+   "t": "2026-12-23T15:07+00:00",
+   "alt": 1424,
+   "pasos_90d": 346,
+   "prom_dia": 3.84,
+   "pasos_48h": 7,
+   "min_dia_90d": 51.9,
+   "min_dia_48h": 50.0
   }
  },
  "diseno": {
@@ -14908,22 +14920,22 @@
   "fecha": "2026-12-22T16:33+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-23T14:59+00:00",
+  "t": "2026-12-23T15:07+00:00",
   "embalses": {
    "lista": [
     {
      "nombre": "La Plata",
      "municipio": "Toa Alta",
      "principal": true,
-     "nivel_m": 40.49,
+     "nivel_m": 40.48,
      "cambio_24h_m": -0.14,
-     "medido_utc": "2026-12-23T13:45+00:00",
+     "medido_utc": "2026-12-23T14:45+00:00",
      "categoria": "control",
      "categoria_txt": "Control",
      "categoria_aaa": "ajustes",
      "hasta_siguiente": {
       "nivel": "Fuera de servicio",
-      "metros": 10.49
+      "metros": 10.48
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50045000/"
     },
@@ -14933,7 +14945,7 @@
      "principal": true,
      "nivel_m": 401.13,
      "cambio_24h_m": -0.02,
-     "medido_utc": "2026-12-23T13:45+00:00",
+     "medido_utc": "2026-12-23T14:45+00:00",
      "categoria": "observacion",
      "categoria_txt": "Observación",
      "categoria_aaa": "observacion",
@@ -14979,15 +14991,15 @@
      "nombre": "Caonillas",
      "municipio": "Utuado",
      "principal": true,
-     "nivel_m": 251.05,
-     "cambio_24h_m": 0.02,
-     "medido_utc": "2026-12-23T13:50+00:00",
+     "nivel_m": 251.04,
+     "cambio_24h_m": 0.01,
+     "medido_utc": "2026-12-23T14:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 3.05
+      "metros": 3.04
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50026140/"
     },
@@ -14997,7 +15009,7 @@
      "principal": true,
      "nivel_m": 40.77,
      "cambio_24h_m": -0.03,
-     "medido_utc": "2026-12-23T13:45+00:00",
+     "medido_utc": "2026-12-23T14:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -15027,15 +15039,15 @@
      "nombre": "Dos Bocas",
      "municipio": "Arecibo",
      "principal": true,
-     "nivel_m": 88.79,
+     "nivel_m": 88.8,
      "cambio_24h_m": 0.06,
-     "medido_utc": "2026-12-23T13:45+00:00",
+     "medido_utc": "2026-12-23T14:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 0.7
+      "metros": 0.71
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50027100/"
     },
@@ -15045,7 +15057,7 @@
      "principal": true,
      "nivel_m": 195.68,
      "cambio_24h_m": -0.03,
-     "medido_utc": "2026-12-23T13:45+00:00",
+     "medido_utc": "2026-12-23T14:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -15090,7 +15102,7 @@
      "principal": false,
      "nivel_m": 736.02,
      "cambio_24h_m": -0.01,
-     "medido_utc": "2026-12-23T13:45+00:00",
+     "medido_utc": "2026-12-23T14:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -15138,7 +15150,7 @@
      "principal": false,
      "nivel_m": 902.42,
      "cambio_24h_m": 0.0,
-     "medido_utc": "2026-12-23T13:45+00:00",
+     "medido_utc": "2026-12-23T14:45+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -15167,7 +15179,7 @@
      "principal": false,
      "nivel_m": 736.23,
      "cambio_24h_m": 0.0,
-     "medido_utc": "2026-12-23T13:45+00:00",
+     "medido_utc": "2026-12-23T14:45+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
