@@ -1,7 +1,5 @@
 {
  "enviadas": {
-  "b84b8b4d0c9e": "2026-12-16T12:50:48+00:00",
-  "99c2a41bf2d1": "2026-12-16T14:20:30+00:00",
   "82d51a3830db": "2026-12-16T15:10:31+00:00",
   "a43e69924dff": "2026-12-16T15:40:24+00:00",
   "39525ec7a1ac": "2026-12-16T16:20:33+00:00",
@@ -69,9 +67,73 @@
   "a09570185d8b": "2026-12-23T07:00:37+00:00",
   "b836f0c97a6f": "2026-12-23T07:00:37+00:00",
   "f1272688069d": "2026-12-23T08:50:12+00:00",
-  "3996ab760e7b": "2026-12-23T08:50:12+00:00"
+  "3996ab760e7b": "2026-12-23T08:50:12+00:00",
+  "d1b579440806": "2026-12-23T14:49:58+00:00",
+  "479679f89c4e": "2026-12-23T14:49:58+00:00",
+  "5fd42a4e70bd": "2026-12-23T14:49:58+00:00",
+  "b2f961a5bade": "2026-12-23T14:49:58+00:00"
  },
  "historial": [
+  {
+   "id": "b2f961a5bade",
+   "fuente": "Energía PR",
+   "categoria": "Energía PR",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "Electricidad en Puerto Rico: Relevos de carga o apagones amplios",
+   "detalle": "LUMA Energy cifra en $1,241 millones la deficiencia en sus cuentas de servicio al iniciar transición",
+   "lat": null,
+   "lon": null,
+   "url": "https://miluma.lumapr.com/outages/outageMap",
+   "alcance": "familia",
+   "seccion": "pr",
+   "hora_utc": "2026-12-23T14:49:58+00:00"
+  },
+  {
+   "id": "5fd42a4e70bd",
+   "fuente": "Embalses (USGS + AAA)",
+   "categoria": "Agua",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "💧 Embalses: 3 en observación, 1 en control",
+   "detalle": "La Plata 40.49 m (Control)",
+   "lat": null,
+   "lon": null,
+   "url": "https://www.acueductospr.com/infraestructura/niveles-de-los-embalses",
+   "alcance": "familia",
+   "seccion": "pr",
+   "hora_utc": "2026-12-23T14:49:58+00:00"
+  },
+  {
+   "id": "479679f89c4e",
+   "fuente": "IODA",
+   "categoria": "Interrupción internet",
+   "nivel": 3,
+   "nivel_txt": "ALTO",
+   "titulo": "Caída del proveedor AS396982 (GOOGLE-CLOUD-PLATFORM) (US): -80%",
+   "detalle": "Fuente de datos: merit-nt",
+   "lat": null,
+   "lon": null,
+   "url": "https://ioda.inetintel.cc.gatech.edu/asn/396982",
+   "alcance": "familia",
+   "seccion": "eeuu",
+   "hora_utc": "2026-12-23T14:49:58+00:00"
+  },
+  {
+   "id": "d1b579440806",
+   "fuente": "IODA",
+   "categoria": "Internet",
+   "nivel": 4,
+   "nivel_txt": "CRÍTICO",
+   "titulo": "Caída de internet en Puerto Rico: -84% (merit-nt)",
+   "detalle": "Medido por IODA (Georgia Tech) en las últimas 3 h.",
+   "lat": null,
+   "lon": null,
+   "url": "https://ioda.inetintel.cc.gatech.edu/country/PR",
+   "alcance": "familia",
+   "seccion": "pr",
+   "hora_utc": "2026-12-23T14:49:58+00:00"
+  },
   {
    "id": "3996ab760e7b",
    "fuente": "Energía PR",
@@ -3011,72 +3073,11 @@
    "alcance": "global",
    "seccion": "eeuu",
    "hora_utc": "2026-12-12T09:00:33+00:00"
-  },
-  {
-   "id": "a5a4810f7bbf",
-   "fuente": "FAA NAS (oficial)",
-   "categoria": "Espacio aéreo",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "Ground stop o cierre por motivo de seguridad/comunicaciones: FLL",
-   "detalle": "!FLL 12/108 FLL AD AP CLSD TO TRANSIENT ACFT EXC 48HR PPR CTC FBO NATIONAL JETS 954-359-9900, FOUNTAINBLEAU AVIATION 954",
-   "lat": null,
-   "lon": null,
-   "url": "https://nasstatus.faa.gov/",
-   "alcance": "global",
-   "seccion": "eeuu",
-   "hora_utc": "2026-12-12T08:00:33+00:00"
-  },
-  {
-   "id": "3dcb46144768",
-   "fuente": "FAA NAS (oficial)",
-   "categoria": "Espacio aéreo",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "Ground stop o cierre por motivo de seguridad/comunicaciones: FLL",
-   "detalle": "!FLL 12/108 FLL AD AP CLSD TO TRANSIENT ACFT EXC 48HR PPR CTC FBO NATIONAL JETS 954-359-9900, FOUNTAINBLEAU AVIATION 954",
-   "lat": null,
-   "lon": null,
-   "url": "https://nasstatus.faa.gov/",
-   "alcance": "global",
-   "seccion": "eeuu",
-   "hora_utc": "2026-12-12T07:00:33+00:00"
-  },
-  {
-   "id": "dd9bb27f18d5",
-   "fuente": "FAA NAS (oficial)",
-   "categoria": "Espacio aéreo",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "Ground stop o cierre por motivo de seguridad/comunicaciones: FLL",
-   "detalle": "!FLL 12/108 FLL AD AP CLSD TO TRANSIENT ACFT EXC 48HR PPR CTC FBO NATIONAL JETS 954-359-9900, FOUNTAINBLEAU AVIATION 954",
-   "lat": null,
-   "lon": null,
-   "url": "https://nasstatus.faa.gov/",
-   "alcance": "global",
-   "seccion": "eeuu",
-   "hora_utc": "2026-12-12T06:00:33+00:00"
-  },
-  {
-   "id": "78d7fb313ed0",
-   "fuente": "FAA NAS (oficial)",
-   "categoria": "Espacio aéreo",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "Ground stop o cierre por motivo de seguridad/comunicaciones: FLL",
-   "detalle": "!FLL 12/108 FLL AD AP CLSD TO TRANSIENT ACFT EXC 48HR PPR CTC FBO NATIONAL JETS 954-359-9900, FOUNTAINBLEAU AVIATION 954",
-   "lat": null,
-   "lon": null,
-   "url": "https://nasstatus.faa.gov/",
-   "alcance": "global",
-   "seccion": "eeuu",
-   "hora_utc": "2026-12-12T05:00:31+00:00"
   }
  ],
  "ultimo_nivel": 4,
  "mil_caribe": [
   0,
-  0,
   1,
   1,
   2,
@@ -3168,6 +3169,7 @@
   1,
   1,
   1,
+  0,
   0,
   0,
   0
@@ -3268,56 +3270,7 @@
    "visto_utc": "2026-12-23T07:22+00:00",
    "dist_pr_km": 1876,
    "primera_vez_utc": "2026-12-23T02:00+00:00",
-   "trazas": [
-    {
-     "lat": 26.6,
-     "lon": -80.22,
-     "t": "2026-12-23T06:00+00:00",
-     "rumbo": 198.63,
-     "nudos": 386.0,
-     "alt": 22000
-    },
-    {
-     "lat": 26.8,
-     "lon": -79.73,
-     "t": "2026-12-23T06:10+00:00",
-     "rumbo": 18.81,
-     "nudos": 424.0,
-     "alt": 22000
-    },
-    {
-     "lat": 26.86,
-     "lon": -79.76,
-     "t": "2026-12-23T06:45+00:00",
-     "rumbo": 357.71,
-     "nudos": 398.0,
-     "alt": 22000
-    },
-    {
-     "lat": 26.83,
-     "lon": -80.11,
-     "t": "2026-12-23T06:50+00:00",
-     "rumbo": 195.47,
-     "nudos": 382.0,
-     "alt": 22000
-    },
-    {
-     "lat": 26.73,
-     "lon": -79.82,
-     "t": "2026-12-23T07:00+00:00",
-     "rumbo": 357.54,
-     "nudos": 390.0,
-     "alt": 22000
-    },
-    {
-     "lat": 27.39,
-     "lon": -81.99,
-     "t": "2026-12-23T07:22+00:00",
-     "rumbo": 292.0,
-     "nudos": 291.0,
-     "alt": 11000
-    }
-   ]
+   "trazas": []
   },
   {
    "hex": "ae07d2",
@@ -6640,7 +6593,8 @@
   "6/4917": "2026-12-22T19:25+00:00",
   "6/4932": "2026-12-22T21:01+00:00",
   "6/4971": "2026-12-23T00:20+00:00",
-  "6/4981": "2026-12-23T01:22+00:00"
+  "6/4981": "2026-12-23T01:22+00:00",
+  "6/4990": "2026-12-23T14:49+00:00"
  },
  "tfr_base": [
   2,
@@ -6725,7 +6679,6 @@
   2,
   2,
   2,
-  2,
   1,
   1,
   1,
@@ -6759,6 +6712,7 @@
   1,
   1,
   2,
+  1,
   1,
   1,
   1,
@@ -10966,464 +10920,6 @@
    "texto": "!FDC 6/4538 ZAB AZ..AIRSPACE LIBBY AAF, AZ..TEMPORARY FLIGHT RESTRICTIONS. DECEMBER 20-24, 2026 LOCAL. PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. ANY PERSON WHO KNOWINGLY OR WILLFULLY VIOLATES THE RULES CONCERNING OPS IN THIS AIRSPACE MAY BE SUBJECT TO CERTAIN CRIMINAL PENALTIES UNDER 49 USC 40103(B)(3). PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. \nPURSUANT TO 14 CFR 99.7, SPECIAL SECURITY INSTRUCTIONS, ALL ACFT FLT OPS ARE PROHIBITED: WI AN AREA DEFINED AS 313405N1101136W (FHU086008.4) TO 313513N1103020W (FHU256007.7) THEN CLOCKWISE ON A 8 NM ARC CENTERED ON 313439N1102058W (FHU146000.8) TO THE POINT OF ORIGIN 9000FT MSL-17999FT MSL EFFECTIVE 2612210600 UTC (2300 LOCAL 12/20/26) UNTIL 2612231400 UTC (0700 LOCAL 12/23/26) DLY 0600-1400 (2300-0700 LOCAL). WI AN AREA DEFINED AS 313405N1101136W (FHU086008.4) TO 313513N1103020W (FHU256007.7) THEN CLOCKWISE ON A 8 NM ARC CENTERED ON 313439N1102058W (FHU146000.8) TO THE POINT OF ORIGIN 9000FT MSL-17999FT MSL EFFECTIVE 2612240600 UTC (2300 LOCAL 12/23",
    "altitud": "From and including 9000 feet MSL  up to and including 17999 feet MSL"
   },
-  "6/4823": {
-   "areas": [
-    {
-     "tipo": "circulo",
-     "centro": [
-      30.39138889,
-      -81.42444444
-     ],
-     "radio_m": 7778.400000000001
-    },
-    {
-     "tipo": "poligono",
-     "puntos": [
-      [
-       30.31472222,
-       -81.425
-      ],
-      [
-       30.37555556,
-       -81.47722222
-      ],
-      [
-       30.5725,
-       -81.28527778
-      ],
-      [
-       30.52472222,
-       -81.21888889
-      ],
-      [
-       30.52444444,
-       -81.18972222
-      ],
-      [
-       30.5,
-       -81.1825
-      ],
-      [
-       30.45583333,
-       -81.16055556
-      ],
-      [
-       30.42166667,
-       -81.15027778
-      ],
-      [
-       30.41916667,
-       -81.29888889
-      ],
-      [
-       30.31472222,
-       -81.425
-      ],
-      [
-       30.31472222,
-       -81.425
-      ],
-      [
-       30.31472222,
-       -81.425
-      ],
-      [
-       30.31472222,
-       -81.425
-      ],
-      [
-       30.31472222,
-       -81.425
-      ],
-      [
-       30.37555556,
-       -81.47722222
-      ],
-      [
-       30.37555556,
-       -81.47722222
-      ],
-      [
-       30.37555556,
-       -81.47722222
-      ],
-      [
-       30.37555556,
-       -81.47722222
-      ],
-      [
-       30.5725,
-       -81.28527778
-      ],
-      [
-       30.5725,
-       -81.28527778
-      ],
-      [
-       30.5725,
-       -81.28527778
-      ],
-      [
-       30.5725,
-       -81.28527778
-      ],
-      [
-       30.52472222,
-       -81.21888889
-      ],
-      [
-       30.52472222,
-       -81.21888889
-      ],
-      [
-       30.52472222,
-       -81.21888889
-      ],
-      [
-       30.52472222,
-       -81.21888889
-      ],
-      [
-       30.52444444,
-       -81.18972222
-      ],
-      [
-       30.52444444,
-       -81.18972222
-      ],
-      [
-       30.52444444,
-       -81.18972222
-      ],
-      [
-       30.52444444,
-       -81.18972222
-      ],
-      [
-       30.5,
-       -81.1825
-      ],
-      [
-       30.5,
-       -81.1825
-      ],
-      [
-       30.5,
-       -81.1825
-      ],
-      [
-       30.5,
-       -81.1825
-      ],
-      [
-       30.45583333,
-       -81.16055556
-      ],
-      [
-       30.45583333,
-       -81.16055556
-      ],
-      [
-       30.45583333,
-       -81.16055556
-      ],
-      [
-       30.45583333,
-       -81.16055556
-      ],
-      [
-       30.42166667,
-       -81.15027778
-      ],
-      [
-       30.42166667,
-       -81.15027778
-      ],
-      [
-       30.42166667,
-       -81.15027778
-      ],
-      [
-       30.42166667,
-       -81.15027778
-      ],
-      [
-       30.41916667,
-       -81.29888889
-      ],
-      [
-       30.41916667,
-       -81.29888889
-      ],
-      [
-       30.41916667,
-       -81.29888889
-      ],
-      [
-       30.41916667,
-       -81.29888889
-      ],
-      [
-       30.31472222,
-       -81.425
-      ],
-      [
-       30.31472222,
-       -81.425
-      ],
-      [
-       30.31472222,
-       -81.425
-      ],
-      [
-       30.31472222,
-       -81.425
-      ]
-     ]
-    },
-    {
-     "tipo": "poligono",
-     "puntos": [
-      [
-       30.31472222,
-       -81.425
-      ],
-      [
-       30.22555556,
-       -81.53527778
-      ],
-      [
-       30.27055556,
-       -81.57833333
-      ],
-      [
-       30.33805556,
-       -81.51138889
-      ],
-      [
-       30.32333333,
-       -81.49416667
-      ],
-      [
-       30.35138889,
-       -81.45638889
-      ],
-      [
-       30.31472222,
-       -81.425
-      ],
-      [
-       30.31472222,
-       -81.425
-      ],
-      [
-       30.31472222,
-       -81.425
-      ],
-      [
-       30.31472222,
-       -81.425
-      ],
-      [
-       30.31472222,
-       -81.425
-      ],
-      [
-       30.22555556,
-       -81.53527778
-      ],
-      [
-       30.22555556,
-       -81.53527778
-      ],
-      [
-       30.22555556,
-       -81.53527778
-      ],
-      [
-       30.22555556,
-       -81.53527778
-      ],
-      [
-       30.27055556,
-       -81.57833333
-      ],
-      [
-       30.27055556,
-       -81.57833333
-      ],
-      [
-       30.27055556,
-       -81.57833333
-      ],
-      [
-       30.27055556,
-       -81.57833333
-      ],
-      [
-       30.33805556,
-       -81.51138889
-      ],
-      [
-       30.32333333,
-       -81.49416667
-      ],
-      [
-       30.32333333,
-       -81.49416667
-      ],
-      [
-       30.32333333,
-       -81.49416667
-      ],
-      [
-       30.32333333,
-       -81.49416667
-      ],
-      [
-       30.35138889,
-       -81.45638889
-      ],
-      [
-       30.35138889,
-       -81.45638889
-      ],
-      [
-       30.35138889,
-       -81.45638889
-      ],
-      [
-       30.35138889,
-       -81.45638889
-      ],
-      [
-       30.31472222,
-       -81.425
-      ],
-      [
-       30.31472222,
-       -81.425
-      ],
-      [
-       30.31472222,
-       -81.425
-      ],
-      [
-       30.31472222,
-       -81.425
-      ]
-     ]
-    },
-    {
-     "tipo": "poligono",
-     "puntos": [
-      [
-       30.32333333,
-       -81.49416667
-      ],
-      [
-       30.33805556,
-       -81.51138889
-      ],
-      [
-       30.37555556,
-       -81.47722222
-      ],
-      [
-       30.35138889,
-       -81.45638889
-      ],
-      [
-       30.32333333,
-       -81.49416667
-      ],
-      [
-       30.32333333,
-       -81.49416667
-      ],
-      [
-       30.32333333,
-       -81.49416667
-      ],
-      [
-       30.32333333,
-       -81.49416667
-      ],
-      [
-       30.32333333,
-       -81.49416667
-      ],
-      [
-       30.33805556,
-       -81.51138889
-      ],
-      [
-       30.33805556,
-       -81.51138889
-      ],
-      [
-       30.33805556,
-       -81.51138889
-      ],
-      [
-       30.33805556,
-       -81.51138889
-      ],
-      [
-       30.37555556,
-       -81.47722222
-      ],
-      [
-       30.37555556,
-       -81.47722222
-      ],
-      [
-       30.37555556,
-       -81.47722222
-      ],
-      [
-       30.37555556,
-       -81.47722222
-      ],
-      [
-       30.35138889,
-       -81.45638889
-      ],
-      [
-       30.35138889,
-       -81.45638889
-      ],
-      [
-       30.35138889,
-       -81.45638889
-      ],
-      [
-       30.35138889,
-       -81.45638889
-      ],
-      [
-       30.32333333,
-       -81.49416667
-      ],
-      [
-       30.32333333,
-       -81.49416667
-      ],
-      [
-       30.32333333,
-       -81.49416667
-      ],
-      [
-       30.32333333,
-       -81.49416667
-      ]
-     ]
-    }
-   ],
-   "motivo": "Temporary flight restrictions for Special Security Reasons",
-   "texto": "!FDC 6/4823 ZJX FL..AIRSPACE MAYPORT, FL..TEMPORARY FLIGHT RESTRICTIONS. DECEMBER 22-23, 2026 LOCAL. PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. ANY OF THE FOLLOWING ADDITIONAL ACTIONS MAY ALSO BE TAKEN AGAINST A PILOT WHO DOES NOT COMPLY WITH THE RQMNTS OR ANY SPECIAL INSTRUCTIONS OR PROC ANNOUNCED IN THIS NOTAM:\nA) THE FAA MAY TAKE ADMINISTRATIVE ACTION, INCLUDING IMPOSING CIVIL PENALTIES AND THE SUSPENSION OR REVOCATION OF AIRMEN CERTIFICATES; OR \nB) THE UNITED STATES GOVERNMENT MAY PURSUE CRIMINAL CHARGES, INCLUDING CHARGES UNDER 49 USC SECTION 46307; OR \nC) THE UNITED STATES GOVERNMENT MAY USE DEADLY FORCE AGAINST THE AIRBORNE ACFT, IF IT IS DETERMINED THAT THE ACFT POSES AN IMMINENT SECURITY THREAT. \nPURSUANT TO 14 CFR 99.7, SPECIAL SECURITY INSTRUCTIONS, ALL ACFT FLT OPS ARE PROHIBITED: WI AN AREA DEFINED AS 301918N0812606W (CRG108004) THEN COUNTERCLOCKWISE ON A 4.2 NM ARC CENTERED ON 302329N0812528W (CRG058005.4) TO 302421N0813013W (CRG008004) ",
-   "altitud": "From the surface  up to and including 2500 feet MSL"
-  },
   "6/4918": {
    "areas": [
     {
@@ -12385,11 +11881,187 @@
    "motivo": "Temporary flight restrictions for VIP Movement",
    "texto": "!FDC 6/4981 ZLC MT..AIRSPACE BELGRADE, MT..BIG SKY, MT..TEMPORARY FLIGHT RESTRICTIONS. DECEMBER 22-27, 2026 LOCAL. THIS NOTAM REPLACES NOTAM 6/4932 DUE TO CHANGE IN TIMES. PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. ANY OF THE FOLLOWING ADDITIONAL ACTIONS MAY ALSO BE TAKEN AGAINST A PILOT WHO DOES NOT COMPLY WITH THE RQMNTS OR ANY SPECIAL INSTRUCTIONS OR PROC ANNOUNCED IN THIS NOTAM:\nA) THE FAA MAY TAKE ADMINISTRATIVE ACTION, INCLUDING IMPOSING CIVIL PENALTIES AND THE SUSPENSION OR REVOCATION OF AIRMEN CERTIFICATES; OR \nB) THE UNITED STATES GOVERNMENT MAY PURSUE CRIMINAL CHARGES, INCLUDING CHARGES UNDER 49 USC SECTION 46307; OR \nC) THE UNITED STATES GOVERNMENT MAY USE DEADLY FORCE AGAINST THE AIRBORNE ACFT, IF IT IS DETERMINED THAT THE ACFT POSES AN IMMINENT SECURITY THREAT. \nPURSUANT TO 14 CFR 91.141, ALL ACFT FLT OPS INCLUDING REMOTE CONTROLLED ACFT OPS ARE PROHIBITED: WI AN AREA DEFINED AS 5NM RADIUS OF 454638N1110901W (BZN134000.5) SFC-4999FT AGL E",
    "altitud": ""
+  },
+  "6/4990": {
+   "areas": [
+    {
+     "tipo": "poligono",
+     "puntos": [
+      [
+       32.76419971,
+       -97.08416667
+      ],
+      [
+       32.76394596,
+       -97.08073452
+      ],
+      [
+       32.76319241,
+       -97.07740672
+      ],
+      [
+       32.76196198,
+       -97.07428442
+      ],
+      [
+       32.76029208,
+       -97.07146253
+      ],
+      [
+       32.75823346,
+       -97.06902681
+      ],
+      [
+       32.75584869,
+       -97.06705128
+      ],
+      [
+       32.75321027,
+       -97.06559593
+      ],
+      [
+       32.75039837,
+       -97.06470495
+      ],
+      [
+       32.74749844,
+       -97.06440536
+      ],
+      [
+       32.74459861,
+       -97.06470621
+      ],
+      [
+       32.74178698,
+       -97.0655983
+      ],
+      [
+       32.73914896,
+       -97.06705447
+      ],
+      [
+       32.7367647,
+       -97.06903045
+      ],
+      [
+       32.73470661,
+       -97.07146616
+      ],
+      [
+       32.7330372,
+       -97.07428761
+      ],
+      [
+       32.73180718,
+       -97.07740909
+      ],
+      [
+       32.7310539,
+       -97.08073579
+      ],
+      [
+       32.73080024,
+       -97.08416667
+      ],
+      [
+       32.7310539,
+       -97.08759755
+      ],
+      [
+       32.73180718,
+       -97.09092425
+      ],
+      [
+       32.7330372,
+       -97.09404573
+      ],
+      [
+       32.73470661,
+       -97.09686718
+      ],
+      [
+       32.7367647,
+       -97.09930289
+      ],
+      [
+       32.73914896,
+       -97.10127887
+      ],
+      [
+       32.74178698,
+       -97.10273504
+      ],
+      [
+       32.74459861,
+       -97.10362713
+      ],
+      [
+       32.74749844,
+       -97.10392798
+      ],
+      [
+       32.75039837,
+       -97.10362839
+      ],
+      [
+       32.75321027,
+       -97.10273741
+      ],
+      [
+       32.75584869,
+       -97.10128206
+      ],
+      [
+       32.75823346,
+       -97.09930653
+      ],
+      [
+       32.76029208,
+       -97.09687081
+      ],
+      [
+       32.76196198,
+       -97.09404892
+      ],
+      [
+       32.76319241,
+       -97.09092662
+      ],
+      [
+       32.76394596,
+       -97.08759882
+      ],
+      [
+       32.76419971,
+       -97.08416667
+      ],
+      [
+       32.7475,
+       -97.08416667
+      ],
+      [
+       32.7475,
+       -97.08416667
+      ],
+      [
+       32.86915972,
+       -97.04050242
+      ],
+      [
+       32.86915972,
+       -97.04050242
+      ]
+     ]
+    }
+   ],
+   "motivo": "The Passion Conference at Globe Life Field under Sec 44812 c(1)",
+   "texto": "!FDC 6/4990 ZFW TX..AIRSPACE ARLINGTON, TX..TEMPORARY FLIGHT RESTRICTIONS. PURSUANT TO 49 U.S.C. SECTION 44812 AS AMENDED BY SECTION 935 OF THE FAA REAUTHORIZATION ACT OF 2024 FOR PROTECTION OF LARGE PUBLIC GATHERINGS. UAS FLT OPS ARE PROHIBITED WI AN AREA DEFINED AS 1NM RADIUS OF 324451N0970503W (TTT191007.6) SFC-400FT AGL EFFECTIVE 2612292200 UTC UNTIL 2612300500 UTC, 2612302200 UTC UNTIL 2612310500 UTC, AND 2612311300 UTC UNTIL 2612312000 UTC. DUE TO THE PASSION CONFERENCE AT GLOBE LIFE FIELD UNDER SEC 44812 C(1) UAS OPS FOR OPERATIONAL, SAFETY, SECURITY, OR COMPLIANCE OVERSIGHT PURPOSES MUST CTC POINT OF CONTACT. UAS OPR WHO DO NOT COMPLY WITH APPLICABLE AIRSPACE RESTRICTIONS ARE WARNED THAT PURSUANT TO 10 U.S.C.SECTION 130I AND 6 U.S.C.SECTION 124N, THE DEPARTMENT OF DEFENSE (DOD), THE DEPARTMENT OF HOMELAND SECURITY (DHS) OR THE DEPARTMENT OF JUSTICE (DOJ) MAY TAKE SECURITY ACTION THAT RESULTS IN THE INTERFERENCE, DISRUPTION, SEIZURE, DAMAGING, OR DESTRUCTION OF UNMANNED ACFT DEEMED TO POSE A CREDIBLE SAFETY OR SECURITY THREAT TO PROTECTED PERSONNEL, FAC, OR ASSETS. THE ARLINGTON TX POLICE DEPT, LT NEAL LANDFIELD, TEL 817-823-9172, IS THE POINT OF CONTACT. 2612292200-26123120",
+   "altitud": ""
   }
  },
  "log_buques_ais": {},
  "defcon_cache": {
-  "t": "2026-12-23T08:50+00:00",
+  "t": "2026-12-23T14:49+00:00",
   "d": {
    "defcon": 3,
    "codigo": "Round House",
@@ -12412,1124 +12084,16 @@
    },
    "motivo": "U.S.-Iran Ceasefire, Blockade & Nuclear Standoff",
    "ult_24h": {
-    "Militar": 27,
-    "Ciber": 5,
-    "Terrorismo": 1,
-    "Diplomático": 6
+    "Militar": 26,
+    "Ciber": 4,
+    "Diplomático": 3
    },
    "cambio": "Dec 23, 2026",
-   "leido_utc": "2026-12-23T08:50+00:00"
+   "leido_utc": "2026-12-23T14:49+00:00"
   }
  },
  "med_ver": 4,
  "sat_pasos": {
-  "46809": {
-   "t": "2026-12-22T09:00+00:00",
-   "alt": 561,
-   "pasos_90d": 515,
-   "prom_dia": 5.72,
-   "pasos_48h": 12,
-   "min_dia_90d": 36.9,
-   "min_dia_48h": 39.0
-  },
-  "40362": {
-   "t": "2026-12-22T09:00+00:00",
-   "alt": 417,
-   "pasos_90d": 210,
-   "prom_dia": 2.33,
-   "pasos_48h": 6,
-   "min_dia_90d": 11.6,
-   "min_dia_48h": 11.5
-  },
-  "21949": {
-   "t": "2026-12-22T09:00+00:00",
-   "alt": 799,
-   "pasos_90d": 288,
-   "prom_dia": 3.2,
-   "pasos_48h": 7,
-   "min_dia_90d": 26.7,
-   "min_dia_48h": 26.5
-  },
-  "22108": {
-   "t": "2026-12-22T09:00+00:00",
-   "alt": 21394,
-   "pasos_90d": 107,
-   "prom_dia": 1.19,
-   "pasos_48h": 2,
-   "min_dia_90d": 428.7,
-   "min_dia_48h": 247.5
-  },
-  "25030": {
-   "t": "2026-12-22T09:10+00:00",
-   "alt": 21301,
-   "pasos_90d": 107,
-   "prom_dia": 1.19,
-   "pasos_48h": 2,
-   "min_dia_90d": 428.9,
-   "min_dia_48h": 252.5
-  },
-  "22675": {
-   "t": "2026-12-22T09:20+00:00",
-   "alt": 806,
-   "pasos_90d": 298,
-   "prom_dia": 3.31,
-   "pasos_48h": 7,
-   "min_dia_90d": 28.2,
-   "min_dia_48h": 27.5
-  },
-  "59728": {
-   "t": "2026-12-22T09:20+00:00",
-   "alt": 618,
-   "pasos_90d": 256,
-   "prom_dia": 2.84,
-   "pasos_48h": 4,
-   "min_dia_90d": 19.5,
-   "min_dia_48h": 16.0
-  },
-  "65563": {
-   "t": "2026-12-22T09:30+00:00",
-   "alt": 7505,
-   "pasos_90d": 388,
-   "prom_dia": 4.31,
-   "pasos_48h": 8,
-   "min_dia_90d": 392.2,
-   "min_dia_48h": 362.5
-  },
-  "21103": {
-   "t": "2026-12-22T09:30+00:00",
-   "alt": 1472,
-   "pasos_90d": 364,
-   "prom_dia": 4.04,
-   "pasos_48h": 8,
-   "min_dia_90d": 56.3,
-   "min_dia_48h": 57.5
-  },
-  "60461": {
-   "t": "2026-12-22T09:30+00:00",
-   "alt": 474,
-   "pasos_90d": 447,
-   "prom_dia": 4.97,
-   "pasos_48h": 10,
-   "min_dia_90d": 28.5,
-   "min_dia_48h": 28.5
-  },
-  "65565": {
-   "t": "2026-12-22T09:30+00:00",
-   "alt": 962,
-   "pasos_90d": 309,
-   "prom_dia": 3.43,
-   "pasos_48h": 7,
-   "min_dia_90d": 33.7,
-   "min_dia_48h": 31.0
-  },
-  "20738": {
-   "t": "2026-12-22T09:40+00:00",
-   "alt": 1426,
-   "pasos_90d": 353,
-   "prom_dia": 3.92,
-   "pasos_48h": 7,
-   "min_dia_90d": 52.2,
-   "min_dia_48h": 49.0
-  },
-  "58692": {
-   "t": "2026-12-22T09:40+00:00",
-   "alt": 1111,
-   "pasos_90d": 445,
-   "prom_dia": 4.94,
-   "pasos_48h": 10,
-   "min_dia_90d": 55.5,
-   "min_dia_48h": 59.0
-  },
-  "46808": {
-   "t": "2026-12-22T09:40+00:00",
-   "alt": 563,
-   "pasos_90d": 513,
-   "prom_dia": 5.7,
-   "pasos_48h": 11,
-   "min_dia_90d": 37.1,
-   "min_dia_48h": 38.0
-  },
-  "22236": {
-   "t": "2026-12-22T09:40+00:00",
-   "alt": 580,
-   "pasos_90d": 244,
-   "prom_dia": 2.71,
-   "pasos_48h": 6,
-   "min_dia_90d": 17.9,
-   "min_dia_48h": 18.0
-  },
-  "60463": {
-   "t": "2026-12-22T09:40+00:00",
-   "alt": 454,
-   "pasos_90d": 433,
-   "prom_dia": 4.81,
-   "pasos_48h": 11,
-   "min_dia_90d": 26.9,
-   "min_dia_48h": 30.5
-  },
-  "65584": {
-   "t": "2026-12-22T09:40+00:00",
-   "alt": 965,
-   "pasos_90d": 311,
-   "prom_dia": 3.46,
-   "pasos_48h": 6,
-   "min_dia_90d": 33.9,
-   "min_dia_48h": 29.5
-  },
-  "65573": {
-   "t": "2026-12-22T09:40+00:00",
-   "alt": 964,
-   "pasos_90d": 312,
-   "prom_dia": 3.47,
-   "pasos_48h": 6,
-   "min_dia_90d": 33.8,
-   "min_dia_48h": 28.5
-  },
-  "21299": {
-   "t": "2026-12-22T09:50+00:00",
-   "alt": 1427,
-   "pasos_90d": 353,
-   "prom_dia": 3.92,
-   "pasos_48h": 8,
-   "min_dia_90d": 52.1,
-   "min_dia_48h": 48.5
-  },
-  "63600": {
-   "t": "2026-12-22T09:50+00:00",
-   "alt": 1053,
-   "pasos_90d": 332,
-   "prom_dia": 3.69,
-   "pasos_48h": 7,
-   "min_dia_90d": 37.6,
-   "min_dia_48h": 37.0
-  },
-  "47230": {
-   "t": "2026-12-22T09:50+00:00",
-   "alt": 1503,
-   "pasos_90d": 357,
-   "prom_dia": 3.97,
-   "pasos_48h": 8,
-   "min_dia_90d": 55.4,
-   "min_dia_48h": 57.0
-  },
-  "53698": {
-   "t": "2026-12-22T09:50+00:00",
-   "alt": 711,
-   "pasos_90d": 277,
-   "prom_dia": 3.08,
-   "pasos_48h": 6,
-   "min_dia_90d": 23.2,
-   "min_dia_48h": 23.0
-  },
-  "63602": {
-   "t": "2026-12-22T09:50+00:00",
-   "alt": 1060,
-   "pasos_90d": 333,
-   "prom_dia": 3.7,
-   "pasos_48h": 8,
-   "min_dia_90d": 37.9,
-   "min_dia_48h": 37.5
-  },
-  "65572": {
-   "t": "2026-12-22T09:50+00:00",
-   "alt": 960,
-   "pasos_90d": 309,
-   "prom_dia": 3.43,
-   "pasos_48h": 6,
-   "min_dia_90d": 33.5,
-   "min_dia_48h": 29.5
-  },
-  "65575": {
-   "t": "2026-12-22T09:50+00:00",
-   "alt": 961,
-   "pasos_90d": 311,
-   "prom_dia": 3.46,
-   "pasos_48h": 6,
-   "min_dia_90d": 33.4,
-   "min_dia_48h": 30.0
-  },
-  "65570": {
-   "t": "2026-12-22T09:50+00:00",
-   "alt": 962,
-   "pasos_90d": 308,
-   "prom_dia": 3.42,
-   "pasos_48h": 6,
-   "min_dia_90d": 33.4,
-   "min_dia_48h": 29.5
-  },
-  "65580": {
-   "t": "2026-12-22T09:50+00:00",
-   "alt": 969,
-   "pasos_90d": 316,
-   "prom_dia": 3.51,
-   "pasos_48h": 6,
-   "min_dia_90d": 34.5,
-   "min_dia_48h": 31.0
-  },
-  "65582": {
-   "t": "2026-12-22T09:50+00:00",
-   "alt": 967,
-   "pasos_90d": 311,
-   "prom_dia": 3.46,
-   "pasos_48h": 6,
-   "min_dia_90d": 33.9,
-   "min_dia_48h": 30.5
-  },
-  "21301": {
-   "t": "2026-12-22T10:00+00:00",
-   "alt": 1430,
-   "pasos_90d": 351,
-   "prom_dia": 3.9,
-   "pasos_48h": 7,
-   "min_dia_90d": 52.4,
-   "min_dia_48h": 51.5
-  },
-  "37139": {
-   "t": "2026-12-22T10:00+00:00",
-   "alt": 19060,
-   "pasos_90d": 135,
-   "prom_dia": 1.5,
-   "pasos_48h": 3,
-   "min_dia_90d": 400.7,
-   "min_dia_48h": 432.5
-  },
-  "21809": {
-   "t": "2026-12-22T10:00+00:00",
-   "alt": 1030,
-   "pasos_90d": 351,
-   "prom_dia": 3.9,
-   "pasos_48h": 9,
-   "min_dia_90d": 38.3,
-   "min_dia_48h": 38.0
-  },
-  "65566": {
-   "t": "2026-12-22T10:00+00:00",
-   "alt": 966,
-   "pasos_90d": 308,
-   "prom_dia": 3.42,
-   "pasos_48h": 5,
-   "min_dia_90d": 33.6,
-   "min_dia_48h": 28.0
-  },
-  "65567": {
-   "t": "2026-12-22T10:00+00:00",
-   "alt": 968,
-   "pasos_90d": 316,
-   "prom_dia": 3.51,
-   "pasos_48h": 6,
-   "min_dia_90d": 34.1,
-   "min_dia_48h": 30.0
-  },
-  "65569": {
-   "t": "2026-12-22T10:00+00:00",
-   "alt": 968,
-   "pasos_90d": 308,
-   "prom_dia": 3.42,
-   "pasos_48h": 6,
-   "min_dia_90d": 33.5,
-   "min_dia_48h": 30.5
-  },
-  "40339": {
-   "t": "2026-12-22T10:10+00:00",
-   "alt": 1384,
-   "pasos_90d": 410,
-   "prom_dia": 4.56,
-   "pasos_48h": 9,
-   "min_dia_90d": 57.4,
-   "min_dia_48h": 57.5
-  },
-  "65577": {
-   "t": "2026-12-22T10:20+00:00",
-   "alt": 957,
-   "pasos_90d": 309,
-   "prom_dia": 3.43,
-   "pasos_48h": 7,
-   "min_dia_90d": 33.3,
-   "min_dia_48h": 35.0
-  },
-  "40338": {
-   "t": "2026-12-22T10:30+00:00",
-   "alt": 1381,
-   "pasos_90d": 411,
-   "prom_dia": 4.57,
-   "pasos_48h": 10,
-   "min_dia_90d": 57.3,
-   "min_dia_48h": 59.5
-  },
-  "55244": {
-   "t": "2026-12-22T10:30+00:00",
-   "alt": 524,
-   "pasos_90d": 353,
-   "prom_dia": 3.92,
-   "pasos_48h": 8,
-   "min_dia_90d": 24.7,
-   "min_dia_48h": 25.0
-  },
-  "45859": {
-   "t": "2026-12-22T10:30+00:00",
-   "alt": 611,
-   "pasos_90d": 251,
-   "prom_dia": 2.79,
-   "pasos_48h": 4,
-   "min_dia_90d": 19.1,
-   "min_dia_48h": 16.0
-  },
-  "58172": {
-   "t": "2026-12-22T10:30+00:00",
-   "alt": 903,
-   "pasos_90d": 321,
-   "prom_dia": 3.57,
-   "pasos_48h": 7,
-   "min_dia_90d": 33.9,
-   "min_dia_48h": 33.5
-  },
-  "28414": {
-   "t": "2026-12-22T10:40+00:00",
-   "alt": 557,
-   "pasos_90d": 250,
-   "prom_dia": 2.78,
-   "pasos_48h": 6,
-   "min_dia_90d": 17.0,
-   "min_dia_48h": 17.5
-  },
-  "44421": {
-   "t": "2026-12-22T10:40+00:00",
-   "alt": 600,
-   "pasos_90d": 256,
-   "prom_dia": 2.84,
-   "pasos_48h": 4,
-   "min_dia_90d": 18.7,
-   "min_dia_48h": 15.5
-  },
-  "A1520": {
-   "t": "2026-12-22T10:50+00:00",
-   "alt": 962,
-   "pasos_90d": 713,
-   "prom_dia": 7.92,
-   "pasos_48h": 16,
-   "min_dia_90d": 69.9,
-   "min_dia_48h": 71.0
-  },
-  "36834": {
-   "t": "2026-12-22T10:50+00:00",
-   "alt": 626,
-   "pasos_90d": 260,
-   "prom_dia": 2.89,
-   "pasos_48h": 6,
-   "min_dia_90d": 19.7,
-   "min_dia_48h": 18.0
-  },
-  "23204": {
-   "t": "2026-12-22T10:50+00:00",
-   "alt": 19119,
-   "pasos_90d": 135,
-   "prom_dia": 1.5,
-   "pasos_48h": 3,
-   "min_dia_90d": 401.3,
-   "min_dia_48h": 432.5
-  },
-  "A1516": {
-   "t": "2026-12-22T10:50+00:00",
-   "alt": 492,
-   "pasos_90d": 462,
-   "prom_dia": 5.13,
-   "pasos_48h": 10,
-   "min_dia_90d": 30.4,
-   "min_dia_48h": 31.0
-  },
-  "A1515": {
-   "t": "2026-12-22T10:50+00:00",
-   "alt": 507,
-   "pasos_90d": 472,
-   "prom_dia": 5.24,
-   "pasos_48h": 10,
-   "min_dia_90d": 31.5,
-   "min_dia_48h": 32.5
-  },
-  "41019": {
-   "t": "2026-12-22T10:50+00:00",
-   "alt": 20143,
-   "pasos_90d": 91,
-   "prom_dia": 1.01,
-   "pasos_48h": 2,
-   "min_dia_90d": 359.3,
-   "min_dia_48h": 360.0
-  },
-  "27436": {
-   "t": "2026-12-22T11:00+00:00",
-   "alt": 1021,
-   "pasos_90d": 322,
-   "prom_dia": 3.58,
-   "pasos_48h": 8,
-   "min_dia_90d": 36.1,
-   "min_dia_48h": 37.0
-  },
-  "23446": {
-   "t": "2026-12-22T11:00+00:00",
-   "alt": 1430,
-   "pasos_90d": 352,
-   "prom_dia": 3.91,
-   "pasos_48h": 7,
-   "min_dia_90d": 52.4,
-   "min_dia_48h": 51.0
-  },
-  "A1514": {
-   "t": "2026-12-22T11:00+00:00",
-   "alt": 502,
-   "pasos_90d": 466,
-   "prom_dia": 5.18,
-   "pasos_48h": 11,
-   "min_dia_90d": 31.0,
-   "min_dia_48h": 35.5
-  },
-  "65585": {
-   "t": "2026-12-22T11:00+00:00",
-   "alt": 964,
-   "pasos_90d": 317,
-   "prom_dia": 3.52,
-   "pasos_48h": 8,
-   "min_dia_90d": 34.3,
-   "min_dia_48h": 37.5
-  },
-  "24953": {
-   "t": "2026-12-22T11:10+00:00",
-   "alt": 953,
-   "pasos_90d": 306,
-   "prom_dia": 3.4,
-   "pasos_48h": 7,
-   "min_dia_90d": 33.1,
-   "min_dia_48h": 35.0
-  },
-  "20804": {
-   "t": "2026-12-22T11:20+00:00",
-   "alt": 994,
-   "pasos_90d": 311,
-   "prom_dia": 3.46,
-   "pasos_48h": 6,
-   "min_dia_90d": 34.7,
-   "min_dia_48h": 31.0
-  },
-  "23791": {
-   "t": "2026-12-22T11:20+00:00",
-   "alt": 1434,
-   "pasos_90d": 351,
-   "prom_dia": 3.9,
-   "pasos_48h": 7,
-   "min_dia_90d": 52.5,
-   "min_dia_48h": 50.5
-  },
-  "28413": {
-   "t": "2026-12-22T11:20+00:00",
-   "alt": 521,
-   "pasos_90d": 237,
-   "prom_dia": 2.63,
-   "pasos_48h": 5,
-   "min_dia_90d": 15.5,
-   "min_dia_48h": 15.5
-  },
-  "28419": {
-   "t": "2026-12-22T11:30+00:00",
-   "alt": 1484,
-   "pasos_90d": 355,
-   "prom_dia": 3.94,
-   "pasos_48h": 8,
-   "min_dia_90d": 54.5,
-   "min_dia_48h": 57.0
-  },
-  "21796": {
-   "t": "2026-12-22T11:30+00:00",
-   "alt": 1024,
-   "pasos_90d": 314,
-   "prom_dia": 3.49,
-   "pasos_48h": 6,
-   "min_dia_90d": 35.6,
-   "min_dia_48h": 31.5
-  },
-  "37875": {
-   "t": "2026-12-22T11:40+00:00",
-   "alt": 489,
-   "pasos_90d": 226,
-   "prom_dia": 2.51,
-   "pasos_48h": 5,
-   "min_dia_90d": 14.2,
-   "min_dia_48h": 12.0
-  },
-  "39455": {
-   "t": "2026-12-22T11:40+00:00",
-   "alt": 761,
-   "pasos_90d": 286,
-   "prom_dia": 3.18,
-   "pasos_48h": 8,
-   "min_dia_90d": 25.3,
-   "min_dia_48h": 26.0
-  },
-  "20959": {
-   "t": "2026-12-22T11:40+00:00",
-   "alt": 21286,
-   "pasos_90d": 107,
-   "prom_dia": 1.19,
-   "pasos_48h": 2,
-   "min_dia_90d": 427.9,
-   "min_dia_48h": 322.5
-  },
-  "29506": {
-   "t": "2026-12-22T11:50+00:00",
-   "alt": 555,
-   "pasos_90d": 264,
-   "prom_dia": 2.93,
-   "pasos_48h": 4,
-   "min_dia_90d": 17.3,
-   "min_dia_48h": 14.5
-  },
-  "57731": {
-   "t": "2026-12-22T11:50+00:00",
-   "alt": 518,
-   "pasos_90d": 480,
-   "prom_dia": 5.33,
-   "pasos_48h": 11,
-   "min_dia_90d": 32.5,
-   "min_dia_48h": 33.5
-  },
-  "03530": {
-   "t": "2026-12-22T11:50+00:00",
-   "alt": 1852,
-   "pasos_90d": 468,
-   "prom_dia": 5.2,
-   "pasos_48h": 12,
-   "min_dia_90d": 73.6,
-   "min_dia_48h": 79.5
-  },
-  "28420": {
-   "t": "2026-12-22T12:00+00:00",
-   "alt": 1489,
-   "pasos_90d": 357,
-   "prom_dia": 3.97,
-   "pasos_48h": 9,
-   "min_dia_90d": 54.7,
-   "min_dia_48h": 58.5
-  },
-  "67678": {
-   "t": "2026-12-22T12:10+00:00",
-   "alt": 501,
-   "pasos_90d": 230,
-   "prom_dia": 2.56,
-   "pasos_48h": 5,
-   "min_dia_90d": 14.7,
-   "min_dia_48h": 14.0
-  },
-  "A0825": {
-   "t": "2026-12-22T12:10+00:00",
-   "alt": 850,
-   "pasos_90d": 292,
-   "prom_dia": 3.24,
-   "pasos_48h": 7,
-   "min_dia_90d": 28.6,
-   "min_dia_48h": 28.0
-  },
-  "57728": {
-   "t": "2026-12-22T12:10+00:00",
-   "alt": 522,
-   "pasos_90d": 486,
-   "prom_dia": 5.4,
-   "pasos_48h": 11,
-   "min_dia_90d": 33.0,
-   "min_dia_48h": 34.0
-  },
-  "11690": {
-   "t": "2026-12-22T12:10+00:00",
-   "alt": 19573,
-   "pasos_90d": 91,
-   "prom_dia": 1.01,
-   "pasos_48h": 2,
-   "min_dia_90d": 304.1,
-   "min_dia_48h": 310.0
-  },
-  "22487": {
-   "t": "2026-12-22T12:20+00:00",
-   "alt": 965,
-   "pasos_90d": 304,
-   "prom_dia": 3.38,
-   "pasos_48h": 7,
-   "min_dia_90d": 33.3,
-   "min_dia_48h": 34.5
-  },
-  "33408": {
-   "t": "2026-12-22T12:20+00:00",
-   "alt": 522,
-   "pasos_90d": 237,
-   "prom_dia": 2.63,
-   "pasos_48h": 5,
-   "min_dia_90d": 15.5,
-   "min_dia_48h": 13.5
-  },
-  "25367": {
-   "t": "2026-12-22T12:20+00:00",
-   "alt": 1661,
-   "pasos_90d": 370,
-   "prom_dia": 4.11,
-   "pasos_48h": 8,
-   "min_dia_90d": 62.2,
-   "min_dia_48h": 58.5
-  },
-  "67681": {
-   "t": "2026-12-22T12:30+00:00",
-   "alt": 506,
-   "pasos_90d": 231,
-   "prom_dia": 2.57,
-   "pasos_48h": 6,
-   "min_dia_90d": 15.0,
-   "min_dia_48h": 15.0
-  },
-  "67675": {
-   "t": "2026-12-22T12:30+00:00",
-   "alt": 477,
-   "pasos_90d": 219,
-   "prom_dia": 2.43,
-   "pasos_48h": 5,
-   "min_dia_90d": 13.8,
-   "min_dia_48h": 13.5
-  },
-  "67680": {
-   "t": "2026-12-22T12:30+00:00",
-   "alt": 478,
-   "pasos_90d": 220,
-   "prom_dia": 2.44,
-   "pasos_48h": 5,
-   "min_dia_90d": 13.8,
-   "min_dia_48h": 13.0
-  },
-  "67677": {
-   "t": "2026-12-22T12:30+00:00",
-   "alt": 500,
-   "pasos_90d": 230,
-   "prom_dia": 2.56,
-   "pasos_48h": 5,
-   "min_dia_90d": 14.8,
-   "min_dia_48h": 14.0
-  },
-  "43081": {
-   "t": "2026-12-22T12:30+00:00",
-   "alt": 563,
-   "pasos_90d": 515,
-   "prom_dia": 5.72,
-   "pasos_48h": 12,
-   "min_dia_90d": 36.8,
-   "min_dia_48h": 40.0
-  },
-  "67676": {
-   "t": "2026-12-22T12:30+00:00",
-   "alt": 470,
-   "pasos_90d": 218,
-   "prom_dia": 2.42,
-   "pasos_48h": 5,
-   "min_dia_90d": 13.5,
-   "min_dia_48h": 13.5
-  },
-  "20551": {
-   "t": "2026-12-22T12:36+00:00",
-   "alt": 1474,
-   "pasos_90d": 367,
-   "prom_dia": 4.08,
-   "pasos_48h": 8,
-   "min_dia_90d": 56.4,
-   "min_dia_48h": 54.5
-  },
-  "39497": {
-   "t": "2026-12-22T12:36+00:00",
-   "alt": 1499,
-   "pasos_90d": 357,
-   "prom_dia": 3.97,
-   "pasos_48h": 8,
-   "min_dia_90d": 55.2,
-   "min_dia_48h": 54.5
-  },
-  "43172": {
-   "t": "2026-12-22T12:36+00:00",
-   "alt": 564,
-   "pasos_90d": 514,
-   "prom_dia": 5.71,
-   "pasos_48h": 12,
-   "min_dia_90d": 37.1,
-   "min_dia_48h": 38.5
-  },
-  "43171": {
-   "t": "2026-12-22T12:41+00:00",
-   "alt": 565,
-   "pasos_90d": 516,
-   "prom_dia": 5.73,
-   "pasos_48h": 12,
-   "min_dia_90d": 37.2,
-   "min_dia_48h": 38.5
-  },
-  "19906": {
-   "t": "2026-12-22T12:41+00:00",
-   "alt": 1469,
-   "pasos_90d": 366,
-   "prom_dia": 4.07,
-   "pasos_48h": 9,
-   "min_dia_90d": 56.5,
-   "min_dia_48h": 56.0
-  },
-  "25366": {
-   "t": "2026-12-22T12:50+00:00",
-   "alt": 1389,
-   "pasos_90d": 337,
-   "prom_dia": 3.74,
-   "pasos_48h": 7,
-   "min_dia_90d": 51.4,
-   "min_dia_48h": 46.0
-  },
-  "39484": {
-   "t": "2026-12-22T12:50+00:00",
-   "alt": 1497,
-   "pasos_90d": 357,
-   "prom_dia": 3.97,
-   "pasos_48h": 8,
-   "min_dia_90d": 55.1,
-   "min_dia_48h": 55.0
-  },
-  "43030": {
-   "t": "2026-12-22T12:50+00:00",
-   "alt": 563,
-   "pasos_90d": 514,
-   "prom_dia": 5.71,
-   "pasos_48h": 12,
-   "min_dia_90d": 36.8,
-   "min_dia_48h": 39.5
-  },
-  "A1551": {
-   "t": "2026-12-22T12:50+00:00",
-   "alt": 1120,
-   "pasos_90d": 337,
-   "prom_dia": 3.74,
-   "pasos_48h": 7,
-   "min_dia_90d": 40.3,
-   "min_dia_48h": 40.0
-  },
-  "A1552": {
-   "t": "2026-12-22T12:50+00:00",
-   "alt": 1120,
-   "pasos_90d": 337,
-   "prom_dia": 3.74,
-   "pasos_48h": 7,
-   "min_dia_90d": 40.2,
-   "min_dia_48h": 39.0
-  },
-  "37868": {
-   "t": "2026-12-22T13:00+00:00",
-   "alt": 19152,
-   "pasos_90d": 125,
-   "prom_dia": 1.39,
-   "pasos_48h": 4,
-   "min_dia_90d": 397.4,
-   "min_dia_48h": 380.0
-  },
-  "66649": {
-   "t": "2026-12-22T13:00+00:00",
-   "alt": 1520,
-   "pasos_90d": 359,
-   "prom_dia": 3.99,
-   "pasos_48h": 9,
-   "min_dia_90d": 56.2,
-   "min_dia_48h": 60.5
-  },
-  "34661": {
-   "t": "2026-12-22T13:00+00:00",
-   "alt": 19879,
-   "pasos_90d": 91,
-   "prom_dia": 1.01,
-   "pasos_48h": 2,
-   "min_dia_90d": 368.2,
-   "min_dia_48h": 370.0
-  },
-  "23907": {
-   "t": "2026-12-22T13:00+00:00",
-   "alt": 958,
-   "pasos_90d": 337,
-   "prom_dia": 3.74,
-   "pasos_48h": 6,
-   "min_dia_90d": 35.8,
-   "min_dia_48h": 32.0
-  },
-  "43082": {
-   "t": "2026-12-22T13:10+00:00",
-   "alt": 566,
-   "pasos_90d": 517,
-   "prom_dia": 5.74,
-   "pasos_48h": 11,
-   "min_dia_90d": 36.9,
-   "min_dia_48h": 37.0
-  },
-  "43170": {
-   "t": "2026-12-22T13:10+00:00",
-   "alt": 564,
-   "pasos_90d": 514,
-   "prom_dia": 5.71,
-   "pasos_48h": 12,
-   "min_dia_90d": 37.0,
-   "min_dia_48h": 37.5
-  },
-  "21032": {
-   "t": "2026-12-22T13:10+00:00",
-   "alt": 1404,
-   "pasos_90d": 349,
-   "prom_dia": 3.88,
-   "pasos_48h": 8,
-   "min_dia_90d": 51.4,
-   "min_dia_48h": 52.0
-  },
-  "A1553": {
-   "t": "2026-12-22T13:10+00:00",
-   "alt": 1118,
-   "pasos_90d": 336,
-   "prom_dia": 3.73,
-   "pasos_48h": 7,
-   "min_dia_90d": 40.1,
-   "min_dia_48h": 40.5
-  },
-  "48861": {
-   "t": "2026-12-22T13:20+00:00",
-   "alt": 561,
-   "pasos_90d": 512,
-   "prom_dia": 5.69,
-   "pasos_48h": 11,
-   "min_dia_90d": 36.6,
-   "min_dia_48h": 37.0
-  },
-  "60947": {
-   "t": "2026-12-22T13:20+00:00",
-   "alt": 504,
-   "pasos_90d": 471,
-   "prom_dia": 5.23,
-   "pasos_48h": 11,
-   "min_dia_90d": 31.3,
-   "min_dia_48h": 33.5
-  },
-  "A1644": {
-   "t": "2026-12-22T13:30+00:00",
-   "alt": 501,
-   "pasos_90d": 227,
-   "prom_dia": 2.52,
-   "pasos_48h": 7,
-   "min_dia_90d": 14.6,
-   "min_dia_48h": 15.0
-  },
-  "43029": {
-   "t": "2026-12-22T13:30+00:00",
-   "alt": 567,
-   "pasos_90d": 517,
-   "prom_dia": 5.74,
-   "pasos_48h": 12,
-   "min_dia_90d": 37.3,
-   "min_dia_48h": 38.5
-  },
-  "20682": {
-   "t": "2026-12-22T13:30+00:00",
-   "alt": 1421,
-   "pasos_90d": 427,
-   "prom_dia": 4.74,
-   "pasos_48h": 11,
-   "min_dia_90d": 55.4,
-   "min_dia_48h": 65.0
-  },
-  "40534": {
-   "t": "2026-12-22T13:30+00:00",
-   "alt": 19881,
-   "pasos_90d": 91,
-   "prom_dia": 1.01,
-   "pasos_48h": 2,
-   "min_dia_90d": 410.1,
-   "min_dia_48h": 410.0
-  },
-  "25365": {
-   "t": "2026-12-22T13:40+00:00",
-   "alt": 1553,
-   "pasos_90d": 356,
-   "prom_dia": 3.96,
-   "pasos_48h": 7,
-   "min_dia_90d": 57.9,
-   "min_dia_48h": 54.0
-  },
-  "20663": {
-   "t": "2026-12-22T13:40+00:00",
-   "alt": 545,
-   "pasos_90d": 261,
-   "prom_dia": 2.9,
-   "pasos_48h": 4,
-   "min_dia_90d": 18.6,
-   "min_dia_48h": 15.5
-  },
-  "32052": {
-   "t": "2026-12-22T13:40+00:00",
-   "alt": 1003,
-   "pasos_90d": 315,
-   "prom_dia": 3.5,
-   "pasos_48h": 7,
-   "min_dia_90d": 35.2,
-   "min_dia_48h": 35.5
-  },
-  "60948": {
-   "t": "2026-12-22T13:40+00:00",
-   "alt": 507,
-   "pasos_90d": 472,
-   "prom_dia": 5.24,
-   "pasos_48h": 10,
-   "min_dia_90d": 31.6,
-   "min_dia_48h": 32.5
-  },
-  "65852": {
-   "t": "2026-12-22T13:40+00:00",
-   "alt": 599,
-   "pasos_90d": 545,
-   "prom_dia": 6.06,
-   "pasos_48h": 13,
-   "min_dia_90d": 40.8,
-   "min_dia_48h": 43.5
-  },
-  "16631": {
-   "t": "2026-12-22T13:40+00:00",
-   "alt": 911,
-   "pasos_90d": 337,
-   "prom_dia": 3.74,
-   "pasos_48h": 8,
-   "min_dia_90d": 33.9,
-   "min_dia_48h": 40.5
-  },
-  "47695": {
-   "t": "2026-12-22T13:50+00:00",
-   "alt": 954,
-   "pasos_90d": 330,
-   "prom_dia": 3.67,
-   "pasos_48h": 8,
-   "min_dia_90d": 37.4,
-   "min_dia_48h": 39.5
-  },
-  "47693": {
-   "t": "2026-12-22T13:50+00:00",
-   "alt": 954,
-   "pasos_90d": 330,
-   "prom_dia": 3.67,
-   "pasos_48h": 8,
-   "min_dia_90d": 37.5,
-   "min_dia_48h": 40.5
-  },
-  "60950": {
-   "t": "2026-12-22T13:50+00:00",
-   "alt": 503,
-   "pasos_90d": 472,
-   "prom_dia": 5.24,
-   "pasos_48h": 10,
-   "min_dia_90d": 31.3,
-   "min_dia_48h": 32.5
-  },
-  "47691": {
-   "t": "2026-12-22T13:50+00:00",
-   "alt": 955,
-   "pasos_90d": 332,
-   "prom_dia": 3.69,
-   "pasos_48h": 8,
-   "min_dia_90d": 37.6,
-   "min_dia_48h": 40.0
-  },
-  "66988": {
-   "t": "2026-12-22T14:00+00:00",
-   "alt": 509,
-   "pasos_90d": 231,
-   "prom_dia": 2.57,
-   "pasos_48h": 6,
-   "min_dia_90d": 15.0,
-   "min_dia_48h": 15.0
-  },
-  "61619": {
-   "t": "2026-12-22T14:00+00:00",
-   "alt": 504,
-   "pasos_90d": 471,
-   "prom_dia": 5.23,
-   "pasos_48h": 10,
-   "min_dia_90d": 31.3,
-   "min_dia_48h": 32.0
-  },
-  "52084": {
-   "t": "2026-12-22T14:00+00:00",
-   "alt": 1047,
-   "pasos_90d": 349,
-   "prom_dia": 3.88,
-   "pasos_48h": 8,
-   "min_dia_90d": 41.8,
-   "min_dia_48h": 45.0
-  },
-  "61617": {
-   "t": "2026-12-22T14:00+00:00",
-   "alt": 502,
-   "pasos_90d": 469,
-   "prom_dia": 5.21,
-   "pasos_48h": 10,
-   "min_dia_90d": 31.2,
-   "min_dia_48h": 31.0
-  },
-  "22014": {
-   "t": "2026-12-22T14:00+00:00",
-   "alt": 21374,
-   "pasos_90d": 106,
-   "prom_dia": 1.18,
-   "pasos_48h": 2,
-   "min_dia_90d": 429.7,
-   "min_dia_48h": 392.5
-  },
-  "60946": {
-   "t": "2026-12-22T14:10+00:00",
-   "alt": 495,
-   "pasos_90d": 464,
-   "prom_dia": 5.16,
-   "pasos_48h": 10,
-   "min_dia_90d": 30.6,
-   "min_dia_48h": 31.0
-  },
-  "23893": {
-   "t": "2026-12-22T14:10+00:00",
-   "alt": 1004,
-   "pasos_90d": 351,
-   "prom_dia": 3.9,
-   "pasos_48h": 8,
-   "min_dia_90d": 38.2,
-   "min_dia_48h": 41.5
-  },
-  "25363": {
-   "t": "2026-12-22T14:30+00:00",
-   "alt": 1334,
-   "pasos_90d": 330,
-   "prom_dia": 3.67,
-   "pasos_48h": 7,
-   "min_dia_90d": 49.1,
-   "min_dia_48h": 44.5
-  },
-  "57886": {
-   "t": "2026-12-22T14:40+00:00",
-   "alt": 499,
-   "pasos_90d": 464,
-   "prom_dia": 5.16,
-   "pasos_48h": 10,
-   "min_dia_90d": 30.8,
-   "min_dia_48h": 30.0
-  },
-  "26605": {
-   "t": "2026-12-22T14:40+00:00",
-   "alt": 20188,
-   "pasos_90d": 91,
-   "prom_dia": 1.01,
-   "pasos_48h": 2,
-   "min_dia_90d": 466.1,
-   "min_dia_48h": 465.0
-  },
-  "21030": {
-   "t": "2026-12-22T14:46+00:00",
-   "alt": 1417,
-   "pasos_90d": 352,
-   "prom_dia": 3.91,
-   "pasos_48h": 7,
-   "min_dia_90d": 52.0,
-   "min_dia_48h": 50.0
-  },
   "19802": {
    "t": "2026-12-22T14:51+00:00",
    "alt": 21715,
@@ -16121,6 +14685,186 @@
    "pasos_48h": 0,
    "min_dia_90d": 1440.0,
    "min_dia_48h": 1440.0
+  },
+  "A1644": {
+   "t": "2026-12-23T14:49+00:00",
+   "alt": 499,
+   "pasos_90d": 227,
+   "prom_dia": 2.52,
+   "pasos_48h": 6,
+   "min_dia_90d": 14.5,
+   "min_dia_48h": 14.0
+  },
+  "A1520": {
+   "t": "2026-12-23T14:49+00:00",
+   "alt": 961,
+   "pasos_90d": 712,
+   "prom_dia": 7.91,
+   "pasos_48h": 15,
+   "min_dia_90d": 69.8,
+   "min_dia_48h": 66.0
+  },
+  "57886": {
+   "t": "2026-12-23T14:49+00:00",
+   "alt": 503,
+   "pasos_90d": 470,
+   "prom_dia": 5.22,
+   "pasos_48h": 11,
+   "min_dia_90d": 31.3,
+   "min_dia_48h": 33.5
+  },
+  "20663": {
+   "t": "2026-12-23T14:49+00:00",
+   "alt": 573,
+   "pasos_90d": 270,
+   "prom_dia": 3.0,
+   "pasos_48h": 6,
+   "min_dia_90d": 20.0,
+   "min_dia_48h": 18.5
+  },
+  "62902": {
+   "t": "2026-12-23T14:49+00:00",
+   "alt": 589,
+   "pasos_90d": 245,
+   "prom_dia": 2.72,
+   "pasos_48h": 4,
+   "min_dia_90d": 18.3,
+   "min_dia_48h": 16.0
+  },
+  "62903": {
+   "t": "2026-12-23T14:49+00:00",
+   "alt": 589,
+   "pasos_90d": 245,
+   "prom_dia": 2.72,
+   "pasos_48h": 4,
+   "min_dia_90d": 18.2,
+   "min_dia_48h": 16.0
+  },
+  "62904": {
+   "t": "2026-12-23T14:49+00:00",
+   "alt": 590,
+   "pasos_90d": 247,
+   "prom_dia": 2.74,
+   "pasos_48h": 4,
+   "min_dia_90d": 18.3,
+   "min_dia_48h": 16.0
+  },
+  "51511": {
+   "t": "2026-12-23T14:49+00:00",
+   "alt": 2000,
+   "pasos_90d": 408,
+   "prom_dia": 4.53,
+   "pasos_48h": 8,
+   "min_dia_90d": 82.4,
+   "min_dia_48h": 72.5
+  },
+  "22186": {
+   "t": "2026-12-23T14:49+00:00",
+   "alt": 1439,
+   "pasos_90d": 351,
+   "prom_dia": 3.9,
+   "pasos_48h": 7,
+   "min_dia_90d": 52.7,
+   "min_dia_48h": 51.5
+  },
+  "54746": {
+   "t": "2026-12-23T14:49+00:00",
+   "alt": 507,
+   "pasos_90d": 474,
+   "prom_dia": 5.27,
+   "pasos_48h": 10,
+   "min_dia_90d": 31.6,
+   "min_dia_48h": 32.5
+  },
+  "21031": {
+   "t": "2026-12-23T14:49+00:00",
+   "alt": 1404,
+   "pasos_90d": 350,
+   "prom_dia": 3.89,
+   "pasos_48h": 7,
+   "min_dia_90d": 51.3,
+   "min_dia_48h": 49.5
+  },
+  "53318": {
+   "t": "2026-12-23T14:49+00:00",
+   "alt": 490,
+   "pasos_90d": 467,
+   "prom_dia": 5.19,
+   "pasos_48h": 11,
+   "min_dia_90d": 30.4,
+   "min_dia_48h": 33.0
+  },
+  "25363": {
+   "t": "2026-12-23T14:49+00:00",
+   "alt": 1740,
+   "pasos_90d": 381,
+   "prom_dia": 4.23,
+   "pasos_48h": 8,
+   "min_dia_90d": 65.4,
+   "min_dia_48h": 61.5
+  },
+  "A1553": {
+   "t": "2026-12-23T14:49+00:00",
+   "alt": 1112,
+   "pasos_90d": 336,
+   "prom_dia": 3.73,
+   "pasos_48h": 7,
+   "min_dia_90d": 40.1,
+   "min_dia_48h": 37.0
+  },
+  "A1552": {
+   "t": "2026-12-23T14:49+00:00",
+   "alt": 1113,
+   "pasos_90d": 336,
+   "prom_dia": 3.73,
+   "pasos_48h": 7,
+   "min_dia_90d": 39.9,
+   "min_dia_48h": 35.5
+  },
+  "A1551": {
+   "t": "2026-12-23T14:49+00:00",
+   "alt": 1112,
+   "pasos_90d": 334,
+   "prom_dia": 3.71,
+   "pasos_48h": 6,
+   "min_dia_90d": 39.8,
+   "min_dia_48h": 34.0
+  },
+  "23908": {
+   "t": "2026-12-23T14:49+00:00",
+   "alt": 1333,
+   "pasos_90d": 394,
+   "prom_dia": 4.38,
+   "pasos_48h": 8,
+   "min_dia_90d": 52.3,
+   "min_dia_48h": 47.5
+  },
+  "16631": {
+   "t": "2026-12-23T14:49+00:00",
+   "alt": 619,
+   "pasos_90d": 265,
+   "prom_dia": 2.94,
+   "pasos_48h": 6,
+   "min_dia_90d": 20.9,
+   "min_dia_48h": 20.0
+  },
+  "23893": {
+   "t": "2026-12-23T14:49+00:00",
+   "alt": 1585,
+   "pasos_90d": 455,
+   "prom_dia": 5.06,
+   "pasos_48h": 11,
+   "min_dia_90d": 63.8,
+   "min_dia_48h": 66.5
+  },
+  "26605": {
+   "t": "2026-12-23T14:49+00:00",
+   "alt": 20134,
+   "pasos_90d": 91,
+   "prom_dia": 1.01,
+   "pasos_48h": 2,
+   "min_dia_90d": 465.9,
+   "min_dia_48h": 462.5
   }
  },
  "diseno": {
@@ -16128,22 +14872,22 @@
   "fecha": "2026-12-22T16:33+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-23T08:50+00:00",
+  "t": "2026-12-23T14:49+00:00",
   "embalses": {
    "lista": [
     {
      "nombre": "La Plata",
      "municipio": "Toa Alta",
      "principal": true,
-     "nivel_m": 40.52,
+     "nivel_m": 40.49,
      "cambio_24h_m": -0.14,
-     "medido_utc": "2026-12-23T07:45+00:00",
-     "categoria": "ajustes",
-     "categoria_txt": "Ajustes operacionales",
+     "medido_utc": "2026-12-23T13:45+00:00",
+     "categoria": "control",
+     "categoria_txt": "Control",
      "categoria_aaa": "ajustes",
      "hasta_siguiente": {
-      "nivel": "Control",
-      "metros": 0.02
+      "nivel": "Fuera de servicio",
+      "metros": 10.49
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50045000/"
     },
@@ -16153,7 +14897,7 @@
      "principal": true,
      "nivel_m": 401.13,
      "cambio_24h_m": -0.02,
-     "medido_utc": "2026-12-23T07:45+00:00",
+     "medido_utc": "2026-12-23T13:45+00:00",
      "categoria": "observacion",
      "categoria_txt": "Observación",
      "categoria_aaa": "observacion",
@@ -16167,31 +14911,47 @@
      "nombre": "Patillas",
      "municipio": "Patillas",
      "principal": true,
-     "nivel_m": 62.11,
-     "cambio_24h_m": 0.02,
-     "medido_utc": "2026-12-23T07:45+00:00",
+     "nivel_m": 62.09,
+     "cambio_24h_m": 0.0,
+     "medido_utc": "2026-12-23T13:45+00:00",
      "categoria": "observacion",
      "categoria_txt": "Observación",
      "categoria_aaa": "observacion",
      "hasta_siguiente": {
       "nivel": "Ajustes operacionales",
-      "metros": 3.29
+      "metros": 3.27
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50093045/"
+    },
+    {
+     "nombre": "Loco",
+     "municipio": "Yauco",
+     "principal": false,
+     "nivel_m": 69.4,
+     "cambio_24h_m": -0.01,
+     "medido_utc": "2026-12-23T13:45+00:00",
+     "categoria": "observacion",
+     "categoria_txt": "Observación",
+     "categoria_aaa": "seguridad",
+     "hasta_siguiente": {
+      "nivel": "Ajustes operacionales",
+      "metros": 0.52
+     },
+     "usgs": "https://waterdata.usgs.gov/monitoring-location/50128900/"
     },
     {
      "nombre": "Caonillas",
      "municipio": "Utuado",
      "principal": true,
-     "nivel_m": 251.04,
+     "nivel_m": 251.05,
      "cambio_24h_m": 0.02,
-     "medido_utc": "2026-12-23T07:45+00:00",
+     "medido_utc": "2026-12-23T13:50+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 3.04
+      "metros": 3.05
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50026140/"
     },
@@ -16199,15 +14959,15 @@
      "nombre": "Carraízo",
      "municipio": "Trujillo Alto",
      "principal": true,
-     "nivel_m": 40.78,
+     "nivel_m": 40.77,
      "cambio_24h_m": -0.03,
-     "medido_utc": "2026-12-23T07:45+00:00",
+     "medido_utc": "2026-12-23T13:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 1.08
+      "metros": 1.07
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50059000/"
     },
@@ -16215,15 +14975,15 @@
      "nombre": "Cerrillos",
      "municipio": "Ponce",
      "principal": true,
-     "nivel_m": 165.36,
+     "nivel_m": 165.35,
      "cambio_24h_m": -0.05,
-     "medido_utc": "2026-12-23T07:45+00:00",
+     "medido_utc": "2026-12-23T13:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 4.46
+      "metros": 4.45
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50113950/"
     },
@@ -16231,15 +14991,15 @@
      "nombre": "Dos Bocas",
      "municipio": "Arecibo",
      "principal": true,
-     "nivel_m": 88.78,
+     "nivel_m": 88.79,
      "cambio_24h_m": 0.06,
-     "medido_utc": "2026-12-23T07:45+00:00",
+     "medido_utc": "2026-12-23T13:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 0.69
+      "metros": 0.7
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50027100/"
     },
@@ -16247,15 +15007,15 @@
      "nombre": "Guajataca",
      "municipio": "Quebradillas",
      "principal": true,
-     "nivel_m": 195.69,
+     "nivel_m": 195.68,
      "cambio_24h_m": -0.03,
-     "medido_utc": "2026-12-23T07:45+00:00",
+     "medido_utc": "2026-12-23T13:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 1.69
+      "metros": 1.68
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50010800/"
     },
@@ -16263,15 +15023,15 @@
      "nombre": "Carite",
      "municipio": "Guayama",
      "principal": false,
-     "nivel_m": 542.92,
+     "nivel_m": 542.91,
      "cambio_24h_m": -0.01,
-     "medido_utc": "2026-12-23T07:15+00:00",
+     "medido_utc": "2026-12-23T14:15+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 1.76
+      "metros": 1.75
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50039995/"
     },
@@ -16281,7 +15041,7 @@
      "principal": false,
      "nivel_m": 52.57,
      "cambio_24h_m": 0.0,
-     "medido_utc": "2026-12-23T07:30+00:00",
+     "medido_utc": "2026-12-23T13:30+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -16292,15 +15052,15 @@
      "nombre": "Garzas",
      "municipio": "Adjuntas",
      "principal": false,
-     "nivel_m": 736.01,
-     "cambio_24h_m": -0.0,
-     "medido_utc": "2026-12-23T07:45+00:00",
+     "nivel_m": 736.02,
+     "cambio_24h_m": -0.01,
+     "medido_utc": "2026-12-23T13:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 2.97
+      "metros": 2.98
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50020100/"
     },
@@ -16310,7 +15070,7 @@
      "principal": false,
      "nivel_m": 103.29,
      "cambio_24h_m": -0.03,
-     "medido_utc": "2026-12-23T07:45+00:00",
+     "medido_utc": "2026-12-23T13:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -16324,15 +15084,15 @@
      "nombre": "Guayo",
      "municipio": "Lares",
      "principal": false,
-     "nivel_m": 443.94,
-     "cambio_24h_m": 0.04,
-     "medido_utc": "2026-12-23T07:45+00:00",
+     "nivel_m": 443.96,
+     "cambio_24h_m": 0.05,
+     "medido_utc": "2026-12-23T13:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 1.98
+      "metros": 2.0
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50141500/"
     },
@@ -16341,8 +15101,8 @@
      "municipio": "Orocovis",
      "principal": false,
      "nivel_m": 902.42,
-     "cambio_24h_m": -0.0,
-     "medido_utc": "2026-12-23T07:45+00:00",
+     "cambio_24h_m": 0.0,
+     "medido_utc": "2026-12-23T13:45+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -16350,34 +15110,18 @@
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50032290/"
     },
     {
-     "nombre": "Loco",
-     "municipio": "Yauco",
-     "principal": false,
-     "nivel_m": 69.56,
-     "cambio_24h_m": 0.03,
-     "medido_utc": "2026-12-23T07:45+00:00",
-     "categoria": "seguridad",
-     "categoria_txt": "Seguridad",
-     "categoria_aaa": "seguridad",
-     "hasta_siguiente": {
-      "nivel": "Observación",
-      "metros": 0.07
-     },
-     "usgs": "https://waterdata.usgs.gov/monitoring-location/50128900/"
-    },
-    {
      "nombre": "Lucchetti",
      "municipio": "Yauco",
      "principal": false,
-     "nivel_m": 171.67,
-     "cambio_24h_m": -0.14,
-     "medido_utc": "2026-12-23T07:45+00:00",
+     "nivel_m": 171.66,
+     "cambio_24h_m": -0.13,
+     "medido_utc": "2026-12-23T13:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 0.98
+      "metros": 0.97
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50125780/"
     },
@@ -16385,9 +15129,9 @@
      "nombre": "Matrullas",
      "municipio": "Orocovis",
      "principal": false,
-     "nivel_m": 736.22,
-     "cambio_24h_m": -0.0,
-     "medido_utc": "2026-12-23T07:45+00:00",
+     "nivel_m": 736.23,
+     "cambio_24h_m": 0.0,
+     "medido_utc": "2026-12-23T13:45+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -16398,9 +15142,9 @@
      "nombre": "Río Blanco",
      "municipio": "Naguabo",
      "principal": false,
-     "nivel_m": 28.77,
+     "nivel_m": 28.76,
      "cambio_24h_m": 0.0,
-     "medido_utc": "2026-12-23T07:20+00:00",
+     "medido_utc": "2026-12-23T13:30+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -16412,8 +15156,8 @@
      "municipio": "Villalba",
      "principal": false,
      "nivel_m": 148.15,
-     "cambio_24h_m": -0.01,
-     "medido_utc": "2026-12-23T07:15+00:00",
+     "cambio_24h_m": -0.02,
+     "medido_utc": "2026-12-23T14:15+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -16421,19 +15165,19 @@
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50111210/"
     }
    ],
-   "indice": 9,
-   "nivel": 0,
+   "indice": 12,
+   "nivel": 2,
    "conteo": {
     "desborde": 4,
-    "seguridad": 12,
-    "observacion": 2,
-    "ajustes": 1,
-    "control": 0,
+    "seguridad": 11,
+    "observacion": 3,
+    "ajustes": 0,
+    "control": 1,
     "fuera": 0
    },
-   "motivo": "2 en observación, 1 en ajustes operacionales",
-   "grafica_aaa": "http://appweb.acueductospr.com/AAA_Embalses/ImageFiles/current_chart_20261222045505064.png",
-   "fecha_grafica": "2026-12-22",
+   "motivo": "3 en observación, 1 en control",
+   "grafica_aaa": "http://appweb.acueductospr.com/AAA_Embalses/ImageFiles/current_chart_20261223045505905.png",
+   "fecha_grafica": "2026-12-23",
    "fuentes": [
     {
      "nombre": "USGS Water Data (nivel en tiempo real)",
@@ -16449,13 +15193,13 @@
    "clave": "embalses",
    "icono": "💧",
    "nombre": "Embalses de Puerto Rico",
-   "indice": 9,
-   "nivel": 0,
+   "indice": 12,
+   "nivel": 2,
    "n3": 1,
    "n24": 19,
    "base": null,
    "medios3": 0,
-   "motivo": "2 en observación, 1 en ajustes operacionales",
+   "motivo": "3 en observación, 1 en control",
    "titulares": [],
    "embalses": true
   }
