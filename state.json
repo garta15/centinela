@@ -63,9 +63,41 @@
   "5b566f2c751f": "2026-12-23T02:00:40+00:00",
   "76f2676191ca": "2026-12-23T02:00:40+00:00",
   "c93969e5c77d": "2026-12-23T05:25:55+00:00",
-  "0476d8296f36": "2026-12-23T05:25:55+00:00"
+  "0476d8296f36": "2026-12-23T05:25:55+00:00",
+  "14e66d4487f8": "2026-12-23T06:00:37+00:00",
+  "b070bf3d8948": "2026-12-23T06:00:37+00:00"
  },
  "historial": [
+  {
+   "id": "b070bf3d8948",
+   "fuente": "Energía PR",
+   "categoria": "Energía PR",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "Electricidad en Puerto Rico: Relevos de carga o apagones amplios",
+   "detalle": "Asoma posible encrucijada presupuestaria en medio de la transición de salida de LUMA Energy",
+   "lat": null,
+   "lon": null,
+   "url": "https://miluma.lumapr.com/outages/outageMap",
+   "alcance": "familia",
+   "seccion": "pr",
+   "hora_utc": "2026-12-23T06:00:37+00:00"
+  },
+  {
+   "id": "14e66d4487f8",
+   "fuente": "IODA",
+   "categoria": "Internet",
+   "nivel": 4,
+   "nivel_txt": "CRÍTICO",
+   "titulo": "Caída de internet en Puerto Rico: -84% (merit-nt)",
+   "detalle": "Medido por IODA (Georgia Tech) en las últimas 3 h.",
+   "lat": null,
+   "lon": null,
+   "url": "https://ioda.inetintel.cc.gatech.edu/country/PR",
+   "alcance": "familia",
+   "seccion": "pr",
+   "hora_utc": "2026-12-23T06:00:37+00:00"
+  },
   {
    "id": "0476d8296f36",
    "fuente": "Energía PR",
@@ -3035,36 +3067,6 @@
    "alcance": "global",
    "seccion": "medidores",
    "hora_utc": "2026-12-12T01:00:36+00:00"
-  },
-  {
-   "id": "bc5ad33b6f18",
-   "fuente": "FAA NAS (oficial)",
-   "categoria": "Espacio aéreo",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "Ground stop o cierre por motivo de seguridad/comunicaciones: FLL",
-   "detalle": "!FLL 12/108 FLL AD AP CLSD TO TRANSIENT ACFT EXC 48HR PPR CTC FBO NATIONAL JETS 954-359-9900, FOUNTAINBLEAU AVIATION 954",
-   "lat": null,
-   "lon": null,
-   "url": "https://nasstatus.faa.gov/",
-   "alcance": "global",
-   "seccion": "eeuu",
-   "hora_utc": "2026-12-12T01:00:36+00:00"
-  },
-  {
-   "id": "8fb86b0dccf0",
-   "fuente": "Medidor de riesgo",
-   "categoria": "Medidor: Emergencia nacional y gobierno",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "🚨 Emergencia nacional y gobierno: riesgo 40/100 (1 evento(s) de riesgo)",
-   "detalle": "3 medios publicando sobre lo mismo durante 1.2 h · Maryland declares state of emergency as cyber-attacks affect government websites across US",
-   "lat": null,
-   "lon": null,
-   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNUTRFTm42eC1NZUpXSURMY255QTM3ZVBZSXdsODRCQkxHdHV2VjBNczY4TFhDSkFyWDBtSXJNR1p6aERvOF9WZm5tRFFSanpTY3VKWHNPOXhORDB4RjE0UU5xbnRENGtOWTZjSkFFNkFPLWdSczRGVktJWnZZQ3VyRFNQQ1hyZw?oc=5",
-   "alcance": "global",
-   "seccion": "medidores",
-   "hora_utc": "2026-12-12T00:20:36+00:00"
   }
  ],
  "ultimo_nivel": 4,
@@ -3076,7 +3078,6 @@
   0,
   0,
   0,
-  0,
   1,
   0,
   0,
@@ -3162,6 +3163,7 @@
   1,
   2,
   2,
+  1,
   1,
   1,
   1
@@ -3256,21 +3258,13 @@
    "desc": "KC-135 (reabastecimiento)",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 26.54,
-   "lon": -79.83,
+   "lat": 26.6,
+   "lon": -80.22,
    "alt": 22000,
-   "visto_utc": "2026-12-23T05:52+00:00",
-   "dist_pr_km": 1644,
+   "visto_utc": "2026-12-23T06:00+00:00",
+   "dist_pr_km": 1680,
    "primera_vez_utc": "2026-12-23T02:00+00:00",
    "trazas": [
-    {
-     "lat": 26.17,
-     "lon": -79.99,
-     "t": "2026-12-23T04:30+00:00",
-     "rumbo": 65.92,
-     "nudos": 486.0,
-     "alt": 22000
-    },
     {
      "lat": 26.51,
      "lon": -80.24,
@@ -3309,6 +3303,14 @@
      "t": "2026-12-23T05:52+00:00",
      "rumbo": 12.3,
      "nudos": 432.0,
+     "alt": 22000
+    },
+    {
+     "lat": 26.6,
+     "lon": -80.22,
+     "t": "2026-12-23T06:00+00:00",
+     "rumbo": 198.63,
+     "nudos": 386.0,
      "alt": 22000
     }
    ]
@@ -3431,14 +3433,6 @@
    "dist_pr_km": 1846,
    "primera_vez_utc": "2026-12-15T22:10+00:00",
    "trazas": [
-    {
-     "lat": 26.96,
-     "lon": -79.76,
-     "t": "2026-12-23T03:00+00:00",
-     "rumbo": 16.0,
-     "nudos": 388.0,
-     "alt": 24200
-    },
     {
      "lat": 27.01,
      "lon": -80.75,
@@ -6725,7 +6719,6 @@
   1,
   1,
   1,
-  1,
   2,
   2,
   2,
@@ -6846,6 +6839,7 @@
   1,
   1,
   2,
+  1,
   1,
   1,
   1,
@@ -12501,15 +12495,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "54748": {
-   "t": "2026-12-22T06:00+00:00",
-   "alt": 507,
-   "pasos_90d": 473,
-   "prom_dia": 5.26,
-   "pasos_48h": 10,
-   "min_dia_90d": 31.5,
-   "min_dia_48h": 30.5
-  },
   "49383": {
    "t": "2026-12-22T06:10+00:00",
    "alt": 692,
@@ -16181,6 +16166,33 @@
    "pasos_48h": 0,
    "min_dia_90d": 1440.0,
    "min_dia_48h": 1440.0
+  },
+  "48423": {
+   "t": "2026-12-23T06:00+00:00",
+   "alt": 562,
+   "pasos_90d": 513,
+   "prom_dia": 5.7,
+   "pasos_48h": 12,
+   "min_dia_90d": 36.9,
+   "min_dia_48h": 38.0
+  },
+  "04070": {
+   "t": "2026-12-23T06:00+00:00",
+   "alt": 720,
+   "pasos_90d": 280,
+   "prom_dia": 3.11,
+   "pasos_48h": 6,
+   "min_dia_90d": 24.4,
+   "min_dia_48h": 25.0
+  },
+  "23603": {
+   "t": "2026-12-23T06:00+00:00",
+   "alt": 980,
+   "pasos_90d": 309,
+   "prom_dia": 3.43,
+   "pasos_48h": 8,
+   "min_dia_90d": 34.3,
+   "min_dia_48h": 34.5
   }
  },
  "diseno": {
@@ -16188,7 +16200,7 @@
   "fecha": "2026-12-22T16:33+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-23T05:52+00:00",
+  "t": "2026-12-23T06:00+00:00",
   "embalses": {
    "lista": [
     {
