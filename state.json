@@ -59,9 +59,41 @@
   "d94e84882a9d": "2026-12-23T00:10:34+00:00",
   "75b2e78420d7": "2026-12-23T00:10:34+00:00",
   "3eb38d94b667": "2026-12-23T01:13:20+00:00",
-  "8be5b517dcf4": "2026-12-23T01:13:20+00:00"
+  "8be5b517dcf4": "2026-12-23T01:13:20+00:00",
+  "5b566f2c751f": "2026-12-23T02:00:40+00:00",
+  "76f2676191ca": "2026-12-23T02:00:40+00:00"
  },
  "historial": [
+  {
+   "id": "76f2676191ca",
+   "fuente": "Energía PR",
+   "categoria": "Energía PR",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "Electricidad en Puerto Rico: Relevos de carga o apagones amplios",
+   "detalle": "Anthony Cuevas ordena a LUMA Energy sustentar su estimado de gastos de transición de salida",
+   "lat": null,
+   "lon": null,
+   "url": "https://miluma.lumapr.com/outages/outageMap",
+   "alcance": "familia",
+   "seccion": "pr",
+   "hora_utc": "2026-12-23T02:00:40+00:00"
+  },
+  {
+   "id": "5b566f2c751f",
+   "fuente": "IODA",
+   "categoria": "Internet",
+   "nivel": 4,
+   "nivel_txt": "CRÍTICO",
+   "titulo": "Caída de internet en Puerto Rico: -80% (merit-nt)",
+   "detalle": "Medido por IODA (Georgia Tech) en las últimas 3 h.",
+   "lat": null,
+   "lon": null,
+   "url": "https://ioda.inetintel.cc.gatech.edu/country/PR",
+   "alcance": "familia",
+   "seccion": "pr",
+   "hora_utc": "2026-12-23T02:00:40+00:00"
+  },
   {
    "id": "8be5b517dcf4",
    "fuente": "Energía PR",
@@ -3031,36 +3063,6 @@
    "alcance": "global",
    "seccion": "eeuu",
    "hora_utc": "2026-12-11T23:00:44+00:00"
-  },
-  {
-   "id": "f7a5d1caa55f",
-   "fuente": "ADS-B (adsb.lol)",
-   "categoria": "Militar Caribe",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "8 aeronave(s) militar(es) visibles sobre el Caribe (promedio 2)",
-   "detalle": "KC-135 (reabastecimiento)",
-   "lat": null,
-   "lon": null,
-   "url": "https://adsb.lol/?mil",
-   "alcance": "global",
-   "seccion": "militar",
-   "hora_utc": "2026-12-11T23:00:44+00:00"
-  },
-  {
-   "id": "423fd26446eb",
-   "fuente": "Medidor de riesgo",
-   "categoria": "Medidor: Emergencia nacional y gobierno",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "🚨 Emergencia nacional y gobierno: riesgo 40/100 (1 evento(s) de riesgo)",
-   "detalle": "3 medios publicando sobre lo mismo durante 1.2 h · Maryland declares state of emergency as cyber-attacks affect government websites across US",
-   "lat": null,
-   "lon": null,
-   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNUTRFTm42eC1NZUpXSURMY255QTM3ZVBZSXdsODRCQkxHdHV2VjBNczY4TFhDSkFyWDBtSXJNR1p6aERvOF9WZm5tRFFSanpTY3VKWHNPOXhORDB4RjE0UU5xbnRENGtOWTZjSkFFNkFPLWdSczRGVktJWnZZQ3VyRFNQQ1hyZw?oc=5",
-   "alcance": "global",
-   "seccion": "medidores",
-   "hora_utc": "2026-12-11T22:40:36+00:00"
   }
  ],
  "ultimo_nivel": 4,
@@ -3081,7 +3083,6 @@
   0,
   0,
   0,
-  0,
   1,
   0,
   0,
@@ -3160,7 +3161,8 @@
   3,
   3,
   4,
-  2
+  2,
+  3
  ],
  "medidores_base": {
   "telecom": [
@@ -3252,21 +3254,13 @@
    "desc": "E-3 AWACS",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 26.26,
-   "lon": -80.0,
+   "lat": 26.9,
+   "lon": -79.76,
    "alt": 24800,
-   "visto_utc": "2026-12-23T01:55+00:00",
-   "dist_pr_km": 1643,
+   "visto_utc": "2026-12-23T02:00+00:00",
+   "dist_pr_km": 1660,
    "primera_vez_utc": "2026-12-15T22:10+00:00",
    "trazas": [
-    {
-     "lat": 26.58,
-     "lon": -79.83,
-     "t": "2026-12-23T00:20+00:00",
-     "rumbo": 16.0,
-     "nudos": 395.0,
-     "alt": 28975
-    },
     {
      "lat": 27.03,
      "lon": -80.15,
@@ -3306,6 +3300,14 @@
      "rumbo": 30.0,
      "nudos": 439.0,
      "alt": 24800
+    },
+    {
+     "lat": 26.9,
+     "lon": -79.76,
+     "t": "2026-12-23T02:00+00:00",
+     "rumbo": 20.0,
+     "nudos": 430.0,
+     "alt": 24800
     }
    ]
   },
@@ -3316,11 +3318,11 @@
    "desc": "",
    "clase": "militar",
    "pais": "Francia",
-   "lat": 15.86,
-   "lon": -61.4,
+   "lat": 15.67,
+   "lon": -61.34,
    "alt": 5425,
-   "visto_utc": "2026-12-23T01:55+00:00",
-   "dist_pr_km": 611,
+   "visto_utc": "2026-12-23T02:00+00:00",
+   "dist_pr_km": 626,
    "primera_vez_utc": "2026-12-18T20:40+00:00",
    "trazas": [
     {
@@ -3346,6 +3348,38 @@
      "rumbo": 164.31,
      "nudos": 125.7,
      "alt": 5425
+    },
+    {
+     "lat": 15.67,
+     "lon": -61.34,
+     "t": "2026-12-23T02:00+00:00",
+     "rumbo": 164.05,
+     "nudos": 123.8,
+     "alt": 5425
+    }
+   ]
+  },
+  {
+   "hex": "ae023c",
+   "callsign": "63-8888",
+   "tipo": "K35R",
+   "desc": "KC-135 (reabastecimiento)",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 27.93,
+   "lon": -82.33,
+   "alt": 4000,
+   "visto_utc": "2026-12-23T02:00+00:00",
+   "dist_pr_km": 1936,
+   "primera_vez_utc": "2026-12-23T02:00+00:00",
+   "trazas": [
+    {
+     "lat": 27.93,
+     "lon": -82.33,
+     "t": "2026-12-23T02:00+00:00",
+     "rumbo": 68.0,
+     "nudos": 268.0,
+     "alt": 4000
     }
    ]
   },
@@ -6432,21 +6466,6 @@
    "dist_pr_km": 1951,
    "primera_vez_utc": "2026-12-15T17:11+00:00",
    "trazas": []
-  },
-  {
-   "hex": "3b7544",
-   "callsign": "FAF4135",
-   "tipo": "A332",
-   "desc": "",
-   "clase": "militar",
-   "pais": "Francia",
-   "lat": 18.66,
-   "lon": -58.28,
-   "alt": 35000,
-   "visto_utc": "2026-12-15T20:30+00:00",
-   "dist_pr_km": 878,
-   "primera_vez_utc": "2026-12-08T16:40+00:00",
-   "trazas": []
   }
  ],
  "log_buques": [
@@ -6793,7 +6812,6 @@
   3,
   3,
   3,
-  3,
   1,
   1,
   1,
@@ -6930,6 +6948,7 @@
   1,
   1,
   2,
+  1,
   1
  ],
  "tfr_geo": {
@@ -12583,33 +12602,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "A1523": {
-   "t": "2026-12-22T02:00+00:00",
-   "alt": 556,
-   "pasos_90d": 246,
-   "prom_dia": 2.73,
-   "pasos_48h": 6,
-   "min_dia_90d": 17.1,
-   "min_dia_48h": 18.0
-  },
-  "A1522": {
-   "t": "2026-12-22T02:00+00:00",
-   "alt": 553,
-   "pasos_90d": 243,
-   "prom_dia": 2.7,
-   "pasos_48h": 5,
-   "min_dia_90d": 16.7,
-   "min_dia_48h": 16.5
-  },
-  "25724": {
-   "t": "2026-12-22T02:00+00:00",
-   "alt": 2090,
-   "pasos_90d": 531,
-   "prom_dia": 5.9,
-   "pasos_48h": 12,
-   "min_dia_90d": 155.5,
-   "min_dia_48h": 180.0
-  },
   "62903": {
    "t": "2026-12-22T02:10+00:00",
    "alt": 577,
@@ -16308,6 +16300,24 @@
    "pasos_48h": 7,
    "min_dia_90d": 31.9,
    "min_dia_48h": 32.5
+  },
+  "57727": {
+   "t": "2026-12-23T02:00+00:00",
+   "alt": 501,
+   "pasos_90d": 466,
+   "prom_dia": 5.18,
+   "pasos_48h": 10,
+   "min_dia_90d": 31.1,
+   "min_dia_48h": 31.5
+  },
+  "A1523": {
+   "t": "2026-12-23T02:00+00:00",
+   "alt": 548,
+   "pasos_90d": 244,
+   "prom_dia": 2.71,
+   "pasos_48h": 5,
+   "min_dia_90d": 16.6,
+   "min_dia_48h": 15.0
   }
  },
  "diseno": {
@@ -16315,7 +16325,7 @@
   "fecha": "2026-12-22T16:33+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-23T01:55+00:00",
+  "t": "2026-12-23T02:00+00:00",
   "embalses": {
    "lista": [
     {
@@ -16324,7 +16334,7 @@
      "principal": true,
      "nivel_m": 40.57,
      "cambio_24h_m": -0.13,
-     "medido_utc": "2026-12-22T23:45+00:00",
+     "medido_utc": "2026-12-23T00:30+00:00",
      "categoria": "ajustes",
      "categoria_txt": "Ajustes operacionales",
      "categoria_aaa": "ajustes",
@@ -16340,7 +16350,7 @@
      "principal": true,
      "nivel_m": 401.14,
      "cambio_24h_m": -0.02,
-     "medido_utc": "2026-12-22T23:45+00:00",
+     "medido_utc": "2026-12-23T00:45+00:00",
      "categoria": "observacion",
      "categoria_txt": "Observación",
      "categoria_aaa": "observacion",
@@ -16355,8 +16365,8 @@
      "municipio": "Patillas",
      "principal": true,
      "nivel_m": 62.1,
-     "cambio_24h_m": 0.02,
-     "medido_utc": "2026-12-22T23:45+00:00",
+     "cambio_24h_m": 0.03,
+     "medido_utc": "2026-12-23T00:45+00:00",
      "categoria": "observacion",
      "categoria_txt": "Observación",
      "categoria_aaa": "observacion",
@@ -16372,7 +16382,7 @@
      "principal": true,
      "nivel_m": 251.04,
      "cambio_24h_m": 0.02,
-     "medido_utc": "2026-12-22T23:45+00:00",
+     "medido_utc": "2026-12-23T00:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -16388,7 +16398,7 @@
      "principal": true,
      "nivel_m": 40.78,
      "cambio_24h_m": -0.03,
-     "medido_utc": "2026-12-22T23:45+00:00",
+     "medido_utc": "2026-12-23T00:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -16404,7 +16414,7 @@
      "principal": true,
      "nivel_m": 165.38,
      "cambio_24h_m": -0.05,
-     "medido_utc": "2026-12-22T23:45+00:00",
+     "medido_utc": "2026-12-23T00:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -16419,8 +16429,8 @@
      "municipio": "Arecibo",
      "principal": true,
      "nivel_m": 88.76,
-     "cambio_24h_m": 0.02,
-     "medido_utc": "2026-12-22T23:45+00:00",
+     "cambio_24h_m": 0.05,
+     "medido_utc": "2026-12-23T00:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -16434,15 +16444,15 @@
      "nombre": "Guajataca",
      "municipio": "Quebradillas",
      "principal": true,
-     "nivel_m": 195.7,
+     "nivel_m": 195.69,
      "cambio_24h_m": -0.03,
-     "medido_utc": "2026-12-22T23:25+00:00",
+     "medido_utc": "2026-12-23T00:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 1.7
+      "metros": 1.69
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50010800/"
     },
@@ -16468,7 +16478,7 @@
      "principal": false,
      "nivel_m": 52.57,
      "cambio_24h_m": 0.01,
-     "medido_utc": "2026-12-22T23:30+00:00",
+     "medido_utc": "2026-12-23T00:30+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -16479,15 +16489,15 @@
      "nombre": "Garzas",
      "municipio": "Adjuntas",
      "principal": false,
-     "nivel_m": 736.01,
-     "cambio_24h_m": 0.01,
-     "medido_utc": "2026-12-22T23:25+00:00",
+     "nivel_m": 736.0,
+     "cambio_24h_m": -0.0,
+     "medido_utc": "2026-12-23T00:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 2.97
+      "metros": 2.96
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50020100/"
     },
@@ -16497,7 +16507,7 @@
      "principal": false,
      "nivel_m": 103.3,
      "cambio_24h_m": -0.02,
-     "medido_utc": "2026-12-22T23:45+00:00",
+     "medido_utc": "2026-12-23T00:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -16513,7 +16523,7 @@
      "principal": false,
      "nivel_m": 443.93,
      "cambio_24h_m": 0.05,
-     "medido_utc": "2026-12-22T23:45+00:00",
+     "medido_utc": "2026-12-23T00:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -16527,9 +16537,9 @@
      "nombre": "Guineo",
      "municipio": "Orocovis",
      "principal": false,
-     "nivel_m": 902.43,
-     "cambio_24h_m": 0.0,
-     "medido_utc": "2026-12-22T23:45+00:00",
+     "nivel_m": 902.42,
+     "cambio_24h_m": -0.0,
+     "medido_utc": "2026-12-23T00:45+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -16540,15 +16550,15 @@
      "nombre": "Loco",
      "municipio": "Yauco",
      "principal": false,
-     "nivel_m": 69.73,
-     "cambio_24h_m": 0.1,
-     "medido_utc": "2026-12-22T23:45+00:00",
+     "nivel_m": 69.76,
+     "cambio_24h_m": 0.09,
+     "medido_utc": "2026-12-23T00:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 0.25
+      "metros": 0.27
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50128900/"
     },
@@ -16556,15 +16566,15 @@
      "nombre": "Lucchetti",
      "municipio": "Yauco",
      "principal": false,
-     "nivel_m": 171.68,
+     "nivel_m": 171.67,
      "cambio_24h_m": -0.14,
-     "medido_utc": "2026-12-22T23:45+00:00",
+     "medido_utc": "2026-12-23T00:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 0.99
+      "metros": 0.98
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50125780/"
     },
@@ -16574,7 +16584,7 @@
      "principal": false,
      "nivel_m": 736.23,
      "cambio_24h_m": 0.0,
-     "medido_utc": "2026-12-22T23:45+00:00",
+     "medido_utc": "2026-12-23T00:45+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -16587,7 +16597,7 @@
      "principal": false,
      "nivel_m": 28.77,
      "cambio_24h_m": 0.0,
-     "medido_utc": "2026-12-22T23:20+00:00",
+     "medido_utc": "2026-12-23T00:30+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -16600,7 +16610,7 @@
      "principal": false,
      "nivel_m": 148.16,
      "cambio_24h_m": -0.01,
-     "medido_utc": "2026-12-22T23:15+00:00",
+     "medido_utc": "2026-12-23T00:15+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
