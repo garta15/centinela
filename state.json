@@ -3065,7 +3065,6 @@
  "mil_caribe": [
   0,
   0,
-  0,
   1,
   0,
   0,
@@ -3158,6 +3157,7 @@
   3,
   2,
   2,
+  1,
   1
  ],
  "medidores_base": {
@@ -3250,21 +3250,13 @@
    "desc": "E-3 AWACS",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 26.51,
-   "lon": -80.32,
+   "lat": 26.58,
+   "lon": -79.83,
    "alt": 28975,
-   "visto_utc": "2026-12-23T00:10+00:00",
-   "dist_pr_km": 1684,
+   "visto_utc": "2026-12-23T00:20+00:00",
+   "dist_pr_km": 1647,
    "primera_vez_utc": "2026-12-15T22:10+00:00",
    "trazas": [
-    {
-     "lat": 26.93,
-     "lon": -80.19,
-     "t": "2026-12-22T23:15+00:00",
-     "rumbo": 196.0,
-     "nudos": 367.0,
-     "alt": 29025
-    },
     {
      "lat": 26.12,
      "lon": -80.13,
@@ -3303,6 +3295,14 @@
      "t": "2026-12-23T00:10+00:00",
      "rumbo": 196.0,
      "nudos": 351.0,
+     "alt": 28975
+    },
+    {
+     "lat": 26.58,
+     "lon": -79.83,
+     "t": "2026-12-23T00:20+00:00",
+     "rumbo": 16.0,
+     "nudos": 395.0,
      "alt": 28975
     }
    ]
@@ -6762,11 +6762,11 @@
   "6/4879": "2026-12-22T16:10+00:00",
   "6/4918": "2026-12-22T19:25+00:00",
   "6/4917": "2026-12-22T19:25+00:00",
-  "6/4932": "2026-12-22T21:01+00:00"
+  "6/4932": "2026-12-22T21:01+00:00",
+  "6/4971": "2026-12-23T00:20+00:00"
  },
  "tfr_base": [
   2,
-  2,
   3,
   3,
   3,
@@ -6907,6 +6907,7 @@
   2,
   2,
   2,
+  1,
   1,
   1
  ],
@@ -12411,11 +12412,107 @@
    "motivo": "Temporary flight restrictions for VIP Movement",
    "texto": "!FDC 6/4932 ZLC MT..AIRSPACE BELGRADE, MT..BIG SKY, MT..TEMPORARY FLIGHT RESTRICTIONS. DECEMBER 22-27, 2026 LOCAL. THIS NOTAM REPLACES NOTAM 6/4460 DUE TO CHANGE IN TIMES. PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. ANY OF THE FOLLOWING ADDITIONAL ACTIONS MAY ALSO BE TAKEN AGAINST A PILOT WHO DOES NOT COMPLY WITH THE RQMNTS OR ANY SPECIAL INSTRUCTIONS OR PROC ANNOUNCED IN THIS NOTAM:\nA) THE FAA MAY TAKE ADMINISTRATIVE ACTION, INCLUDING IMPOSING CIVIL PENALTIES AND THE SUSPENSION OR REVOCATION OF AIRMEN CERTIFICATES; OR \nB) THE UNITED STATES GOVERNMENT MAY PURSUE CRIMINAL CHARGES, INCLUDING CHARGES UNDER 49 USC SECTION 46307; OR \nC) THE UNITED STATES GOVERNMENT MAY USE DEADLY FORCE AGAINST THE AIRBORNE ACFT, IF IT IS DETERMINED THAT THE ACFT POSES AN IMMINENT SECURITY THREAT. \nPURSUANT TO 14 CFR 91.141, ALL ACFT FLT OPS INCLUDING REMOTE CONTROLLED ACFT OPS ARE PROHIBITED: WI AN AREA DEFINED AS 5NM RADIUS OF 454638N1110901W (BZN134000.5) SFC-4999FT AGL E",
    "altitud": ""
+  },
+  "6/4971": {
+   "areas": [
+    {
+     "tipo": "poligono",
+     "puntos": [
+      [
+       60.95722222,
+       -149.11916667
+      ],
+      [
+       60.97833333,
+       -149.08222222
+      ],
+      [
+       60.96111111,
+       -149.04694444
+      ],
+      [
+       60.94277778,
+       -149.09472222
+      ],
+      [
+       60.95722222,
+       -149.11916667
+      ],
+      [
+       60.95722222,
+       -149.11916667
+      ],
+      [
+       60.95722222,
+       -149.11916667
+      ],
+      [
+       60.95722222,
+       -149.11916667
+      ],
+      [
+       60.95722222,
+       -149.11916667
+      ],
+      [
+       60.97833333,
+       -149.08222222
+      ],
+      [
+       60.97833333,
+       -149.08222222
+      ],
+      [
+       60.97833333,
+       -149.08222222
+      ],
+      [
+       60.97833333,
+       -149.08222222
+      ],
+      [
+       60.96111111,
+       -149.04694444
+      ],
+      [
+       60.96111111,
+       -149.04694444
+      ],
+      [
+       60.96111111,
+       -149.04694444
+      ],
+      [
+       60.96111111,
+       -149.04694444
+      ],
+      [
+       60.94277778,
+       -149.09472222
+      ],
+      [
+       60.94277778,
+       -149.09472222
+      ],
+      [
+       60.94277778,
+       -149.09472222
+      ],
+      [
+       60.94277778,
+       -149.09472222
+      ]
+     ]
+    }
+   ],
+   "motivo": "Temporary flight restrictions",
+   "texto": "!FDC 6/4971 ZAN AK..AIRSPACE ANCHORAGE, AK..TEMPORARY FLIGHT RESTRICTION. PURSUANT TO 14 CFR SECTION 91.137(A)(1), TEMPORARY FLIGHT RESTRICTIONS ARE IN EFFECT WI AN AREA DEFINED AS 605726N1490709W (TED099028) TO 605842N1490456W (TED096028) TO 605740N1490249W (TED097029) TO 605634N1490541W (TED100029) TO THE POINT OF ORIGIN SFC-6000FT MSL EFFECTIVE 2612231600 UTC UNTIL 2612231900 UTC. ONLY RELIEF ACFT OPS ARE AUTH IN THE AIRSPACE THE ANCHORAGE /ZAN/ ARTCC, TEL 907-269-1103, IS THE CDN FAC. 2612231600-2612231900",
+   "altitud": "From the surface  up to and including 6000 feet MSL"
   }
  },
  "log_buques_ais": {},
  "defcon_cache": {
-  "t": "2026-12-22T23:15+00:00",
+  "t": "2026-12-23T00:20+00:00",
   "d": {
    "defcon": 3,
    "codigo": "Round House",
@@ -12438,35 +12535,17 @@
    },
    "motivo": "U.S.-Iran Ceasefire, Blockade & Nuclear Standoff",
    "ult_24h": {
-    "Militar": 33,
-    "Ciber": 9,
-    "Terrorismo": 2,
-    "Diplomático": 5
+    "Militar": 35,
+    "Ciber": 5,
+    "Terrorismo": 1,
+    "Diplomático": 6
    },
-   "cambio": "Dec 22, 2026",
-   "leido_utc": "2026-12-22T23:15+00:00"
+   "cambio": "Dec 23, 2026",
+   "leido_utc": "2026-12-23T00:20+00:00"
   }
  },
  "med_ver": 4,
  "sat_pasos": {
-  "23792": {
-   "t": "2026-12-22T00:20+00:00",
-   "alt": 1425,
-   "pasos_90d": 352,
-   "prom_dia": 3.91,
-   "pasos_48h": 8,
-   "min_dia_90d": 52.4,
-   "min_dia_48h": 54.0
-  },
-  "65578": {
-   "t": "2026-12-22T00:20+00:00",
-   "alt": 951,
-   "pasos_90d": 308,
-   "prom_dia": 3.42,
-   "pasos_48h": 6,
-   "min_dia_90d": 33.1,
-   "min_dia_48h": 31.0
-  },
   "36415": {
    "t": "2026-12-22T00:30+00:00",
    "alt": 980,
@@ -16156,6 +16235,60 @@
    "pasos_48h": 8,
    "min_dia_90d": 33.1,
    "min_dia_48h": 33.5
+  },
+  "55861": {
+   "t": "2026-12-23T00:20+00:00",
+   "alt": 352,
+   "pasos_90d": 186,
+   "prom_dia": 2.07,
+   "pasos_48h": 5,
+   "min_dia_90d": 9.1,
+   "min_dia_48h": 7.5
+  },
+  "36414": {
+   "t": "2026-12-23T00:20+00:00",
+   "alt": 846,
+   "pasos_90d": 309,
+   "prom_dia": 3.43,
+   "pasos_48h": 8,
+   "min_dia_90d": 32.0,
+   "min_dia_48h": 35.5
+  },
+  "20830": {
+   "t": "2026-12-23T00:20+00:00",
+   "alt": 21376,
+   "pasos_90d": 107,
+   "prom_dia": 1.19,
+   "pasos_48h": 2,
+   "min_dia_90d": 426.2,
+   "min_dia_48h": 267.5
+  },
+  "65568": {
+   "t": "2026-12-23T00:20+00:00",
+   "alt": 967,
+   "pasos_90d": 298,
+   "prom_dia": 3.31,
+   "pasos_48h": 7,
+   "min_dia_90d": 32.9,
+   "min_dia_48h": 35.5
+  },
+  "65574": {
+   "t": "2026-12-23T00:20+00:00",
+   "alt": 962,
+   "pasos_90d": 311,
+   "prom_dia": 3.46,
+   "pasos_48h": 7,
+   "min_dia_90d": 33.7,
+   "min_dia_48h": 34.0
+  },
+  "65579": {
+   "t": "2026-12-23T00:20+00:00",
+   "alt": 957,
+   "pasos_90d": 306,
+   "prom_dia": 3.4,
+   "pasos_48h": 6,
+   "min_dia_90d": 33.4,
+   "min_dia_48h": 31.5
   }
  },
  "diseno": {
@@ -16163,7 +16296,7 @@
   "fecha": "2026-12-22T16:33+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-23T00:10+00:00",
+  "t": "2026-12-23T00:20+00:00",
   "embalses": {
    "lista": [
     {
