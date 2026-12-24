@@ -1,7 +1,5 @@
 {
  "enviadas": {
-  "a006a0f087d7": "2026-12-17T01:00:39+00:00",
-  "d020e39f74ec": "2026-12-17T01:00:39+00:00",
   "9c4f40201a2f": "2026-12-17T02:01:00+00:00",
   "aa1976a15d20": "2026-12-17T03:00:42+00:00",
   "1443abd132f5": "2026-12-17T04:00:35+00:00",
@@ -52,9 +50,41 @@
   "bd26c9498cf6": "2026-12-23T15:07:41+00:00",
   "407fb9ee6937": "2026-12-23T15:07:41+00:00",
   "f75c64a46c06": "2026-12-23T16:00:44+00:00",
-  "9432dee45c7d": "2026-12-24T00:00:49+00:00"
+  "9432dee45c7d": "2026-12-24T00:00:49+00:00",
+  "7e37b02bb968": "2026-12-24T01:13:04+00:00",
+  "737f888fedea": "2026-12-24T01:13:04+00:00"
  },
  "historial": [
+  {
+   "id": "737f888fedea",
+   "fuente": "Energía PR",
+   "categoria": "Energía PR",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "Electricidad en Puerto Rico: Relevos de carga o apagones amplios",
+   "detalle": "Avanza la reorganización de la matriz de LUMA Energy con otra empresa canadiense",
+   "lat": null,
+   "lon": null,
+   "url": "https://miluma.lumapr.com/outages/outageMap",
+   "alcance": "familia",
+   "seccion": "pr",
+   "hora_utc": "2026-12-24T01:13:04+00:00"
+  },
+  {
+   "id": "7e37b02bb968",
+   "fuente": "IODA",
+   "categoria": "Internet",
+   "nivel": 4,
+   "nivel_txt": "CRÍTICO",
+   "titulo": "Caída de internet en Puerto Rico: -84% (merit-nt)",
+   "detalle": "Medido por IODA (Georgia Tech) en las últimas 3 h.",
+   "lat": null,
+   "lon": null,
+   "url": "https://ioda.inetintel.cc.gatech.edu/country/PR",
+   "alcance": "familia",
+   "seccion": "pr",
+   "hora_utc": "2026-12-24T01:13:04+00:00"
+  },
   {
    "id": "9432dee45c7d",
    "fuente": "Embalses (USGS + AAA)",
@@ -3024,41 +3054,10 @@
    "alcance": "global",
    "seccion": "eeuu",
    "hora_utc": "2026-12-12T16:00:36+00:00"
-  },
-  {
-   "id": "f14610b74eef",
-   "fuente": "FAA NAS (oficial)",
-   "categoria": "Espacio aéreo",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "Ground stop o cierre por motivo de seguridad/comunicaciones: FLL",
-   "detalle": "!FLL 12/108 FLL AD AP CLSD TO TRANSIENT ACFT EXC 48HR PPR CTC FBO NATIONAL JETS 954-359-9900, FOUNTAINBLEAU AVIATION 954",
-   "lat": null,
-   "lon": null,
-   "url": "https://nasstatus.faa.gov/",
-   "alcance": "global",
-   "seccion": "eeuu",
-   "hora_utc": "2026-12-12T15:09:36+00:00"
-  },
-  {
-   "id": "7b08a4b45dbb",
-   "fuente": "FAA NAS (oficial)",
-   "categoria": "Espacio aéreo",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "Ground stop o cierre por motivo de seguridad/comunicaciones: FLL",
-   "detalle": "!FLL 12/108 FLL AD AP CLSD TO TRANSIENT ACFT EXC 48HR PPR CTC FBO NATIONAL JETS 954-359-9900, FOUNTAINBLEAU AVIATION 954",
-   "lat": null,
-   "lon": null,
-   "url": "https://nasstatus.faa.gov/",
-   "alcance": "global",
-   "seccion": "eeuu",
-   "hora_utc": "2026-12-12T14:00:43+00:00"
   }
  ],
- "ultimo_nivel": 2,
+ "ultimo_nivel": 4,
  "mil_caribe": [
-  1,
   0,
   0,
   4,
@@ -3153,7 +3152,8 @@
   2,
   3,
   2,
-  1
+  1,
+  2
  ],
  "medidores_base": {
   "telecom": [
@@ -3245,21 +3245,13 @@
    "desc": "",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 27.2,
-   "lon": -81.8,
-   "alt": 26975,
-   "visto_utc": "2026-12-24T00:50+00:00",
-   "dist_pr_km": 1850,
+   "lat": 27.53,
+   "lon": -83.13,
+   "alt": 32000,
+   "visto_utc": "2026-12-24T01:13+00:00",
+   "dist_pr_km": 1982,
    "primera_vez_utc": "2026-12-23T22:25+00:00",
    "trazas": [
-    {
-     "lat": 24.31,
-     "lon": -78.29,
-     "t": "2026-12-23T22:34+00:00",
-     "rumbo": 302.24,
-     "nudos": 262.5,
-     "alt": 26000
-    },
     {
      "lat": 25.24,
      "lon": -79.93,
@@ -3299,6 +3291,78 @@
      "rumbo": 335.24,
      "nudos": 241.2,
      "alt": 26975
+    },
+    {
+     "lat": 27.53,
+     "lon": -83.13,
+     "t": "2026-12-24T01:13+00:00",
+     "rumbo": 270.23,
+     "nudos": 244.0,
+     "alt": 32000
+    }
+   ]
+  },
+  {
+   "hex": "0be2b0",
+   "callsign": "EAGLE19",
+   "tipo": "B350",
+   "desc": "",
+   "clase": "militar",
+   "pais": "Jamaica",
+   "lat": 17.93,
+   "lon": -76.78,
+   "alt": "ground",
+   "visto_utc": "2026-12-24T01:13+00:00",
+   "dist_pr_km": 1077,
+   "primera_vez_utc": "2026-12-04T18:40+00:00",
+   "trazas": [
+    {
+     "lat": 17.64,
+     "lon": -76.55,
+     "t": "2026-12-23T23:30+00:00",
+     "rumbo": 300.79,
+     "nudos": 170.0,
+     "alt": 10075
+    },
+    {
+     "lat": 17.92,
+     "lon": -76.84,
+     "t": "2026-12-23T23:53+00:00",
+     "rumbo": 284.2,
+     "nudos": 171.2,
+     "alt": 1625
+    },
+    {
+     "lat": 17.93,
+     "lon": -76.78,
+     "t": "2026-12-24T00:00+00:00",
+     "rumbo": 101.25,
+     "nudos": 9.2,
+     "alt": "ground"
+    },
+    {
+     "lat": 17.94,
+     "lon": -76.77,
+     "t": "2026-12-24T00:10+00:00",
+     "rumbo": null,
+     "nudos": 0.0,
+     "alt": "ground"
+    },
+    {
+     "lat": 17.94,
+     "lon": -76.78,
+     "t": "2026-12-24T00:20+00:00",
+     "rumbo": null,
+     "nudos": 0.0,
+     "alt": "ground"
+    },
+    {
+     "lat": 17.93,
+     "lon": -76.78,
+     "t": "2026-12-24T01:13+00:00",
+     "rumbo": 168.75,
+     "nudos": 12.8,
+     "alt": "ground"
     }
    ]
   },
@@ -3362,70 +3426,6 @@
      "t": "2026-12-24T00:43+00:00",
      "rumbo": 86.46,
      "nudos": 95.0,
-     "alt": "ground"
-    }
-   ]
-  },
-  {
-   "hex": "0be2b0",
-   "callsign": "EAGLE19",
-   "tipo": "B350",
-   "desc": "",
-   "clase": "militar",
-   "pais": "Jamaica",
-   "lat": 17.94,
-   "lon": -76.78,
-   "alt": "ground",
-   "visto_utc": "2026-12-24T00:20+00:00",
-   "dist_pr_km": 1077,
-   "primera_vez_utc": "2026-12-04T18:40+00:00",
-   "trazas": [
-    {
-     "lat": 17.45,
-     "lon": -76.22,
-     "t": "2026-12-23T23:23+00:00",
-     "rumbo": 301.02,
-     "nudos": 172.7,
-     "alt": 10075
-    },
-    {
-     "lat": 17.64,
-     "lon": -76.55,
-     "t": "2026-12-23T23:30+00:00",
-     "rumbo": 300.79,
-     "nudos": 170.0,
-     "alt": 10075
-    },
-    {
-     "lat": 17.92,
-     "lon": -76.84,
-     "t": "2026-12-23T23:53+00:00",
-     "rumbo": 284.2,
-     "nudos": 171.2,
-     "alt": 1625
-    },
-    {
-     "lat": 17.93,
-     "lon": -76.78,
-     "t": "2026-12-24T00:00+00:00",
-     "rumbo": 101.25,
-     "nudos": 9.2,
-     "alt": "ground"
-    },
-    {
-     "lat": 17.94,
-     "lon": -76.77,
-     "t": "2026-12-24T00:10+00:00",
-     "rumbo": null,
-     "nudos": 0.0,
-     "alt": "ground"
-    },
-    {
-     "lat": 17.94,
-     "lon": -76.78,
-     "t": "2026-12-24T00:20+00:00",
-     "rumbo": null,
-     "nudos": 0.0,
      "alt": "ground"
     }
    ]
@@ -3499,16 +3499,7 @@
    "visto_utc": "2026-12-23T21:52+00:00",
    "dist_pr_km": 1577,
    "primera_vez_utc": "2026-12-22T17:28+00:00",
-   "trazas": [
-    {
-     "lat": 25.68,
-     "lon": -79.61,
-     "t": "2026-12-23T21:52+00:00",
-     "rumbo": 281.13,
-     "nudos": 191.6,
-     "alt": 1225
-    }
-   ]
+   "trazas": []
   },
   {
    "hex": "e40090",
@@ -3523,16 +3514,7 @@
    "visto_utc": "2026-12-23T21:52+00:00",
    "dist_pr_km": 87,
    "primera_vez_utc": "2026-11-24T17:20+00:00",
-   "trazas": [
-    {
-     "lat": 19.0,
-     "lon": -66.59,
-     "t": "2026-12-23T21:52+00:00",
-     "rumbo": 304.59,
-     "nudos": 422.7,
-     "alt": 28000
-    }
-   ]
+   "trazas": []
   },
   {
    "hex": "3b7b7e",
@@ -6793,7 +6775,6 @@
   2,
   2,
   2,
-  2,
   1,
   1,
   1,
@@ -6827,6 +6808,7 @@
   1,
   1,
   2,
+  1,
   1,
   1,
   1,
@@ -11988,114 +11970,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "25364": {
-   "t": "2026-12-23T00:53+00:00",
-   "alt": 1664,
-   "pasos_90d": 371,
-   "prom_dia": 4.12,
-   "pasos_48h": 8,
-   "min_dia_90d": 62.8,
-   "min_dia_48h": 60.0
-  },
-  "53524": {
-   "t": "2026-12-23T00:53+00:00",
-   "alt": 452,
-   "pasos_90d": 431,
-   "prom_dia": 4.79,
-   "pasos_48h": 10,
-   "min_dia_90d": 26.6,
-   "min_dia_48h": 27.0
-  },
-  "27464": {
-   "t": "2026-12-23T00:53+00:00",
-   "alt": 1508,
-   "pasos_90d": 361,
-   "prom_dia": 4.01,
-   "pasos_48h": 9,
-   "min_dia_90d": 55.8,
-   "min_dia_48h": 60.0
-  },
-  "20061": {
-   "t": "2026-12-23T00:53+00:00",
-   "alt": 21275,
-   "pasos_90d": 105,
-   "prom_dia": 1.17,
-   "pasos_48h": 2,
-   "min_dia_90d": 434.0,
-   "min_dia_48h": 295.0
-  },
-  "66647": {
-   "t": "2026-12-23T01:13+00:00",
-   "alt": 1501,
-   "pasos_90d": 357,
-   "prom_dia": 3.97,
-   "pasos_48h": 9,
-   "min_dia_90d": 55.3,
-   "min_dia_48h": 59.5
-  },
-  "22185": {
-   "t": "2026-12-23T01:13+00:00",
-   "alt": 1409,
-   "pasos_90d": 351,
-   "prom_dia": 3.9,
-   "pasos_48h": 7,
-   "min_dia_90d": 51.7,
-   "min_dia_48h": 49.5
-  },
-  "39485": {
-   "t": "2026-12-23T01:13+00:00",
-   "alt": 1526,
-   "pasos_90d": 360,
-   "prom_dia": 4.0,
-   "pasos_48h": 8,
-   "min_dia_90d": 56.1,
-   "min_dia_48h": 57.5
-  },
-  "44451": {
-   "t": "2026-12-23T01:13+00:00",
-   "alt": 558,
-   "pasos_90d": 509,
-   "prom_dia": 5.66,
-   "pasos_48h": 11,
-   "min_dia_90d": 36.5,
-   "min_dia_48h": 36.5
-  },
-  "54042": {
-   "t": "2026-12-23T01:13+00:00",
-   "alt": 482,
-   "pasos_90d": 450,
-   "prom_dia": 5.0,
-   "pasos_48h": 9,
-   "min_dia_90d": 29.3,
-   "min_dia_48h": 30.0
-  },
-  "20692": {
-   "t": "2026-12-23T01:13+00:00",
-   "alt": 1259,
-   "pasos_90d": 395,
-   "prom_dia": 4.39,
-   "pasos_48h": 9,
-   "min_dia_90d": 48.3,
-   "min_dia_48h": 49.0
-  },
-  "64202": {
-   "t": "2026-12-23T01:13+00:00",
-   "alt": 20161,
-   "pasos_90d": 91,
-   "prom_dia": 1.01,
-   "pasos_48h": 2,
-   "min_dia_90d": 424.4,
-   "min_dia_48h": 425.0
-  },
-  "28190": {
-   "t": "2026-12-23T01:13+00:00",
-   "alt": 19925,
-   "pasos_90d": 91,
-   "prom_dia": 1.01,
-   "pasos_48h": 2,
-   "min_dia_90d": 464.1,
-   "min_dia_48h": 467.5
-  },
   "26987": {
    "t": "2026-12-23T01:22+00:00",
    "alt": 19148,
@@ -15047,6 +14921,60 @@
    "pasos_48h": 9,
    "min_dia_90d": 54.6,
    "min_dia_48h": 55.5
+  },
+  "53524": {
+   "t": "2026-12-24T01:13+00:00",
+   "alt": 452,
+   "pasos_90d": 433,
+   "prom_dia": 4.81,
+   "pasos_48h": 9,
+   "min_dia_90d": 26.9,
+   "min_dia_48h": 27.0
+  },
+  "66649": {
+   "t": "2026-12-24T01:13+00:00",
+   "alt": 1509,
+   "pasos_90d": 358,
+   "prom_dia": 3.98,
+   "pasos_48h": 9,
+   "min_dia_90d": 55.5,
+   "min_dia_48h": 58.0
+  },
+  "20550": {
+   "t": "2026-12-24T01:13+00:00",
+   "alt": 1481,
+   "pasos_90d": 366,
+   "prom_dia": 4.07,
+   "pasos_48h": 8,
+   "min_dia_90d": 56.7,
+   "min_dia_48h": 57.0
+  },
+  "64202": {
+   "t": "2026-12-24T01:13+00:00",
+   "alt": 20161,
+   "pasos_90d": 91,
+   "prom_dia": 1.01,
+   "pasos_48h": 2,
+   "min_dia_90d": 424.5,
+   "min_dia_48h": 430.0
+  },
+  "20692": {
+   "t": "2026-12-24T01:13+00:00",
+   "alt": 396,
+   "pasos_90d": 188,
+   "prom_dia": 2.09,
+   "pasos_48h": 4,
+   "min_dia_90d": 11.1,
+   "min_dia_48h": 10.0
+  },
+  "28190": {
+   "t": "2026-12-24T01:13+00:00",
+   "alt": 19919,
+   "pasos_90d": 91,
+   "prom_dia": 1.01,
+   "pasos_48h": 2,
+   "min_dia_90d": 464.2,
+   "min_dia_48h": 465.0
   }
  },
  "diseno": {
@@ -15054,7 +14982,7 @@
   "fecha": "2026-12-22T16:33+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-24T00:50+00:00",
+  "t": "2026-12-24T01:13+00:00",
   "embalses": {
    "lista": [
     {
