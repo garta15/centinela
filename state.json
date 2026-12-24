@@ -61,9 +61,41 @@
   "2762ac0962a5": "2026-12-24T16:03:05+00:00",
   "a36bb7bef03e": "2026-12-24T17:02:58+00:00",
   "0e2389508408": "2026-12-24T17:10:51+00:00",
-  "be11bb6a7ccf": "2026-12-24T17:10:51+00:00"
+  "be11bb6a7ccf": "2026-12-24T17:10:51+00:00",
+  "581f6ba98dd1": "2026-12-24T18:03:03+00:00",
+  "9921e7533cd8": "2026-12-24T18:03:03+00:00"
  },
  "historial": [
+  {
+   "id": "9921e7533cd8",
+   "fuente": "Energía PR",
+   "categoria": "Energía PR",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "Electricidad en Puerto Rico: Relevos de carga o apagones amplios",
+   "detalle": "AEE y AAPP acusan a LUMA Energy de retener información financiera tras inicio de proceso de salida",
+   "lat": null,
+   "lon": null,
+   "url": "https://miluma.lumapr.com/outages/outageMap",
+   "alcance": "familia",
+   "seccion": "pr",
+   "hora_utc": "2026-12-24T18:03:03+00:00"
+  },
+  {
+   "id": "581f6ba98dd1",
+   "fuente": "IODA",
+   "categoria": "Internet",
+   "nivel": 4,
+   "nivel_txt": "CRÍTICO",
+   "titulo": "Caída de internet en Puerto Rico: -80% (merit-nt)",
+   "detalle": "Medido por IODA (Georgia Tech) en las últimas 3 h.",
+   "lat": null,
+   "lon": null,
+   "url": "https://ioda.inetintel.cc.gatech.edu/country/PR",
+   "alcance": "familia",
+   "seccion": "pr",
+   "hora_utc": "2026-12-24T18:03:03+00:00"
+  },
   {
    "id": "be11bb6a7ccf",
    "fuente": "Energía PR",
@@ -3033,36 +3065,6 @@
    "alcance": "global",
    "seccion": "eeuu",
    "hora_utc": "2026-12-13T11:00:46+00:00"
-  },
-  {
-   "id": "6da2fd3f02c5",
-   "fuente": "FAA NAS (oficial)",
-   "categoria": "Espacio aéreo",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "Ground stop o cierre por motivo de seguridad/comunicaciones: FLL",
-   "detalle": "!FLL 12/108 FLL AD AP CLSD TO TRANSIENT ACFT EXC 48HR PPR CTC FBO NATIONAL JETS 954-359-9900, FOUNTAINBLEAU AVIATION 954",
-   "lat": null,
-   "lon": null,
-   "url": "https://nasstatus.faa.gov/",
-   "alcance": "global",
-   "seccion": "eeuu",
-   "hora_utc": "2026-12-13T10:00:37+00:00"
-  },
-  {
-   "id": "6981dbae28d2",
-   "fuente": "FAA NAS (oficial)",
-   "categoria": "Espacio aéreo",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "Ground stop o cierre por motivo de seguridad/comunicaciones: FLL",
-   "detalle": "!FLL 12/108 FLL AD AP CLSD TO TRANSIENT ACFT EXC 48HR PPR CTC FBO NATIONAL JETS 954-359-9900, FOUNTAINBLEAU AVIATION 954",
-   "lat": null,
-   "lon": null,
-   "url": "https://nasstatus.faa.gov/",
-   "alcance": "global",
-   "seccion": "eeuu",
-   "hora_utc": "2026-12-13T09:00:41+00:00"
   }
  ],
  "ultimo_nivel": 4,
@@ -3074,7 +3076,6 @@
   1,
   1,
   1,
-  1,
   0,
   0,
   0,
@@ -3162,7 +3163,8 @@
   1,
   1,
   1,
-  1
+  1,
+  0
  ],
  "medidores_base": {
   "telecom": [
@@ -6676,7 +6678,6 @@
   1,
   1,
   1,
-  1,
   2,
   2,
   2,
@@ -6777,6 +6778,7 @@
   1,
   1,
   1,
+  2,
   2,
   2,
   2,
@@ -11896,33 +11898,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "37152": {
-   "t": "2026-12-23T18:00+00:00",
-   "alt": 1508,
-   "pasos_90d": 357,
-   "prom_dia": 3.97,
-   "pasos_48h": 9,
-   "min_dia_90d": 55.5,
-   "min_dia_48h": 59.5
-  },
-  "21106": {
-   "t": "2026-12-23T18:00+00:00",
-   "alt": 1470,
-   "pasos_90d": 370,
-   "prom_dia": 4.11,
-   "pasos_48h": 8,
-   "min_dia_90d": 56.1,
-   "min_dia_48h": 57.0
-  },
-  "21949": {
-   "t": "2026-12-23T18:00+00:00",
-   "alt": 787,
-   "pasos_90d": 283,
-   "prom_dia": 3.14,
-   "pasos_48h": 6,
-   "min_dia_90d": 26.0,
-   "min_dia_48h": 26.0
-  },
   "41026": {
    "t": "2026-12-23T18:20+00:00",
    "alt": 489,
@@ -14613,6 +14588,24 @@
    "pasos_48h": 10,
    "min_dia_90d": 31.3,
    "min_dia_48h": 29.0
+  },
+  "24727": {
+   "t": "2026-12-24T18:03+00:00",
+   "alt": 1421,
+   "pasos_90d": 350,
+   "prom_dia": 3.89,
+   "pasos_48h": 7,
+   "min_dia_90d": 52.0,
+   "min_dia_48h": 50.5
+  },
+  "21949": {
+   "t": "2026-12-24T18:03+00:00",
+   "alt": 799,
+   "pasos_90d": 286,
+   "prom_dia": 3.18,
+   "pasos_48h": 6,
+   "min_dia_90d": 26.5,
+   "min_dia_48h": 26.0
   }
  },
  "diseno": {
@@ -14620,7 +14613,7 @@
   "fecha": "2026-12-22T16:33+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-24T17:57+00:00",
+  "t": "2026-12-24T18:03+00:00",
   "embalses": {
    "lista": [
     {
