@@ -3072,7 +3072,6 @@
  "ultimo_nivel": 2,
  "mil_caribe": [
   0,
-  0,
   1,
   1,
   2,
@@ -3166,6 +3165,7 @@
   0,
   0,
   0,
+  1,
   1
  ],
  "medidores_base": {
@@ -3259,16 +3259,24 @@
    "clase": "militar",
    "pais": "Jamaica",
    "lat": 17.94,
-   "lon": -76.77,
+   "lon": -76.8,
    "alt": "ground",
-   "visto_utc": "2026-12-24T20:00+00:00",
-   "dist_pr_km": 1077,
+   "visto_utc": "2026-12-24T20:10+00:00",
+   "dist_pr_km": 1079,
    "primera_vez_utc": "2026-12-04T18:40+00:00",
    "trazas": [
     {
      "lat": 17.94,
      "lon": -76.77,
      "t": "2026-12-24T20:00+00:00",
+     "rumbo": null,
+     "nudos": 0.0,
+     "alt": "ground"
+    },
+    {
+     "lat": 17.94,
+     "lon": -76.8,
+     "t": "2026-12-24T20:10+00:00",
      "rumbo": null,
      "nudos": 0.0,
      "alt": "ground"
@@ -3314,14 +3322,6 @@
    "primera_vez_utc": "2026-12-18T20:40+00:00",
    "trazas": [
     {
-     "lat": 16.02,
-     "lon": -61.56,
-     "t": "2026-12-24T17:02+00:00",
-     "rumbo": 194.79,
-     "nudos": 129.3,
-     "alt": 1975
-    },
-    {
      "lat": 16.11,
      "lon": -61.54,
      "t": "2026-12-24T17:52+00:00",
@@ -3353,14 +3353,6 @@
    "dist_pr_km": 1138,
    "primera_vez_utc": "2026-11-24T17:20+00:00",
    "trazas": [
-    {
-     "lat": 22.62,
-     "lon": -79.82,
-     "t": "2026-12-24T17:10+00:00",
-     "rumbo": 97.36,
-     "nudos": 492.1,
-     "alt": 33000
-    },
     {
      "lat": 22.21,
      "lon": -76.63,
@@ -6420,7 +6412,6 @@
   }
  ],
  "tfr_vistos": {
-  "6/9722": "2026-11-24T20:05+00:00",
   "6/9741": "2026-11-25T01:14+00:00",
   "6/9740": "2026-11-25T01:14+00:00",
   "6/9736": "2026-11-25T01:14+00:00",
@@ -6645,7 +6636,6 @@
   1,
   1,
   1,
-  1,
   2,
   2,
   2,
@@ -6746,6 +6736,7 @@
   1,
   1,
   1,
+  2,
   2,
   2,
   2,
@@ -11875,15 +11866,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "35500": {
-   "t": "2026-12-23T20:02+00:00",
-   "alt": 1520,
-   "pasos_90d": 358,
-   "prom_dia": 3.98,
-   "pasos_48h": 7,
-   "min_dia_90d": 56.0,
-   "min_dia_48h": 53.5
-  },
   "37753": {
    "t": "2026-12-23T20:11+00:00",
    "alt": 19969,
@@ -14592,6 +14574,24 @@
    "pasos_48h": 0,
    "min_dia_90d": 475.3,
    "min_dia_48h": 1440.0
+  },
+  "03229": {
+   "t": "2026-12-24T20:10+00:00",
+   "alt": 618,
+   "pasos_90d": 259,
+   "prom_dia": 2.88,
+   "pasos_48h": 6,
+   "min_dia_90d": 20.0,
+   "min_dia_48h": 20.0
+  },
+  "58651": {
+   "t": "2026-12-24T20:10+00:00",
+   "alt": 575,
+   "pasos_90d": 245,
+   "prom_dia": 2.72,
+   "pasos_48h": 4,
+   "min_dia_90d": 17.6,
+   "min_dia_48h": 15.5
   }
  },
  "diseno": {
@@ -14599,7 +14599,7 @@
   "fecha": "2026-12-22T16:33+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-24T20:00+00:00",
+  "t": "2026-12-24T20:10+00:00",
   "embalses": {
    "lista": [
     {
@@ -14654,15 +14654,15 @@
      "nombre": "Caonillas",
      "municipio": "Utuado",
      "principal": true,
-     "nivel_m": 251.07,
-     "cambio_24h_m": 0.02,
-     "medido_utc": "2026-12-24T18:45+00:00",
+     "nivel_m": 251.06,
+     "cambio_24h_m": 0.01,
+     "medido_utc": "2026-12-24T19:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 3.07
+      "metros": 3.06
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50026140/"
     },
@@ -14781,7 +14781,7 @@
      "principal": false,
      "nivel_m": 103.25,
      "cambio_24h_m": -0.03,
-     "medido_utc": "2026-12-24T18:45+00:00",
+     "medido_utc": "2026-12-24T19:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -14824,15 +14824,15 @@
      "nombre": "Loco",
      "municipio": "Yauco",
      "principal": false,
-     "nivel_m": 69.68,
-     "cambio_24h_m": 0.09,
-     "medido_utc": "2026-12-24T18:45+00:00",
+     "nivel_m": 69.65,
+     "cambio_24h_m": 0.03,
+     "medido_utc": "2026-12-24T19:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 0.19
+      "metros": 0.16
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50128900/"
     },
@@ -14841,8 +14841,8 @@
      "municipio": "Yauco",
      "principal": false,
      "nivel_m": 171.48,
-     "cambio_24h_m": -0.12,
-     "medido_utc": "2026-12-24T18:45+00:00",
+     "cambio_24h_m": -0.11,
+     "medido_utc": "2026-12-24T19:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
