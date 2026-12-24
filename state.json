@@ -52,9 +52,41 @@
   "f75c64a46c06": "2026-12-23T16:00:44+00:00",
   "9432dee45c7d": "2026-12-24T00:00:49+00:00",
   "7e37b02bb968": "2026-12-24T01:13:04+00:00",
-  "737f888fedea": "2026-12-24T01:13:04+00:00"
+  "737f888fedea": "2026-12-24T01:13:04+00:00",
+  "e43462328da1": "2026-12-24T02:00:44+00:00",
+  "8e6e4227cbde": "2026-12-24T02:00:44+00:00"
  },
  "historial": [
+  {
+   "id": "8e6e4227cbde",
+   "fuente": "Energía PR",
+   "categoria": "Energía PR",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "Electricidad en Puerto Rico: Relevos de carga o apagones amplios",
+   "detalle": "Dueña de Tampa Electric adquiriría el 50% de LUMA Energy",
+   "lat": null,
+   "lon": null,
+   "url": "https://miluma.lumapr.com/outages/outageMap",
+   "alcance": "familia",
+   "seccion": "pr",
+   "hora_utc": "2026-12-24T02:00:44+00:00"
+  },
+  {
+   "id": "e43462328da1",
+   "fuente": "IODA",
+   "categoria": "Internet",
+   "nivel": 4,
+   "nivel_txt": "CRÍTICO",
+   "titulo": "Caída de internet en Puerto Rico: -84% (merit-nt)",
+   "detalle": "Medido por IODA (Georgia Tech) en las últimas 3 h.",
+   "lat": null,
+   "lon": null,
+   "url": "https://ioda.inetintel.cc.gatech.edu/country/PR",
+   "alcance": "familia",
+   "seccion": "pr",
+   "hora_utc": "2026-12-24T02:00:44+00:00"
+  },
   {
    "id": "737f888fedea",
    "fuente": "Energía PR",
@@ -3024,41 +3056,10 @@
    "alcance": "global",
    "seccion": "eeuu",
    "hora_utc": "2026-12-12T18:00:34+00:00"
-  },
-  {
-   "id": "2a9215f381e0",
-   "fuente": "FAA NAS (oficial)",
-   "categoria": "Espacio aéreo",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "Ground stop o cierre por motivo de seguridad/comunicaciones: FLL",
-   "detalle": "!FLL 12/108 FLL AD AP CLSD TO TRANSIENT ACFT EXC 48HR PPR CTC FBO NATIONAL JETS 954-359-9900, FOUNTAINBLEAU AVIATION 954",
-   "lat": null,
-   "lon": null,
-   "url": "https://nasstatus.faa.gov/",
-   "alcance": "global",
-   "seccion": "eeuu",
-   "hora_utc": "2026-12-12T17:00:32+00:00"
-  },
-  {
-   "id": "b839d2f03687",
-   "fuente": "FAA NAS (oficial)",
-   "categoria": "Espacio aéreo",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "Ground stop o cierre por motivo de seguridad/comunicaciones: FLL",
-   "detalle": "!FLL 12/108 FLL AD AP CLSD TO TRANSIENT ACFT EXC 48HR PPR CTC FBO NATIONAL JETS 954-359-9900, FOUNTAINBLEAU AVIATION 954",
-   "lat": null,
-   "lon": null,
-   "url": "https://nasstatus.faa.gov/",
-   "alcance": "global",
-   "seccion": "eeuu",
-   "hora_utc": "2026-12-12T16:00:36+00:00"
   }
  ],
  "ultimo_nivel": 4,
  "mil_caribe": [
-  4,
   3,
   4,
   3,
@@ -3153,7 +3154,8 @@
   1,
   2,
   1,
-  1
+  1,
+  0
  ],
  "medidores_base": {
   "telecom": [
@@ -6772,7 +6774,6 @@
   2,
   2,
   2,
-  2,
   1,
   1,
   1,
@@ -6806,6 +6807,7 @@
   1,
   1,
   2,
+  1,
   1,
   1,
   1,
@@ -11970,60 +11972,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "40109": {
-   "t": "2026-12-23T01:55+00:00",
-   "alt": 833,
-   "pasos_90d": 306,
-   "prom_dia": 3.4,
-   "pasos_48h": 7,
-   "min_dia_90d": 31.6,
-   "min_dia_48h": 33.5
-  },
-  "40110": {
-   "t": "2026-12-23T01:55+00:00",
-   "alt": 810,
-   "pasos_90d": 297,
-   "prom_dia": 3.3,
-   "pasos_48h": 7,
-   "min_dia_90d": 30.4,
-   "min_dia_48h": 33.0
-  },
-  "20233": {
-   "t": "2026-12-23T01:55+00:00",
-   "alt": 1403,
-   "pasos_90d": 344,
-   "prom_dia": 3.82,
-   "pasos_48h": 7,
-   "min_dia_90d": 51.1,
-   "min_dia_48h": 50.5
-  },
-  "35635": {
-   "t": "2026-12-23T01:55+00:00",
-   "alt": 923,
-   "pasos_90d": 304,
-   "prom_dia": 3.38,
-   "pasos_48h": 7,
-   "min_dia_90d": 31.9,
-   "min_dia_48h": 32.5
-  },
-  "57727": {
-   "t": "2026-12-23T02:00+00:00",
-   "alt": 501,
-   "pasos_90d": 466,
-   "prom_dia": 5.18,
-   "pasos_48h": 10,
-   "min_dia_90d": 31.1,
-   "min_dia_48h": 31.5
-  },
-  "A1523": {
-   "t": "2026-12-23T02:00+00:00",
-   "alt": 548,
-   "pasos_90d": 244,
-   "prom_dia": 2.71,
-   "pasos_48h": 5,
-   "min_dia_90d": 16.6,
-   "min_dia_48h": 15.0
-  },
   "20232": {
    "t": "2026-12-23T02:10+00:00",
    "alt": 1420,
@@ -14993,6 +14941,24 @@
    "pasos_48h": 9,
    "min_dia_90d": 56.9,
    "min_dia_48h": 61.5
+  },
+  "60462": {
+   "t": "2026-12-24T02:00+00:00",
+   "alt": 501,
+   "pasos_90d": 466,
+   "prom_dia": 5.18,
+   "pasos_48h": 10,
+   "min_dia_90d": 31.0,
+   "min_dia_48h": 30.5
+  },
+  "A1523": {
+   "t": "2026-12-24T02:00+00:00",
+   "alt": 540,
+   "pasos_90d": 243,
+   "prom_dia": 2.7,
+   "pasos_48h": 4,
+   "min_dia_90d": 16.3,
+   "min_dia_48h": 14.5
   }
  },
  "diseno": {
@@ -15000,7 +14966,7 @@
   "fecha": "2026-12-22T16:33+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-24T01:52+00:00",
+  "t": "2026-12-24T02:00+00:00",
   "embalses": {
    "lista": [
     {
