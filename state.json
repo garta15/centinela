@@ -3059,7 +3059,6 @@
  "ultimo_nivel": 4,
  "mil_caribe": [
   0,
-  0,
   4,
   3,
   4,
@@ -3153,7 +3152,8 @@
   3,
   2,
   1,
-  2
+  2,
+  1
  ],
  "medidores_base": {
   "telecom": [
@@ -3245,21 +3245,13 @@
    "desc": "",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 27.53,
-   "lon": -83.13,
+   "lat": 27.42,
+   "lon": -85.57,
    "alt": 32000,
-   "visto_utc": "2026-12-24T01:13+00:00",
-   "dist_pr_km": 1982,
+   "visto_utc": "2026-12-24T01:45+00:00",
+   "dist_pr_km": 2194,
    "primera_vez_utc": "2026-12-23T22:25+00:00",
    "trazas": [
-    {
-     "lat": 25.24,
-     "lon": -79.93,
-     "t": "2026-12-23T22:56+00:00",
-     "rumbo": 301.98,
-     "nudos": 260.5,
-     "alt": 5275
-    },
     {
      "lat": 25.48,
      "lon": -80.19,
@@ -3298,6 +3290,14 @@
      "t": "2026-12-24T01:13+00:00",
      "rumbo": 270.23,
      "nudos": 244.0,
+     "alt": 32000
+    },
+    {
+     "lat": 27.42,
+     "lon": -85.57,
+     "t": "2026-12-24T01:45+00:00",
+     "rumbo": 265.53,
+     "nudos": 243.7,
      "alt": 32000
     }
    ]
@@ -6774,7 +6774,6 @@
   2,
   2,
   2,
-  2,
   1,
   1,
   1,
@@ -6808,6 +6807,7 @@
   1,
   1,
   2,
+  1,
   1,
   1,
   1,
@@ -11936,7 +11936,7 @@
  },
  "log_buques_ais": {},
  "defcon_cache": {
-  "t": "2026-12-24T00:43+00:00",
+  "t": "2026-12-24T01:45+00:00",
   "d": {
    "defcon": 3,
    "codigo": "Round House",
@@ -11959,35 +11959,17 @@
    },
    "motivo": "U.S.-Iran Ceasefire, Blockade & Nuclear Standoff",
    "ult_24h": {
-    "Militar": 20,
+    "Militar": 19,
     "Ciber": 3,
     "Terrorismo": 1,
     "Diplomático": 4
    },
    "cambio": "Dec 24, 2026",
-   "leido_utc": "2026-12-24T00:43+00:00"
+   "leido_utc": "2026-12-24T01:45+00:00"
   }
  },
  "med_ver": 4,
  "sat_pasos": {
-  "26987": {
-   "t": "2026-12-23T01:22+00:00",
-   "alt": 19148,
-   "pasos_90d": 124,
-   "prom_dia": 1.38,
-   "pasos_48h": 3,
-   "min_dia_90d": 401.1,
-   "min_dia_48h": 447.5
-  },
-  "65945": {
-   "t": "2026-12-23T01:22+00:00",
-   "alt": 502,
-   "pasos_90d": 227,
-   "prom_dia": 2.52,
-   "pasos_48h": 4,
-   "min_dia_90d": 14.9,
-   "min_dia_48h": 14.5
-  },
   "40109": {
    "t": "2026-12-23T01:55+00:00",
    "alt": 833,
@@ -14975,6 +14957,33 @@
    "pasos_48h": 2,
    "min_dia_90d": 464.2,
    "min_dia_48h": 465.0
+  },
+  "66988": {
+   "t": "2026-12-24T01:45+00:00",
+   "alt": 504,
+   "pasos_90d": 228,
+   "prom_dia": 2.53,
+   "pasos_48h": 4,
+   "min_dia_90d": 14.7,
+   "min_dia_48h": 14.0
+  },
+  "32052": {
+   "t": "2026-12-24T01:45+00:00",
+   "alt": 1014,
+   "pasos_90d": 314,
+   "prom_dia": 3.49,
+   "pasos_48h": 6,
+   "min_dia_90d": 35.4,
+   "min_dia_48h": 34.5
+  },
+  "65945": {
+   "t": "2026-12-24T01:45+00:00",
+   "alt": 503,
+   "pasos_90d": 226,
+   "prom_dia": 2.51,
+   "pasos_48h": 4,
+   "min_dia_90d": 14.9,
+   "min_dia_48h": 14.0
   }
  },
  "diseno": {
@@ -14982,7 +14991,7 @@
   "fecha": "2026-12-22T16:33+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-24T01:13+00:00",
+  "t": "2026-12-24T01:45+00:00",
   "embalses": {
    "lista": [
     {
@@ -15119,7 +15128,7 @@
      "principal": false,
      "nivel_m": 542.91,
      "cambio_24h_m": -0.01,
-     "medido_utc": "2026-12-23T23:15+00:00",
+     "medido_utc": "2026-12-24T00:15+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -15135,7 +15144,7 @@
      "principal": false,
      "nivel_m": 52.58,
      "cambio_24h_m": 0.0,
-     "medido_utc": "2026-12-23T23:30+00:00",
+     "medido_utc": "2026-12-24T00:30+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -15254,7 +15263,7 @@
      "principal": false,
      "nivel_m": 28.76,
      "cambio_24h_m": -0.01,
-     "medido_utc": "2026-12-23T23:30+00:00",
+     "medido_utc": "2026-12-24T00:30+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -15267,7 +15276,7 @@
      "principal": false,
      "nivel_m": 148.14,
      "cambio_24h_m": -0.02,
-     "medido_utc": "2026-12-23T23:15+00:00",
+     "medido_utc": "2026-12-24T00:15+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
