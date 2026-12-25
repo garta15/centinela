@@ -1,7 +1,7 @@
 // Alerta PR: permite instalar la página como app y abrirla aunque falle la señal.
 // Siempre busca primero la versión nueva en la red; la copia guardada solo se usa sin conexión.
-importScripts("/viaje-comun.js?v=3");
-const CACHE = "alertapr-v5";
+importScripts("/viaje-comun.js?v=4");
+const CACHE = "alertapr-v6";
 const BASE = ["/", "/index.html", "/beta.html", "/mapa.html", "/clima.html", "/radar.svg",
   "/favicon-v3.svg", "/icono-192.png", "/manifest.webmanifest", "/viaje.html", "/viaje-comun.js"];
 self.addEventListener("install", e => {

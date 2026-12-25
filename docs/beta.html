@@ -103,7 +103,7 @@ a{color:#BFD8FF}
 .marca h1{margin:0;font-weight:500;font-size:24px;line-height:1.05;letter-spacing:-.01em}.marca small{display:block;color:var(--mut);font-size:13px;margin-top:6px}
 .beta{display:inline-block;border:1px solid rgba(77,163,255,.5);color:#BFD8FF;border-radius:99px;padding:0 8px;font-size:11px;margin-left:6px;vertical-align:3px}
 .arriba{top:max(18px,env(safe-area-inset-top));right:18px;display:flex;gap:8px}
-.chip.seg{cursor:pointer;border-color:rgba(255,138,61,.55);color:#FFD2B3;font:inherit;font-size:13px}.chip.seg i{width:8px;height:8px;border-radius:50%;background:#FF8A3D;box-shadow:0 0 0 0 rgba(255,138,61,.7);animation:segp 1.8s infinite}
+.chip.seg{cursor:pointer;border-color:rgba(255,138,61,.55);color:#FFD2B3;font:inherit;font-size:13px}.chip.seg.urg{border-color:rgba(229,72,77,.6);color:#FFC9CB}.chip.seg.urg i{background:#E5484D}.chip.seg i{width:8px;height:8px;border-radius:50%;background:#FF8A3D;box-shadow:0 0 0 0 rgba(255,138,61,.7);animation:segp 1.8s infinite}
 @keyframes segp{70%{box-shadow:0 0 0 8px rgba(255,138,61,0)}100%{box-shadow:0 0 0 0 rgba(255,138,61,0)}}
 .segl{list-style:none;padding:0;margin:8px 0 0}.segl li{padding:9px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.35}.segl li small{display:block;color:var(--mut,#8CA3BF);font-size:12px;margin-top:2px}.segl a{color:inherit}.segl .mov{color:#FF8A3D}
 .chip{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-size:13px;color:var(--tx);text-decoration:none;display:inline-flex;gap:8px;align-items:center}
@@ -286,7 +286,7 @@ function reducirIr(){try{return matchMedia("(prefers-reduced-motion: reduce)").m
 
 <div class="ui marca"><a class="irintro" href="./?intro=1" onclick="irIntro(event,this)" title="Ir al inicio" style="display:flex;gap:12px;align-items:center;pointer-events:auto"><img src="radar.svg" alt="" class="mlogo"><div class="mwm" aria-label="Alerta PR, OSINT"><span class="ma">ALERTA</span><span class="mo">OSINT</span><span class="mpr">PR</span></div></a>
   <small class="msub">Mapa de noticias y riesgos</small></div>
-<div class="ui arriba"><span class="chip"><span class="m">Actualizado</span><b id="hace">—</b></span><a class="chip tiempo" id="tiempo" href="beta.html?modo=clima" hidden aria-label="Ver el clima" onclick="if(window.ponerModo){event.preventDefault();ponerModo('clima')}"></a><a class="chip" href="index.html">Panel</a><button type="button" class="chip seg" id="segChip" hidden onclick="verCuba()"><i></i><span>Cuba<span class="largo"> y EE. UU.</span></span></button>
+<div class="ui arriba"><span class="chip"><span class="m">Actualizado</span><b id="hace">—</b></span><a class="chip tiempo" id="tiempo" href="beta.html?modo=clima" hidden aria-label="Ver el clima" onclick="if(window.ponerModo){event.preventDefault();ponerModo('clima')}"></a><a class="chip" href="index.html">Panel</a><button type="button" class="chip seg urg" id="segTmp" hidden onclick="verTemp()"><i></i><span>Prioridad</span></button><button type="button" class="chip seg" id="segChip" hidden onclick="verCuba()"><i></i><span>Cuba<span class="largo"> y EE. UU.</span></span></button>
   <span class="vsel" role="group" aria-label="Versión del mapa"><b aria-current="true">Moderna</b><a href="mapa.html" onclick="try{localStorage.setItem('apr_mapa','clasica')}catch(e){}">Clásica</a></span></div>
 
 <section class="feed" id="feed" aria-label="Noticias" hidden>
@@ -770,7 +770,8 @@ function pintar(){if(!D)return;if(MODO==="clima"){pintarClima();return}document.
   if(ON.aeropuertos)ARPS.forEach(a=>{const c=a.nivel>=3?C.ro:a.nivel>=1?C.am:C.ve;pts.push({lat:a.lat,lng:a.lon,c,alt:.004,etq:`Aeropuerto ${a.arpt}`,tipo:"arpt",a,calma:!a.nivel})});
   const ofs=pts.filter(p=>p.txt&&p.g&&p.g.items[0].precision==="noticiero").sort((a,b)=>b.lat-a.lat);
   ofs.forEach((p,i)=>p.dy=(i-(ofs.length-1)/2)*22);
-  const SC=(D.seguimiento||{}).cuba;if(SC){document.getElementById("segChip").hidden=false;rings.push({lat:SC.lat,lng:SC.lon,c:"#FF8A3D",rr:SC.movimiento_24h?5:3,v:SC.movimiento_24h?1.6:.8,per:SC.movimiento_24h?1400:2600})}
+  const ST=(D.seguimiento||{}).temporales||[];document.getElementById("segTmp").hidden=!ST.length;
+  const SC=(D.seguimiento||{}).cuba;document.getElementById("segChip").hidden=!SC;if(SC){document.getElementById("segChip").hidden=false;rings.push({lat:SC.lat,lng:SC.lon,c:"#FF8A3D",rr:SC.movimiento_24h?5:3,v:SC.movimiento_24h?1.6:.8,per:SC.movimiento_24h?1400:2600})}
   G.htmlElementsData(pts).pathsData(BASEP.concat(trazasSat())).ringsData(rings).arcsData(arcs);
   pintarRanking(prN);
   const cnt=(id,v)=>{const el=document.getElementById(id),de=+el.textContent||0;if(reduce||de===v){el.textContent=v;return}
@@ -922,6 +923,8 @@ function pintarTiempo(){const r=((D||{}).clima||{}).resumen||{},el=document.getE
   el.title=`${c?c.texto+" · ":""}${f}°F promedio en PR. Toca para ver el clima.`;el.hidden=false}
 // Seguimiento prioritario: Cuba y Estados Unidos
 function segHora(iso){try{return new Date(iso).toLocaleString(LOC||"es-PR",{weekday:"short",hour:"numeric",minute:"2-digit"})}catch(e){return""}}
+function verTemp(){const T=(D&&D.seguimiento||{}).temporales||[];if(!T.length)return;
+  abrir(T.map(t=>`<h3 id="htit">Prioridad temporal <span class="met">· ${t.medios} medios · hasta ${esc(segHora(t.hasta))}</span></h3><ul class="segl">${(t.historias||[]).map(x=>`<li>${x.u?`<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a>`:esc(x.t)}<small>${esc(x.medio)} · ${esc(segHora(x.h))}</small></li>`).join("")}</ul>`).join(""))}
 function verCuba(){const C=(D&&D.seguimiento||{}).cuba;if(!C)return;volar(MOVIL?20.2:21.6,-79.5,MOVIL?1.1:.85);const av=C.aviones||[];
   abrir(`<h3 id="htit">Cuba y EE. UU. <span class="met">· seguimiento prioritario</span></h3>
   <p class="met">${C.noticias_24h} noticias en 24 h de ${C.medios_24h} medios${C.movimiento_24h?` · <span style="color:#FF8A3D">${C.movimiento_24h} hablan de movimiento militar</span>`:""} · ${av.length} avión${av.length===1?"":"es"} militar${av.length===1?"":"es"} cerca de la isla (6 h)</p>

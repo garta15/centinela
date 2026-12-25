@@ -128,7 +128,7 @@ input[type=date]{color-scheme:dark}
 </ul>
 <p class="peq mut">El modo viaje necesita que los avisos estén activados en este teléfono. En iPhone, primero instala Alerta PR en tu pantalla de inicio (Compartir › Añadir a pantalla de inicio). Para recibir los avisos el teléfono necesita algo de conexión (wifi del barco o del hotel, o datos).</p>
 </main>
-<script src="/viaje-comun.js?v=3"></script>
+<script src="/viaje-comun.js?v=4"></script>
 <script src="/instalar.js" defer></script>
 <script src="/avisos.js" defer></script>
 <script>
@@ -273,6 +273,8 @@ $("guardar").onclick = async () => {
 
 // Lo más fuerte del seguimiento prioritario (igual que lo que trae cada aviso)
 function destacado(d) {
+  const tm = (d.seguimiento || {}).temporales || [];
+  if (tm.length) { const h = (tm[0].historias || [{}])[0]; return ["prioridad", tm[0].titulo, Math.floor(Date.parse(h.h) / 6e4) || 0, tm[0].medios || 1]; }
   const c = (d.seguimiento || {}).cuba; if (!c) return null;
   const hs = (c.historias || []).filter(h => /[áéíóúñ¿¡]|\b(de|la|el|en|los|las|que)\b/.test(h.t)).sort((a, b) => (b.g - a.g) || (b.h > a.h ? 1 : -1));
   return hs.length ? [c.titulo, hs[0].t, Math.floor(Date.parse(hs[0].h) / 6e4), hs[0].m || 1] : null;

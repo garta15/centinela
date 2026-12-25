@@ -3275,10 +3275,55 @@ _RX_CUBA_MOV = re.compile(r"despliegue|deploy|buques?|warships?|destructor|destr
                           r"evacua|embajada|embassy|ejercicios|exercises|drill|sobrevuel|aviones|aircraft|fighter|cazas|submarin|"
                           r"misil|missile|movilizaci|mobiliz|alerta|alert|guardacostas|coast guard|espacio a[eé]reo|airspace", re.I)
 CUBA_CAJA = (19.3, 24.8, -86.0, -73.0)
+# Hasta cuándo son prioridad los temas fijos (lo pidió el dueño): 1 de enero de 2027, 10:30 pm hora de PR
+SEG_HASTA = datetime(2027, 1, 2, 2, 30, tzinfo=timezone.utc)
+# Algo mucho más fuerte sube a prioridad temporal: 3 horas, o 4 si es muy grave
+_RX_EXTREMO = re.compile(r"muert[oe]s|fallecid|v[ií]ctimas|heridos|killed|dead|casualt|terremoto|earthquake|tsunami|hurac[aá]n categor|"
+                         r"explosi[oó]n|explosion|atentado|tiroteo masivo|mass shooting|ataque (a|contra)|invadi|invasi[oó]n|guerra|declares war|"
+                         r"golpe de estado|coup|estado de emergencia|state of emergency|apag[oó]n general|blackout", re.I)
+
+TEMP_MEDIOS = 4     # cuántos medios distintos tienen que estar publicando lo mismo (en 3 h) para subirlo
+
+def _temporales(geo_pr):
+    """Historias que de pronto dominan los medios con algo grave: prioridad por 3-4 horas."""
+    act = [t for t in ESTADO_REF.get("seg_temp", []) if datetime.fromisoformat(t["hasta"]) > NOW]
+    lim = NOW - timedelta(hours=3)
+    grupos = []
+    for a in (_pool() or []):
+        if a["t"] < lim: continue
+        tit = a["titulo"].rsplit(" - ", 1)[0].strip()
+        if _V_NO.search(tit) or not _V_GRAVE.search(tit): continue
+        tk = geo_pr._tokens(tit)
+        for g in grupos:
+            if len(tk & g["tk"]) / max(1, len(tk | g["tk"])) >= 0.25:
+                g["medios"].add(a["medio"]); g["tk"] |= tk; g["tits"].append((a["medio"] in _V_ES, tit, a["url"], a["medio"], a["t"])); break
+        else:
+            grupos.append({"tk": tk, "medios": {a["medio"]}, "tits": [(a["medio"] in _V_ES, tit, a["url"], a["medio"], a["t"])]})
+    for g in grupos:
+        if len(g["medios"]) < TEMP_MEDIOS: continue
+        if _RX_CUBA.search(" ".join(t[1] for t in g["tits"])): continue          # Cuba ya tiene su seguimiento
+        previo = next((t for t in act if len(g["tk"] & set(t["tk"])) / max(1, len(g["tk"] | set(t["tk"]))) >= 0.25), None)
+        tits = sorted(g["tits"], key=lambda x: (not x[0], -x[4].timestamp()))
+        extremo = bool(_RX_EXTREMO.search(" ".join(t[1] for t in g["tits"])))
+        if previo:       # sigue creciendo: se actualiza (sin alargar más allá de 4 h desde que empezó)
+            previo.update(medios=len(g["medios"]), tk=sorted(set(previo["tk"]) | g["tk"])[:60],
+                          historias=[{"t": t[1][:180], "u": t[2], "medio": t[3], "h": t[4].isoformat(timespec="minutes")} for t in tits[:6]])
+            continue
+        horas = 4 if (extremo or len(g["medios"]) >= 6) else 3
+        act.append({"id": hashlib.sha1(" ".join(sorted(g["tk"])).encode()).hexdigest()[:10], "titulo": tits[0][1][:140],
+                    "desde": NOW.isoformat(timespec="minutes"), "hasta": (NOW + timedelta(hours=horas)).isoformat(timespec="minutes"),
+                    "horas": horas, "extremo": extremo, "medios": len(g["medios"]), "tk": sorted(g["tk"])[:60],
+                    "historias": [{"t": t[1][:180], "u": t[2], "medio": t[3], "h": t[4].isoformat(timespec="minutes")} for t in tits[:6]]})
+    act = sorted(act, key=lambda t: (-t["extremo"], -t["medios"]))[:2]
+    ESTADO_REF["seg_temp"] = act
+    return [{k: v for k, v in t.items() if k != "tk"} for t in act]
 
 def seguimiento():
     import geo_pr
-    out = {}
+    out = {"temporales": _temporales(geo_pr)}
+    if NOW >= SEG_HASTA:      # los temas fijos ya vencieron; solo quedan los temporales
+        return out
+    out["hasta"] = SEG_HASTA.isoformat(timespec="minutes")
     # --- Cuba y Estados Unidos: noticias de todos los medios + aviones militares cerca de la isla ---
     lim = NOW - timedelta(hours=48)
     notas = [{"t": a["t"], "tit": a["titulo"].rsplit(" - ", 1)[0].strip(), "medio": a["medio"], "url": a["url"]} for a in (_pool() or []) if a["t"] >= lim]
@@ -3350,7 +3395,7 @@ def seguimiento():
                      for n in NOTICIAS_PR if re.search(r"embalse|racionamiento|interrupciones de (agua|servicio)|\bAAA\b|sequ[ií]a|La Plata|Carra[ií]zo", n.get("titulo", ""), re.I)][:6]
     out["embalses"] = {"titulo": "Embalses de PR", "act": NOW.isoformat(timespec="minutes"), "criticos": criticos[:6], "noticias": noticias_agua,
                        "grafica_aaa": EMBALSES.get("grafica_aaa"), "conteo": EMBALSES.get("conteo")}
-    print(f"✓ Seguimiento: Cuba {len(dia)} historias en 24 h ({len(mov)} de movimiento), {len(aviones)} aviones militares cerca · embalses {len(criticos)} a vigilar")
+    print(f"✓ Seguimiento: {len(out['temporales'])} temporal(es) · Cuba {len(dia)} historias en 24 h ({len(mov)} de movimiento), {len(aviones)} aviones militares cerca · embalses {len(criticos)} a vigilar")
     return out
 
 def viaje_clima():

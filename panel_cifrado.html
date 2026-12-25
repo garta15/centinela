@@ -301,7 +301,7 @@ body.nivel5 .hero2{background:#000;border:1px solid #F2F2F2}body.nivel5 .pel.on{
 .seg{margin-top:16px}.seg h2{font:700 22px/1.1 "Barlow Condensed",sans-serif;margin:0 0 8px;display:flex;gap:8px;align-items:center;justify-content:flex-start;text-align:left}
 .seg h2 .i{width:20px;height:20px;color:#FF8A3D}
 .segc{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-left:3px solid #FF8A3D;border-radius:14px;padding:12px 14px;margin-top:10px;color:inherit;font:inherit;cursor:pointer}
-.segc.agua{border-left-color:#3B9CFF}.segc:focus-visible{outline:2px solid #3EE0C8;outline-offset:2px}
+.segc.agua{border-left-color:#3B9CFF}.segc.urg{border-left-color:#E5484D}.segc.urg .sct .i{color:#E5484D}.segc:focus-visible{outline:2px solid #3EE0C8;outline-offset:2px}
 .segc .sct{display:flex;gap:8px;align-items:center;font-weight:600;font-size:16px}.segc .sct .i{width:18px;height:18px}
 .segc .scn{display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 0 4px;font-size:13.5px;color:var(--mut)}.segc .scn b{color:var(--fg);font-weight:600}
 .segc ul{list-style:none;padding:0;margin:6px 0 0}.segc li{font-size:14px;line-height:1.35;padding:6px 0;border-top:1px solid var(--line)}
@@ -442,7 +442,7 @@ path.polvo{filter:blur(12px)}
 #intro.alejar .iui,#intro.alejar .isaltar{transition:opacity .45s,transform .45s;opacity:0;transform:scale(.9)}
 @media (prefers-reduced-motion:reduce){#intro.escaneo,#intro.escaneo .iscan,#intro .ibt.prim{animation:none}#intro.alejar canvas{transition:none}}
 </style>
-<link rel="icon" type="image/svg+xml" href="favicon-v3.svg"><link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="apple-touch-icon.png"><script src="/i18n.js?v=20261212"></script><script src="/tsunami.js"></script><link rel="manifest" href="/manifest.webmanifest"><script src="/instalar.js" defer></script><script src="/avisos.js" defer></script><script src="/viaje-comun.js?v=3" defer></script><script>addEventListener("load",async()=>{try{const v=await APRViaje.leer("viaje"),w=APRViaje.donde(v),el=document.getElementById("ibViajeT");if(!el||!v)return;el.textContent=w?`Activo · día ${w.dia} de ${w.total}${w.act?", "+w.act.n:""}`:"Viaje guardado";el.style.color="#3EE0C8"}catch(e){}})</script>
+<link rel="icon" type="image/svg+xml" href="favicon-v3.svg"><link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="apple-touch-icon.png"><script src="/i18n.js?v=20261212"></script><script src="/tsunami.js"></script><link rel="manifest" href="/manifest.webmanifest"><script src="/instalar.js" defer></script><script src="/avisos.js" defer></script><script src="/viaje-comun.js?v=4" defer></script><script>addEventListener("load",async()=>{try{const v=await APRViaje.leer("viaje"),w=APRViaje.donde(v),el=document.getElementById("ibViajeT");if(!el||!v)return;el.textContent=w?`Activo · día ${w.dia} de ${w.total}${w.act?", "+w.act.n:""}`:"Viaje guardado";el.style.color="#3EE0C8"}catch(e){}})</script>
 <style>
 .irintro{cursor:pointer;text-decoration:none;color:inherit;-webkit-tap-highlight-color:transparent;border-radius:12px}
 .irintro img{transition:filter .35s ease,transform .35s ease}
@@ -1046,7 +1046,9 @@ async function pintarClima(d){
 function grupo(t,filas){return filas.trim()?`<h2 class="gtit">${t}</h2><div class="grupo">${filas}</div>`:""}
 function mapaPref(){let v="";try{v=localStorage.getItem("apr_mapa")||""}catch(e){}return v==="clasica"?"mapa.html":"beta.html"}
 function segHora(iso){try{return new Date(iso).toLocaleString("es-PR",{weekday:"short",hour:"numeric",minute:"2-digit"})}catch(e){return""}}
-function seguimientoHTML(d){const S=d.seguimiento||{},C=S.cuba,E=S.embalses;if(!C&&!E)return"";let h="";
+function seguimientoHTML(d){const S=d.seguimiento||{},C=S.cuba,E=S.embalses,T=S.temporales||[];if(!C&&!E&&!T.length)return"";let h="";
+  T.forEach((t,i)=>{h+=`<button type="button" class="segc urg" onclick="verSegTemp(${i})"><div class="sct">${ic("alerta")} Prioridad temporal</div>
+      <div class="scn"><span><b>${t.medios}</b> medios lo publican</span><span>Hasta ${esc(segHora(t.hasta))}</span></div><ul><li>${esc(t.titulo)}</li></ul></button>`});
   if(C){const av=(C.aviones||[]).length;
     h+=`<button type="button" class="segc" onclick="verSegCuba()"><div class="sct">${ic("escudo")} ${esc(C.titulo)}</div>
       <div class="scn"><span><b>${C.noticias_24h}</b> noticias en 24 h</span><span><b>${C.medios_24h}</b> medios</span>${C.movimiento_24h?`<span class="mov"><b>${C.movimiento_24h}</b> de movimiento militar</span>`:""}<span><b>${av}</b> avión${av===1?"":"es"} militar${av===1?"":"es"} cerca</span></div>
@@ -1055,7 +1057,10 @@ function seguimientoHTML(d){const S=d.seguimiento||{},C=S.cuba,E=S.embalses;if(!
     const linea=x=>`${esc(x.nombre)}: <b>${Number(x.nivel_m).toFixed(2)} m</b>, ${esc(x.categoria_txt)}${x.cambio_24h_m?` · ${x.cambio_24h_m<0?"bajó":"subió"} ${Math.abs(x.cambio_24h_m*100).toFixed(0)} cm en 24 h`:""}`;
     h+=`<button type="button" class="segc agua" onclick="verMed('embalses')"><div class="sct">${ic("gota")} ${esc(E.titulo)}</div>
       <ul>${E.criticos.slice(0,4).map(x=>`<li>${linea(x)}<small>${x.racionamiento_m?`La AAA activaría el racionamiento a ${x.racionamiento_m} m: faltan ${Number(x.falta_racionamiento_m).toFixed(2)} m`:x.siguiente?`A ${Number(x.siguiente.metros).toFixed(2)} m de ${esc(x.siguiente.nivel)}`:""}${x.dias_estimados!=null?(x.dias_estimados<=1?" (podría pasar en un día si sigue bajando igual)":` (unos ${x.dias_estimados} días si sigue bajando igual)`):""}</small></li>`).join("")}${(E.noticias||[]).slice(0,2).map(n=>`<li>${esc(n.t)}<small>${esc(n.medio)}</small></li>`).join("")}</ul></button>`}
-  return `<section class="seg" aria-label="Seguimiento prioritario"><h2>${ic("alerta")} Seguimiento prioritario</h2>${h}</section>`}
+  return `<section class="seg" aria-label="Seguimiento prioritario"><h2>${ic("alerta")} Seguimiento prioritario</h2>${S.hasta?`<p class="det" style="margin:-4px 0 0">Hasta el ${esc(new Date(S.hasta).toLocaleString("es-PR",{day:"numeric",month:"long",hour:"numeric",minute:"2-digit"}))}</p>`:""}${h}</section>`}
+function verSegTemp(i){const t=((window.__ESTADO||{}).seguimiento?.temporales||[])[i];if(!t)return;
+  abrirHoja(`<h3 id="hojaTit">${ic("alerta")} Prioridad temporal</h3><p class="det">Muchos medios están publicando lo mismo y es grave, así que lo seguimos de cerca por ${t.horas} horas (hasta ${esc(segHora(t.hasta))}).</p>
+    <ul class="segl">${(t.historias||[]).map(x=>`<li>${x.u?`<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a>`:esc(x.t)}<small>${esc(x.medio)} · ${esc(segHora(x.h))}</small></li>`).join("")}</ul>`)}
 function verSegCuba(){const C=(window.__ESTADO||{}).seguimiento?.cuba;if(!C)return;const av=C.aviones||[];
   abrirHoja(`<h3 id="hojaTit">${ic("escudo")} ${esc(C.titulo)}</h3><p class="det">Todo lo que publican los medios sobre Cuba y Estados Unidos en las últimas 48 horas, lo más reciente primero. En naranja, lo que habla de movimiento militar. Avisamos al teléfono cuando hay movimiento nuevo.</p>
     <p><a class="mapbtn2" style="margin-top:8px;min-height:48px" href="beta#cuba"><span class="fico">${ic("mapa")}</span><span class="ftx"><b>Ver Cuba en el mapa</b></span></a></p>

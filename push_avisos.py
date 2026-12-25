@@ -205,6 +205,13 @@ def decidir(d, est):
         tipos = ", ".join(sorted({a.get("tipo") or "?" for a in c["aviones"]})[:4])
         avisos.append((f"ca-{ahora:%Y%m%d%H}", {"titulo": "Seguimiento · Cuba y EE. UU.", "url": "/beta#cuba", "tag": "seg-cuba-av", "importante": False,
                        "cuerpo": f"{n_av} aviones militares cerca de Cuba en las últimas horas ({tipos}).", "_seg": ("cuba-av", n_av)}))
+    for t in seg.get("temporales", []):     # algo mucho más fuerte: prioridad por 3-4 horas, un aviso al empezar
+        if f"p-{t['id']}" in set(est.get("vistos", [])): continue
+        if noche and not t.get("extremo"): continue
+        hasta = _hora_pr(t.get("hasta"))
+        avisos.append((f"p-{t['id']}", {"titulo": f"Prioridad · {t['medios']} medios lo publican", "url": "/", "tag": f"p-{t['id']}",
+                       "importante": bool(t.get("extremo")),
+                       "cuerpo": (t["titulo"].rstrip(". ") + (f". Lo seguimos de cerca hasta las {hasta:%-I:%M %p}".replace("AM", "a. m.").replace("PM", "p. m.") if hasta else ".")).rstrip()[:230]}))
     e = seg.get("embalses") or {}
     cats = est.get("seg_emb", {})
     for f in e.get("criticos", []):
@@ -229,6 +236,12 @@ def decidir(d, est):
 
 def destacado(d):
     """Lo más fuerte del seguimiento prioritario (en español), para el modo viaje cuando la ruta está tranquila."""
+    tm = ((d.get("seguimiento") or {}).get("temporales") or [])
+    if tm:
+        h = (tm[0].get("historias") or [{}])[0]
+        try: m = int(datetime.fromisoformat(h.get("h", "")).timestamp() // 60)
+        except Exception: m = 0
+        return ["prioridad", tm[0]["titulo"][:150], m, tm[0].get("medios", 1)]
     c = (d.get("seguimiento") or {}).get("cuba") or {}
     hs = [h for h in c.get("historias", []) if re.search(r"[áéíóúñ¿¡]|\b(de|la|el|en|los|las|que)\b", h["t"])]
     hs.sort(key=lambda h: (h.get("g", 1), h.get("h", "")), reverse=True)
