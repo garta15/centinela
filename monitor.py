@@ -3284,9 +3284,16 @@ _RX_EXTREMO = re.compile(r"muert[oe]s|fallecid|v[ií]ctimas|heridos|killed|dead|
 
 TEMP_MEDIOS = 4     # cuántos medios distintos tienen que estar publicando lo mismo (en 3 h) para subirlo
 
+def _es_espanol(t):
+    return bool(re.search(r"[áéíóúñ¿¡]|\b(de|la|el|en|los|las|que|del|por|con|una?)\b", t or ""))
+
 def _temporales(geo_pr):
     """Historias que de pronto dominan los medios con algo grave: prioridad por 3-4 horas."""
-    act = [t for t in ESTADO_REF.get("seg_temp", []) if datetime.fromisoformat(t["hasta"]) > NOW]
+    todos = [t for t in ESTADO_REF.get("seg_temp", []) if NOW - datetime.fromisoformat(t["hasta"]) < timedelta(hours=24)]   # vencidos se recuerdan 24 h
+    act = [t for t in todos if datetime.fromisoformat(t["hasta"]) > NOW]
+    def parecido(a, b):     # cuánto del más corto está en el otro (mejor que Jaccard cuando un grupo crece)
+        a, b = set(a), set(b)
+        return len(a & b) / max(1, min(len(a), len(b)))
     lim = NOW - timedelta(hours=3)
     grupos = []
     for a in (_pool() or []):
@@ -3302,20 +3309,24 @@ def _temporales(geo_pr):
     for g in grupos:
         if len(g["medios"]) < TEMP_MEDIOS: continue
         if _RX_CUBA.search(" ".join(t[1] for t in g["tits"])): continue          # Cuba ya tiene su seguimiento
-        previo = next((t for t in act if len(g["tk"] & set(t["tk"])) / max(1, len(g["tk"] | set(t["tk"]))) >= 0.25), None)
-        tits = sorted(g["tits"], key=lambda x: (not x[0], -x[4].timestamp()))
+        previo = next((t for t in todos if parecido(g["tk"], t["tk"]) >= 0.35), None)
+        if previo and previo not in act: continue      # ya fue prioridad hoy: no se repite la misma historia
+        tits = sorted(g["tits"], key=lambda x: (not (x[0] or _es_espanol(x[1])), -x[4].timestamp()))
         extremo = bool(_RX_EXTREMO.search(" ".join(t[1] for t in g["tits"])))
         if previo:       # sigue creciendo: se actualiza (sin alargar más allá de 4 h desde que empezó)
+            if not previo.get("es") and _es_espanol(tits[0][1]): previo.update(titulo=tits[0][1][:140], es=True)
             previo.update(medios=len(g["medios"]), tk=sorted(set(previo["tk"]) | g["tk"])[:60],
                           historias=[{"t": t[1][:180], "u": t[2], "medio": t[3], "h": t[4].isoformat(timespec="minutes")} for t in tits[:6]])
             continue
         horas = 4 if (extremo or len(g["medios"]) >= 6) else 3
-        act.append({"id": hashlib.sha1(" ".join(sorted(g["tk"])).encode()).hexdigest()[:10], "titulo": tits[0][1][:140],
+        nuevo = {"id": hashlib.sha1(" ".join(sorted(g["tk"])).encode()).hexdigest()[:10], "titulo": tits[0][1][:140],
                     "desde": NOW.isoformat(timespec="minutes"), "hasta": (NOW + timedelta(hours=horas)).isoformat(timespec="minutes"),
                     "horas": horas, "extremo": extremo, "medios": len(g["medios"]), "tk": sorted(g["tk"])[:60],
-                    "historias": [{"t": t[1][:180], "u": t[2], "medio": t[3], "h": t[4].isoformat(timespec="minutes")} for t in tits[:6]]})
+                    "es": _es_espanol(tits[0][1]),
+                    "historias": [{"t": t[1][:180], "u": t[2], "medio": t[3], "h": t[4].isoformat(timespec="minutes")} for t in tits[:6]]}
+        act.append(nuevo); todos.append(nuevo)
     act = sorted(act, key=lambda t: (-t["extremo"], -t["medios"]))[:2]
-    ESTADO_REF["seg_temp"] = act
+    ESTADO_REF["seg_temp"] = [t for t in todos if t in act or datetime.fromisoformat(t["hasta"]) <= NOW]
     return [{k: v for k, v in t.items() if k != "tk"} for t in act]
 
 def seguimiento():

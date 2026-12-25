@@ -207,10 +207,12 @@ def decidir(d, est):
                        "cuerpo": f"{n_av} aviones militares cerca de Cuba en las últimas horas ({tipos}).", "_seg": ("cuba-av", n_av)}))
     for t in seg.get("temporales", []):     # algo mucho más fuerte: prioridad por 3-4 horas, un aviso al empezar
         if f"p-{t['id']}" in set(est.get("vistos", [])): continue
+        if not t.get("es"): continue                                   # solo si ya hay titular en español
         if noche and not t.get("extremo"): continue
+        if time.time() - est.get("seg_temp_t", 0) < 3 * 3600: continue  # como mucho un aviso de prioridad cada 3 horas
         hasta = _hora_pr(t.get("hasta"))
         avisos.append((f"p-{t['id']}", {"titulo": f"Prioridad · {t['medios']} medios lo publican", "url": "/", "tag": f"p-{t['id']}",
-                       "importante": bool(t.get("extremo")),
+                       "importante": bool(t.get("extremo")) and t.get("medios", 0) >= 6, "_temp": t["id"],
                        "cuerpo": (t["titulo"].rstrip(". ") + (f". Lo seguimos de cerca hasta las {hasta:%-I:%M %p}".replace("AM", "a. m.").replace("PM", "p. m.") if hasta else ".")).rstrip()[:230]}))
     e = seg.get("embalses") or {}
     cats = est.get("seg_emb", {})
@@ -260,6 +262,8 @@ def marcar_seguimiento(d, est, nuevos):
             est["seg_cuba"] = (est.get("seg_cuba", []) + [p["_seg"][1]])[-80:]; est["seg_cuba_t"] = time.time()
         if p.get("_seg", (None,))[0] == "cuba-av":
             est["seg_cuba_av"] = p["_seg"][1]; est["seg_cuba_av_t"] = time.time()
+        if p.get("_temp"):
+            est["seg_temp_t"] = time.time()
         if p.get("_rac"):
             est.setdefault("seg_emb_rac", {})[p["_rac"]] = time.time()
     crit = ((d.get("seguimiento") or {}).get("embalses") or {}).get("criticos", [])
