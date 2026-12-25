@@ -75,9 +75,41 @@
   "9abcec505f91": "2026-12-25T00:00:45+00:00",
   "935e4a68fdb7": "2026-12-25T00:00:45+00:00",
   "641fc8f93b64": "2026-12-25T01:02:57+00:00",
-  "744cb05935aa": "2026-12-25T01:02:57+00:00"
+  "744cb05935aa": "2026-12-25T01:02:57+00:00",
+  "9d53d3cf8f12": "2026-12-25T02:02:54+00:00",
+  "f8c438a010e8": "2026-12-25T02:02:54+00:00"
  },
  "historial": [
+  {
+   "id": "f8c438a010e8",
+   "fuente": "Energía PR",
+   "categoria": "Energía PR",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "Electricidad en Puerto Rico: Relevos de carga o apagones amplios",
+   "detalle": "PREPA and the Authority for Public-Private Partnerships accuse LUMA Energy of withholding financial information",
+   "lat": null,
+   "lon": null,
+   "url": "https://miluma.lumapr.com/outages/outageMap",
+   "alcance": "familia",
+   "seccion": "pr",
+   "hora_utc": "2026-12-25T02:02:54+00:00"
+  },
+  {
+   "id": "9d53d3cf8f12",
+   "fuente": "IODA",
+   "categoria": "Internet",
+   "nivel": 4,
+   "nivel_txt": "CRÍTICO",
+   "titulo": "Caída de internet en Puerto Rico: -84% (merit-nt)",
+   "detalle": "Medido por IODA (Georgia Tech) en las últimas 3 h.",
+   "lat": null,
+   "lon": null,
+   "url": "https://ioda.inetintel.cc.gatech.edu/country/PR",
+   "alcance": "familia",
+   "seccion": "pr",
+   "hora_utc": "2026-12-25T02:02:54+00:00"
+  },
   {
    "id": "744cb05935aa",
    "fuente": "Energía PR",
@@ -3047,41 +3079,10 @@
    "alcance": "global",
    "seccion": "militar",
    "hora_utc": "2026-12-13T20:00:36+00:00"
-  },
-  {
-   "id": "c1fbf388180f",
-   "fuente": "ADS-B (adsb.lol)",
-   "categoria": "Militar Caribe",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "8 aeronave(s) militar(es) visibles sobre el Caribe (promedio 1)",
-   "detalle": "Solo aeronaves con transpondedor encendido; muchas vuelan sin él.",
-   "lat": null,
-   "lon": null,
-   "url": "https://adsb.lol/?mil",
-   "alcance": "global",
-   "seccion": "militar",
-   "hora_utc": "2026-12-13T19:30:34+00:00"
-  },
-  {
-   "id": "7a7dca3aaa6a",
-   "fuente": "FAA NAS (oficial)",
-   "categoria": "Espacio aéreo",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "Ground stop o cierre por motivo de seguridad/comunicaciones: FLL",
-   "detalle": "!FLL 12/108 FLL AD AP CLSD TO TRANSIENT ACFT EXC 48HR PPR CTC FBO NATIONAL JETS 954-359-9900, FOUNTAINBLEAU AVIATION 954",
-   "lat": null,
-   "lon": null,
-   "url": "https://nasstatus.faa.gov/",
-   "alcance": "global",
-   "seccion": "eeuu",
-   "hora_utc": "2026-12-13T19:00:32+00:00"
   }
  ],
  "ultimo_nivel": 4,
  "mil_caribe": [
-  3,
   3,
   2,
   0,
@@ -3172,6 +3173,7 @@
   1,
   1,
   1,
+  2,
   2,
   2,
   2,
@@ -3268,21 +3270,13 @@
    "desc": "E-3 AWACS",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 27.21,
-   "lon": -79.97,
-   "alt": 29000,
-   "visto_utc": "2026-12-25T01:40+00:00",
-   "dist_pr_km": 1696,
+   "lat": 27.07,
+   "lon": -79.71,
+   "alt": 24025,
+   "visto_utc": "2026-12-25T02:02+00:00",
+   "dist_pr_km": 1665,
    "primera_vez_utc": "2026-12-24T23:34+00:00",
    "trazas": [
-    {
-     "lat": 26.8,
-     "lon": -80.22,
-     "t": "2026-12-25T00:30+00:00",
-     "rumbo": 195.0,
-     "nudos": 349.0,
-     "alt": 29000
-    },
     {
      "lat": 26.23,
      "lon": -79.93,
@@ -3322,6 +3316,14 @@
      "rumbo": 261.0,
      "nudos": 328.0,
      "alt": 29000
+    },
+    {
+     "lat": 27.07,
+     "lon": -79.71,
+     "t": "2026-12-25T02:02+00:00",
+     "rumbo": 350.0,
+     "nudos": 406.0,
+     "alt": 24025
     }
    ]
   },
@@ -3332,11 +3334,11 @@
    "desc": "",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 27.81,
-   "lon": -82.82,
-   "alt": 125,
-   "visto_utc": "2026-12-25T01:40+00:00",
-   "dist_pr_km": 1971,
+   "lat": 27.73,
+   "lon": -82.73,
+   "alt": 475,
+   "visto_utc": "2026-12-25T02:02+00:00",
+   "dist_pr_km": 1959,
    "primera_vez_utc": "2026-12-14T20:40+00:00",
    "trazas": [
     {
@@ -3370,6 +3372,14 @@
      "rumbo": 317.86,
      "nudos": 56.6,
      "alt": 125
+    },
+    {
+     "lat": 27.73,
+     "lon": -82.73,
+     "t": "2026-12-25T02:02+00:00",
+     "rumbo": 120.77,
+     "nudos": 103.6,
+     "alt": 475
     }
    ]
   },
@@ -6787,7 +6797,6 @@
   1,
   1,
   1,
-  1,
   2,
   2,
   2,
@@ -6854,6 +6863,7 @@
   1,
   1,
   1,
+  3,
   3
  ],
  "tfr_geo": {
@@ -9872,182 +9882,6 @@
    ],
    "motivo": "Temporary flight restrictions",
    "texto": "!FDC 6/9797 ZHU LA..AIRSPACE NEW ORLEANS, LA..TEMPORARY FLIGHT RESTRICTION. PURSUANT TO 14 CFR SECTION 91.137(A)(2), TEMPORARY FLIGHT RESTRICTIONS ARE IN EFFECT WI AN AREA DEFINED AS 0.3NM RADIUS OF 295610N0900337W (HRV328006.0) SFC-1000FT AGL EFFECTIVE 2611252145 UTC UNTIL 2701182000 UTC. US COAST GUARD , PROVIDE SAFE OPERATIONS FOR SAR, TEL 855-485-3727, IS IN CHARGE OF ON SCENE EMERGENCY RESPONSE ACTIVITIES. THE HOUSTON /ZHU/ ARTCC, TEL 281-230-5560, IS THE CDN FAC. 2611252145-2701182000",
-   "altitud": ""
-  },
-  "6/9800": {
-   "areas": [
-    {
-     "tipo": "poligono",
-     "puntos": [
-      [
-       39.97750645,
-       -86.13
-      ],
-      [
-       39.97737973,
-       -86.1281176
-      ],
-      [
-       39.97700344,
-       -86.12629242
-      ],
-      [
-       39.976389,
-       -86.12457993
-      ],
-      [
-       39.9755551,
-       -86.12303218
-      ],
-      [
-       39.97452708,
-       -86.1216962
-      ],
-      [
-       39.97333618,
-       -86.12061258
-      ],
-      [
-       39.9720186,
-       -86.11981425
-      ],
-      [
-       39.97061437,
-       -86.11932545
-      ],
-      [
-       39.96916616,
-       -86.119161
-      ],
-      [
-       39.96771799,
-       -86.1193259
-      ],
-      [
-       39.96631385,
-       -86.1198151
-      ],
-      [
-       39.9649964,
-       -86.12061372
-      ],
-      [
-       39.96380566,
-       -86.1216975
-      ],
-      [
-       39.96277781,
-       -86.12303348
-      ],
-      [
-       39.96194407,
-       -86.12458107
-      ],
-      [
-       39.96132977,
-       -86.12629327
-      ],
-      [
-       39.96095356,
-       -86.12811805
-      ],
-      [
-       39.96082688,
-       -86.13
-      ],
-      [
-       39.96095356,
-       -86.13188195
-      ],
-      [
-       39.96132977,
-       -86.13370673
-      ],
-      [
-       39.96194407,
-       -86.13541893
-      ],
-      [
-       39.96277781,
-       -86.13696652
-      ],
-      [
-       39.96380566,
-       -86.1383025
-      ],
-      [
-       39.9649964,
-       -86.13938628
-      ],
-      [
-       39.96631385,
-       -86.1401849
-      ],
-      [
-       39.96771799,
-       -86.1406741
-      ],
-      [
-       39.96916616,
-       -86.140839
-      ],
-      [
-       39.97061437,
-       -86.14067455
-      ],
-      [
-       39.9720186,
-       -86.14018575
-      ],
-      [
-       39.97333618,
-       -86.13938742
-      ],
-      [
-       39.97452708,
-       -86.1383038
-      ],
-      [
-       39.9755551,
-       -86.13696782
-      ],
-      [
-       39.976389,
-       -86.13542007
-      ],
-      [
-       39.97700344,
-       -86.13370758
-      ],
-      [
-       39.97737973,
-       -86.1318824
-      ],
-      [
-       39.97750645,
-       -86.13
-      ],
-      [
-       39.96916667,
-       -86.13
-      ],
-      [
-       39.96916667,
-       -86.13
-      ],
-      [
-       39.81472906,
-       -86.36749978
-      ],
-      [
-       39.81472906,
-       -86.36749978
-      ]
-     ]
-    }
-   ],
-   "motivo": "Temporary flight restrictions for Special Security Reasons",
-   "texto": "!FDC 6/9800 ZID IN..AIRSPACE CARMEL, IN..TEMPORARY FLIGHT RESTRICTIONS. NOVEMBER 26-DECEMBER 24, 2026 LOCAL. PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. ANY PERSON WHO KNOWINGLY OR WILLFULLY VIOLATES THE RULES CONCERNING OPS IN THIS AIRSPACE MAY BE SUBJECT TO CERTAIN CRIMINAL PENALTIES UNDER 49 USC 40103(B)(3). PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. \nPURSUANT TO 14 CFR 99.7, SPECIAL SECURITY INSTRUCTIONS (SSI), ALL UNMANNED ACFT SYSTEM (UAS) FLT OPS ARE PROHIBITED: WI AN AREA DEFINED AS 0.5NM RADIUS OF 395809N0860748W (VHP049014.4) SFC-400FT AGL EFFECTIVE 2611262030 UTC (1530 LOCAL 11/26/26) UNTIL 2612250200 UTC (2100 LOCAL 12/24/26) DLY 2030-0200 (1530-2100 LOCAL). EXC AS SPECIFIED BLW: A. UAS OPS MAY BE AUTH WI THE DEFINED SSI AIRSPACE IF IN COMPLIANCE WITH THE RQMNTS LISTED BLW: 1) UAS OPS IN DCT SUPPORT OF AN ACT NTL DEFENSE, HOMELAND SECURITY, LAW ENFORCEMENT, FIREFIGHTING, SAR, OR DISASTER RESPONSE MISSION; 2) UAS OPS IN SUPPORT OF EVENT OPS; 3) COMMERCIAL UAS OPS WITH A VALID STATEME",
    "altitud": ""
   },
   "6/1123": {
@@ -13142,60 +12976,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "66988": {
-   "t": "2026-12-24T01:45+00:00",
-   "alt": 504,
-   "pasos_90d": 228,
-   "prom_dia": 2.53,
-   "pasos_48h": 4,
-   "min_dia_90d": 14.7,
-   "min_dia_48h": 14.0
-  },
-  "32052": {
-   "t": "2026-12-24T01:45+00:00",
-   "alt": 1014,
-   "pasos_90d": 314,
-   "prom_dia": 3.49,
-   "pasos_48h": 6,
-   "min_dia_90d": 35.4,
-   "min_dia_48h": 34.5
-  },
-  "65945": {
-   "t": "2026-12-24T01:45+00:00",
-   "alt": 503,
-   "pasos_90d": 226,
-   "prom_dia": 2.51,
-   "pasos_48h": 4,
-   "min_dia_90d": 14.9,
-   "min_dia_48h": 14.0
-  },
-  "19909": {
-   "t": "2026-12-24T01:52+00:00",
-   "alt": 1485,
-   "pasos_90d": 365,
-   "prom_dia": 4.06,
-   "pasos_48h": 9,
-   "min_dia_90d": 56.9,
-   "min_dia_48h": 61.5
-  },
-  "60462": {
-   "t": "2026-12-24T02:00+00:00",
-   "alt": 501,
-   "pasos_90d": 466,
-   "prom_dia": 5.18,
-   "pasos_48h": 10,
-   "min_dia_90d": 31.0,
-   "min_dia_48h": 30.5
-  },
-  "A1523": {
-   "t": "2026-12-24T02:00+00:00",
-   "alt": 540,
-   "pasos_90d": 243,
-   "prom_dia": 2.7,
-   "pasos_48h": 4,
-   "min_dia_90d": 16.3,
-   "min_dia_48h": 14.5
-  },
   "57728": {
    "t": "2026-12-24T02:22+00:00",
    "alt": 525,
@@ -15994,6 +15774,33 @@
    "pasos_48h": 2,
    "min_dia_90d": 328.9,
    "min_dia_48h": 332.5
+  },
+  "60462": {
+   "t": "2026-12-25T02:02+00:00",
+   "alt": 507,
+   "pasos_90d": 469,
+   "prom_dia": 5.21,
+   "pasos_48h": 10,
+   "min_dia_90d": 31.5,
+   "min_dia_48h": 30.0
+  },
+  "A1523": {
+   "t": "2026-12-25T02:02+00:00",
+   "alt": 534,
+   "pasos_90d": 239,
+   "prom_dia": 2.66,
+   "pasos_48h": 4,
+   "min_dia_90d": 16.0,
+   "min_dia_48h": 15.5
+  },
+  "20724": {
+   "t": "2026-12-25T02:02+00:00",
+   "alt": 21346,
+   "pasos_90d": 103,
+   "prom_dia": 1.14,
+   "pasos_48h": 3,
+   "min_dia_90d": 430.8,
+   "min_dia_48h": 310.0
   }
  },
  "diseno": {
@@ -16001,7 +15808,7 @@
   "fecha": "2026-12-22T16:33+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-25T01:40+00:00",
+  "t": "2026-12-25T02:02+00:00",
   "embalses": {
    "lista": [
     {
