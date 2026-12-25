@@ -82,9 +82,41 @@
   "52ccb92637c2": "2026-12-25T03:13:11+00:00",
   "81a2861bae14": "2026-12-25T03:53:03+00:00",
   "23a366ce01ea": "2026-12-25T04:00:41+00:00",
-  "1bd3f02b7681": "2026-12-25T04:00:41+00:00"
+  "1bd3f02b7681": "2026-12-25T04:00:41+00:00",
+  "a2c45d08ad04": "2026-12-25T05:00:40+00:00",
+  "7160a753c60d": "2026-12-25T05:00:40+00:00"
  },
  "historial": [
+  {
+   "id": "7160a753c60d",
+   "fuente": "Energía PR",
+   "categoria": "Energía PR",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "Electricidad en Puerto Rico: Relevos de carga o apagones amplios",
+   "detalle": "PREPA and the Authority for Public-Private Partnerships accuse LUMA Energy of withholding financial information",
+   "lat": null,
+   "lon": null,
+   "url": "https://miluma.lumapr.com/outages/outageMap",
+   "alcance": "familia",
+   "seccion": "pr",
+   "hora_utc": "2026-12-25T05:00:40+00:00"
+  },
+  {
+   "id": "a2c45d08ad04",
+   "fuente": "IODA",
+   "categoria": "Internet",
+   "nivel": 4,
+   "nivel_txt": "CRÍTICO",
+   "titulo": "Caída de internet en Puerto Rico: -80% (merit-nt)",
+   "detalle": "Medido por IODA (Georgia Tech) en las últimas 3 h.",
+   "lat": null,
+   "lon": null,
+   "url": "https://ioda.inetintel.cc.gatech.edu/country/PR",
+   "alcance": "familia",
+   "seccion": "pr",
+   "hora_utc": "2026-12-25T05:00:40+00:00"
+  },
   {
    "id": "1bd3f02b7681",
    "fuente": "Energía PR",
@@ -3054,41 +3086,10 @@
    "alcance": "global",
    "seccion": "eeuu",
    "hora_utc": "2026-12-13T23:00:36+00:00"
-  },
-  {
-   "id": "02f21b94811a",
-   "fuente": "ADS-B (adsb.lol)",
-   "categoria": "Militar Caribe",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "7 aeronave(s) militar(es) visibles sobre el Caribe (promedio 2)",
-   "detalle": "Solo aeronaves con transpondedor encendido; muchas vuelan sin él.",
-   "lat": null,
-   "lon": null,
-   "url": "https://adsb.lol/?mil",
-   "alcance": "global",
-   "seccion": "militar",
-   "hora_utc": "2026-12-13T23:00:36+00:00"
-  },
-  {
-   "id": "f50ed89d4452",
-   "fuente": "FAA NAS (oficial)",
-   "categoria": "Espacio aéreo",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "Ground stop o cierre por motivo de seguridad/comunicaciones: FLL",
-   "detalle": "!FLL 12/108 FLL AD AP CLSD TO TRANSIENT ACFT EXC 48HR PPR CTC FBO NATIONAL JETS 954-359-9900, FOUNTAINBLEAU AVIATION 954",
-   "lat": null,
-   "lon": null,
-   "url": "https://nasstatus.faa.gov/",
-   "alcance": "global",
-   "seccion": "eeuu",
-   "hora_utc": "2026-12-13T22:00:37+00:00"
   }
  ],
  "ultimo_nivel": 4,
  "mil_caribe": [
-  1,
   1,
   2,
   3,
@@ -3183,6 +3184,7 @@
   2,
   1,
   1,
+  0,
   0
  ],
  "medidores_base": {
@@ -6789,7 +6791,6 @@
   1,
   1,
   1,
-  1,
   2,
   2,
   2,
@@ -6856,6 +6857,7 @@
   1,
   1,
   1,
+  3,
   3,
   3,
   3,
@@ -12948,7 +12950,7 @@
  },
  "log_buques_ais": {},
  "defcon_cache": {
-  "t": "2026-12-25T03:53+00:00",
+  "t": "2026-12-25T05:00+00:00",
   "d": {
    "defcon": 3,
    "codigo": "Round House",
@@ -12977,20 +12979,11 @@
     "Diplomático": 1
    },
    "cambio": "Dec 25, 2026",
-   "leido_utc": "2026-12-25T03:53+00:00"
+   "leido_utc": "2026-12-25T05:00+00:00"
   }
  },
  "med_ver": 4,
  "sat_pasos": {
-  "26566": {
-   "t": "2026-12-24T05:00+00:00",
-   "alt": 19107,
-   "pasos_90d": 125,
-   "prom_dia": 1.39,
-   "pasos_48h": 4,
-   "min_dia_90d": 397.6,
-   "min_dia_48h": 380.0
-  },
   "63920": {
    "t": "2026-12-24T05:35+00:00",
    "alt": 852,
@@ -15906,6 +15899,42 @@
    "pasos_48h": 2,
    "min_dia_90d": 431.5,
    "min_dia_48h": 245.0
+  },
+  "60948": {
+   "t": "2026-12-25T05:00+00:00",
+   "alt": 502,
+   "pasos_90d": 469,
+   "prom_dia": 5.21,
+   "pasos_48h": 11,
+   "min_dia_90d": 31.3,
+   "min_dia_48h": 32.0
+  },
+  "62216": {
+   "t": "2026-12-25T05:00+00:00",
+   "alt": 915,
+   "pasos_90d": 332,
+   "prom_dia": 3.69,
+   "pasos_48h": 8,
+   "min_dia_90d": 34.7,
+   "min_dia_48h": 35.5
+  },
+  "22037": {
+   "t": "2026-12-25T05:00+00:00",
+   "alt": 1417,
+   "pasos_90d": 348,
+   "prom_dia": 3.87,
+   "pasos_48h": 7,
+   "min_dia_90d": 51.8,
+   "min_dia_48h": 49.5
+  },
+  "16624": {
+   "t": "2026-12-25T05:00+00:00",
+   "alt": 1575,
+   "pasos_90d": 454,
+   "prom_dia": 5.04,
+   "pasos_48h": 10,
+   "min_dia_90d": 63.1,
+   "min_dia_48h": 66.5
   }
  },
  "diseno": {
@@ -15913,7 +15942,7 @@
   "fecha": "2026-12-22T16:33+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-25T04:52+00:00",
+  "t": "2026-12-25T05:00+00:00",
   "embalses": {
    "lista": [
     {
