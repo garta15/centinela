@@ -238,7 +238,7 @@ def decidir(d, est):
 
 def destacado(d):
     """Lo más fuerte del seguimiento prioritario (en español), para el modo viaje cuando la ruta está tranquila."""
-    tm = ((d.get("seguimiento") or {}).get("temporales") or [])
+    tm = [t for t in ((d.get("seguimiento") or {}).get("temporales") or []) if t.get("es")]   # solo en español
     if tm:
         h = (tm[0].get("historias") or [{}])[0]
         try: m = int(datetime.fromisoformat(h.get("h", "")).timestamp() // 60)

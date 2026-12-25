@@ -95,7 +95,7 @@
     if (!top.length) {
       cuerpo = `Sin noticias graves para ${lugares.map(nombre).join(" ni ") || "tu destino"}.`;
       // si la ruta está tranquila, lo más fuerte de la región (seguimiento prioritario)
-      const X = W && W.vx;
+      const X = W && W.vx && /[áéíóúñ¿¡]|\b(de|la|el|en|los|las|que|del|por|con|una?)\b/.test(W.vx[1] || "") ? W.vx : null;   // nada en inglés
       if (X && X[1]) cuerpo += X[0] === "prioridad" ? ` Lo más fuerte ahora: ${X[1].replace(/[.\s]+$/, "")}${X[2] ? ` (${hora(X[2], ahora)}${X[3] > 1 ? `, ${X[3]} medios` : ""})` : ""}.` : ` Lo más fuerte en la región, ${X[0]}: ${X[1].replace(/[.\s]+$/, "")}${X[2] ? ` (${hora(X[2], ahora)}${X[3] > 1 ? `, ${X[3]} medios` : ""})` : ""}.`;
     }
     else if (sinNada.length) cuerpo += ` ${sinNada.join(" y ")}: sin alertas graves.`;
