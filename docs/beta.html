@@ -103,7 +103,7 @@ a{color:#BFD8FF}
 .marca h1{margin:0;font-weight:500;font-size:24px;line-height:1.05;letter-spacing:-.01em}.marca small{display:block;color:var(--mut);font-size:13px;margin-top:6px}
 .beta{display:inline-block;border:1px solid rgba(77,163,255,.5);color:#BFD8FF;border-radius:99px;padding:0 8px;font-size:11px;margin-left:6px;vertical-align:3px}
 .arriba{top:max(18px,env(safe-area-inset-top));right:18px;display:flex;gap:8px}
-.chip.seg{cursor:pointer;border-color:rgba(255,138,61,.55);color:#FFD2B3;font:inherit;font-size:13px}.chip.seg.urg{border-color:rgba(229,72,77,.6);color:#FFC9CB}.chip.seg.urg i{background:#E5484D}.chip.seg i{width:8px;height:8px;border-radius:50%;background:#FF8A3D;box-shadow:0 0 0 0 rgba(255,138,61,.7);animation:segp 1.8s infinite}
+.chip[hidden]{display:none!important}.chip.seg{cursor:pointer;border-color:rgba(255,138,61,.55);color:#FFD2B3;font:inherit;font-size:13px}.chip.seg.urg{border-color:rgba(229,72,77,.6);color:#FFC9CB}.chip.seg.urg i{background:#E5484D}.chip.seg i{width:8px;height:8px;border-radius:50%;background:#FF8A3D;box-shadow:0 0 0 0 rgba(255,138,61,.7);animation:segp 1.8s infinite}
 @keyframes segp{70%{box-shadow:0 0 0 8px rgba(255,138,61,0)}100%{box-shadow:0 0 0 0 rgba(255,138,61,0)}}
 .segl{list-style:none;padding:0;margin:8px 0 0}.segl li{padding:9px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.35}.segl li small{display:block;color:var(--mut,#8CA3BF);font-size:12px;margin-top:2px}.segl a{color:inherit}.segl .mov{color:#FF8A3D}
 .chip{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-size:13px;color:var(--tx);text-decoration:none;display:inline-flex;gap:8px;align-items:center}
@@ -150,7 +150,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--az);outline-offset:
   .capas{bottom:calc(max(4px,env(safe-area-inset-bottom)) + 66px);left:0;transform:none;width:100%;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:0 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .capas::-webkit-scrollbar{display:none}.capa{flex:none;padding:8px 12px;font-size:13px}
   .zoom{bottom:calc(max(4px,env(safe-area-inset-bottom)) + 20px);padding:3px;gap:2px}.zoom button{width:36px;height:34px;font-size:16px}.zoom .pr{padding:0 10px;font-size:12px;white-space:nowrap}
-  .num .largo,.chip.seg .largo{display:none}.arriba .vsel b{display:none}
+  .num .largo,.chip.seg .largo{display:none}
   .lista{z-index:12}.lista .cerrar{display:block}
   .lista::before{content:"";display:block;width:40px;height:4px;border-radius:4px;background:#3a475b;margin:-8px auto 10px}
   .hoja{z-index:13}
@@ -254,7 +254,8 @@ body.nivel5,body.nivel5 #globo{background:#000!important}body.nivel5::before{con
 .msub{color:var(--mut);font-size:13px;align-self:flex-end;margin-left:6px}
 @media (max-width:760px){
   .marca .msub{display:none}
-  .arriba{top:calc(max(18px,env(safe-area-inset-top)) + 52px);left:12px;right:12px;justify-content:space-between;gap:6px}
+  .arriba{top:calc(max(18px,env(safe-area-inset-top)) + 52px);left:0;right:0;padding:0 12px;justify-content:flex-start;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .arriba::-webkit-scrollbar{display:none}.arriba>*{flex:none}
   .arriba .chip{padding:6px 9px;font-size:12px;white-space:nowrap}.arriba{gap:5px}.arriba .vsel{font-size:11.5px}.arriba .vsel a,.arriba .vsel b{padding:5px 9px}
   .num{top:calc(max(18px,env(safe-area-inset-top)) + 96px)!important}
   .rank{top:calc(max(18px,env(safe-area-inset-top)) + 172px)!important}
