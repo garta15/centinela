@@ -3359,10 +3359,14 @@ def viaje_clima():
     c = ESTADO_REF.get("viaje_clima") or {}
     lugares = json.load(open(os.path.join(DOCS, "viaje-lugares.json")))
     vv = f"{len(lugares)}-{sum(len(x[0]) for x in lugares)}"
-    if c.get("v") == vv and c.get("t") and (NOW - datetime.fromisoformat(c["t"])).total_seconds() < 3 * 3600:
-        return c
+    if c.get("v") == vv and c.get("t"):
+        edad = (NOW - datetime.fromisoformat(c["t"])).total_seconds()
+        con_olas = any((p.split(",") + ["", "", "", ""])[3] for p in (c.get("w") or "").split("|"))
+        if edad < 3 * 3600 and (con_olas or edad < 1800):   # si la vez pasada no llegó el oleaje, se reintenta a la media hora
+            return c
     from concurrent.futures import ThreadPoolExecutor
     MET_H = {"User-Agent": "AlertaPR/1.0 (www.alertapr.com; issues@alertapr.com)"}
+    limite = time.time() + 75          # el pronóstico nunca puede atrasar la corrida
     def cielo(sym):
         s = sym or ""
         if "thunder" in s: return 5
@@ -3374,31 +3378,42 @@ def viaje_clima():
         if s.startswith("partlycloudy"): return 1
         return 0 if s else ""
     def met(x):
+        if time.time() > limite + 30: return None
         try:
             ts = requests.get("https://api.met.no/weatherapi/locationforecast/2.0/compact", params={"lat": round(x[1], 3), "lon": round(x[2], 3)},
-                              headers=MET_H, timeout=TIMEOUT).json()["properties"]["timeseries"]
+                              headers=MET_H, timeout=10).json()["properties"]["timeseries"]
             lim = NOW + timedelta(hours=24)
             tt = [t["data"]["instant"]["details"]["air_temperature"] for t in ts if datetime.fromisoformat(t["time"].replace("Z", "+00:00")) <= lim]
             sym = ((ts[0]["data"].get("next_12_hours") or ts[0]["data"].get("next_6_hours") or {}).get("summary") or {}).get("symbol_code")
             return [round(max(tt) * 9 / 5 + 32), round(min(tt) * 9 / 5 + 32), cielo(sym)]
         except Exception:
             return None
+    fallos, malos = [], set()
     def ola(x):
         if x[3] is None: return ""
         t0, t1 = NOW.strftime("%Y-%m-%dT%H:00:00Z"), (NOW + timedelta(hours=24)).strftime("%Y-%m-%dT%H:00:00Z")
-        for dla, dlo in ((0, 0), (0.5, 0), (-0.5, 0), (0, 0.5), (0, -0.5)):
+        for dla, dlo in ((0, 0), (0.5, 0), (-0.5, 0)):
+            if time.time() > limite or len(malos) >= 2: return None      # ERDDAP no responde: se usa el oleaje anterior
             la, lo = x[3] + dla, (x[4] + dlo) % 360
-            try:
-                txt = requests.get(f"https://coastwatch.pfeg.noaa.gov/erddap/griddap/NWW3_Global_Best.csv?Thgt[({t0}):3:({t1})][(0.0)][({la})][({lo})]",
-                                   headers=UA, timeout=TIMEOUT).text.splitlines()[2:]
-                v = [float(l.split(",")[-1]) for l in txt if l and l.split(",")[-1] not in ("NaN", "")]
-                if v: return f"{max(1, round(min(v) * 3.281))}-{max(1, round(max(v) * 3.281))}"
-            except Exception:
-                continue
+            txt = None
+            for base in ("https://pae-paha.pacioos.hawaii.edu/erddap/griddap/ww3_global.csv",       # PacIOOS (origen del modelo)
+                         "https://coastwatch.pfeg.noaa.gov/erddap/griddap/NWW3_Global_Best.csv"):  # copia de NOAA CoastWatch
+                if base in malos: continue
+                try:
+                    r = requests.get(f"{base}?Thgt[({t0}):3:({t1})][(0.0)][({la})][({lo})]", headers=UA, timeout=8); r.raise_for_status()
+                    txt = r.text.splitlines()[2:]; break
+                except Exception:
+                    fallos.append(base)
+                    if fallos.count(base) >= 3: malos.add(base)
+            if txt is None: return None
+            v = [float(l.split(",")[-1]) for l in txt if l and l.split(",")[-1] not in ("NaN", "")]
+            if v: return f"{max(1, round(min(v) * 3.281))}-{max(1, round(max(v) * 3.281))}"
         return ""
     with ThreadPoolExecutor(6) as ex:
         tiempos = list(ex.map(met, lugares))
         olas = list(ex.map(ola, lugares))
+    viejas = [(p.split(",") + ["", "", "", ""])[3] for p in (c.get("w") or "").split("|")] if c.get("v") == vv else []
+    olas = [o if o is not None else (viejas[i] if i < len(viejas) else "") for i, o in enumerate(olas)]
     partes = [",".join(map(str, t + [o])) if t else "" for t, o in zip(tiempos, olas)]
     buenos = sum(1 for t in tiempos if t)
     print(f"✓ Tiempo para viajeros: {buenos} de {len(lugares)} lugares, oleaje en {sum(1 for o in olas if o)}")
