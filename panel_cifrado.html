@@ -298,6 +298,16 @@ a.esc-ir{flex:none;padding:10px 14px;border-radius:10px;background:#22C55E;color
 body.nivel5{--bg:#000;--card:#0B0B0B;--carta:#060606;--line:#2C2C2C;background:#000!important;background-image:none!important}
 body.nivel5 .hero2{background:#000;border:1px solid #F2F2F2}body.nivel5 .pel.on{color:#000}
 /* termómetro abierto */
+.seg{margin-top:16px}.seg h2{font:700 22px/1.1 "Barlow Condensed",sans-serif;margin:0 0 8px;display:flex;gap:8px;align-items:center;justify-content:flex-start;text-align:left}
+.seg h2 .i{width:20px;height:20px;color:#FF8A3D}
+.segc{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-left:3px solid #FF8A3D;border-radius:14px;padding:12px 14px;margin-top:10px;color:inherit;font:inherit;cursor:pointer}
+.segc.agua{border-left-color:#3B9CFF}.segc:focus-visible{outline:2px solid #3EE0C8;outline-offset:2px}
+.segc .sct{display:flex;gap:8px;align-items:center;font-weight:600;font-size:16px}.segc .sct .i{width:18px;height:18px}
+.segc .scn{display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 0 4px;font-size:13.5px;color:var(--mut)}.segc .scn b{color:var(--fg);font-weight:600}
+.segc ul{list-style:none;padding:0;margin:6px 0 0}.segc li{font-size:14px;line-height:1.35;padding:6px 0;border-top:1px solid var(--line)}
+.segc li small{display:block;color:var(--mut);font-size:12px;margin-top:2px}.segc .mov{color:#FF8A3D}
+.segl{list-style:none;padding:0;margin:8px 0 0}.segl li{padding:9px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.35}.segl li small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
+.segl a{color:inherit}
 .termo{margin-top:22px}.termo h2{font:700 24px/1.1 "Barlow Condensed",sans-serif;margin:0 0 4px;display:flex;gap:8px;align-items:center;justify-content:flex-start}
 .riesgos3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
 .rg{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center}
@@ -636,7 +646,7 @@ satelite:'<rect x="9.5" y="9.5" width="5" height="5" rx="1"/><rect x="2.5" y="9"
 antena:'<circle cx="12" cy="9" r="2"/><path d="M12 11v10"/><path d="M8.5 21h7"/><path d="M7.5 4.5a6.5 6.5 0 0 0 0 9"/><path d="M16.5 4.5a6.5 6.5 0 0 1 0 9"/>',
 ciber:'<rect x="3" y="4.5" width="18" height="12" rx="1.5"/><path d="M8.5 20h7M12 16.5V20"/><path d="M10 8.5l-2 2 2 2M14 8.5l2 2-2 2"/>',
 mira:'<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/>',
-escudo:'<path d="M12 3l7.5 3v5.5c0 4.6-3.2 7.7-7.5 9-4.3-1.3-7.5-4.4-7.5-9V6z"/><path d="M9 12l2 2 4-4"/>',
+gota:'<path d="M12 3c3.6 4.3 6.2 7.7 6.2 10.8a6.2 6.2 0 0 1-12.4 0C5.8 10.7 8.4 7.3 12 3z"/><path d="M9 14.5a3 3 0 0 0 3 3"/>',escudo:'<path d="M12 3l7.5 3v5.5c0 4.6-3.2 7.7-7.5 9-4.3-1.3-7.5-4.4-7.5-9V6z"/><path d="M9 12l2 2 4-4"/>',
 alerta:'<path d="M12 3.5 21.5 20h-19z"/><path d="M12 10v4.5"/><path d="M12 17.3h.01"/>',
 ancla:'<circle cx="12" cy="5" r="2"/><path d="M12 7v14"/><path d="M8.5 10.5h7"/><path d="M4.5 13.5a7.5 7.5 0 0 0 15 0"/>',
 pin:'<path d="M12 21s-7-6.2-7-11.2a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.5"/>',
@@ -646,7 +656,7 @@ pregunta:'<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8 1c0
 aeropuerto:'<path d="M12 3.5 21.5 20h-19z"/><path d="M12 9.5l3 6h-6z"/>',
 ok:'<circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/>'
 };
-const EMO_IC={"🇵🇷":"banderapr","🇺🇸":"banderaus","📡":"torre","⚡":"rayo","💻":"ciberataque","🚀":"mira","🛡️":"ojo","🛡":"ojo","🚨":"alerta","🛰️":"satelite","🛰":"satelite","⚓":"ancla","🚢":"caja","🌊":"ola","🧭":"lista","☁️":"nube","☁":"nube"};
+const EMO_IC={"🇵🇷":"banderapr","🇺🇸":"banderaus","📡":"torre","⚡":"rayo","💻":"ciberataque","🚀":"mira","🛡️":"ojo","🛡":"ojo","🚨":"alerta","🛰️":"satelite","🛰":"satelite","⚓":"ancla","🚢":"caja","🌊":"ola","💧":"gota","🧭":"lista","☁️":"nube","☁":"nube"};
 const EMO_DOT={"🟢":"#2FBF71","🔵":"#3B8CF6","🟡":"#E9A825","🟠":"#F07A2B","🔴":"#E5484D"};
 function emo(t){let x=esc(t);for(const[k,v] of Object.entries(EMO_IC))x=x.split(k).join(ic(v));
   for(const[k,v] of Object.entries(EMO_DOT))x=x.split(k).join(`<span class="dot" style="background:${v};display:inline-block;margin:0 3px 0 0"></span>`);
@@ -1035,6 +1045,23 @@ async function pintarClima(d){
 }
 function grupo(t,filas){return filas.trim()?`<h2 class="gtit">${t}</h2><div class="grupo">${filas}</div>`:""}
 function mapaPref(){let v="";try{v=localStorage.getItem("apr_mapa")||""}catch(e){}return v==="clasica"?"mapa.html":"beta.html"}
+function segHora(iso){try{return new Date(iso).toLocaleString("es-PR",{weekday:"short",hour:"numeric",minute:"2-digit"})}catch(e){return""}}
+function seguimientoHTML(d){const S=d.seguimiento||{},C=S.cuba,E=S.embalses;if(!C&&!E)return"";let h="";
+  if(C){const av=(C.aviones||[]).length;
+    h+=`<button type="button" class="segc" onclick="verSegCuba()"><div class="sct">${ic("escudo")} ${esc(C.titulo)}</div>
+      <div class="scn"><span><b>${C.noticias_24h}</b> noticias en 24 h</span><span><b>${C.medios_24h}</b> medios</span>${C.movimiento_24h?`<span class="mov"><b>${C.movimiento_24h}</b> de movimiento militar</span>`:""}<span><b>${av}</b> avión${av===1?"":"es"} militar${av===1?"":"es"} cerca</span></div>
+      <ul>${(C.historias||[]).slice(0,3).map(x=>`<li${x.g===2?' class="mov"':""}>${esc(x.t)}<small>${esc(segHora(x.h))}${x.m>1?` · ${x.m} medios`:""}</small></li>`).join("")}</ul></button>`}
+  if(E&&(E.criticos||[]).length){const f=E.criticos[0];
+    const linea=x=>`${esc(x.nombre)}: <b>${Number(x.nivel_m).toFixed(2)} m</b>, ${esc(x.categoria_txt)}${x.cambio_24h_m?` · ${x.cambio_24h_m<0?"bajó":"subió"} ${Math.abs(x.cambio_24h_m*100).toFixed(0)} cm en 24 h`:""}`;
+    h+=`<button type="button" class="segc agua" onclick="verMed('embalses')"><div class="sct">${ic("gota")} ${esc(E.titulo)}</div>
+      <ul>${E.criticos.slice(0,4).map(x=>`<li>${linea(x)}<small>${x.racionamiento_m?`La AAA activaría el racionamiento a ${x.racionamiento_m} m: faltan ${Number(x.falta_racionamiento_m).toFixed(2)} m`:x.siguiente?`A ${Number(x.siguiente.metros).toFixed(2)} m de ${esc(x.siguiente.nivel)}`:""}${x.dias_estimados!=null?(x.dias_estimados<=1?" (podría pasar en un día si sigue bajando igual)":` (unos ${x.dias_estimados} días si sigue bajando igual)`):""}</small></li>`).join("")}${(E.noticias||[]).slice(0,2).map(n=>`<li>${esc(n.t)}<small>${esc(n.medio)}</small></li>`).join("")}</ul></button>`}
+  return `<section class="seg" aria-label="Seguimiento prioritario"><h2>${ic("alerta")} Seguimiento prioritario</h2>${h}</section>`}
+function verSegCuba(){const C=(window.__ESTADO||{}).seguimiento?.cuba;if(!C)return;const av=C.aviones||[];
+  abrirHoja(`<h3 id="hojaTit">${ic("escudo")} ${esc(C.titulo)}</h3><p class="det">Todo lo que publican los medios sobre Cuba y Estados Unidos en las últimas 48 horas, lo más reciente primero. En naranja, lo que habla de movimiento militar. Avisamos al teléfono cuando hay movimiento nuevo.</p>
+    <p><a class="mapbtn2" style="margin-top:8px;min-height:48px" href="beta#cuba"><span class="fico">${ic("mapa")}</span><span class="ftx"><b>Ver Cuba en el mapa</b></span></a></p>
+    <h4>Aviones militares cerca de Cuba (últimas 6 h)</h4>${av.length?`<ul class="segl">${av.map(a=>`<li>${esc(a.callsign)} · ${esc(a.tipo||"tipo desconocido")}${a.pais?` · ${esc(a.pais)}`:""}<small>Visto ${esc(segHora(a.visto_utc))}</small></li>`).join("")}</ul>`:`<p class="det">Ninguno visible ahora. Muchos aviones militares apagan su transpondedor, así que no verlos no quiere decir que no estén.</p>`}
+    ${(C.flota||[]).length?`<h4>Movimientos de la Marina (USNI)</h4><ul class="segl">${C.flota.map(b=>`<li>${esc(b.t)}<small>${esc(b.fuente)} · ${esc((b.fecha||"").slice(0,10))}${b.u?` · <a href="${esc(b.u)}" target="_blank" rel="noopener">Leer</a>`:""}</small></li>`).join("")}</ul>`:""}
+    <h4>Noticias</h4><ul class="segl">${(C.historias||[]).map(x=>`<li${x.g===2?' style="color:#FF8A3D"':""}>${x.u?`<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a>`:esc(x.t)}<small>${esc(segHora(x.h))}${x.medios?` · ${esc(x.medios.join(", "))}`:""}</small></li>`).join("")}</ul>`)}
 function tsuTarjeta(d){const T=window.aprTsunami&&aprTsunami(d);if(!T)return"";const e=T.epi;
   return `<section class="tsu2" role="alert" data-noi18n><div class="tsu2-h"><i></i><b>${esc(T.tipo)}</b></div><p>${esc(T.que)}</p>`+
    (e?`<p class="det">${T.origen==="epicentro"?TSUT.epi:TSUT.ori}${e.mag?` · M${Number(e.mag).toFixed(1)}`:""} · ${esc(e.lugar||"")}${e.hora?` · ${hace(e.hora)}`:""}</p>`:"")+
@@ -1229,6 +1256,7 @@ function pintar(d){window.__ESTADO=d;
       <p class="que">${QUE[n]}</p>
       ${n>0?`<details class="porque"><summary>¿Por qué?</summary><p>${emo(d.resumen)}</p></details>`:""}</section>
     ${tsuTarjeta(d)}
+    ${seguimientoHTML(d)}
     ${riesgoHTML(d)}
     ${mapaBoton(d)}
     ${climaBoton(d)}

@@ -19,7 +19,7 @@ Uso:  python monitor.py            (ejecución normal)
 """
 import os, sys, json, math, time, hashlib, html, re, csv, io
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, timezone, timedelta, date
 from email.utils import format_datetime, parsedate_to_datetime
 import requests, yaml
 
@@ -3265,6 +3265,94 @@ _V_ISO_GDACS = {"CUB": "Cuba", "JAM": "Jamaica", "HTI": "Haití", "DOM": "Repúb
                 "BMU": "Bermudas", "USA": "Estados Unidos", "COL": "Colombia", "PAN": "Panamá", "VEN": "Venezuela", "CRI": "Costa Rica",
                 "ESP": "España", "PRT": "Portugal", "ITA": "Italia", "FRA": "Francia", "GBR": "Reino Unido", "DEU": "Alemania", "GRC": "Grecia"}
 
+# ---------------- Seguimiento prioritario ----------------
+# Temas que el dueño marcó como prioridad: se siguen aparte, salen arriba en el panel y el mapa, y avisan al teléfono.
+# Marcas de racionamiento anunciadas por la AAA (además de las categorías oficiales). Fuente: AAA, diciembre de 2026.
+RACIONAMIENTO_AAA = {"La Plata": 38.0}
+_RX_CUBA = re.compile(r"\bcuba|cuban|habana|havana|guant[aá]namo|d[ií]az[- ]canel|cubano", re.I)
+_RX_CUBA_MOV = re.compile(r"despliegue|deploy|buques?|warships?|destructor|destroyer|portaaviones|carrier|marines|tropas|troops|"
+                          r"bloqueo|blockade|cuarentena naval|ataque|attack|strike|bombard|invasi|intervenci|intervention|ultim[aá]tum|"
+                          r"evacua|embajada|embassy|ejercicios|exercises|drill|sobrevuel|aviones|aircraft|fighter|cazas|submarin|"
+                          r"misil|missile|movilizaci|mobiliz|alerta|alert|guardacostas|coast guard|espacio a[eé]reo|airspace", re.I)
+CUBA_CAJA = (19.3, 24.8, -86.0, -73.0)
+
+def seguimiento():
+    import geo_pr
+    out = {}
+    # --- Cuba y Estados Unidos: noticias de todos los medios + aviones militares cerca de la isla ---
+    lim = NOW - timedelta(hours=48)
+    notas = [{"t": a["t"], "tit": a["titulo"].rsplit(" - ", 1)[0].strip(), "medio": a["medio"], "url": a["url"]} for a in (_pool() or []) if a["t"] >= lim]
+    for it in INTERNACIONAL:
+        try: t = datetime.fromisoformat(it["hora_utc"])
+        except Exception: continue
+        if t >= lim: notas.append({"t": t, "tit": it["titulo"], "medio": it["medio"], "url": it.get("url", "")})
+    hs = []
+    for n in sorted(notas, key=lambda n: n["t"]):
+        if not _RX_CUBA.search(n["tit"]) or _V_NO.search(n["tit"]): continue
+        g = 2 if (_V_GRAVE.search(n["tit"]) or _RX_CUBA_MOV.search(n["tit"])) else 1
+        tk = geo_pr._tokens(n["tit"]); es = n["medio"] in _V_ES or n["medio"] in {"DW Español", "France 24", "RT en Español", "Al Jazeera"} and bool(re.search(r"[áéíóúñ¿]| de | la | el ", n["tit"]))
+        for h in hs:
+            if len(tk & h["tk"]) / max(1, len(tk | h["tk"])) >= 0.3:
+                h["medios"].add(n["medio"]); h["tk"] |= tk; h["g"] = max(h["g"], g); h["ult"] = max(h["ult"], n["t"])
+                if es and not h["es"]: h.update(tit=n["tit"], url=n["url"], es=True)
+                break
+        else:
+            hs.append({"tit": n["tit"], "url": n["url"], "es": es, "t": n["t"], "ult": n["t"], "g": g, "medios": {n["medio"]}, "tk": tk})
+    hs.sort(key=lambda h: h["ult"], reverse=True)
+    dia = [h for h in hs if h["ult"] >= NOW - timedelta(hours=24)]
+    aviones = []
+    for a in ESTADO_REF.get("log_aviones", []):
+        tr = [x for x in a.get("trazas") or [] if CUBA_CAJA[0] <= x["lat"] <= CUBA_CAJA[1] and CUBA_CAJA[2] <= x["lon"] <= CUBA_CAJA[3]]
+        if not tr: continue
+        try: vt = datetime.fromisoformat(tr[-1]["t"])
+        except Exception: continue
+        if NOW - vt <= timedelta(hours=6):
+            aviones.append({"hex": a["hex"], "callsign": a.get("callsign") or a["hex"], "tipo": a.get("tipo") or "", "pais": a.get("pais") or "",
+                            "lat": tr[-1]["lat"], "lon": tr[-1]["lon"], "visto_utc": tr[-1]["t"]})
+    flota = [b for b in ESTADO_REF.get("log_buques", [])[:20] if _RX_CUBA.search(b.get("texto", "")) or re.search(r"Caribbean|Caribe|SOUTHCOM|Southern Command|Guantanamo", b.get("texto", ""), re.I)]
+    mov = [h for h in dia if h["g"] == 2]
+    out["cuba"] = {
+        "titulo": "Cuba y EE. UU.", "act": NOW.isoformat(timespec="minutes"),
+        "noticias_24h": len(dia), "medios_24h": len(set().union(*(h["medios"] for h in dia))) if dia else 0, "movimiento_24h": len(mov),
+        "historias": [{"t": h["tit"][:180], "u": h["url"], "h": h["ult"].isoformat(timespec="minutes"), "desde": h["t"].isoformat(timespec="minutes"),
+                       "m": len(h["medios"]), "medios": sorted(h["medios"])[:6], "g": h["g"], "id": hashlib.sha1(" ".join(sorted(h["tk"])).encode()).hexdigest()[:10]}
+                      for h in hs[:12]],
+        "aviones": aviones[:15], "flota": [{"t": b.get("texto", "")[:220], "u": b.get("url", ""), "fecha": b.get("fecha_utc", ""), "fuente": b.get("fuente", "")} for b in flota[:3]],
+        "lat": 21.8, "lon": -79.5,
+    }
+    # --- Embalses: los principales, su tendencia y cuánto falta para la próxima categoría o el racionamiento ---
+    hist = ESTADO_REF.setdefault("emb_hist", {})
+    hoy = NOW.astimezone(timezone(timedelta(hours=-4))).date().isoformat()
+    criticos = []
+    for e in EMBALSES.get("lista", []):
+        if e.get("nivel_m") is None: continue
+        h = hist.setdefault(e["nombre"], {}); h[hoy] = e["nivel_m"]
+        for k in sorted(h)[:-15]: h.pop(k)
+        dias = sorted(h)
+        tasa = None
+        if len(dias) >= 3:
+            d0 = dias[max(0, len(dias) - 8)]
+            n = (date.fromisoformat(dias[-1]) - date.fromisoformat(d0)).days
+            if n: tasa = round((h[dias[-1]] - h[d0]) / n, 3)    # metros por día (negativo = baja)
+        if tasa is None and e.get("cambio_24h_m") is not None: tasa = e["cambio_24h_m"]
+        meta = RACIONAMIENTO_AAA.get(e["nombre"])
+        fila = {"nombre": e["nombre"], "municipio": e.get("municipio"), "nivel_m": e["nivel_m"], "categoria": e.get("categoria"),
+                "categoria_txt": e.get("categoria_txt"), "cambio_24h_m": e.get("cambio_24h_m"), "tasa_m_dia": tasa,
+                "siguiente": e.get("hasta_siguiente"), "racionamiento_m": meta, "principal": e.get("principal")}
+        if meta: fila["falta_racionamiento_m"] = round(e["nivel_m"] - meta, 2)
+        obj = meta if meta and e["nivel_m"] > meta else ((e.get("hasta_siguiente") or {}).get("metros") and e["nivel_m"] - e["hasta_siguiente"]["metros"])
+        if tasa and tasa < 0 and obj: fila["dias_estimados"] = max(0, round((e["nivel_m"] - obj) / -tasa))
+        if e.get("categoria") in ("ajustes", "control", "fuera") or meta or \
+           (e.get("categoria") == "observacion" and (e.get("principal") or fila.get("dias_estimados", 999) <= 10)):
+            criticos.append(fila)
+    criticos.sort(key=lambda f: (-CATEG.index(f["categoria"]) if f["categoria"] in CATEG else 0, f.get("dias_estimados", 999)))
+    noticias_agua = [{"t": n["titulo"].rsplit(" - ", 1)[0][:180], "u": n.get("url", ""), "medio": n.get("medio", ""), "h": n.get("hora_utc", "")}
+                     for n in NOTICIAS_PR if re.search(r"embalse|racionamiento|interrupciones de (agua|servicio)|\bAAA\b|sequ[ií]a|La Plata|Carra[ií]zo", n.get("titulo", ""), re.I)][:6]
+    out["embalses"] = {"titulo": "Embalses de PR", "act": NOW.isoformat(timespec="minutes"), "criticos": criticos[:6], "noticias": noticias_agua,
+                       "grafica_aaa": EMBALSES.get("grafica_aaa"), "conteo": EMBALSES.get("conteo")}
+    print(f"✓ Seguimiento: Cuba {len(dia)} historias en 24 h ({len(mov)} de movimiento), {len(aviones)} aviones militares cerca · embalses {len(criticos)} a vigilar")
+    return out
+
 def viaje_clima():
     """Pronóstico de 24 h para los lugares del modo viaje: temperatura y cielo (MET Norway, CC BY 4.0) y oleaje
     (NOAA WaveWatch III vía ERDDAP, de uso libre). Se renueva cada 3 horas; entre medio se usa el guardado."""
@@ -3461,7 +3549,7 @@ def escribir_salidas(nivel, resumen, senales, estado_fuentes, historial):
                          "url": a["url"], "medio": a["medio"], "autor": a.get("autor", ""), "areas": a.get("areas", [])} for a in NOTICIAS_PR[:40]],
         "noticieros_pr": _NPR["fuentes"],
         "geo": _geo_seguro(senales) + _seguro(geo_internacional, []),
-        "internacional": sorted([x for x in INTERNACIONAL if x["confirmada"]] + [x for x in INTERNACIONAL if not x["confirmada"]][:max(0, 40 - sum(x["confirmada"] for x in INTERNACIONAL))], key=lambda x: x["hora_utc"], reverse=True), "tambien_en": TAMBIEN_EN, "viaje": _seguro(viaje_mundo, {}), "internacionales_fuentes": _INTL_FUENTES,
+        "internacional": sorted([x for x in INTERNACIONAL if x["confirmada"]] + [x for x in INTERNACIONAL if not x["confirmada"]][:max(0, 40 - sum(x["confirmada"] for x in INTERNACIONAL))], key=lambda x: x["hora_utc"], reverse=True), "tambien_en": TAMBIEN_EN, "seguimiento": _seguro(seguimiento, {}), "viaje": _seguro(viaje_mundo, {}), "internacionales_fuentes": _INTL_FUENTES,
         "aviones_militares": AVIONES[:60],
         "medidores": MEDIDORES,
         "grupos": agrupar_medidores(),
