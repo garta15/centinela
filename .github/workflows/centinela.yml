@@ -25,6 +25,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     env:
+      PYTHONUNBUFFERED: "1"   # que el registro salga al momento (para ver qué fuente se tarda)
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
       FTP_DESTINOS: ${{ secrets.FTP_DESTINOS }}
       CODEBERG_TOKEN: ${{ secrets.CODEBERG_TOKEN }}

@@ -92,7 +92,12 @@
       return `${top.length > 1 ? k + 1 + ") " : ""}${f.p}: ${f.t.replace(/[.\s]+$/, "")}${extra ? ` (${extra})` : ""}.`;
     }).join(" ");
     const sinNada = lugares.filter(l => !top.some(f => f.l === l)).map(l => l.p[0] === l.n ? l.n : l.p[0]);
-    if (!top.length) cuerpo = `Sin noticias graves para ${lugares.map(nombre).join(" ni ") || "tu destino"}.`;
+    if (!top.length) {
+      cuerpo = `Sin noticias graves para ${lugares.map(nombre).join(" ni ") || "tu destino"}.`;
+      // si la ruta está tranquila, lo más fuerte de la región (seguimiento prioritario)
+      const X = W && W.vx;
+      if (X && X[1]) cuerpo += ` Lo más fuerte en la región, ${X[0]}: ${X[1].replace(/[.\s]+$/, "")}${X[2] ? ` (${hora(X[2], ahora)}${X[3] > 1 ? `, ${X[3]} medios` : ""})` : ""}.`;
+    }
     else if (sinNada.length) cuerpo += ` ${sinNada.join(" y ")}: sin alertas graves.`;
     const c0 = top.length && top[0].c[0] > 2 ? ` ${top[0].c[0]} noticias de ${top[0].p} hoy.` : "";
     const h = hoy(ahora);

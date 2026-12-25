@@ -227,6 +227,18 @@ def decidir(d, est):
     return [a for a in avisos if a[0] not in vistos]
 
 
+def destacado(d):
+    """Lo más fuerte del seguimiento prioritario (en español), para el modo viaje cuando la ruta está tranquila."""
+    c = (d.get("seguimiento") or {}).get("cuba") or {}
+    hs = [h for h in c.get("historias", []) if re.search(r"[áéíóúñ¿¡]|\b(de|la|el|en|los|las|que)\b", h["t"])]
+    hs.sort(key=lambda h: (h.get("g", 1), h.get("h", "")), reverse=True)
+    if not hs: return None
+    h = hs[0]
+    try: m = int(datetime.fromisoformat(h["h"]).timestamp() // 60)
+    except Exception: m = 0
+    return [c.get("titulo", "Cuba y EE. UU."), h["t"][:150], m, h.get("m", 1)]
+
+
 def marcar_seguimiento(d, est, nuevos):
     """Recuerda qué se avisó del seguimiento y las categorías actuales de los embalses (para avisar solo cambios)."""
     est = dict(est)
@@ -304,6 +316,8 @@ def main():
         cl = (d.get("viaje") or {}).get("clima") or {}
         base = {**{k: v for k, v in p.items() if not k.startswith("_")}, "pr": f"Nivel {min(nivel, 5)}: {NIVTXT[min(nivel, 5)]}"}
         if cl.get("w"): base.update({"w": cl["w"], "wv": cl.get("v", "")})   # tiempo y oleaje de los lugares del modo viaje
+        fx = destacado(d)
+        if fx: base["vx"] = fx   # lo más fuerte de la región, para viajeros cuyo destino no tiene nada grave
         datos = json.dumps({**base, "v": bloque_viaje(d, 3800 - len(json.dumps(base, ensure_ascii=False).encode()))}, ensure_ascii=False)
         for clave, sub in subs:
             try:

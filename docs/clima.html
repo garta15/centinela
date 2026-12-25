@@ -448,7 +448,7 @@ path.polvo{filter:blur(12px)}
 #intro.alejar .iui,#intro.alejar .isaltar{transition:opacity .45s,transform .45s;opacity:0;transform:scale(.9)}
 @media (prefers-reduced-motion:reduce){#intro.escaneo,#intro.escaneo .iscan,#intro .ibt.prim{animation:none}#intro.alejar canvas{transition:none}}
 </style>
-<link rel="icon" type="image/svg+xml" href="favicon-v3.svg"><link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="apple-touch-icon.png"><script src="/i18n.js?v=20261212"></script><script src="/tsunami.js"></script><link rel="manifest" href="/manifest.webmanifest"><script src="/instalar.js" defer></script><script src="/avisos.js" defer></script><script src="/viaje-comun.js?v=2" defer></script><script>addEventListener("load",async()=>{try{const v=await APRViaje.leer("viaje"),w=APRViaje.donde(v),el=document.getElementById("ibViajeT");if(!el||!v)return;el.textContent=w?`Activo · día ${w.dia} de ${w.total}${w.act?", "+w.act.n:""}`:"Viaje guardado";el.style.color="#3EE0C8"}catch(e){}})</script>
+<link rel="icon" type="image/svg+xml" href="favicon-v3.svg"><link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="apple-touch-icon.png"><script src="/i18n.js?v=20261212"></script><script src="/tsunami.js"></script><link rel="manifest" href="/manifest.webmanifest"><script src="/instalar.js" defer></script><script src="/avisos.js" defer></script><script src="/viaje-comun.js?v=3" defer></script><script>addEventListener("load",async()=>{try{const v=await APRViaje.leer("viaje"),w=APRViaje.donde(v),el=document.getElementById("ibViajeT");if(!el||!v)return;el.textContent=w?`Activo · día ${w.dia} de ${w.total}${w.act?", "+w.act.n:""}`:"Viaje guardado";el.style.color="#3EE0C8"}catch(e){}})</script>
 <style>
 .irintro{cursor:pointer;text-decoration:none;color:inherit;-webkit-tap-highlight-color:transparent;border-radius:12px}
 .irintro img{transition:filter .35s ease,transform .35s ease}
@@ -486,7 +486,7 @@ function introOpciones(){if(INTRO_OP||INTRO_FIN)return;INTRO_OP=true;
     const n=d.nivel||0,b=document.getElementById("ibPanel");b.style.setProperty("--g",COL[n]);
     document.getElementById("ibNivel").textContent=`Nivel ${n} · ${FR[n]}`};pintar()}
 // abajo: cuándo se actualizó el diseño, escrito como en una terminal
-   let DISENO={"hash": "d181459", "fecha": "2026-12-25T11:29+00:00"};
+   let DISENO={"hash": "8ef498f", "fecha": "2026-12-25T11:50+00:00"};
    function escribirVersion(){const el=document.getElementById("iver");if(!el||!DISENO.fecha)return;
      const en=window.APR_LANG==="en",f=new Date(DISENO.fecha),p=x=>String(x).padStart(2,"0");
      const pr=new Date(f.toLocaleString("en-US",{timeZone:"America/Puerto_Rico"}));

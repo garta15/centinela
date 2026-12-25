@@ -128,7 +128,7 @@ input[type=date]{color-scheme:dark}
 </ul>
 <p class="peq mut">El modo viaje necesita que los avisos estén activados en este teléfono. En iPhone, primero instala Alerta PR en tu pantalla de inicio (Compartir › Añadir a pantalla de inicio). Para recibir los avisos el teléfono necesita algo de conexión (wifi del barco o del hotel, o datos).</p>
 </main>
-<script src="/viaje-comun.js?v=2"></script>
+<script src="/viaje-comun.js?v=3"></script>
 <script src="/instalar.js" defer></script>
 <script src="/avisos.js" defer></script>
 <script>
@@ -271,6 +271,12 @@ $("guardar").onclick = async () => {
   msg(""); mostrar(v); scrollTo({ top: 0, behavior: "smooth" });
 };
 
+// Lo más fuerte del seguimiento prioritario (igual que lo que trae cada aviso)
+function destacado(d) {
+  const c = (d.seguimiento || {}).cuba; if (!c) return null;
+  const hs = (c.historias || []).filter(h => /[áéíóúñ¿¡]|\b(de|la|el|en|los|las|que)\b/.test(h.t)).sort((a, b) => (b.g - a.g) || (b.h > a.h ? 1 : -1));
+  return hs.length ? [c.titulo, hs[0].t, Math.floor(Date.parse(hs[0].h) / 6e4), hs[0].m || 1] : null;
+}
 // ---------- Viaje activo ----------
 async function mostrar(v) {
   $("forma").hidden = true; $("activo").hidden = false;
@@ -284,7 +290,7 @@ async function mostrar(v) {
   try {
     const d = await (await fetch("/estado.json", { cache: "no-store" })).json();
     const ref = h < v.desde ? new Date(v.desde + "T12:00:00") : new Date();
-    const W = (d.viaje || {}).clima; if (W) lista({ w: W.w, wv: W.v }); const a = APRViaje.componer(v, APRViaje.corto((d.viaje || {}).p), `Nivel ${Math.min(d.nivel, 5)}: ${["Normal", "Atención", "Elevado", "Alto", "Crítico", "Riesgo global"][Math.min(d.nivel, 5)]}`, ref, W && { w: W.w, wv: W.v });
+    const W = (d.viaje || {}).clima; if (W) lista({ w: W.w, wv: W.v }); const a = APRViaje.componer(v, APRViaje.corto((d.viaje || {}).p), `Nivel ${Math.min(d.nivel, 5)}: ${["Normal", "Atención", "Elevado", "Alto", "Crítico", "Riesgo global"][Math.min(d.nivel, 5)]}`, ref, { ...(W ? { w: W.w, wv: W.v } : {}), vx: destacado(d) });
     $("nTit").textContent = a ? a.titulo : "Modo viaje";
     $("nTxt").textContent = a ? a.cuerpo : "";
     $("nNota").textContent = (h < v.desde ? "Ejemplo del primer día con las noticias de ahora. " : "Con las noticias de ahora. ") + "El aviso real llega a las 6 am, 11 am y 9 pm (hora de PR).";
