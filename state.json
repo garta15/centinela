@@ -111,9 +111,41 @@
   "cb50ee097245": "2026-12-26T10:10:31+00:00",
   "35a441f4485c": "2026-12-26T10:10:31+00:00",
   "9ee4c6d9ab83": "2026-12-26T11:00:46+00:00",
-  "93e3febd847f": "2026-12-26T11:00:46+00:00"
+  "93e3febd847f": "2026-12-26T11:00:46+00:00",
+  "0201ab5425c9": "2026-12-26T12:00:42+00:00",
+  "1b97c17c270b": "2026-12-26T12:00:42+00:00"
  },
  "historial": [
+  {
+   "id": "1b97c17c270b",
+   "fuente": "Energía PR",
+   "categoria": "Energía PR",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "Electricidad en Puerto Rico: Relevos de carga o apagones amplios",
+   "detalle": "Sin generación temporal hasta 2028: LUMA Energy detalla obstáculos para las interconexiones a corto plazo",
+   "lat": null,
+   "lon": null,
+   "url": "https://miluma.lumapr.com/outages/outageMap",
+   "alcance": "familia",
+   "seccion": "pr",
+   "hora_utc": "2026-12-26T12:00:42+00:00"
+  },
+  {
+   "id": "0201ab5425c9",
+   "fuente": "IODA",
+   "categoria": "Internet",
+   "nivel": 4,
+   "nivel_txt": "CRÍTICO",
+   "titulo": "Caída de internet en Puerto Rico: -80% (merit-nt)",
+   "detalle": "Medido por IODA (Georgia Tech) en las últimas 3 h.",
+   "lat": null,
+   "lon": null,
+   "url": "https://ioda.inetintel.cc.gatech.edu/country/PR",
+   "alcance": "familia",
+   "seccion": "pr",
+   "hora_utc": "2026-12-26T12:00:42+00:00"
+  },
   {
    "id": "93e3febd847f",
    "fuente": "Energía PR",
@@ -3083,41 +3115,10 @@
    "alcance": "global",
    "seccion": "militar",
    "hora_utc": "2026-12-14T20:40:30+00:00"
-  },
-  {
-   "id": "65a49e19f064",
-   "fuente": "Páginas de estado",
-   "categoria": "Interrupción servicios",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "☁️ Gigantes de la tecnología: índice 60/100 · 15 de 44 con problemas: Elastic Cloud, Meta, Cloudflare",
-   "detalle": "Elastic Cloud: Caída grave; Meta (WhatsApp, Instagram, Facebook): Problemas importantes; Cloudflare: Problemas menores; Akamai: Problemas menores; Twilio (SMS y llamadas): Problemas menores",
-   "lat": null,
-   "lon": null,
-   "url": "https://status.elastic.co",
-   "alcance": "global",
-   "seccion": "medidores",
-   "hora_utc": "2026-12-14T20:00:35+00:00"
-  },
-  {
-   "id": "992fccfdd857",
-   "fuente": "FAA TFR (oficial)",
-   "categoria": "Restricción aérea",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "1 instrucción(es) especial(es) de seguridad NACIONAL nueva(s) (FAA/FDC)",
-   "detalle": "6/3083",
-   "lat": null,
-   "lon": null,
-   "url": "https://tfr.faa.gov/",
-   "alcance": "global",
-   "seccion": "eeuu",
-   "hora_utc": "2026-12-14T20:00:35+00:00"
   }
  ],
  "ultimo_nivel": 4,
  "mil_caribe": [
-  2,
   3,
   3,
   2,
@@ -3212,7 +3213,8 @@
   1,
   0,
   0,
-  0
+  0,
+  1
  ],
  "medidores_base": {
   "telecom": [
@@ -3298,6 +3300,30 @@
  },
  "log_aviones": [
   {
+   "hex": "ae05a8",
+   "callsign": "62-3551",
+   "tipo": "K35R",
+   "desc": "KC-135 (reabastecimiento)",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 26.76,
+   "lon": -81.1,
+   "alt": 22000,
+   "visto_utc": "2026-12-26T12:00+00:00",
+   "dist_pr_km": 1766,
+   "primera_vez_utc": "2026-12-26T07:40+00:00",
+   "trazas": [
+    {
+     "lat": 26.76,
+     "lon": -81.1,
+     "t": "2026-12-26T12:00+00:00",
+     "rumbo": 296.0,
+     "nudos": 358.0,
+     "alt": 22000
+    }
+   ]
+  },
+  {
    "hex": "ae2709",
    "callsign": "C2311",
    "tipo": "CN35",
@@ -3336,21 +3362,6 @@
      "alt": 1150
     }
    ]
-  },
-  {
-   "hex": "ae05a8",
-   "callsign": "62-3551",
-   "tipo": "K35R",
-   "desc": "KC-135 (reabastecimiento)",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 26.85,
-   "lon": -80.05,
-   "alt": 22000,
-   "visto_utc": "2026-12-26T08:38+00:00",
-   "dist_pr_km": 1681,
-   "primera_vez_utc": "2026-12-26T07:40+00:00",
-   "trazas": []
   },
   {
    "hex": "ae11e7",
@@ -6667,10 +6678,10 @@
   "6/5130": "2026-12-26T11:40+00:00",
   "6/5131": "2026-12-26T11:40+00:00",
   "6/5128": "2026-12-26T11:40+00:00",
-  "6/5129": "2026-12-26T11:40+00:00"
+  "6/5129": "2026-12-26T11:40+00:00",
+  "6/5132": "2026-12-26T12:00+00:00"
  },
  "tfr_base": [
-  3,
   3,
   3,
   3,
@@ -6813,7 +6824,8 @@
   2,
   2,
   6,
-  6
+  6,
+  7
  ],
  "tfr_geo": {
   "6/6925": {
@@ -13551,6 +13563,182 @@
    "motivo": "Temporary flight restrictions for VIP Movement",
    "texto": "!FDC 6/5129 ZHU TX..AIRSPACE AUSTIN, TEXAS..TEMPORARY FLIGHT RESTRICTIONS. DECEMBER 28, 2026 LOCAL. PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. ANY OF THE FOLLOWING ADDITIONAL ACTIONS MAY ALSO BE TAKEN AGAINST A PILOT WHO DOES NOT COMPLY WITH THE RQMNTS OR ANY SPECIAL INSTRUCTIONS OR PROC ANNOUNCED IN THIS NOTAM:\nA) THE FAA MAY TAKE ADMINISTRATIVE ACTION, INCLUDING IMPOSING CIVIL PENALTIES AND THE SUSPENSION OR REVOCATION OF AIRMEN CERTIFICATES; OR \nB) THE UNITED STATES GOVERNMENT MAY PURSUE CRIMINAL CHARGES, INCLUDING CHARGES UNDER 49 USC SECTION 46307; OR \nC) THE UNITED STATES GOVERNMENT MAY USE DEADLY FORCE AGAINST THE AIRBORNE ACFT, IF IT IS DETERMINED THAT THE ACFT POSES AN IMMINENT SECURITY THREAT. \nPURSUANT TO 14 CFR 91.141, ALL ACFT FLT OPS INCLUDING REMOTE CONTROLLED ACFT OPS ARE PROHIBITED: WI AN AREA DEFINED AS 6NM RADIUS OF 301237N0973816W (CWK203011.5) SFC-4999FT AGL EFFECTIVE 2612282315 UTC (1715 LOCAL 12/28/26) UNTIL 2612290315 UTC (2115",
    "altitud": ""
+  },
+  "6/5132": {
+   "areas": [
+    {
+     "tipo": "poligono",
+     "puntos": [
+      [
+       36.17528489,
+       -86.78694444
+      ],
+      [
+       36.17520882,
+       -86.78587202
+      ],
+      [
+       36.17498291,
+       -86.78483219
+      ],
+      [
+       36.17461402,
+       -86.78385656
+      ],
+      [
+       36.17411338,
+       -86.78297476
+      ],
+      [
+       36.1734962,
+       -86.78221359
+      ],
+      [
+       36.17278122,
+       -86.78159619
+      ],
+      [
+       36.17199017,
+       -86.78114131
+      ],
+      [
+       36.1711471,
+       -86.78086276
+      ],
+      [
+       36.17027762,
+       -86.78076901
+      ],
+      [
+       36.16940815,
+       -86.7808629
+      ],
+      [
+       36.16856511,
+       -86.78114156
+      ],
+      [
+       36.1677741,
+       -86.78159653
+      ],
+      [
+       36.16705918,
+       -86.78221398
+      ],
+      [
+       36.16644204,
+       -86.78297514
+      ],
+      [
+       36.16594145,
+       -86.7838569
+      ],
+      [
+       36.16557261,
+       -86.78483245
+      ],
+      [
+       36.16534673,
+       -86.78587216
+      ],
+      [
+       36.16527067,
+       -86.78694444
+      ],
+      [
+       36.16534673,
+       -86.78801672
+      ],
+      [
+       36.16557261,
+       -86.78905643
+      ],
+      [
+       36.16594145,
+       -86.79003198
+      ],
+      [
+       36.16644204,
+       -86.79091374
+      ],
+      [
+       36.16705918,
+       -86.7916749
+      ],
+      [
+       36.1677741,
+       -86.79229235
+      ],
+      [
+       36.16856511,
+       -86.79274732
+      ],
+      [
+       36.16940815,
+       -86.79302598
+      ],
+      [
+       36.17027762,
+       -86.79311987
+      ],
+      [
+       36.1711471,
+       -86.79302612
+      ],
+      [
+       36.17199017,
+       -86.79274757
+      ],
+      [
+       36.17278122,
+       -86.79229269
+      ],
+      [
+       36.1734962,
+       -86.79167529
+      ],
+      [
+       36.17411338,
+       -86.79091412
+      ],
+      [
+       36.17461402,
+       -86.79003232
+      ],
+      [
+       36.17498291,
+       -86.78905669
+      ],
+      [
+       36.17520882,
+       -86.78801686
+      ],
+      [
+       36.17528489,
+       -86.78694444
+      ],
+      [
+       36.17027778,
+       -86.78694444
+      ],
+      [
+       36.17027778,
+       -86.78694444
+      ],
+      [
+       36.13696036,
+       -86.68477117
+      ],
+      [
+       36.13696036,
+       -86.68477117
+      ]
+     ]
+    }
+   ],
+   "motivo": "Temporary flight restrictions for Special Security Reasons",
+   "texto": "!FDC 6/5132 ZME TN..AIRSPACE NASHVILLE, TN..TEMPORARY FLIGHT RESTRICTIONS. DECEMBER 31 , 2026-JANUARY 1 2027 LOCAL. PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. ANY PERSON WHO KNOWINGLY OR WILLFULLY VIOLATES THE RULES CONCERNING OPS IN THIS AIRSPACE MAY BE SUBJECT TO CERTAIN CRIMINAL PENALTIES UNDER 49 USC 40103(B)(3). PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. \nPURSUANT TO 14 CFR 99.7, SPECIAL SECURITY INSTRUCTIONS (SSI), ALL UNMANNED ACFT SYSTEM (UAS) FLT OPS ARE PROHIBITED: WI AN AREA DEFINED AS 0.3NM RADIUS OF 361013N0864713W (BNA294005.4) SFC-400FT AGL EFFECTIVE 2612312300 UTC (1700 LOCAL 12/31/26) UNTIL 2701010700 UTC (0100 LOCAL 01/01/27). EXC AS SPECIFIED BLW: A. UAS OPS MAY BE AUTH WI THE DEFINED SSI AIRSPACE IF IN COMPLIANCE WITH THE RQMNTS LISTED BLW: 1) UAS OPS IN DCT SUPPORT OF AN ACT NTL DEFENSE, HOMELAND SECURITY, LAW ENFORCEMENT, FIREFIGHTING, SAR, OR DISASTER RESPONSE MISSION; 2) UAS OPS IN SUPPORT OF EVENT OPS; 3) COMMERCIAL UAS OPS WITH A VALID STATEMENT OF WORK; 4) MUST BE IN",
+   "altitud": ""
   }
  },
  "log_buques_ais": {},
@@ -13587,78 +13775,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "67675": {
-   "t": "2026-12-25T11:58+00:00",
-   "alt": 499,
-   "pasos_90d": 229,
-   "prom_dia": 2.54,
-   "pasos_48h": 6,
-   "min_dia_90d": 14.5,
-   "min_dia_48h": 14.5
-  },
-  "43029": {
-   "t": "2026-12-25T11:58+00:00",
-   "alt": 566,
-   "pasos_90d": 516,
-   "prom_dia": 5.73,
-   "pasos_48h": 12,
-   "min_dia_90d": 37.3,
-   "min_dia_48h": 39.0
-  },
-  "22999": {
-   "t": "2026-12-25T11:58+00:00",
-   "alt": 1428,
-   "pasos_90d": 352,
-   "prom_dia": 3.91,
-   "pasos_48h": 7,
-   "min_dia_90d": 52.7,
-   "min_dia_48h": 50.5
-  },
-  "67682": {
-   "t": "2026-12-25T11:58+00:00",
-   "alt": 506,
-   "pasos_90d": 234,
-   "prom_dia": 2.6,
-   "pasos_48h": 6,
-   "min_dia_90d": 15.1,
-   "min_dia_48h": 15.0
-  },
-  "57988": {
-   "t": "2026-12-25T11:58+00:00",
-   "alt": 531,
-   "pasos_90d": 487,
-   "prom_dia": 5.41,
-   "pasos_48h": 10,
-   "min_dia_90d": 33.7,
-   "min_dia_48h": 34.0
-  },
-  "20550": {
-   "t": "2026-12-25T11:58+00:00",
-   "alt": 1475,
-   "pasos_90d": 365,
-   "prom_dia": 4.06,
-   "pasos_48h": 9,
-   "min_dia_90d": 56.5,
-   "min_dia_48h": 61.0
-  },
-  "34661": {
-   "t": "2026-12-25T11:58+00:00",
-   "alt": 20023,
-   "pasos_90d": 91,
-   "prom_dia": 1.01,
-   "pasos_48h": 2,
-   "min_dia_90d": 368.2,
-   "min_dia_48h": 370.0
-  },
-  "40534": {
-   "t": "2026-12-25T11:58+00:00",
-   "alt": 20003,
-   "pasos_90d": 91,
-   "prom_dia": 1.01,
-   "pasos_48h": 2,
-   "min_dia_90d": 409.6,
-   "min_dia_48h": 410.0
-  },
   "22487": {
    "t": "2026-12-25T12:12+00:00",
    "alt": 983,
@@ -17303,6 +17419,42 @@
    "pasos_48h": 11,
    "min_dia_90d": 31.2,
    "min_dia_48h": 33.0
+  },
+  "19921": {
+   "t": "2026-12-26T12:00+00:00",
+   "alt": 975,
+   "pasos_90d": 309,
+   "prom_dia": 3.43,
+   "pasos_48h": 6,
+   "min_dia_90d": 34.0,
+   "min_dia_48h": 34.5
+  },
+  "27465": {
+   "t": "2026-12-26T12:00+00:00",
+   "alt": 1484,
+   "pasos_90d": 352,
+   "prom_dia": 3.91,
+   "pasos_48h": 8,
+   "min_dia_90d": 54.5,
+   "min_dia_48h": 57.0
+  },
+  "34661": {
+   "t": "2026-12-26T12:00+00:00",
+   "alt": 20001,
+   "pasos_90d": 91,
+   "prom_dia": 1.01,
+   "pasos_48h": 2,
+   "min_dia_90d": 368.1,
+   "min_dia_48h": 370.0
+  },
+  "40534": {
+   "t": "2026-12-26T12:00+00:00",
+   "alt": 19988,
+   "pasos_90d": 91,
+   "prom_dia": 1.01,
+   "pasos_48h": 2,
+   "min_dia_90d": 409.7,
+   "min_dia_48h": 410.0
   }
  },
  "diseno": {
@@ -17310,7 +17462,7 @@
   "fecha": "2026-12-25T16:06+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-26T11:50+00:00",
+  "t": "2026-12-26T12:00+00:00",
   "embalses": {
    "lista": [
     {
