@@ -3157,7 +3157,6 @@
   1,
   1,
   1,
-  1,
   2,
   2,
   1,
@@ -3249,7 +3248,8 @@
   1,
   1,
   2,
-  1
+  1,
+  2
  ],
  "medidores_base": {
   "telecom": [
@@ -3341,11 +3341,11 @@
    "desc": "",
    "clase": "militar",
    "pais": "Brasil",
-   "lat": 14.63,
-   "lon": -63.24,
+   "lat": 15.08,
+   "lon": -64.33,
    "alt": 38000,
-   "visto_utc": "2026-12-26T22:10+00:00",
-   "dist_pr_km": 536,
+   "visto_utc": "2026-12-26T22:20+00:00",
+   "dist_pr_km": 424,
    "primera_vez_utc": "2026-11-24T17:20+00:00",
    "trazas": [
     {
@@ -3371,6 +3371,38 @@
      "rumbo": 293.0,
      "nudos": 417.2,
      "alt": 38000
+    },
+    {
+     "lat": 15.08,
+     "lon": -64.33,
+     "t": "2026-12-26T22:20+00:00",
+     "rumbo": 293.96,
+     "nudos": 423.5,
+     "alt": 38000
+    }
+   ]
+  },
+  {
+   "hex": "ae4be1",
+   "callsign": "095708",
+   "tipo": "C30J",
+   "desc": "",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 27.6,
+   "lon": -82.13,
+   "alt": 19000,
+   "visto_utc": "2026-12-26T22:20+00:00",
+   "dist_pr_km": 1900,
+   "primera_vez_utc": "2026-12-26T14:40+00:00",
+   "trazas": [
+    {
+     "lat": 27.6,
+     "lon": -82.13,
+     "t": "2026-12-26T22:20+00:00",
+     "rumbo": 165.0,
+     "nudos": 292.0,
+     "alt": 19000
     }
    ]
   },
@@ -3595,16 +3627,7 @@
    "visto_utc": "2026-12-26T19:20+00:00",
    "dist_pr_km": 1647,
    "primera_vez_utc": "2026-12-26T17:40+00:00",
-   "trazas": [
-    {
-     "lat": 27.33,
-     "lon": -79.28,
-     "t": "2026-12-26T19:20+00:00",
-     "rumbo": 43.59,
-     "nudos": 434.0,
-     "alt": 20450
-    }
-   ]
+   "trazas": []
   },
   {
    "hex": "ae115d",
@@ -3679,21 +3702,6 @@
    "visto_utc": "2026-12-26T18:20+00:00",
    "dist_pr_km": 35,
    "primera_vez_utc": "2026-12-26T16:50+00:00",
-   "trazas": []
-  },
-  {
-   "hex": "ae4be1",
-   "callsign": "095708",
-   "tipo": "C30J",
-   "desc": "",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 27.56,
-   "lon": -82.61,
-   "alt": 18000,
-   "visto_utc": "2026-12-26T18:00+00:00",
-   "dist_pr_km": 1939,
-   "primera_vez_utc": "2026-12-26T14:40+00:00",
    "trazas": []
   },
   {
@@ -6898,7 +6906,6 @@
   3,
   3,
   3,
-  3,
   2,
   2,
   2,
@@ -6973,6 +6980,7 @@
   6,
   6,
   7,
+  8,
   8,
   8,
   8,
@@ -14339,24 +14347,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "41099": {
-   "t": "2026-12-25T22:20+00:00",
-   "alt": 649,
-   "pasos_90d": 265,
-   "prom_dia": 2.94,
-   "pasos_48h": 7,
-   "min_dia_90d": 20.6,
-   "min_dia_48h": 23.5
-  },
-  "21728": {
-   "t": "2026-12-25T22:20+00:00",
-   "alt": 1414,
-   "pasos_90d": 352,
-   "prom_dia": 3.91,
-   "pasos_48h": 8,
-   "min_dia_90d": 51.9,
-   "min_dia_48h": 51.0
-  },
   "36834": {
    "t": "2026-12-25T22:30+00:00",
    "alt": 626,
@@ -17992,6 +17982,24 @@
    "pasos_48h": 8,
    "min_dia_90d": 33.6,
    "min_dia_48h": 36.5
+  },
+  "22651": {
+   "t": "2026-12-26T22:20+00:00",
+   "alt": 1427,
+   "pasos_90d": 354,
+   "prom_dia": 3.93,
+   "pasos_48h": 8,
+   "min_dia_90d": 52.4,
+   "min_dia_48h": 52.5
+  },
+  "65570": {
+   "t": "2026-12-26T22:20+00:00",
+   "alt": 956,
+   "pasos_90d": 307,
+   "prom_dia": 3.41,
+   "pasos_48h": 8,
+   "min_dia_90d": 33.3,
+   "min_dia_48h": 38.0
   }
  },
  "diseno": {
@@ -17999,22 +18007,22 @@
   "fecha": "2026-12-26T19:50+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-26T22:10+00:00",
+  "t": "2026-12-26T22:20+00:00",
   "embalses": {
    "lista": [
     {
      "nombre": "La Plata",
      "municipio": "Toa Alta",
      "principal": true,
-     "nivel_m": 41.16,
-     "cambio_24h_m": 0.97,
-     "medido_utc": "2026-12-26T20:45+00:00",
+     "nivel_m": 41.17,
+     "cambio_24h_m": 0.99,
+     "medido_utc": "2026-12-26T21:45+00:00",
      "categoria": "ajustes",
      "categoria_txt": "Ajustes operacionales",
      "categoria_aaa": "ajustes",
      "hasta_siguiente": {
       "nivel": "Control",
-      "metros": 0.66
+      "metros": 0.67
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50045000/"
     },
@@ -18022,15 +18030,15 @@
      "nombre": "Loco",
      "municipio": "Yauco",
      "principal": false,
-     "nivel_m": 69.09,
-     "cambio_24h_m": 0.04,
-     "medido_utc": "2026-12-26T20:45+00:00",
+     "nivel_m": 69.16,
+     "cambio_24h_m": 0.14,
+     "medido_utc": "2026-12-26T21:45+00:00",
      "categoria": "ajustes",
      "categoria_txt": "Ajustes operacionales",
      "categoria_aaa": "ajustes",
      "hasta_siguiente": {
       "nivel": "Control",
-      "metros": 0.51
+      "metros": 0.58
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50128900/"
     },
@@ -18038,9 +18046,9 @@
      "nombre": "Cidra",
      "municipio": "Cidra",
      "principal": true,
-     "nivel_m": 401.18,
+     "nivel_m": 401.17,
      "cambio_24h_m": 0.08,
-     "medido_utc": "2026-12-26T20:45+00:00",
+     "medido_utc": "2026-12-26T21:45+00:00",
      "categoria": "observacion",
      "categoria_txt": "Observación",
      "categoria_aaa": "observacion",
@@ -18056,7 +18064,7 @@
      "principal": true,
      "nivel_m": 62.2,
      "cambio_24h_m": 0.09,
-     "medido_utc": "2026-12-26T20:45+00:00",
+     "medido_utc": "2026-12-26T21:45+00:00",
      "categoria": "observacion",
      "categoria_txt": "Observación",
      "categoria_aaa": "observacion",
@@ -18070,15 +18078,15 @@
      "nombre": "Caonillas",
      "municipio": "Utuado",
      "principal": true,
-     "nivel_m": 251.31,
+     "nivel_m": 251.32,
      "cambio_24h_m": 0.23,
-     "medido_utc": "2026-12-26T20:45+00:00",
+     "medido_utc": "2026-12-26T21:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 3.31
+      "metros": 3.32
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50026140/"
     },
@@ -18088,7 +18096,7 @@
      "principal": true,
      "nivel_m": 40.87,
      "cambio_24h_m": 0.17,
-     "medido_utc": "2026-12-26T20:45+00:00",
+     "medido_utc": "2026-12-26T21:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -18104,7 +18112,7 @@
      "principal": true,
      "nivel_m": 165.23,
      "cambio_24h_m": -0.01,
-     "medido_utc": "2026-12-26T20:45+00:00",
+     "medido_utc": "2026-12-26T21:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -18118,15 +18126,15 @@
      "nombre": "Dos Bocas",
      "municipio": "Arecibo",
      "principal": true,
-     "nivel_m": 89.16,
-     "cambio_24h_m": 0.37,
-     "medido_utc": "2026-12-26T20:45+00:00",
+     "nivel_m": 89.15,
+     "cambio_24h_m": 0.36,
+     "medido_utc": "2026-12-26T21:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 1.07
+      "metros": 1.06
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50027100/"
     },
@@ -18134,15 +18142,15 @@
      "nombre": "Guajataca",
      "municipio": "Quebradillas",
      "principal": true,
-     "nivel_m": 195.68,
+     "nivel_m": 195.67,
      "cambio_24h_m": 0.04,
-     "medido_utc": "2026-12-26T20:45+00:00",
+     "medido_utc": "2026-12-26T21:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 1.68
+      "metros": 1.67
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50010800/"
     },
@@ -18150,15 +18158,15 @@
      "nombre": "Carite",
      "municipio": "Guayama",
      "principal": false,
-     "nivel_m": 542.93,
+     "nivel_m": 542.94,
      "cambio_24h_m": 0.04,
-     "medido_utc": "2026-12-26T21:30+00:00",
+     "medido_utc": "2026-12-26T21:55+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 1.77
+      "metros": 1.78
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50039995/"
     },
@@ -18181,7 +18189,7 @@
      "principal": false,
      "nivel_m": 736.08,
      "cambio_24h_m": 0.03,
-     "medido_utc": "2026-12-26T20:45+00:00",
+     "medido_utc": "2026-12-26T21:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -18197,7 +18205,7 @@
      "principal": false,
      "nivel_m": 103.25,
      "cambio_24h_m": 0.03,
-     "medido_utc": "2026-12-26T20:45+00:00",
+     "medido_utc": "2026-12-26T21:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -18211,15 +18219,15 @@
      "nombre": "Guayo",
      "municipio": "Lares",
      "principal": false,
-     "nivel_m": 444.19,
+     "nivel_m": 444.2,
      "cambio_24h_m": 0.12,
-     "medido_utc": "2026-12-26T20:45+00:00",
+     "medido_utc": "2026-12-26T21:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 2.23
+      "metros": 2.24
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50141500/"
     },
@@ -18228,8 +18236,8 @@
      "municipio": "Orocovis",
      "principal": false,
      "nivel_m": 902.44,
-     "cambio_24h_m": 0.02,
-     "medido_utc": "2026-12-26T20:45+00:00",
+     "cambio_24h_m": 0.01,
+     "medido_utc": "2026-12-26T21:45+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -18240,15 +18248,15 @@
      "nombre": "Lucchetti",
      "municipio": "Yauco",
      "principal": false,
-     "nivel_m": 171.38,
-     "cambio_24h_m": -0.11,
-     "medido_utc": "2026-12-26T20:45+00:00",
+     "nivel_m": 171.37,
+     "cambio_24h_m": -0.12,
+     "medido_utc": "2026-12-26T21:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 0.69
+      "metros": 0.68
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50125780/"
     },
@@ -18257,8 +18265,8 @@
      "municipio": "Orocovis",
      "principal": false,
      "nivel_m": 736.27,
-     "cambio_24h_m": 0.05,
-     "medido_utc": "2026-12-26T20:45+00:00",
+     "cambio_24h_m": 0.04,
+     "medido_utc": "2026-12-26T21:45+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
