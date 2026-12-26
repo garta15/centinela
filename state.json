@@ -135,9 +135,57 @@
   "cdc26caf1ce1": "2026-12-26T18:00:46+00:00",
   "fdf650d72907": "2026-12-26T18:00:46+00:00",
   "d56ed0e8fa99": "2026-12-26T18:00:46+00:00",
-  "e2ffcf92098a": "2026-12-26T18:20:29+00:00"
+  "e2ffcf92098a": "2026-12-26T18:20:29+00:00",
+  "2cda13a802a0": "2026-12-26T19:00:45+00:00",
+  "eb702e6d7109": "2026-12-26T19:00:45+00:00",
+  "610718718149": "2026-12-26T19:00:45+00:00"
  },
  "historial": [
+  {
+   "id": "610718718149",
+   "fuente": "Medidor de riesgo",
+   "categoria": "Medidor: Ataque o amenaza militar",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "🚀 Ataque o amenaza militar: riesgo 47/100 (2 evento(s) de riesgo)",
+   "detalle": "4 medios publicando sobre lo mismo durante 1.6 h · Russia hits Kyiv with missiles after Christmas truce ends",
+   "lat": null,
+   "lon": null,
+   "url": "https://www.npr.org/2026/12/26/g-s1-161161/russia-hits-kyiv-with-missiles-after-christmas-truce-ends",
+   "alcance": "global",
+   "seccion": "medidores",
+   "hora_utc": "2026-12-26T19:00:45+00:00"
+  },
+  {
+   "id": "eb702e6d7109",
+   "fuente": "Energía PR",
+   "categoria": "Energía PR",
+   "nivel": 3,
+   "nivel_txt": "ALTO",
+   "titulo": "Electricidad en Puerto Rico: Apagón extenso en curso",
+   "detalle": "68,000 clientes sin servicio. LUMA dice que el 95.68% de sus clientes tiene luz",
+   "lat": null,
+   "lon": null,
+   "url": "https://miluma.lumapr.com/outages/outageMap",
+   "alcance": "familia",
+   "seccion": "pr",
+   "hora_utc": "2026-12-26T19:00:45+00:00"
+  },
+  {
+   "id": "2cda13a802a0",
+   "fuente": "IODA",
+   "categoria": "Internet",
+   "nivel": 4,
+   "nivel_txt": "CRÍTICO",
+   "titulo": "Caída de internet en Puerto Rico: -80% (merit-nt)",
+   "detalle": "Medido por IODA (Georgia Tech) en las últimas 3 h.",
+   "lat": null,
+   "lon": null,
+   "url": "https://ioda.inetintel.cc.gatech.edu/country/PR",
+   "alcance": "familia",
+   "seccion": "pr",
+   "hora_utc": "2026-12-26T19:00:45+00:00"
+  },
   {
    "id": "e2ffcf92098a",
    "fuente": "Energía PR",
@@ -3092,51 +3140,6 @@
    "alcance": "global",
    "seccion": "eeuu",
    "hora_utc": "2026-12-15T17:00:25+00:00"
-  },
-  {
-   "id": "1b824a29c415",
-   "fuente": "FAA NAS (oficial)",
-   "categoria": "Espacio aéreo",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "Ground stop o cierre por motivo de seguridad/comunicaciones: FLL",
-   "detalle": "!FLL 12/108 FLL AD AP CLSD TO TRANSIENT ACFT EXC 48HR PPR CTC FBO NATIONAL JETS 954-359-9900, FOUNTAINBLEAU AVIATION 954",
-   "lat": null,
-   "lon": null,
-   "url": "https://nasstatus.faa.gov/",
-   "alcance": "global",
-   "seccion": "eeuu",
-   "hora_utc": "2026-12-15T16:00:39+00:00"
-  },
-  {
-   "id": "39b017cbca76",
-   "fuente": "FAA NAS (oficial)",
-   "categoria": "Espacio aéreo",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "Ground stop o cierre por motivo de seguridad/comunicaciones: FLL",
-   "detalle": "!FLL 12/108 FLL AD AP CLSD TO TRANSIENT ACFT EXC 48HR PPR CTC FBO NATIONAL JETS 954-359-9900, FOUNTAINBLEAU AVIATION 954",
-   "lat": null,
-   "lon": null,
-   "url": "https://nasstatus.faa.gov/",
-   "alcance": "global",
-   "seccion": "eeuu",
-   "hora_utc": "2026-12-15T15:00:39+00:00"
-  },
-  {
-   "id": "26ebd2cfb4f6",
-   "fuente": "FAA NAS (oficial)",
-   "categoria": "Espacio aéreo",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "Ground stop o cierre por motivo de seguridad/comunicaciones: FLL",
-   "detalle": "!FLL 12/108 FLL AD AP CLSD TO TRANSIENT ACFT EXC 48HR PPR CTC FBO NATIONAL JETS 954-359-9900, FOUNTAINBLEAU AVIATION 954",
-   "lat": null,
-   "lon": null,
-   "url": "https://nasstatus.faa.gov/",
-   "alcance": "global",
-   "seccion": "eeuu",
-   "hora_utc": "2026-12-15T14:00:41+00:00"
   }
  ],
  "ultimo_nivel": 4,
@@ -3144,7 +3147,6 @@
   1,
   1,
   1,
-  1,
   2,
   2,
   1,
@@ -3236,7 +3238,8 @@
   3,
   1,
   1,
-  3
+  3,
+  2
  ],
  "medidores_base": {
   "telecom": [
@@ -3322,6 +3325,94 @@
  },
  "log_aviones": [
   {
+   "hex": "ae115d",
+   "callsign": "SAM276",
+   "tipo": "B737",
+   "desc": "",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 27.88,
+   "lon": -78.88,
+   "alt": 27900,
+   "visto_utc": "2026-12-26T19:00+00:00",
+   "dist_pr_km": 1652,
+   "primera_vez_utc": "2026-12-13T22:30+00:00",
+   "trazas": [
+    {
+     "lat": 27.6,
+     "lon": -79.73,
+     "t": "2026-12-26T17:00+00:00",
+     "rumbo": 194.0,
+     "nudos": 331.0,
+     "alt": 12625
+    },
+    {
+     "lat": 26.86,
+     "lon": -80.06,
+     "t": "2026-12-26T17:10+00:00",
+     "rumbo": 217.0,
+     "nudos": 276.0,
+     "alt": 3650
+    },
+    {
+     "lat": 26.68,
+     "lon": -80.11,
+     "t": "2026-12-26T17:20+00:00",
+     "rumbo": 93.0,
+     "nudos": 130.0,
+     "alt": "ground"
+    },
+    {
+     "lat": 26.98,
+     "lon": -79.65,
+     "t": "2026-12-26T18:50+00:00",
+     "rumbo": 42.0,
+     "nudos": 342.0,
+     "alt": 13400
+    },
+    {
+     "lat": 27.88,
+     "lon": -78.88,
+     "t": "2026-12-26T19:00+00:00",
+     "rumbo": 7.21,
+     "nudos": 450.0,
+     "alt": 27900
+    }
+   ]
+  },
+  {
+   "hex": "3b7b7e",
+   "callsign": "DRAG972",
+   "tipo": "EC45",
+   "desc": "",
+   "clase": "militar",
+   "pais": "Francia",
+   "lat": 14.63,
+   "lon": -61.03,
+   "alt": 1075,
+   "visto_utc": "2026-12-26T19:00+00:00",
+   "dist_pr_km": 715,
+   "primera_vez_utc": "2026-12-10T19:00+00:00",
+   "trazas": [
+    {
+     "lat": 14.64,
+     "lon": -61.04,
+     "t": "2026-12-26T18:50+00:00",
+     "rumbo": 108.71,
+     "nudos": 65.5,
+     "alt": 675
+    },
+    {
+     "lat": 14.63,
+     "lon": -61.03,
+     "t": "2026-12-26T19:00+00:00",
+     "rumbo": 145.35,
+     "nudos": 82.7,
+     "alt": 1075
+    }
+   ]
+  },
+  {
    "hex": "ae223b",
    "callsign": "C2304",
    "tipo": "CN35",
@@ -3374,78 +3465,6 @@
      "rumbo": 79.91,
      "nudos": 165.6,
      "alt": 1200
-    }
-   ]
-  },
-  {
-   "hex": "ae115d",
-   "callsign": "SAM276",
-   "tipo": "B737",
-   "desc": "",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 26.98,
-   "lon": -79.65,
-   "alt": 13400,
-   "visto_utc": "2026-12-26T18:50+00:00",
-   "dist_pr_km": 1655,
-   "primera_vez_utc": "2026-12-13T22:30+00:00",
-   "trazas": [
-    {
-     "lat": 27.6,
-     "lon": -79.73,
-     "t": "2026-12-26T17:00+00:00",
-     "rumbo": 194.0,
-     "nudos": 331.0,
-     "alt": 12625
-    },
-    {
-     "lat": 26.86,
-     "lon": -80.06,
-     "t": "2026-12-26T17:10+00:00",
-     "rumbo": 217.0,
-     "nudos": 276.0,
-     "alt": 3650
-    },
-    {
-     "lat": 26.68,
-     "lon": -80.11,
-     "t": "2026-12-26T17:20+00:00",
-     "rumbo": 93.0,
-     "nudos": 130.0,
-     "alt": "ground"
-    },
-    {
-     "lat": 26.98,
-     "lon": -79.65,
-     "t": "2026-12-26T18:50+00:00",
-     "rumbo": 42.0,
-     "nudos": 342.0,
-     "alt": 13400
-    }
-   ]
-  },
-  {
-   "hex": "3b7b7e",
-   "callsign": "DRAG972",
-   "tipo": "EC45",
-   "desc": "",
-   "clase": "militar",
-   "pais": "Francia",
-   "lat": 14.64,
-   "lon": -61.04,
-   "alt": 675,
-   "visto_utc": "2026-12-26T18:50+00:00",
-   "dist_pr_km": 713,
-   "primera_vez_utc": "2026-12-10T19:00+00:00",
-   "trazas": [
-    {
-     "lat": 14.64,
-     "lon": -61.04,
-     "t": "2026-12-26T18:50+00:00",
-     "rumbo": 108.71,
-     "nudos": 65.5,
-     "alt": 675
     }
    ]
   },
@@ -3848,14 +3867,6 @@
    "primera_vez_utc": "2026-12-16T16:40+00:00",
    "trazas": [
     {
-     "lat": 25.67,
-     "lon": -81.45,
-     "t": "2026-12-26T16:00+00:00",
-     "rumbo": 307.03,
-     "nudos": 285.6,
-     "alt": 13650
-    },
-    {
      "lat": 26.31,
      "lon": -81.72,
      "t": "2026-12-26T16:10+00:00",
@@ -3898,14 +3909,6 @@
     {
      "lat": 25.9,
      "lon": -80.28,
-     "t": "2026-12-26T16:00+00:00",
-     "rumbo": 88.06,
-     "nudos": 59.0,
-     "alt": -200
-    },
-    {
-     "lat": 25.9,
-     "lon": -80.28,
      "t": "2026-12-26T16:10+00:00",
      "rumbo": 66.8,
      "nudos": 38.1,
@@ -3927,14 +3930,6 @@
    "dist_pr_km": 1966,
    "primera_vez_utc": "2026-12-10T18:50+00:00",
    "trazas": [
-    {
-     "lat": 27.77,
-     "lon": -82.78,
-     "t": "2026-12-26T16:00+00:00",
-     "rumbo": 316.3,
-     "nudos": 124.5,
-     "alt": -100
-    },
     {
      "lat": 27.91,
      "lon": -82.7,
@@ -6708,6 +6703,20 @@
  ],
  "log_buques": [
   {
+   "id": "3e440cb9d08d",
+   "fecha_utc": "2026-12-26T18:58+00:00",
+   "fuente": "Prensa: Military Times",
+   "texto": "US Navy ship spotted off Cuba as fears of military strike mount",
+   "url": "https://www.militarytimes.com/news/your-military/2026/12/26/us-navy-ship-spotted-off-cuba-as-fears-of-military-strike-mount/"
+  },
+  {
+   "id": "6b3b1279ef97",
+   "fecha_utc": "2026-12-26T18:58+00:00",
+   "fuente": "Prensa: Defense News",
+   "texto": "US Navy ship spotted off Cuba as fears of military strike mount",
+   "url": "https://www.defensenews.com/news/2026/12/26/us-navy-ship-spotted-off-cuba-as-fears-of-military-strike-mount/"
+  },
+  {
    "id": "6413b85f73cf",
    "fecha_utc": "2026-12-26T18:27+00:00",
    "fuente": "Prensa: ABC News",
@@ -7102,7 +7111,6 @@
   3,
   3,
   3,
-  3,
   2,
   2,
   2,
@@ -7177,6 +7185,7 @@
   6,
   6,
   7,
+  8,
   8,
   8,
   8,
@@ -14522,33 +14531,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "57452": {
-   "t": "2026-12-25T19:00+00:00",
-   "alt": 505,
-   "pasos_90d": 469,
-   "prom_dia": 5.21,
-   "pasos_48h": 10,
-   "min_dia_90d": 31.4,
-   "min_dia_48h": 31.0
-  },
-  "22286": {
-   "t": "2026-12-25T19:00+00:00",
-   "alt": 600,
-   "pasos_90d": 251,
-   "prom_dia": 2.79,
-   "pasos_48h": 4,
-   "min_dia_90d": 18.6,
-   "min_dia_48h": 17.0
-  },
-  "43277": {
-   "t": "2026-12-25T19:00+00:00",
-   "alt": 1309,
-   "pasos_90d": 400,
-   "prom_dia": 4.44,
-   "pasos_48h": 10,
-   "min_dia_90d": 54.1,
-   "min_dia_48h": 55.0
-  },
   "A1640": {
    "t": "2026-12-25T19:10+00:00",
    "alt": 522,
@@ -18175,6 +18157,42 @@
    "pasos_48h": 5,
    "min_dia_90d": 14.2,
    "min_dia_48h": 13.5
+  },
+  "65546": {
+   "t": "2026-12-26T19:00+00:00",
+   "alt": 866,
+   "pasos_90d": 296,
+   "prom_dia": 3.29,
+   "pasos_48h": 6,
+   "min_dia_90d": 29.2,
+   "min_dia_48h": 29.5
+  },
+  "65547": {
+   "t": "2026-12-26T19:00+00:00",
+   "alt": 865,
+   "pasos_90d": 296,
+   "prom_dia": 3.29,
+   "pasos_48h": 6,
+   "min_dia_90d": 29.2,
+   "min_dia_48h": 29.0
+  },
+  "57452": {
+   "t": "2026-12-26T19:00+00:00",
+   "alt": 503,
+   "pasos_90d": 466,
+   "prom_dia": 5.18,
+   "pasos_48h": 10,
+   "min_dia_90d": 30.9,
+   "min_dia_48h": 31.0
+  },
+  "21799": {
+   "t": "2026-12-26T19:00+00:00",
+   "alt": 1401,
+   "pasos_90d": 422,
+   "prom_dia": 4.69,
+   "pasos_48h": 10,
+   "min_dia_90d": 54.6,
+   "min_dia_48h": 56.0
   }
  },
  "diseno": {
@@ -18182,7 +18200,7 @@
   "fecha": "2026-12-26T14:15+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-26T18:50+00:00",
+  "t": "2026-12-26T19:00+00:00",
   "embalses": {
    "lista": [
     {
