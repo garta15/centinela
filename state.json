@@ -3157,7 +3157,6 @@
  "ultimo_nivel": 4,
  "mil_caribe": [
   1,
-  1,
   0,
   0,
   0,
@@ -3247,6 +3246,7 @@
   1,
   1,
   0,
+  1,
   1,
   1,
   1,
@@ -3336,6 +3336,54 @@
   ]
  },
  "log_aviones": [
+  {
+   "hex": "ae596e",
+   "callsign": "KING16",
+   "tipo": "C30J",
+   "desc": "",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 26.2,
+   "lon": -82.02,
+   "alt": 20000,
+   "visto_utc": "2026-12-26T23:40+00:00",
+   "dist_pr_km": 1817,
+   "primera_vez_utc": "2026-12-26T15:00+00:00",
+   "trazas": [
+    {
+     "lat": 27.66,
+     "lon": -81.96,
+     "t": "2026-12-26T20:50+00:00",
+     "rumbo": 172.0,
+     "nudos": 294.0,
+     "alt": 14675
+    },
+    {
+     "lat": 26.89,
+     "lon": -81.83,
+     "t": "2026-12-26T21:00+00:00",
+     "rumbo": 172.0,
+     "nudos": 284.0,
+     "alt": 14725
+    },
+    {
+     "lat": 26.18,
+     "lon": -81.69,
+     "t": "2026-12-26T21:10+00:00",
+     "rumbo": 167.0,
+     "nudos": 276.0,
+     "alt": 12725
+    },
+    {
+     "lat": 26.2,
+     "lon": -82.02,
+     "t": "2026-12-26T23:40+00:00",
+     "rumbo": 342.0,
+     "nudos": 293.0,
+     "alt": 20000
+    }
+   ]
+  },
   {
    "hex": "0be2b0",
    "callsign": "EAGLE19",
@@ -3537,46 +3585,6 @@
    ]
   },
   {
-   "hex": "ae596e",
-   "callsign": "KING16",
-   "tipo": "C30J",
-   "desc": "",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 26.18,
-   "lon": -81.69,
-   "alt": 12725,
-   "visto_utc": "2026-12-26T21:10+00:00",
-   "dist_pr_km": 1787,
-   "primera_vez_utc": "2026-12-26T15:00+00:00",
-   "trazas": [
-    {
-     "lat": 27.66,
-     "lon": -81.96,
-     "t": "2026-12-26T20:50+00:00",
-     "rumbo": 172.0,
-     "nudos": 294.0,
-     "alt": 14675
-    },
-    {
-     "lat": 26.89,
-     "lon": -81.83,
-     "t": "2026-12-26T21:00+00:00",
-     "rumbo": 172.0,
-     "nudos": 284.0,
-     "alt": 14725
-    },
-    {
-     "lat": 26.18,
-     "lon": -81.69,
-     "t": "2026-12-26T21:10+00:00",
-     "rumbo": 167.0,
-     "nudos": 276.0,
-     "alt": 12725
-    }
-   ]
-  },
-  {
    "hex": "ae5dec",
    "callsign": "C2013",
    "tipo": "C30J",
@@ -3590,14 +3598,6 @@
    "dist_pr_km": 1960,
    "primera_vez_utc": "2026-12-17T18:00+00:00",
    "trazas": [
-    {
-     "lat": 27.5,
-     "lon": -82.32,
-     "t": "2026-12-26T20:40+00:00",
-     "rumbo": 288.35,
-     "nudos": 219.1,
-     "alt": 5225
-    },
     {
      "lat": 27.85,
      "lon": -82.68,
@@ -6548,6 +6548,13 @@
    "url": "https://www.foxnews.com/world/us-navy-warship-spotted-cuba-christmas-eve-invasion-fears-mount"
   },
   {
+   "id": "c2aa10c63d32",
+   "fecha_utc": "2026-12-26T06:36+00:00",
+   "fuente": "Prensa: NBC Miami",
+   "texto": "U.S. warship spotted near Cuba as Trump weighs military action",
+   "url": "https://www.nbcmiami.com/news/national-international/us-warship-cuba-trump-military-action/3904515/"
+  },
+  {
    "id": "13d7be75cbf8",
    "fecha_utc": "2026-12-26T04:09+00:00",
    "fuente": "Prensa: The Hill",
@@ -6962,10 +6969,10 @@
   2,
   2,
   2,
-  2,
   6,
   6,
   7,
+  8,
   8,
   8,
   8,
@@ -14341,78 +14348,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "53763": {
-   "t": "2026-12-25T23:40+00:00",
-   "alt": 492,
-   "pasos_90d": 459,
-   "prom_dia": 5.1,
-   "pasos_48h": 9,
-   "min_dia_90d": 30.6,
-   "min_dia_48h": 30.0
-  },
-  "60463": {
-   "t": "2026-12-25T23:40+00:00",
-   "alt": 458,
-   "pasos_90d": 434,
-   "prom_dia": 4.82,
-   "pasos_48h": 10,
-   "min_dia_90d": 27.2,
-   "min_dia_48h": 28.5
-  },
-  "A1551": {
-   "t": "2026-12-25T23:40+00:00",
-   "alt": 1117,
-   "pasos_90d": 337,
-   "prom_dia": 3.74,
-   "pasos_48h": 8,
-   "min_dia_90d": 40.2,
-   "min_dia_48h": 41.5
-  },
-  "A1552": {
-   "t": "2026-12-25T23:40+00:00",
-   "alt": 1116,
-   "pasos_90d": 338,
-   "prom_dia": 3.76,
-   "pasos_48h": 8,
-   "min_dia_90d": 40.2,
-   "min_dia_48h": 42.0
-  },
-  "A1553": {
-   "t": "2026-12-25T23:40+00:00",
-   "alt": 1116,
-   "pasos_90d": 338,
-   "prom_dia": 3.76,
-   "pasos_48h": 8,
-   "min_dia_90d": 40.3,
-   "min_dia_48h": 42.0
-  },
-  "65578": {
-   "t": "2026-12-25T23:40+00:00",
-   "alt": 948,
-   "pasos_90d": 308,
-   "prom_dia": 3.42,
-   "pasos_48h": 6,
-   "min_dia_90d": 33.1,
-   "min_dia_48h": 31.0
-  },
-  "65585": {
-   "t": "2026-12-25T23:40+00:00",
-   "alt": 949,
-   "pasos_90d": 317,
-   "prom_dia": 3.52,
-   "pasos_48h": 6,
-   "min_dia_90d": 33.7,
-   "min_dia_48h": 31.5
-  },
-  "65571": {
-   "t": "2026-12-25T23:40+00:00",
-   "alt": 947,
-   "pasos_90d": 308,
-   "prom_dia": 3.42,
-   "pasos_48h": 6,
-   "min_dia_90d": 33.0,
-   "min_dia_48h": 30.5
-  },
   "33409": {
    "t": "2026-12-25T23:50+00:00",
    "alt": 538,
@@ -17967,6 +17902,51 @@
    "pasos_48h": 7,
    "min_dia_90d": 33.3,
    "min_dia_48h": 33.0
+  },
+  "67675": {
+   "t": "2026-12-26T23:40+00:00",
+   "alt": 477,
+   "pasos_90d": 221,
+   "prom_dia": 2.46,
+   "pasos_48h": 5,
+   "min_dia_90d": 13.7,
+   "min_dia_48h": 14.5
+  },
+  "A1551": {
+   "t": "2026-12-26T23:40+00:00",
+   "alt": 1114,
+   "pasos_90d": 335,
+   "prom_dia": 3.72,
+   "pasos_48h": 7,
+   "min_dia_90d": 40.1,
+   "min_dia_48h": 40.0
+  },
+  "A1552": {
+   "t": "2026-12-26T23:40+00:00",
+   "alt": 1114,
+   "pasos_90d": 335,
+   "prom_dia": 3.72,
+   "pasos_48h": 7,
+   "min_dia_90d": 40.0,
+   "min_dia_48h": 40.0
+  },
+  "A1553": {
+   "t": "2026-12-26T23:40+00:00",
+   "alt": 1114,
+   "pasos_90d": 337,
+   "prom_dia": 3.74,
+   "pasos_48h": 7,
+   "min_dia_90d": 40.1,
+   "min_dia_48h": 40.0
+  },
+  "65579": {
+   "t": "2026-12-26T23:40+00:00",
+   "alt": 951,
+   "pasos_90d": 309,
+   "prom_dia": 3.43,
+   "pasos_48h": 6,
+   "min_dia_90d": 33.3,
+   "min_dia_48h": 32.0
   }
  },
  "diseno": {
@@ -17974,7 +17954,7 @@
   "fecha": "2026-12-26T19:50+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-26T23:30+00:00",
+  "t": "2026-12-26T23:40+00:00",
   "embalses": {
    "lista": [
     {
@@ -18077,15 +18057,15 @@
      "nombre": "Cerrillos",
      "municipio": "Ponce",
      "principal": true,
-     "nivel_m": 165.23,
+     "nivel_m": 165.22,
      "cambio_24h_m": -0.01,
-     "medido_utc": "2026-12-26T22:45+00:00",
+     "medido_utc": "2026-12-26T23:15+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 4.33
+      "metros": 4.32
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50113950/"
     },
@@ -18127,7 +18107,7 @@
      "principal": false,
      "nivel_m": 542.94,
      "cambio_24h_m": 0.05,
-     "medido_utc": "2026-12-26T22:15+00:00",
+     "medido_utc": "2026-12-26T23:15+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
