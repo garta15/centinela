@@ -3145,7 +3145,6 @@
  ],
  "ultimo_nivel": 4,
  "mil_caribe": [
-  1,
   2,
   2,
   1,
@@ -3239,6 +3238,7 @@
   1,
   3,
   2,
+  1,
   1,
   1
  ],
@@ -3325,6 +3325,30 @@
   ]
  },
  "log_aviones": [
+  {
+   "hex": "3b7b6a",
+   "callsign": "DRAG971",
+   "tipo": "EC45",
+   "desc": "",
+   "clase": "militar",
+   "pais": "Francia",
+   "lat": 16.16,
+   "lon": -61.47,
+   "alt": 2025,
+   "visto_utc": "2026-12-26T19:30+00:00",
+   "dist_pr_km": 590,
+   "primera_vez_utc": "2026-12-18T20:40+00:00",
+   "trazas": [
+    {
+     "lat": 16.16,
+     "lon": -61.47,
+     "t": "2026-12-26T19:30+00:00",
+     "rumbo": 149.78,
+     "nudos": 119.2,
+     "alt": 2025
+    }
+   ]
+  },
   {
    "hex": "ae4a81",
    "callsign": "SAM366",
@@ -3788,14 +3812,6 @@
    "primera_vez_utc": "2026-12-26T16:10+00:00",
    "trazas": [
     {
-     "lat": 26.68,
-     "lon": -80.13,
-     "t": "2026-12-26T16:30+00:00",
-     "rumbo": 92.94,
-     "nudos": 117.2,
-     "alt": 50
-    },
-    {
      "lat": 27.14,
      "lon": -79.48,
      "t": "2026-12-26T17:20+00:00",
@@ -3866,16 +3882,7 @@
    "visto_utc": "2026-12-26T16:30+00:00",
    "dist_pr_km": 1933,
    "primera_vez_utc": "2026-12-16T16:40+00:00",
-   "trazas": [
-    {
-     "lat": 27.59,
-     "lon": -82.52,
-     "t": "2026-12-26T16:30+00:00",
-     "rumbo": 265.31,
-     "nudos": 256.9,
-     "alt": 4100
-    }
-   ]
+   "trazas": []
   },
   {
    "hex": "ae2689",
@@ -3905,21 +3912,6 @@
    "visto_utc": "2026-12-26T16:10+00:00",
    "dist_pr_km": 1966,
    "primera_vez_utc": "2026-12-10T18:50+00:00",
-   "trazas": []
-  },
-  {
-   "hex": "3b7b6a",
-   "callsign": "DRAG972",
-   "tipo": "EC45",
-   "desc": "",
-   "clase": "militar",
-   "pais": "Francia",
-   "lat": 16.26,
-   "lon": -61.52,
-   "alt": 25,
-   "visto_utc": "2026-12-26T15:40+00:00",
-   "dist_pr_km": 581,
-   "primera_vez_utc": "2026-12-18T20:40+00:00",
    "trazas": []
   },
   {
@@ -6670,6 +6662,13 @@
  ],
  "log_buques": [
   {
+   "id": "2923b78da9ca",
+   "fecha_utc": "2026-12-26T19:27+00:00",
+   "fuente": "Prensa: ABC News",
+   "texto": "US Navy warship spotted near Cuba",
+   "url": "https://abcnews.com/International/us-warship-spotted-headed-cuba/story?id=139182986"
+  },
+  {
    "id": "3e440cb9d08d",
    "fecha_utc": "2026-12-26T18:58+00:00",
    "fuente": "Prensa: Military Times",
@@ -7075,7 +7074,6 @@
   3,
   3,
   3,
-  3,
   2,
   2,
   2,
@@ -7150,6 +7148,7 @@
   6,
   6,
   7,
+  8,
   8,
   8,
   8,
@@ -14465,7 +14464,7 @@
  },
  "log_buques_ais": {},
  "defcon_cache": {
-  "t": "2026-12-26T18:30+00:00",
+  "t": "2026-12-26T19:30+00:00",
   "d": {
    "defcon": 3,
    "codigo": "Round House",
@@ -14493,7 +14492,7 @@
     "Diplomático": 1
    },
    "cambio": "Dec 26, 2026",
-   "leido_utc": "2026-12-26T18:30+00:00"
+   "leido_utc": "2026-12-26T19:30+00:00"
   }
  },
  "med_ver": 4,
@@ -18151,6 +18150,42 @@
    "pasos_48h": 2,
    "min_dia_90d": 328.1,
    "min_dia_48h": 330.0
+  },
+  "60945": {
+   "t": "2026-12-26T19:30+00:00",
+   "alt": 335,
+   "pasos_90d": 344,
+   "prom_dia": 3.82,
+   "pasos_48h": 8,
+   "min_dia_90d": 17.1,
+   "min_dia_48h": 17.0
+  },
+  "43657": {
+   "t": "2026-12-26T19:30+00:00",
+   "alt": 913,
+   "pasos_90d": 312,
+   "prom_dia": 3.47,
+   "pasos_48h": 8,
+   "min_dia_90d": 33.9,
+   "min_dia_48h": 35.0
+  },
+  "68762": {
+   "t": "2026-12-26T19:30+00:00",
+   "alt": 543,
+   "pasos_90d": 243,
+   "prom_dia": 2.7,
+   "pasos_48h": 5,
+   "min_dia_90d": 16.5,
+   "min_dia_48h": 15.5
+  },
+  "22877": {
+   "t": "2026-12-26T19:30+00:00",
+   "alt": 21330,
+   "pasos_90d": 109,
+   "prom_dia": 1.21,
+   "pasos_48h": 3,
+   "min_dia_90d": 429.1,
+   "min_dia_48h": 285.0
   }
  },
  "diseno": {
@@ -18158,7 +18193,7 @@
   "fecha": "2026-12-26T14:15+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-26T19:20+00:00",
+  "t": "2026-12-26T19:30+00:00",
   "embalses": {
    "lista": [
     {
