@@ -3158,7 +3158,6 @@
   1,
   1,
   1,
-  1,
   2,
   1,
   1,
@@ -3242,6 +3241,7 @@
   1,
   1,
   0,
+  1,
   1
  ],
  "medidores_base": {
@@ -3327,6 +3327,30 @@
   ]
  },
  "log_aviones": [
+  {
+   "hex": "ae5dec",
+   "callsign": "C2013",
+   "tipo": "C30J",
+   "desc": "",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 25.54,
+   "lon": -81.67,
+   "alt": 13750,
+   "visto_utc": "2026-12-26T20:10+00:00",
+   "dist_pr_km": 1754,
+   "primera_vez_utc": "2026-12-17T18:00+00:00",
+   "trazas": [
+    {
+     "lat": 25.54,
+     "lon": -81.67,
+     "t": "2026-12-26T20:10+00:00",
+     "rumbo": 354.54,
+     "nudos": 252.1,
+     "alt": 13750
+    }
+   ]
+  },
   {
    "hex": "3b7b6a",
    "callsign": "DRAG972",
@@ -3453,14 +3477,6 @@
    "dist_pr_km": 1652,
    "primera_vez_utc": "2026-12-13T22:30+00:00",
    "trazas": [
-    {
-     "lat": 26.86,
-     "lon": -80.06,
-     "t": "2026-12-26T17:10+00:00",
-     "rumbo": 217.0,
-     "nudos": 276.0,
-     "alt": 3650
-    },
     {
      "lat": 26.68,
      "lon": -80.11,
@@ -3836,16 +3852,7 @@
    "visto_utc": "2026-12-26T17:10+00:00",
    "dist_pr_km": 58,
    "primera_vez_utc": "2026-12-15T00:20+00:00",
-   "trazas": [
-    {
-     "lat": 18.48,
-     "lon": -66.11,
-     "t": "2026-12-26T17:10+00:00",
-     "rumbo": 273.6,
-     "nudos": 143.3,
-     "alt": 350
-    }
-   ]
+   "trazas": []
   },
   {
    "hex": "ae0361",
@@ -3965,21 +3972,6 @@
    "visto_utc": "2026-12-26T14:50+00:00",
    "dist_pr_km": 1767,
    "primera_vez_utc": "2026-12-26T14:20+00:00",
-   "trazas": []
-  },
-  {
-   "hex": "ae5dec",
-   "callsign": "C2013",
-   "tipo": "C30J",
-   "desc": "",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 25.11,
-   "lon": -78.93,
-   "alt": 19000,
-   "visto_utc": "2026-12-26T14:00+00:00",
-   "dist_pr_km": 1487,
-   "primera_vez_utc": "2026-12-17T18:00+00:00",
    "trazas": []
   },
   {
@@ -7062,7 +7054,6 @@
   3,
   3,
   3,
-  3,
   2,
   2,
   2,
@@ -7137,6 +7128,7 @@
   6,
   6,
   7,
+  8,
   8,
   8,
   8,
@@ -14490,15 +14482,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "40275": {
-   "t": "2026-12-25T20:10+00:00",
-   "alt": 1207,
-   "pasos_90d": 347,
-   "prom_dia": 3.86,
-   "pasos_48h": 8,
-   "min_dia_90d": 44.2,
-   "min_dia_48h": 44.0
-  },
   "20739": {
    "t": "2026-12-25T20:20+00:00",
    "alt": 1401,
@@ -18188,6 +18171,42 @@
    "pasos_48h": 0,
    "min_dia_90d": 507.2,
    "min_dia_48h": 1440.0
+  },
+  "23003": {
+   "t": "2026-12-26T20:10+00:00",
+   "alt": 1413,
+   "pasos_90d": 350,
+   "prom_dia": 3.89,
+   "pasos_48h": 7,
+   "min_dia_90d": 51.9,
+   "min_dia_48h": 50.5
+  },
+  "66313": {
+   "t": "2026-12-26T20:10+00:00",
+   "alt": 7494,
+   "pasos_90d": 388,
+   "prom_dia": 4.31,
+   "pasos_48h": 8,
+   "min_dia_90d": 391.9,
+   "min_dia_48h": 360.0
+  },
+  "21902": {
+   "t": "2026-12-26T20:10+00:00",
+   "alt": 997,
+   "pasos_90d": 314,
+   "prom_dia": 3.49,
+   "pasos_48h": 6,
+   "min_dia_90d": 34.9,
+   "min_dia_48h": 32.0
+  },
+  "40310": {
+   "t": "2026-12-26T20:10+00:00",
+   "alt": 662,
+   "pasos_90d": 269,
+   "prom_dia": 2.99,
+   "pasos_48h": 6,
+   "min_dia_90d": 21.4,
+   "min_dia_48h": 22.0
   }
  },
  "diseno": {
@@ -18195,7 +18214,7 @@
   "fecha": "2026-12-26T19:50+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-26T20:00+00:00",
+  "t": "2026-12-26T20:10+00:00",
   "embalses": {
    "lista": [
     {
@@ -18348,7 +18367,7 @@
      "principal": false,
      "nivel_m": 542.93,
      "cambio_24h_m": 0.03,
-     "medido_utc": "2026-12-26T18:15+00:00",
+     "medido_utc": "2026-12-26T19:15+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -18364,7 +18383,7 @@
      "principal": false,
      "nivel_m": 52.68,
      "cambio_24h_m": 0.09,
-     "medido_utc": "2026-12-26T18:30+00:00",
+     "medido_utc": "2026-12-26T19:30+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -18465,9 +18484,9 @@
      "nombre": "Río Blanco",
      "municipio": "Naguabo",
      "principal": false,
-     "nivel_m": 28.82,
-     "cambio_24h_m": 0.05,
-     "medido_utc": "2026-12-26T18:30+00:00",
+     "nivel_m": 28.8,
+     "cambio_24h_m": 0.03,
+     "medido_utc": "2026-12-26T19:30+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -18478,9 +18497,9 @@
      "nombre": "Toa Vaca",
      "municipio": "Villalba",
      "principal": false,
-     "nivel_m": 148.11,
-     "cambio_24h_m": 0.0,
-     "medido_utc": "2026-12-26T18:15+00:00",
+     "nivel_m": 148.12,
+     "cambio_24h_m": 0.01,
+     "medido_utc": "2026-12-26T19:15+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
