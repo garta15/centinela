@@ -1,7 +1,7 @@
 // Alerta PR: permite instalar la página como app y abrirla aunque falle la señal.
 // Siempre busca primero la versión nueva en la red; la copia guardada solo se usa sin conexión.
-importScripts("/viaje-comun.js?v=5");
-const CACHE = "alertapr-v7";
+importScripts("/viaje-comun.js?v=6");
+const CACHE = "alertapr-v8";
 const BASE = ["/", "/index.html", "/beta.html", "/mapa.html", "/clima.html", "/radar.svg",
   "/favicon-v3.svg", "/icono-192.png", "/manifest.webmanifest", "/viaje.html", "/viaje-comun.js"];
 self.addEventListener("install", e => {
@@ -40,10 +40,20 @@ async function avisoDe(d) {
   let titulo = d.titulo || "Alerta PR", body = d.cuerpo || "Hay una actualización importante.", tag = d.tag || "alertapr", url = d.url || "/";
   try {
     const v = await APRViaje.leer("viaje");
-    if (v && v.hasta && APRViaje.hoy() > v.hasta) await APRViaje.borrar("viaje");     // el viaje terminó: se borra solo
-    else if (v && !d.importante && d.v) {
+    if (v && APRViaje.terminado(v)) {
+      // el viaje terminó (8 am del día de regreso): se borra solo y se avisa con el primer aviso después de esa hora
+      await APRViaje.borrar("viaje"); await APRViaje.borrar("ultimo");
+      if (!d.importante) {
+        titulo = "Modo viaje terminado";
+        body = `Bienvenido de vuelta. Desde ahora tus avisos vuelven a ser los de siempre. ${body}`.slice(0, 380);
+        tag = "viaje-fin"; url = "/";
+      }
+    } else if (v && !d.importante && d.v) {
       const a = APRViaje.componer(v, d.v, d.pr, undefined, d);
-      if (a) { titulo = a.titulo; body = a.cuerpo; tag = "viaje"; url = "/viaje"; }
+      if (a) {
+        titulo = a.titulo; body = a.cuerpo; tag = "viaje"; url = "/viaje#ultimo";
+        await APRViaje.guardar("ultimo", { titulo, cuerpo: body, t: Date.now() });     // para enseñarlo arriba en /viaje
+      }
     } else if (v && d.importante && APRViaje.donde(v)) titulo = "Puerto Rico · " + titulo;
   } catch (x) {}
   return self.registration.showNotification(titulo, {

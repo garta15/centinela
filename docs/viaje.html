@@ -45,7 +45,7 @@ input[type=date]{color-scheme:dark}
 .noti{background:rgba(230,238,248,.1);border:1px solid var(--line);border-radius:18px;padding:12px 14px;font-size:14.5px;line-height:1.38}
 .noti .cab{display:flex;gap:8px;align-items:center;font-size:12.5px;color:#C9D6E6;margin-bottom:4px}
 .noti .cab svg{width:16px;height:16px;color:var(--te)}
-.noti b{display:block;font-weight:600}
+.noti b{display:block;font-weight:600}#ultimo h2{margin-top:6px}.noti.ult{border-color:color-mix(in srgb,var(--te) 50%,var(--line));background:color-mix(in srgb,var(--te) 8%,var(--card));font-size:15.5px;line-height:1.45;margin-bottom:18px}
 .resumen{list-style:none;padding:0;margin:8px 0 0}
 .resumen li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
 .resumen li:first-child{border-top:0}.resumen li span:last-child{color:var(--mut);white-space:nowrap}
@@ -58,6 +58,13 @@ input[type=date]{color-scheme:dark}
 [hidden]{display:none!important}
 </style></head><body><main class="texto">
 <a class="volver" href="./">‹ Volver al panel</a>
+<div id="ultimo" hidden>
+    <h2>Último aviso</h2>
+    <div class="noti ult" aria-live="polite">
+      <div class="cab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg><span>ALERTA PR</span><span id="uHora" style="margin-left:auto"></span></div>
+      <b id="uTit"></b><span id="uTxt"></span>
+    </div>
+  </div>
 <svg class="ic-viaje" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="20" opacity=".3"/><path d="M8 32h32" /><path d="M12 29l2.5-7h19l2.5 7"/><path d="M19 22v-6h10v6"/><path d="M24 16v-4"/></svg>
 <h1>Modo viaje</h1>
 <p>¿Te vas de crucero o en avión? Pon tu viaje y, desde el día que sales hasta el día que regresas, los avisos de Alerta PR en este teléfono cambian: en vez de los generales de Puerto Rico, te llegan cortos con lo más grave de los lugares donde vas a estar.</p>
@@ -65,11 +72,12 @@ input[type=date]{color-scheme:dark}
 <div class="caja priv" role="note">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
   <div><b>Tu viaje no se guarda en ningún lado.</b>
-  <p>Lo que escribas aquí se queda solo en este teléfono, dentro del navegador. No se envía a Alerta PR ni a nadie más: todas las personas reciben la misma información y es tu teléfono el que escoge lo de tu ruta. Se borra solo el día después de tu regreso, o cuando toques "Borrar viaje". Si borras los datos del navegador, también se borra.</p></div>
+  <p>Lo que escribas aquí se queda solo en este teléfono, dentro del navegador. No se envía a Alerta PR ni a nadie más: todas las personas reciben la misma información y es tu teléfono el que escoge lo de tu ruta. Se borra solo el día de tu regreso a las 8 am, o cuando toques "Borrar viaje". Si borras los datos del navegador, también se borra.</p></div>
 </div>
 
 <!-- Viaje activo -->
 <section id="activo" hidden>
+
   <h2 id="aTit">Tu viaje</h2>
   <p class="mut" id="aFechas"></p>
   <ul class="resumen" id="aLista"></ul>
@@ -122,13 +130,13 @@ input[type=date]{color-scheme:dark}
   <li>Mismos avisos de siempre, otro contenido<small>Siguen llegando a las 6 am, 11 am y 9 pm (hora de PR). Durante el viaje traen hasta 2 cosas graves de tu destino de hoy o del próximo, a qué hora pasó (en la hora de tu teléfono) y cuántos medios lo publican; luego el tiempo y el oleaje de donde estás, y al final una línea de cómo está PR.</small></li>
   <li>Qué cuenta como grave<small>Huracanes y tormentas, terremotos, tsunamis, volcanes, ataques, despliegues militares, disturbios, toques de queda, apagones, cierres de aeropuertos o puertos, y las alertas de viaje del Departamento de Estado de EE. UU. de nivel 3 o 4.</small></li>
   <li>Las emergencias de PR llegan igual<small>Si hay una emergencia oficial en Puerto Rico (huracán, tsunami, sismo fuerte), te llega como siempre, marcada como "Puerto Rico".</small></li>
-  <li>Se apaga solo<small>El día después de tu regreso, los avisos vuelven a ser los de siempre y el viaje se borra del teléfono.</small></li>
+  <li>Se apaga solo<small>El día de tu regreso a las 8 am termina el modo viaje: el primer aviso después de esa hora te dice que terminó, los avisos vuelven a ser los de siempre y el viaje se borra del teléfono.</small></li>
   <li>El tiempo de cada destino<small>Temperatura máxima y mínima de las próximas 24 horas, cómo estará el cielo y, en los puertos y costas, el oleaje en pies.</small></li>
   <li>Fuentes<small>Los medios que ya usa Alerta PR, desastres de GDACS (ONU y Comisión Europea), alertas de viaje del Departamento de Estado de EE. UU., el pronóstico del Instituto Meteorológico de Noruega (MET Norway, licencia CC BY 4.0) y el oleaje del modelo WaveWatch III de NOAA. Todas son públicas.</small></li>
 </ul>
 <p class="peq mut">El modo viaje necesita que los avisos estén activados en este teléfono. En iPhone, primero instala Alerta PR en tu pantalla de inicio (Compartir › Añadir a pantalla de inicio). Para recibir los avisos el teléfono necesita algo de conexión (wifi del barco o del hotel, o datos).</p>
 </main>
-<script src="/viaje-comun.js?v=5"></script>
+<script src="/viaje-comun.js?v=6"></script>
 <script src="/instalar.js" defer></script>
 <script src="/avisos.js" defer></script>
 <script>
@@ -259,7 +267,7 @@ $("guardar").onclick = async () => {
   const desde = $("desde").value, hasta = $("hasta").value;
   if (!desde || !hasta) return msg("Pon el día que sales y el día que regresas.", true);
   if (hasta < desde) return msg("El regreso no puede ser antes de la salida.", true);
-  if (hasta < APRViaje.hoy()) return msg("Ese viaje ya terminó. Revisa las fechas.", true);
+  if (APRViaje.terminado({ hasta })) return msg("Ese viaje ya terminó. Revisa las fechas.", true);
   let destinos = tipo === "crucero" ? destC.map(d => ({ ...d })) : destA.map(destinoA);
   if (destinos.some(d => !d.n)) return msg("Escribe el país de cada destino.", true);
   if (!destinos.length) return msg(tipo === "crucero" ? "Escoge al menos un destino del crucero." : "Añade al menos un destino.", true);
@@ -282,6 +290,15 @@ function destacado(d) {
 // ---------- Viaje activo ----------
 async function mostrar(v) {
   $("forma").hidden = true; $("activo").hidden = false;
+  // lo primero: el último aviso del viaje que llegó al teléfono
+  try {
+    const u = await APRViaje.leer("ultimo");
+    if (u && u.t >= Date.parse(v.desde + "T00:00:00")) {
+      $("ultimo").hidden = false; $("uTit").textContent = u.titulo; $("uTxt").textContent = u.cuerpo;
+      const d = new Date(u.t), h = d.getHours();
+      $("uHora").textContent = (APRViaje.hoy(d) === APRViaje.hoy() ? "hoy " : d.toLocaleDateString("es", { day: "numeric", month: "short" }) + " ") + `${h % 12 || 12}:${String(d.getMinutes()).padStart(2, "0")} ${h < 12 ? "am" : "pm"}`;
+    }
+  } catch (e) {}
   const h = APRViaje.hoy(), w = APRViaje.donde(v, h);
   $("aTit").textContent = (v.tipo === "crucero" ? "Crucero" : "Viaje") + (v.nombre ? " · " + v.nombre : "");
   $("aFechas").textContent = `Del ${fmt(v.desde)} al ${fmt(v.hasta)}. ` + (h < v.desde ? "El modo viaje empieza solo el día que sales." : w ? `Hoy es el día ${w.dia} de ${w.total}: tus avisos ya son los del viaje.` : "");
@@ -313,7 +330,10 @@ $("borrar").onclick = async () => {
 (async () => {
   pintarC();
   const v = await APRViaje.leer("viaje");
-  if (v && v.hasta < APRViaje.hoy()) { await APRViaje.borrar("viaje"); return; }
+  if (v && APRViaje.terminado(v)) {
+    await APRViaje.borrar("viaje"); await APRViaje.borrar("ultimo");
+    msg("Tu viaje terminó hoy a las 8 am. Bienvenido de vuelta: tus avisos ya son los de siempre."); return;
+  }
   if (v) mostrar(v);
 })();
 }

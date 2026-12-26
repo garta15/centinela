@@ -28,9 +28,18 @@
   function dias(a, b) { return Math.round((Date.parse(b + "T12:00:00") - Date.parse(a + "T12:00:00")) / 864e5); }
 
   // ¿En qué parte del viaje está la persona hoy? (por la fecha del teléfono)
-  function donde(v, h) {
+  // El viaje termina a las 8:00 am (hora del teléfono) del día de regreso
+  const HORA_FIN = 8;
+  function terminado(v, ahora) {
+    ahora = ahora || new Date();
+    if (!v || !v.hasta) return false;
+    const h = hoy(ahora);
+    return h > v.hasta || (h === v.hasta && ahora.getHours() >= HORA_FIN);
+  }
+  function donde(v, h, ahora) {
     h = h || hoy();
     if (!v || !v.desde || !v.hasta || h < v.desde || h > v.hasta) return null;
+    if (h === v.hasta && (ahora || new Date()).getHours() >= HORA_FIN && hoy(ahora || new Date()) === h) return null;
     const ds = (v.destinos || []).filter(x => x.f).sort((a, b) => a.f < b.f ? -1 : 1);
     let act = null, sig = null;
     for (const x of ds) { if (x.f <= h) act = x; else { sig = x; break; } }
@@ -73,7 +82,7 @@
   // Arma el aviso del viaje. v = viaje guardado, V = bloque "v" del aviso, pr = "Nivel 1: Atención", W = tiempo
   function componer(v, V, pr, ahora, W) {
     ahora = ahora || new Date();
-    const w = donde(v, hoy(ahora)); if (!w) return null;
+    const w = donde(v, hoy(ahora), ahora); if (!w) return null;
     const lugares = [];
     for (const x of [w.act, w.sig]) if (x && !lugares.some(l => l.n === x.n)) lugares.push(x);
     const filas = [], vistos = new Set();
@@ -112,5 +121,5 @@
     };
   }
 
-  g.APRViaje = { leer, guardar, borrar, hoy, donde, corto, componer, tiempo, LUGARES };
+  g.APRViaje = { leer, guardar, borrar, hoy, donde, terminado, corto, componer, tiempo, LUGARES };
 })(typeof self !== "undefined" ? self : window);
