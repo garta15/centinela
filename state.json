@@ -3135,7 +3135,6 @@
  ],
  "ultimo_nivel": 4,
  "mil_caribe": [
-  1,
   2,
   0,
   0,
@@ -3230,6 +3229,7 @@
   4,
   2,
   2,
+  1,
   1
  ],
  "medidores_base": {
@@ -3315,6 +3315,30 @@
   ]
  },
  "log_aviones": [
+  {
+   "hex": "af3b53",
+   "callsign": "C104",
+   "tipo": "GA7C",
+   "desc": "",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 27.07,
+   "lon": -76.4,
+   "alt": 41000,
+   "visto_utc": "2026-12-26T16:50+00:00",
+   "dist_pr_km": 1406,
+   "primera_vez_utc": "2026-12-26T16:50+00:00",
+   "trazas": [
+    {
+     "lat": 27.07,
+     "lon": -76.4,
+     "t": "2026-12-26T16:50+00:00",
+     "rumbo": 134.16,
+     "nudos": 578.5,
+     "alt": 41000
+    }
+   ]
+  },
   {
    "hex": "ae223b",
    "callsign": "C2304",
@@ -3977,14 +4001,6 @@
    "dist_pr_km": 1487,
    "primera_vez_utc": "2026-12-17T18:00+00:00",
    "trazas": [
-    {
-     "lat": 25.62,
-     "lon": -79.62,
-     "t": "2026-12-26T13:50+00:00",
-     "rumbo": 129.11,
-     "nudos": 296.4,
-     "alt": 19000
-    },
     {
      "lat": 25.11,
      "lon": -78.93,
@@ -6754,24 +6770,16 @@
    "dist_pr_km": 1693,
    "primera_vez_utc": "2026-12-16T16:20+00:00",
    "trazas": []
-  },
-  {
-   "hex": "ae59d5",
-   "callsign": "RIVER66",
-   "tipo": "H47",
-   "desc": "",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 26.74,
-   "lon": -80.26,
-   "alt": 775,
-   "visto_utc": "2026-12-16T16:20+00:00",
-   "dist_pr_km": 1692,
-   "primera_vez_utc": "2026-12-16T16:20+00:00",
-   "trazas": []
   }
  ],
  "log_buques": [
+  {
+   "id": "06e072ee54da",
+   "fecha_utc": "2026-12-26T16:37+00:00",
+   "fuente": "Prensa: NBC News",
+   "texto": "U.S. warship spotted near Cuba as Trump weighs military action",
+   "url": "https://www.nbcnews.com/world/cuba/us-warship-spotted-cuba-trump-weighs-military-action-rcna616469"
+  },
   {
    "id": "e3d9cf3084a9",
    "fecha_utc": "2026-12-26T13:32+00:00",
@@ -7166,7 +7174,6 @@
   3,
   3,
   3,
-  3,
   2,
   2,
   2,
@@ -7241,6 +7248,7 @@
   6,
   6,
   7,
+  8,
   8,
   8,
   8,
@@ -18226,6 +18234,15 @@
    "pasos_48h": 7,
    "min_dia_90d": 52.3,
    "min_dia_48h": 50.5
+  },
+  "21102": {
+   "t": "2026-12-26T16:50+00:00",
+   "alt": 1480,
+   "pasos_90d": 365,
+   "prom_dia": 4.06,
+   "pasos_48h": 8,
+   "min_dia_90d": 56.7,
+   "min_dia_48h": 58.5
   }
  },
  "diseno": {
@@ -18233,7 +18250,7 @@
   "fecha": "2026-12-26T14:15+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-26T16:40+00:00",
+  "t": "2026-12-26T16:50+00:00",
   "embalses": {
    "lista": [
     {
