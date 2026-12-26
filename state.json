@@ -139,9 +139,41 @@
   "2cda13a802a0": "2026-12-26T19:00:45+00:00",
   "eb702e6d7109": "2026-12-26T19:00:45+00:00",
   "610718718149": "2026-12-26T19:00:45+00:00",
-  "3902c07abad5": "2026-12-26T19:10:28+00:00"
+  "3902c07abad5": "2026-12-26T19:10:28+00:00",
+  "40b06a8dbd95": "2026-12-26T20:00:42+00:00",
+  "d5d837b0116b": "2026-12-26T20:00:42+00:00"
  },
  "historial": [
+  {
+   "id": "d5d837b0116b",
+   "fuente": "Energía PR",
+   "categoria": "Energía PR",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "Electricidad en Puerto Rico: Relevos de carga o apagones amplios",
+   "detalle": "LUMA dice que el 95.68% de sus clientes tiene luz",
+   "lat": null,
+   "lon": null,
+   "url": "https://miluma.lumapr.com/outages/outageMap",
+   "alcance": "familia",
+   "seccion": "pr",
+   "hora_utc": "2026-12-26T20:00:42+00:00"
+  },
+  {
+   "id": "40b06a8dbd95",
+   "fuente": "IODA",
+   "categoria": "Internet",
+   "nivel": 4,
+   "nivel_txt": "CRÍTICO",
+   "titulo": "Caída de internet en Puerto Rico: -80% (merit-nt)",
+   "detalle": "Medido por IODA (Georgia Tech) en las últimas 3 h.",
+   "lat": null,
+   "lon": null,
+   "url": "https://ioda.inetintel.cc.gatech.edu/country/PR",
+   "alcance": "familia",
+   "seccion": "pr",
+   "hora_utc": "2026-12-26T20:00:42+00:00"
+  },
   {
    "id": "3902c07abad5",
    "fuente": "Energía PR",
@@ -3111,36 +3143,6 @@
    "alcance": "global",
    "seccion": "eeuu",
    "hora_utc": "2026-12-15T18:00:35+00:00"
-  },
-  {
-   "id": "ff650db1e5a7",
-   "fuente": "Páginas de estado",
-   "categoria": "Interrupción servicios",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "☁️ Gigantes de la tecnología: índice 65/100 · 14 de 44 con problemas: Elastic Cloud, Meta, Vercel",
-   "detalle": "Elastic Cloud: Caída grave; Meta (WhatsApp, Instagram, Facebook): Problemas importantes; Vercel: Problemas importantes; Cloudflare: Problemas menores; Akamai: Problemas menores",
-   "lat": null,
-   "lon": null,
-   "url": "https://status.elastic.co",
-   "alcance": "global",
-   "seccion": "medidores",
-   "hora_utc": "2026-12-15T17:20:26+00:00"
-  },
-  {
-   "id": "bfaa6012346e",
-   "fuente": "ADS-B (adsb.lol)",
-   "categoria": "Militar Caribe",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "7 aeronave(s) militar(es) visibles sobre el Caribe (promedio 1)",
-   "detalle": "Solo aeronaves con transpondedor encendido; muchas vuelan sin él.",
-   "lat": null,
-   "lon": null,
-   "url": "https://adsb.lol/?mil",
-   "alcance": "global",
-   "seccion": "militar",
-   "hora_utc": "2026-12-15T17:20:26+00:00"
   }
  ],
  "ultimo_nivel": 4,
@@ -3157,7 +3159,6 @@
   1,
   1,
   1,
-  1,
   2,
   1,
   1,
@@ -3240,7 +3241,8 @@
   1,
   1,
   1,
-  0
+  0,
+  1
  ],
  "medidores_base": {
   "telecom": [
@@ -3327,16 +3329,16 @@
  "log_aviones": [
   {
    "hex": "3b7b6a",
-   "callsign": "DRAG971",
+   "callsign": "DRAG972",
    "tipo": "EC45",
    "desc": "",
    "clase": "militar",
    "pais": "Francia",
-   "lat": 15.89,
-   "lon": -61.31,
-   "alt": 225,
-   "visto_utc": "2026-12-26T19:41+00:00",
-   "dist_pr_km": 618,
+   "lat": 16.14,
+   "lon": -61.45,
+   "alt": 2025,
+   "visto_utc": "2026-12-26T20:00+00:00",
+   "dist_pr_km": 593,
    "primera_vez_utc": "2026-12-18T20:40+00:00",
    "trazas": [
     {
@@ -3362,6 +3364,14 @@
      "rumbo": 59.04,
      "nudos": 11.7,
      "alt": 225
+    },
+    {
+     "lat": 16.14,
+     "lon": -61.45,
+     "t": "2026-12-26T20:00+00:00",
+     "rumbo": 329.83,
+     "nudos": 135.3,
+     "alt": 2025
     }
    ]
   },
@@ -3443,14 +3453,6 @@
    "dist_pr_km": 1652,
    "primera_vez_utc": "2026-12-13T22:30+00:00",
    "trazas": [
-    {
-     "lat": 27.6,
-     "lon": -79.73,
-     "t": "2026-12-26T17:00+00:00",
-     "rumbo": 194.0,
-     "nudos": 331.0,
-     "alt": 12625
-    },
     {
      "lat": 26.86,
      "lon": -80.06,
@@ -3858,16 +3860,7 @@
    "visto_utc": "2026-12-26T17:00+00:00",
    "dist_pr_km": 1941,
    "primera_vez_utc": "2026-12-26T17:00+00:00",
-   "trazas": [
-    {
-     "lat": 27.71,
-     "lon": -82.54,
-     "t": "2026-12-26T17:00+00:00",
-     "rumbo": 302.0,
-     "nudos": 227.0,
-     "alt": 1175
-    }
-   ]
+   "trazas": []
   },
   {
    "hex": "ae2731",
@@ -7070,7 +7063,6 @@
   3,
   3,
   3,
-  3,
   2,
   2,
   2,
@@ -7145,6 +7137,7 @@
   6,
   6,
   7,
+  8,
   8,
   8,
   8,
@@ -14497,15 +14490,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "18583": {
-   "t": "2026-12-25T20:00+00:00",
-   "alt": 36281,
-   "pasos_90d": 4,
-   "prom_dia": 0.04,
-   "pasos_48h": 0,
-   "min_dia_90d": 491.2,
-   "min_dia_48h": 1440.0
-  },
   "40275": {
    "t": "2026-12-25T20:10+00:00",
    "alt": 1207,
@@ -18177,6 +18161,33 @@
    "pasos_48h": 11,
    "min_dia_90d": 36.5,
    "min_dia_48h": 38.0
+  },
+  "25892": {
+   "t": "2026-12-26T20:00+00:00",
+   "alt": 974,
+   "pasos_90d": 310,
+   "prom_dia": 3.44,
+   "pasos_48h": 6,
+   "min_dia_90d": 33.9,
+   "min_dia_48h": 31.0
+  },
+  "35500": {
+   "t": "2026-12-26T20:00+00:00",
+   "alt": 1504,
+   "pasos_90d": 356,
+   "prom_dia": 3.96,
+   "pasos_48h": 8,
+   "min_dia_90d": 55.4,
+   "min_dia_48h": 52.0
+  },
+  "18583": {
+   "t": "2026-12-26T20:00+00:00",
+   "alt": 36270,
+   "pasos_90d": 4,
+   "prom_dia": 0.04,
+   "pasos_48h": 0,
+   "min_dia_90d": 507.2,
+   "min_dia_48h": 1440.0
   }
  },
  "diseno": {
@@ -18184,7 +18195,7 @@
   "fecha": "2026-12-26T19:50+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-26T19:50+00:00",
+  "t": "2026-12-26T20:00+00:00",
   "embalses": {
    "lista": [
     {
