@@ -115,9 +115,41 @@
   "0201ab5425c9": "2026-12-26T12:00:42+00:00",
   "1b97c17c270b": "2026-12-26T12:00:42+00:00",
   "7600a0d7a6f8": "2026-12-26T13:00:46+00:00",
-  "11df628962d7": "2026-12-26T13:00:46+00:00"
+  "11df628962d7": "2026-12-26T13:00:46+00:00",
+  "fb6ab0a2dd10": "2026-12-26T14:00:45+00:00",
+  "887b147efd13": "2026-12-26T14:00:45+00:00"
  },
  "historial": [
+  {
+   "id": "887b147efd13",
+   "fuente": "Energía PR",
+   "categoria": "Energía PR",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "Electricidad en Puerto Rico: Relevos de carga o apagones amplios",
+   "detalle": "68,000 clientes sin servicio. Llueven apagones en Cuba en medio de la presión de USA",
+   "lat": null,
+   "lon": null,
+   "url": "https://miluma.lumapr.com/outages/outageMap",
+   "alcance": "familia",
+   "seccion": "pr",
+   "hora_utc": "2026-12-26T14:00:45+00:00"
+  },
+  {
+   "id": "fb6ab0a2dd10",
+   "fuente": "IODA",
+   "categoria": "Internet",
+   "nivel": 4,
+   "nivel_txt": "CRÍTICO",
+   "titulo": "Caída de internet en Puerto Rico: -92% (merit-nt)",
+   "detalle": "Medido por IODA (Georgia Tech) en las últimas 3 h.",
+   "lat": null,
+   "lon": null,
+   "url": "https://ioda.inetintel.cc.gatech.edu/country/PR",
+   "alcance": "familia",
+   "seccion": "pr",
+   "hora_utc": "2026-12-26T14:00:45+00:00"
+  },
   {
    "id": "11df628962d7",
    "fuente": "Energía PR",
@@ -3087,42 +3119,11 @@
    "alcance": "global",
    "seccion": "eeuu",
    "hora_utc": "2026-12-14T23:00:37+00:00"
-  },
-  {
-   "id": "470df57cf935",
-   "fuente": "FAA NAS (oficial)",
-   "categoria": "Espacio aéreo",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "Ground stop o cierre por motivo de seguridad/comunicaciones: FLL",
-   "detalle": "!FLL 12/108 FLL AD AP CLSD TO TRANSIENT ACFT EXC 48HR PPR CTC FBO NATIONAL JETS 954-359-9900, FOUNTAINBLEAU AVIATION 954",
-   "lat": null,
-   "lon": null,
-   "url": "https://nasstatus.faa.gov/",
-   "alcance": "global",
-   "seccion": "eeuu",
-   "hora_utc": "2026-12-14T22:00:35+00:00"
-  },
-  {
-   "id": "2561e370e879",
-   "fuente": "Páginas de estado",
-   "categoria": "Interrupción servicios",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "☁️ Gigantes de la tecnología: índice 60/100 · 15 de 44 con problemas: Elastic Cloud, Meta, Cloudflare",
-   "detalle": "Elastic Cloud: Caída grave; Meta (WhatsApp, Instagram, Facebook): Problemas importantes; Cloudflare: Problemas menores; Akamai: Problemas menores; Twilio (SMS y llamadas): Problemas menores",
-   "lat": null,
-   "lon": null,
-   "url": "https://status.elastic.co",
-   "alcance": "global",
-   "seccion": "medidores",
-   "hora_utc": "2026-12-14T21:00:36+00:00"
   }
  ],
  "ultimo_nivel": 4,
  "mil_caribe": [
   1,
-  1,
   0,
   0,
   0,
@@ -3214,6 +3215,7 @@
   0,
   2,
   2,
+  1,
   1,
   1,
   1
@@ -3308,11 +3310,11 @@
    "desc": "",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 25.62,
-   "lon": -79.62,
+   "lat": 25.11,
+   "lon": -78.93,
    "alt": 19000,
-   "visto_utc": "2026-12-26T13:50+00:00",
-   "dist_pr_km": 1575,
+   "visto_utc": "2026-12-26T14:00+00:00",
+   "dist_pr_km": 1487,
    "primera_vez_utc": "2026-12-17T18:00+00:00",
    "trazas": [
     {
@@ -3353,6 +3355,14 @@
      "t": "2026-12-26T13:50+00:00",
      "rumbo": 129.11,
      "nudos": 296.4,
+     "alt": 19000
+    },
+    {
+     "lat": 25.11,
+     "lon": -78.93,
+     "t": "2026-12-26T14:00+00:00",
+     "rumbo": 129.3,
+     "nudos": 292.1,
      "alt": 19000
     }
    ]
@@ -3475,14 +3485,6 @@
    "dist_pr_km": 1612,
    "primera_vez_utc": "2026-12-23T22:25+00:00",
    "trazas": [
-    {
-     "lat": 25.93,
-     "lon": -80.27,
-     "t": "2026-12-26T11:00+00:00",
-     "rumbo": 88.51,
-     "nudos": 115.0,
-     "alt": 1125
-    },
     {
      "lat": 25.59,
      "lon": -80.09,
@@ -6841,7 +6843,6 @@
   3,
   3,
   3,
-  3,
   2,
   2,
   2,
@@ -6916,6 +6917,7 @@
   6,
   6,
   7,
+  8,
   8,
   8,
   8,
@@ -14053,24 +14055,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "20232": {
-   "t": "2026-12-25T14:00+00:00",
-   "alt": 1399,
-   "pasos_90d": 349,
-   "prom_dia": 3.88,
-   "pasos_48h": 8,
-   "min_dia_90d": 51.3,
-   "min_dia_48h": 52.0
-  },
-  "67674": {
-   "t": "2026-12-25T14:00+00:00",
-   "alt": 339,
-   "pasos_90d": 180,
-   "prom_dia": 2.0,
-   "pasos_48h": 4,
-   "min_dia_90d": 8.6,
-   "min_dia_48h": 8.0
-  },
   "21130": {
    "t": "2026-12-25T14:10+00:00",
    "alt": 933,
@@ -17724,6 +17708,33 @@
    "pasos_48h": 13,
    "min_dia_90d": 40.5,
    "min_dia_48h": 43.0
+  },
+  "A1781": {
+   "t": "2026-12-26T14:00+00:00",
+   "alt": 527,
+   "pasos_90d": 338,
+   "prom_dia": 3.76,
+   "pasos_48h": 7,
+   "min_dia_90d": 23.8,
+   "min_dia_48h": 22.0
+  },
+  "A1782": {
+   "t": "2026-12-26T14:00+00:00",
+   "alt": 526,
+   "pasos_90d": 333,
+   "prom_dia": 3.7,
+   "pasos_48h": 7,
+   "min_dia_90d": 23.7,
+   "min_dia_48h": 22.0
+  },
+  "A1780": {
+   "t": "2026-12-26T14:00+00:00",
+   "alt": 526,
+   "pasos_90d": 332,
+   "prom_dia": 3.69,
+   "pasos_48h": 7,
+   "min_dia_90d": 23.8,
+   "min_dia_48h": 22.0
   }
  },
  "diseno": {
@@ -17731,7 +17742,7 @@
   "fecha": "2026-12-25T16:06+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-26T13:50+00:00",
+  "t": "2026-12-26T14:00+00:00",
   "embalses": {
    "lista": [
     {
@@ -17884,7 +17895,7 @@
      "principal": false,
      "nivel_m": 542.93,
      "cambio_24h_m": 0.03,
-     "medido_utc": "2026-12-26T12:15+00:00",
+     "medido_utc": "2026-12-26T13:15+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -18003,7 +18014,7 @@
      "principal": false,
      "nivel_m": 28.82,
      "cambio_24h_m": 0.06,
-     "medido_utc": "2026-12-26T12:30+00:00",
+     "medido_utc": "2026-12-26T13:30+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -18016,7 +18027,7 @@
      "principal": false,
      "nivel_m": 148.11,
      "cambio_24h_m": 0.0,
-     "medido_utc": "2026-12-26T12:15+00:00",
+     "medido_utc": "2026-12-26T13:15+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
