@@ -103,9 +103,41 @@
   "55e86c2bc9fb": "2026-12-26T05:00:41+00:00",
   "37d3a157c5b3": "2026-12-26T05:00:41+00:00",
   "eff3aece1837": "2026-12-26T06:00:57+00:00",
-  "8429d922dc1f": "2026-12-26T06:00:57+00:00"
+  "8429d922dc1f": "2026-12-26T06:00:57+00:00",
+  "53f5b8c90f60": "2026-12-26T07:00:41+00:00",
+  "a91ba4313b8c": "2026-12-26T07:00:41+00:00"
  },
  "historial": [
+  {
+   "id": "a91ba4313b8c",
+   "fuente": "Energía PR",
+   "categoria": "Energía PR",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "Electricidad en Puerto Rico: Relevos de carga o apagones amplios",
+   "detalle": "Sin generación temporal hasta 2028: LUMA Energy detalla obstáculos para las interconexiones a corto plazo",
+   "lat": null,
+   "lon": null,
+   "url": "https://miluma.lumapr.com/outages/outageMap",
+   "alcance": "familia",
+   "seccion": "pr",
+   "hora_utc": "2026-12-26T07:00:41+00:00"
+  },
+  {
+   "id": "53f5b8c90f60",
+   "fuente": "IODA",
+   "categoria": "Internet",
+   "nivel": 4,
+   "nivel_txt": "CRÍTICO",
+   "titulo": "Caída de internet en Puerto Rico: -80% (merit-nt)",
+   "detalle": "Medido por IODA (Georgia Tech) en las últimas 3 h.",
+   "lat": null,
+   "lon": null,
+   "url": "https://ioda.inetintel.cc.gatech.edu/country/PR",
+   "alcance": "familia",
+   "seccion": "pr",
+   "hora_utc": "2026-12-26T07:00:41+00:00"
+  },
   {
    "id": "8429d922dc1f",
    "fuente": "Energía PR",
@@ -3075,43 +3107,12 @@
    "alcance": "global",
    "seccion": "eeuu",
    "hora_utc": "2026-12-14T18:00:42+00:00"
-  },
-  {
-   "id": "495367e2ef23",
-   "fuente": "Páginas de estado",
-   "categoria": "Interrupción servicios",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "☁️ Gigantes de la tecnología: índice 83/100 · 18 de 44 con problemas: Elastic Cloud, Microsoft Azure, Meta",
-   "detalle": "Elastic Cloud: Caída grave; Microsoft Azure: Problemas importantes; Meta (WhatsApp, Instagram, Facebook): Problemas importantes; Cloudflare: Problemas menores; Akamai: Problemas menores",
-   "lat": null,
-   "lon": null,
-   "url": "https://status.elastic.co",
-   "alcance": "global",
-   "seccion": "medidores",
-   "hora_utc": "2026-12-14T17:00:36+00:00"
-  },
-  {
-   "id": "e5b7ba9e8f80",
-   "fuente": "FAA NAS (oficial)",
-   "categoria": "Espacio aéreo",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "Ground stop o cierre por motivo de seguridad/comunicaciones: FLL",
-   "detalle": "!FLL 12/108 FLL AD AP CLSD TO TRANSIENT ACFT EXC 48HR PPR CTC FBO NATIONAL JETS 954-359-9900, FOUNTAINBLEAU AVIATION 954",
-   "lat": null,
-   "lon": null,
-   "url": "https://nasstatus.faa.gov/",
-   "alcance": "global",
-   "seccion": "eeuu",
-   "hora_utc": "2026-12-14T17:00:36+00:00"
   }
  ],
  "ultimo_nivel": 4,
  "mil_caribe": [
   1,
   1,
-  1,
   0,
   0,
   0,
@@ -3204,7 +3205,8 @@
   1,
   1,
   1,
-  2
+  2,
+  1
  ],
  "medidores_base": {
   "telecom": [
@@ -3296,21 +3298,13 @@
    "desc": "E-3 AWACS",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 27.03,
-   "lon": -80.15,
-   "alt": 30000,
-   "visto_utc": "2026-12-26T06:50+00:00",
-   "dist_pr_km": 1700,
+   "lat": 26.12,
+   "lon": -80.2,
+   "alt": 29975,
+   "visto_utc": "2026-12-26T07:00+00:00",
+   "dist_pr_km": 1652,
    "primera_vez_utc": "2026-12-24T23:34+00:00",
    "trazas": [
-    {
-     "lat": 26.71,
-     "lon": -80.25,
-     "t": "2026-12-26T06:00+00:00",
-     "rumbo": 196.0,
-     "nudos": 326.0,
-     "alt": 29950
-    },
     {
      "lat": 26.19,
      "lon": -79.96,
@@ -3350,6 +3344,14 @@
      "rumbo": 196.0,
      "nudos": 356.0,
      "alt": 30000
+    },
+    {
+     "lat": 26.12,
+     "lon": -80.2,
+     "t": "2026-12-26T07:00+00:00",
+     "rumbo": 108.0,
+     "nudos": 433.0,
+     "alt": 29975
     }
    ]
   },
@@ -6809,7 +6811,7 @@
   3,
   3,
   3,
-  3,
+  2,
   2,
   2,
   2,
@@ -16452,6 +16454,15 @@
    "pasos_48h": 2,
    "min_dia_90d": 423.3,
    "min_dia_48h": 322.5
+  },
+  "21890": {
+   "t": "2026-12-26T07:00+00:00",
+   "alt": 21001,
+   "pasos_90d": 108,
+   "prom_dia": 1.2,
+   "pasos_48h": 3,
+   "min_dia_90d": 430.1,
+   "min_dia_48h": 352.5
   }
  },
  "diseno": {
@@ -16459,7 +16470,7 @@
   "fecha": "2026-12-25T16:06+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-26T06:50+00:00",
+  "t": "2026-12-26T07:00+00:00",
   "embalses": {
    "lista": [
     {
