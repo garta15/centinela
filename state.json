@@ -3159,7 +3159,6 @@
   1,
   1,
   1,
-  1,
   0,
   0,
   0,
@@ -3249,6 +3248,7 @@
   1,
   1,
   0,
+  1,
   1,
   1,
   1
@@ -3344,10 +3344,10 @@
    "clase": "militar",
    "pais": "Jamaica",
    "lat": 17.94,
-   "lon": -76.83,
-   "alt": 1550,
-   "visto_utc": "2026-12-26T23:10+00:00",
-   "dist_pr_km": 1082,
+   "lon": -76.77,
+   "alt": "ground",
+   "visto_utc": "2026-12-26T23:20+00:00",
+   "dist_pr_km": 1077,
    "primera_vez_utc": "2026-12-04T18:40+00:00",
    "trazas": [
     {
@@ -3373,6 +3373,14 @@
      "rumbo": 271.69,
      "nudos": 169.1,
      "alt": 1550
+    },
+    {
+     "lat": 17.94,
+     "lon": -76.77,
+     "t": "2026-12-26T23:20+00:00",
+     "rumbo": null,
+     "nudos": 0.0,
+     "alt": "ground"
     }
    ]
   },
@@ -3574,14 +3582,6 @@
    "dist_pr_km": 1960,
    "primera_vez_utc": "2026-12-17T18:00+00:00",
    "trazas": [
-    {
-     "lat": 26.25,
-     "lon": -81.74,
-     "t": "2026-12-26T20:20+00:00",
-     "rumbo": 354.47,
-     "nudos": 259.2,
-     "alt": 13700
-    },
     {
      "lat": 26.94,
      "lon": -81.9,
@@ -6973,10 +6973,10 @@
   2,
   2,
   2,
-  2,
   6,
   6,
   7,
+  8,
   8,
   8,
   8,
@@ -14350,15 +14350,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "65579": {
-   "t": "2026-12-25T23:20+00:00",
-   "alt": 950,
-   "pasos_90d": 309,
-   "prom_dia": 3.43,
-   "pasos_48h": 7,
-   "min_dia_90d": 33.2,
-   "min_dia_48h": 32.5
-  },
   "21733": {
    "t": "2026-12-25T23:30+00:00",
    "alt": 1423,
@@ -17958,6 +17949,15 @@
    "pasos_48h": 10,
    "min_dia_90d": 32.5,
    "min_dia_48h": 32.5
+  },
+  "40699": {
+   "t": "2026-12-26T23:20+00:00",
+   "alt": 722,
+   "pasos_90d": 279,
+   "prom_dia": 3.1,
+   "pasos_48h": 6,
+   "min_dia_90d": 23.8,
+   "min_dia_48h": 25.5
   }
  },
  "diseno": {
@@ -17965,22 +17965,22 @@
   "fecha": "2026-12-26T19:50+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-26T23:10+00:00",
+  "t": "2026-12-26T23:20+00:00",
   "embalses": {
    "lista": [
     {
      "nombre": "La Plata",
      "municipio": "Toa Alta",
      "principal": true,
-     "nivel_m": 41.17,
-     "cambio_24h_m": 0.99,
-     "medido_utc": "2026-12-26T21:45+00:00",
+     "nivel_m": 41.18,
+     "cambio_24h_m": 1.0,
+     "medido_utc": "2026-12-26T22:45+00:00",
      "categoria": "ajustes",
      "categoria_txt": "Ajustes operacionales",
      "categoria_aaa": "ajustes",
      "hasta_siguiente": {
       "nivel": "Control",
-      "metros": 0.67
+      "metros": 0.68
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50045000/"
     },
@@ -18054,7 +18054,7 @@
      "principal": true,
      "nivel_m": 40.87,
      "cambio_24h_m": 0.17,
-     "medido_utc": "2026-12-26T21:45+00:00",
+     "medido_utc": "2026-12-26T22:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -18070,7 +18070,7 @@
      "principal": true,
      "nivel_m": 165.23,
      "cambio_24h_m": -0.01,
-     "medido_utc": "2026-12-26T21:45+00:00",
+     "medido_utc": "2026-12-26T22:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -18102,7 +18102,7 @@
      "principal": true,
      "nivel_m": 195.67,
      "cambio_24h_m": 0.04,
-     "medido_utc": "2026-12-26T21:45+00:00",
+     "medido_utc": "2026-12-26T22:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -18177,15 +18177,15 @@
      "nombre": "Guayo",
      "municipio": "Lares",
      "principal": false,
-     "nivel_m": 444.2,
-     "cambio_24h_m": 0.12,
-     "medido_utc": "2026-12-26T21:45+00:00",
+     "nivel_m": 444.21,
+     "cambio_24h_m": 0.13,
+     "medido_utc": "2026-12-26T22:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 2.24
+      "metros": 2.25
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50141500/"
     },
@@ -18223,8 +18223,8 @@
      "municipio": "Orocovis",
      "principal": false,
      "nivel_m": 736.27,
-     "cambio_24h_m": 0.04,
-     "medido_utc": "2026-12-26T21:45+00:00",
+     "cambio_24h_m": 0.03,
+     "medido_utc": "2026-12-26T22:45+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
