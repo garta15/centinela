@@ -128,9 +128,25 @@
   "56af5daaa071": "2026-12-26T16:00:59+00:00",
   "d183002edf92": "2026-12-26T16:00:59+00:00",
   "1e756e915d1f": "2026-12-26T16:00:59+00:00",
-  "6d561c57b690": "2026-12-26T16:20:36+00:00"
+  "6d561c57b690": "2026-12-26T16:20:36+00:00",
+  "9a685619c9c4": "2026-12-26T16:40:30+00:00"
  },
  "historial": [
+  {
+   "id": "9a685619c9c4",
+   "fuente": "Energía PR",
+   "categoria": "Energía PR",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "Electricidad en Puerto Rico: Relevos de carga o apagones amplios",
+   "detalle": "LUMA dice que el 95.68% de sus clientes tiene luz",
+   "lat": null,
+   "lon": null,
+   "url": "https://miluma.lumapr.com/outages/outageMap",
+   "alcance": "familia",
+   "seccion": "pr",
+   "hora_utc": "2026-12-26T16:40:30+00:00"
+  },
   {
    "id": "6d561c57b690",
    "fuente": "Medidor de riesgo",
@@ -3115,26 +3131,10 @@
    "alcance": "global",
    "seccion": "eeuu",
    "hora_utc": "2026-12-15T07:00:38+00:00"
-  },
-  {
-   "id": "3abe47e5be1c",
-   "fuente": "FAA NAS (oficial)",
-   "categoria": "Espacio aéreo",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "Ground stop o cierre por motivo de seguridad/comunicaciones: FLL",
-   "detalle": "!FLL 12/108 FLL AD AP CLSD TO TRANSIENT ACFT EXC 48HR PPR CTC FBO NATIONAL JETS 954-359-9900, FOUNTAINBLEAU AVIATION 954",
-   "lat": null,
-   "lon": null,
-   "url": "https://nasstatus.faa.gov/",
-   "alcance": "global",
-   "seccion": "eeuu",
-   "hora_utc": "2026-12-15T06:00:37+00:00"
   }
  ],
  "ultimo_nivel": 4,
  "mil_caribe": [
-  0,
   1,
   2,
   0,
@@ -3229,7 +3229,8 @@
   4,
   4,
   2,
-  2
+  2,
+  1
  ],
  "medidores_base": {
   "telecom": [
@@ -3314,6 +3315,30 @@
   ]
  },
  "log_aviones": [
+  {
+   "hex": "ae223b",
+   "callsign": "C2304",
+   "tipo": "CN35",
+   "desc": "",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 25.49,
+   "lon": -80.39,
+   "alt": "ground",
+   "visto_utc": "2026-12-26T16:40+00:00",
+   "dist_pr_km": 1636,
+   "primera_vez_utc": "2026-12-22T17:28+00:00",
+   "trazas": [
+    {
+     "lat": 25.49,
+     "lon": -80.39,
+     "t": "2026-12-26T16:40+00:00",
+     "rumbo": null,
+     "nudos": 0.0,
+     "alt": "ground"
+    }
+   ]
+  },
   {
    "hex": "ae2731",
    "callsign": "C2706",
@@ -3953,14 +3978,6 @@
    "primera_vez_utc": "2026-12-17T18:00+00:00",
    "trazas": [
     {
-     "lat": 25.94,
-     "lon": -80.42,
-     "t": "2026-12-26T13:40+00:00",
-     "rumbo": 110.2,
-     "nudos": 298.3,
-     "alt": 19000
-    },
-    {
      "lat": 25.62,
      "lon": -79.62,
      "t": "2026-12-26T13:50+00:00",
@@ -4291,21 +4308,6 @@
    "visto_utc": "2026-12-24T21:30+00:00",
    "dist_pr_km": 1975,
    "primera_vez_utc": "2026-12-20T15:30+00:00",
-   "trazas": []
-  },
-  {
-   "hex": "ae223b",
-   "callsign": "C2304",
-   "tipo": "CN35",
-   "desc": "",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 25.35,
-   "lon": -80.45,
-   "alt": 2025,
-   "visto_utc": "2026-12-24T21:30+00:00",
-   "dist_pr_km": 1634,
-   "primera_vez_utc": "2026-12-22T17:28+00:00",
    "trazas": []
   },
   {
@@ -7165,7 +7167,6 @@
   3,
   3,
   3,
-  3,
   2,
   2,
   2,
@@ -7240,6 +7241,7 @@
   6,
   6,
   7,
+  8,
   8,
   8,
   8,
@@ -18215,6 +18217,15 @@
    "pasos_48h": 6,
    "min_dia_90d": 20.4,
    "min_dia_48h": 21.5
+  },
+  "22692": {
+   "t": "2026-12-26T16:40+00:00",
+   "alt": 1423,
+   "pasos_90d": 352,
+   "prom_dia": 3.91,
+   "pasos_48h": 7,
+   "min_dia_90d": 52.3,
+   "min_dia_48h": 50.5
   }
  },
  "diseno": {
@@ -18222,7 +18233,7 @@
   "fecha": "2026-12-26T14:15+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-26T16:30+00:00",
+  "t": "2026-12-26T16:40+00:00",
   "embalses": {
    "lista": [
     {
@@ -18309,15 +18320,15 @@
      "nombre": "Carraízo",
      "municipio": "Trujillo Alto",
      "principal": true,
-     "nivel_m": 40.84,
-     "cambio_24h_m": 0.13,
-     "medido_utc": "2026-12-26T15:45+00:00",
+     "nivel_m": 40.85,
+     "cambio_24h_m": 0.15,
+     "medido_utc": "2026-12-26T16:00+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 1.14
+      "metros": 1.15
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50059000/"
     },
