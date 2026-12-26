@@ -142,9 +142,25 @@
   "3902c07abad5": "2026-12-26T19:10:28+00:00",
   "40b06a8dbd95": "2026-12-26T20:00:42+00:00",
   "d5d837b0116b": "2026-12-26T20:00:42+00:00",
-  "77ed358217ce": "2026-12-26T20:20:37+00:00"
+  "77ed358217ce": "2026-12-26T20:20:37+00:00",
+  "8c18589a055e": "2026-12-26T20:50:52+00:00"
  },
  "historial": [
+  {
+   "id": "8c18589a055e",
+   "fuente": "IODA",
+   "categoria": "Interrupción internet",
+   "nivel": 3,
+   "nivel_txt": "ALTO",
+   "titulo": "Caída del proveedor AS19527 (GOOGLE-2) (US): -72%",
+   "detalle": "Fuente de datos: bgp",
+   "lat": null,
+   "lon": null,
+   "url": "https://ioda.inetintel.cc.gatech.edu/asn/19527",
+   "alcance": "familia",
+   "seccion": "eeuu",
+   "hora_utc": "2026-12-26T20:50:52+00:00"
+  },
   {
    "id": "77ed358217ce",
    "fuente": "Energía PR",
@@ -3129,21 +3145,6 @@
    "alcance": "global",
    "seccion": "militar",
    "hora_utc": "2026-12-15T18:20:27+00:00"
-  },
-  {
-   "id": "c03f48de5489",
-   "fuente": "Páginas de estado",
-   "categoria": "Interrupción servicios",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "☁️ Gigantes de la tecnología: índice 66/100 · 15 de 44 con problemas: Elastic Cloud, Meta, Vercel",
-   "detalle": "Elastic Cloud: Caída grave; Meta (WhatsApp, Instagram, Facebook): Problemas importantes; Vercel: Problemas importantes; Cloudflare: Problemas menores; Akamai: Problemas menores",
-   "lat": null,
-   "lon": null,
-   "url": "https://status.elastic.co",
-   "alcance": "global",
-   "seccion": "medidores",
-   "hora_utc": "2026-12-15T18:00:35+00:00"
   }
  ],
  "ultimo_nivel": 4,
@@ -3155,7 +3156,6 @@
   1,
   1,
   1,
-  1,
   2,
   1,
   1,
@@ -3243,7 +3243,8 @@
   1,
   1,
   2,
-  1
+  1,
+  2
  ],
  "medidores_base": {
   "telecom": [
@@ -3335,11 +3336,11 @@
    "desc": "",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 27.5,
-   "lon": -82.32,
-   "alt": 5225,
-   "visto_utc": "2026-12-26T20:40+00:00",
-   "dist_pr_km": 1911,
+   "lat": 27.85,
+   "lon": -82.68,
+   "alt": 775,
+   "visto_utc": "2026-12-26T20:50+00:00",
+   "dist_pr_km": 1960,
    "primera_vez_utc": "2026-12-17T18:00+00:00",
    "trazas": [
     {
@@ -3373,6 +3374,46 @@
      "rumbo": 288.35,
      "nudos": 219.1,
      "alt": 5225
+    },
+    {
+     "lat": 27.85,
+     "lon": -82.68,
+     "t": "2026-12-26T20:50+00:00",
+     "rumbo": 351.61,
+     "nudos": 123.3,
+     "alt": 775
+    }
+   ]
+  },
+  {
+   "hex": "ae596e",
+   "callsign": "KING16",
+   "tipo": "C30J",
+   "desc": "",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 27.66,
+   "lon": -81.96,
+   "alt": 14675,
+   "visto_utc": "2026-12-26T20:50+00:00",
+   "dist_pr_km": 1889,
+   "primera_vez_utc": "2026-12-26T15:00+00:00",
+   "trazas": [
+    {
+     "lat": 27.84,
+     "lon": -82.67,
+     "t": "2026-12-26T18:00+00:00",
+     "rumbo": 349.0,
+     "nudos": 312.0,
+     "alt": 20000
+    },
+    {
+     "lat": 27.66,
+     "lon": -81.96,
+     "t": "2026-12-26T20:50+00:00",
+     "rumbo": 172.0,
+     "nudos": 294.0,
+     "alt": 14675
     }
    ]
   },
@@ -3446,14 +3487,6 @@
    "dist_pr_km": 1647,
    "primera_vez_utc": "2026-12-26T17:40+00:00",
    "trazas": [
-    {
-     "lat": 26.75,
-     "lon": -81.71,
-     "t": "2026-12-26T17:50+00:00",
-     "rumbo": 112.0,
-     "nudos": 410.0,
-     "alt": 21875
-    },
     {
      "lat": 26.76,
      "lon": -80.65,
@@ -3615,14 +3648,6 @@
    "primera_vez_utc": "2026-12-26T15:30+00:00",
    "trazas": [
     {
-     "lat": 25.69,
-     "lon": -82.49,
-     "t": "2026-12-26T17:50+00:00",
-     "rumbo": 277.26,
-     "nudos": 324.6,
-     "alt": 40000
-    },
-    {
      "lat": 25.8,
      "lon": -83.51,
      "t": "2026-12-26T18:00+00:00",
@@ -3673,38 +3698,6 @@
    ]
   },
   {
-   "hex": "ae596e",
-   "callsign": "KING16",
-   "tipo": "C30J",
-   "desc": "",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 27.84,
-   "lon": -82.67,
-   "alt": 20000,
-   "visto_utc": "2026-12-26T18:00+00:00",
-   "dist_pr_km": 1960,
-   "primera_vez_utc": "2026-12-26T15:00+00:00",
-   "trazas": [
-    {
-     "lat": 26.99,
-     "lon": -82.49,
-     "t": "2026-12-26T17:50+00:00",
-     "rumbo": 322.0,
-     "nudos": 295.0,
-     "alt": 20000
-    },
-    {
-     "lat": 27.84,
-     "lon": -82.67,
-     "t": "2026-12-26T18:00+00:00",
-     "rumbo": 349.0,
-     "nudos": 312.0,
-     "alt": 20000
-    }
-   ]
-  },
-  {
    "hex": "ae4be1",
    "callsign": "095708",
    "tipo": "C30J",
@@ -3718,14 +3711,6 @@
    "dist_pr_km": 1939,
    "primera_vez_utc": "2026-12-26T14:40+00:00",
    "trazas": [
-    {
-     "lat": 26.74,
-     "lon": -82.42,
-     "t": "2026-12-26T17:50+00:00",
-     "rumbo": 320.0,
-     "nudos": 293.0,
-     "alt": 18000
-    },
     {
      "lat": 27.56,
      "lon": -82.61,
@@ -7001,7 +6986,6 @@
   3,
   3,
   3,
-  3,
   2,
   2,
   2,
@@ -7076,6 +7060,7 @@
   6,
   6,
   7,
+  8,
   8,
   8,
   8,
@@ -14433,51 +14418,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "39762": {
-   "t": "2026-12-25T20:50+00:00",
-   "alt": 1524,
-   "pasos_90d": 358,
-   "prom_dia": 3.98,
-   "pasos_48h": 9,
-   "min_dia_90d": 56.1,
-   "min_dia_48h": 60.0
-  },
-  "68140": {
-   "t": "2026-12-25T20:50+00:00",
-   "alt": 599,
-   "pasos_90d": 549,
-   "prom_dia": 6.1,
-   "pasos_48h": 12,
-   "min_dia_90d": 40.7,
-   "min_dia_48h": 42.0
-  },
-  "29671": {
-   "t": "2026-12-25T20:50+00:00",
-   "alt": 19107,
-   "pasos_90d": 127,
-   "prom_dia": 1.41,
-   "pasos_48h": 4,
-   "min_dia_90d": 399.0,
-   "min_dia_48h": 387.5
-  },
-  "23002": {
-   "t": "2026-12-25T20:50+00:00",
-   "alt": 1424,
-   "pasos_90d": 345,
-   "prom_dia": 3.83,
-   "pasos_48h": 8,
-   "min_dia_90d": 51.8,
-   "min_dia_48h": 53.5
-  },
-  "68754": {
-   "t": "2026-12-25T20:50+00:00",
-   "alt": 550,
-   "pasos_90d": 244,
-   "prom_dia": 2.71,
-   "pasos_48h": 6,
-   "min_dia_90d": 16.8,
-   "min_dia_48h": 17.5
-  },
   "39358": {
    "t": "2026-12-25T21:02+00:00",
    "alt": 588,
@@ -18158,6 +18098,24 @@
    "pasos_48h": 7,
    "min_dia_90d": 51.9,
    "min_dia_48h": 50.5
+  },
+  "53320": {
+   "t": "2026-12-26T20:50+00:00",
+   "alt": 384,
+   "pasos_90d": 378,
+   "prom_dia": 4.2,
+   "pasos_48h": 8,
+   "min_dia_90d": 20.9,
+   "min_dia_48h": 21.5
+  },
+  "59728": {
+   "t": "2026-12-26T20:50+00:00",
+   "alt": 617,
+   "pasos_90d": 259,
+   "prom_dia": 2.88,
+   "pasos_48h": 7,
+   "min_dia_90d": 19.4,
+   "min_dia_48h": 21.5
   }
  },
  "diseno": {
@@ -18165,7 +18123,7 @@
   "fecha": "2026-12-26T19:50+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-26T20:40+00:00",
+  "t": "2026-12-26T20:50+00:00",
   "embalses": {
    "lista": [
     {
@@ -18332,9 +18290,9 @@
      "nombre": "Fajardo",
      "municipio": "Fajardo",
      "principal": false,
-     "nivel_m": 52.68,
-     "cambio_24h_m": 0.09,
-     "medido_utc": "2026-12-26T19:30+00:00",
+     "nivel_m": 52.67,
+     "cambio_24h_m": 0.07,
+     "medido_utc": "2026-12-26T20:30+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -18437,7 +18395,7 @@
      "principal": false,
      "nivel_m": 28.8,
      "cambio_24h_m": 0.03,
-     "medido_utc": "2026-12-26T19:30+00:00",
+     "medido_utc": "2026-12-26T20:30+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -18448,9 +18406,9 @@
      "nombre": "Toa Vaca",
      "municipio": "Villalba",
      "principal": false,
-     "nivel_m": 148.12,
-     "cambio_24h_m": 0.01,
-     "medido_utc": "2026-12-26T19:15+00:00",
+     "nivel_m": 148.11,
+     "cambio_24h_m": 0.0,
+     "medido_utc": "2026-12-26T20:15+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
