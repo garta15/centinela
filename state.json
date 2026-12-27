@@ -152,9 +152,41 @@
   "b4619a04d179": "2026-12-26T23:04:53+00:00",
   "911ad5e0d070": "2026-12-26T23:04:53+00:00",
   "d72eb65c8cb5": "2026-12-27T00:00:43+00:00",
-  "50f5517c34d8": "2026-12-27T00:00:43+00:00"
+  "50f5517c34d8": "2026-12-27T00:00:43+00:00",
+  "4c3f92f6361d": "2026-12-27T01:00:42+00:00",
+  "85a607a5a0f9": "2026-12-27T01:00:42+00:00"
  },
  "historial": [
+  {
+   "id": "85a607a5a0f9",
+   "fuente": "Energía PR",
+   "categoria": "Energía PR",
+   "nivel": 3,
+   "nivel_txt": "ALTO",
+   "titulo": "Electricidad en Puerto Rico: Apagón extenso en curso",
+   "detalle": "Georgie Navarro denuncia falta de respuesta de LUMA ante apagón",
+   "lat": null,
+   "lon": null,
+   "url": "https://miluma.lumapr.com/outages/outageMap",
+   "alcance": "familia",
+   "seccion": "pr",
+   "hora_utc": "2026-12-27T01:00:42+00:00"
+  },
+  {
+   "id": "4c3f92f6361d",
+   "fuente": "IODA",
+   "categoria": "Internet",
+   "nivel": 4,
+   "nivel_txt": "CRÍTICO",
+   "titulo": "Caída de internet en Puerto Rico: -80% (merit-nt)",
+   "detalle": "Medido por IODA (Georgia Tech) en las últimas 3 h.",
+   "lat": null,
+   "lon": null,
+   "url": "https://ioda.inetintel.cc.gatech.edu/country/PR",
+   "alcance": "familia",
+   "seccion": "pr",
+   "hora_utc": "2026-12-27T01:00:42+00:00"
+  },
   {
    "id": "50f5517c34d8",
    "fuente": "Energía PR",
@@ -3124,36 +3156,6 @@
    "alcance": "global",
    "seccion": "militar",
    "hora_utc": "2026-12-16T14:20:30+00:00"
-  },
-  {
-   "id": "b84b8b4d0c9e",
-   "fuente": "IODA",
-   "categoria": "Interrupción internet",
-   "nivel": 3,
-   "nivel_txt": "ALTO",
-   "titulo": "Caída del proveedor AS396982 (GOOGLE-CLOUD-PLATFORM) (US): -86%",
-   "detalle": "Fuente de datos: merit-nt",
-   "lat": null,
-   "lon": null,
-   "url": "https://ioda.inetintel.cc.gatech.edu/asn/396982",
-   "alcance": "familia",
-   "seccion": "eeuu",
-   "hora_utc": "2026-12-16T12:50:48+00:00"
-  },
-  {
-   "id": "486ff12b0b2b",
-   "fuente": "ADS-B (adsb.lol)",
-   "categoria": "Militar Caribe",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "6 aeronave(s) militar(es) visibles sobre el Caribe (promedio 2)",
-   "detalle": "E-3 AWACS",
-   "lat": null,
-   "lon": null,
-   "url": "https://adsb.lol/?mil",
-   "alcance": "global",
-   "seccion": "militar",
-   "hora_utc": "2026-12-16T00:00:34+00:00"
   }
  ],
  "ultimo_nivel": 4,
@@ -3165,7 +3167,6 @@
   0,
   0,
   0,
-  0,
   1,
   1,
   1,
@@ -3250,6 +3251,7 @@
   1,
   1,
   1,
+  0,
   0,
   0,
   0,
@@ -3352,14 +3354,6 @@
    "dist_pr_km": 1072,
    "primera_vez_utc": "2026-11-24T17:20+00:00",
    "trazas": [
-    {
-     "lat": 14.17,
-     "lon": -62.15,
-     "t": "2026-12-26T22:00+00:00",
-     "rumbo": 293.29,
-     "nudos": 414.8,
-     "alt": 38000
-    },
     {
      "lat": 14.63,
      "lon": -63.24,
@@ -3535,16 +3529,7 @@
    "visto_utc": "2026-12-26T22:00+00:00",
    "dist_pr_km": 1952,
    "primera_vez_utc": "2026-12-26T22:00+00:00",
-   "trazas": [
-    {
-     "lat": 27.67,
-     "lon": -82.69,
-     "t": "2026-12-26T22:00+00:00",
-     "rumbo": 83.0,
-     "nudos": 166.0,
-     "alt": 1250
-    }
-   ]
+   "trazas": []
   },
   {
    "hex": "ae0114",
@@ -6923,7 +6908,6 @@
   2,
   2,
   2,
-  2,
   6,
   6,
   7,
@@ -7002,6 +6986,7 @@
   8,
   8,
   8,
+  6,
   6,
   6,
   6,
@@ -14310,33 +14295,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "40110": {
-   "t": "2026-12-26T01:00+00:00",
-   "alt": 845,
-   "pasos_90d": 306,
-   "prom_dia": 3.4,
-   "pasos_48h": 7,
-   "min_dia_90d": 32.0,
-   "min_dia_48h": 34.5
-  },
-  "40109": {
-   "t": "2026-12-26T01:00+00:00",
-   "alt": 819,
-   "pasos_90d": 299,
-   "prom_dia": 3.32,
-   "pasos_48h": 7,
-   "min_dia_90d": 31.0,
-   "min_dia_48h": 33.5
-  },
-  "32956": {
-   "t": "2026-12-26T01:00+00:00",
-   "alt": 1503,
-   "pasos_90d": 358,
-   "prom_dia": 3.98,
-   "pasos_48h": 9,
-   "min_dia_90d": 55.3,
-   "min_dia_48h": 59.0
-  },
   "23907": {
    "t": "2026-12-26T01:10+00:00",
    "alt": 1696,
@@ -17900,6 +17858,42 @@
    "pasos_48h": 0,
    "min_dia_90d": 1440.0,
    "min_dia_48h": 1440.0
+  },
+  "60465": {
+   "t": "2026-12-27T01:00+00:00",
+   "alt": 471,
+   "pasos_90d": 443,
+   "prom_dia": 4.92,
+   "pasos_48h": 9,
+   "min_dia_90d": 28.4,
+   "min_dia_48h": 28.5
+  },
+  "25594": {
+   "t": "2026-12-27T01:00+00:00",
+   "alt": 19105,
+   "pasos_90d": 124,
+   "prom_dia": 1.38,
+   "pasos_48h": 3,
+   "min_dia_90d": 396.3,
+   "min_dia_48h": 430.0
+  },
+  "28510": {
+   "t": "2026-12-27T01:00+00:00",
+   "alt": 19141,
+   "pasos_90d": 124,
+   "prom_dia": 1.38,
+   "pasos_48h": 3,
+   "min_dia_90d": 398.1,
+   "min_dia_48h": 432.5
+  },
+  "25365": {
+   "t": "2026-12-27T01:00+00:00",
+   "alt": 1483,
+   "pasos_90d": 349,
+   "prom_dia": 3.88,
+   "pasos_48h": 7,
+   "min_dia_90d": 55.2,
+   "min_dia_48h": 50.0
   }
  },
  "diseno": {
@@ -17907,7 +17901,7 @@
   "fecha": "2026-12-26T19:50+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-27T00:50+00:00",
+  "t": "2026-12-27T01:00+00:00",
   "embalses": {
    "lista": [
     {
@@ -18075,8 +18069,8 @@
      "municipio": "Fajardo",
      "principal": false,
      "nivel_m": 52.66,
-     "cambio_24h_m": 0.02,
-     "medido_utc": "2026-12-26T23:30+00:00",
+     "cambio_24h_m": 0.01,
+     "medido_utc": "2026-12-27T00:30+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
