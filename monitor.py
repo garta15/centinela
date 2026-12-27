@@ -3269,7 +3269,7 @@ _V_ISO_GDACS = {"CUB": "Cuba", "JAM": "Jamaica", "HTI": "Haití", "DOM": "Repúb
 # Temas que el dueño marcó como prioridad: se siguen aparte, salen arriba en el panel y el mapa, y avisan al teléfono.
 # Marcas de racionamiento anunciadas por la AAA (además de las categorías oficiales). Fuente: AAA, diciembre de 2026.
 RACIONAMIENTO_AAA = {"La Plata": 38.0}
-_RX_CUBA = re.compile(r"\bcuba|cuban|habana|havana|guant[aá]namo|d[ií]az[- ]canel|cubano", re.I)
+_RX_CUBA = re.compile(r"\bcuba\b|\bcuban[oa]?s?\b|habana|havana|guant[aá]namo|d[ií]az[- ]canel", re.I)
 _RX_CUBA_MOV = re.compile(r"despliegue|deploy|buques?|warships?|destructor|destroyer|portaaviones|carrier|marines|tropas|troops|"
                           r"bloqueo|blockade|cuarentena naval|ataque|attack|strike|bombard|invasi|intervenci|intervention|ultim[aá]tum|"
                           r"evacua|embajada|embassy|ejercicios|exercises|drill|sobrevuel|aviones|aircraft|fighter|cazas|submarin|"

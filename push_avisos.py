@@ -190,6 +190,8 @@ def decidir(d, est):
     ult = est.get("seg_cuba_t", 0)
     for h in c.get("historias", []):
         if h["id"] in ya or h.get("g") != 2: continue
+        tk = set(re.findall(r"[a-záéíóúñ]{4,}", h["t"].lower()))
+        if any(len(tk & set(v)) / max(1, min(len(tk), len(v))) >= 0.5 for v in est.get("seg_cuba_tk", [])): continue   # ya se avisó algo casi igual
         hh = _hora_pr(h.get("h"))
         if not hh or ahora - hh.astimezone(timezone.utc) > timedelta(hours=2): continue
         if not re.search(r"[áéíóúñ¿¡]|\b(de|la|el|en|los|las|que)\b", h["t"]): continue      # solo titulares en español
@@ -198,7 +200,7 @@ def decidir(d, est):
         if not fuerte and time.time() - ult < 3600: continue                                # máximo uno por hora
         extra = f" ({hh:%-I:%M %p}".replace("AM", "a. m.").replace("PM", "p. m.") + (f", {h['m']} medios)" if h.get("m", 1) > 1 else ")")
         avisos.append((f"c-{h['id']}", {"titulo": "Seguimiento · Cuba y EE. UU.", "cuerpo": (h["t"] + extra)[:220], "url": "/beta#cuba",
-                                         "tag": "seg-cuba", "importante": fuerte, "_seg": ("cuba", h["id"])}))
+                                         "tag": "seg-cuba", "importante": fuerte, "_seg": ("cuba", h["id"]), "_segtk": sorted(tk)}))
         break
     n_av = len(c.get("aviones") or [])
     if n_av >= 3 and n_av >= est.get("seg_cuba_av", 0) + 2 and time.time() - est.get("seg_cuba_av_t", 0) > 6 * 3600 and not noche:
@@ -260,6 +262,7 @@ def marcar_seguimiento(d, est, nuevos):
     for _, p in nuevos:
         if p.get("_seg", (None,))[0] == "cuba":
             est["seg_cuba"] = (est.get("seg_cuba", []) + [p["_seg"][1]])[-80:]; est["seg_cuba_t"] = time.time()
+            est["seg_cuba_tk"] = (est.get("seg_cuba_tk", []) + [p.get("_segtk", [])])[-40:]
         if p.get("_seg", (None,))[0] == "cuba-av":
             est["seg_cuba_av"] = p["_seg"][1]; est["seg_cuba_av_t"] = time.time()
         if p.get("_temp"):
