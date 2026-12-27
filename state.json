@@ -3170,7 +3170,6 @@
  ],
  "ultimo_nivel": 1,
  "mil_caribe": [
-  0,
   1,
   1,
   1,
@@ -3265,7 +3264,8 @@
   0,
   0,
   1,
-  0
+  0,
+  1
  ],
  "medidores_base": {
   "telecom": [
@@ -3351,6 +3351,30 @@
  },
  "log_aviones": [
   {
+   "hex": "ae05a8",
+   "callsign": "62-3551",
+   "tipo": "K35R",
+   "desc": "KC-135 (reabastecimiento)",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 27.49,
+   "lon": -82.37,
+   "alt": 5700,
+   "visto_utc": "2026-12-27T13:10+00:00",
+   "dist_pr_km": 1915,
+   "primera_vez_utc": "2026-12-26T07:40+00:00",
+   "trazas": [
+    {
+     "lat": 27.49,
+     "lon": -82.37,
+     "t": "2026-12-27T13:10+00:00",
+     "rumbo": 282.0,
+     "nudos": 246.0,
+     "alt": 5700
+    }
+   ]
+  },
+  {
    "hex": "a71706",
    "callsign": "BAT56",
    "tipo": "DH8B",
@@ -3373,21 +3397,6 @@
      "alt": 9375
     }
    ]
-  },
-  {
-   "hex": "ae05a8",
-   "callsign": "62-3551",
-   "tipo": "K35R",
-   "desc": "KC-135 (reabastecimiento)",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 27.84,
-   "lon": -82.53,
-   "alt": "ground",
-   "visto_utc": "2026-12-27T06:10+00:00",
-   "dist_pr_km": 1948,
-   "primera_vez_utc": "2026-12-26T07:40+00:00",
-   "trazas": []
   },
   {
    "hex": "ae07a8",
@@ -6813,7 +6822,7 @@
   8,
   8,
   8,
-  8,
+  6,
   6,
   6,
   6,
@@ -17958,6 +17967,42 @@
    "pasos_48h": 0,
    "min_dia_90d": 1440.0,
    "min_dia_48h": 1440.0
+  },
+  "53760": {
+   "t": "2026-12-27T13:10+00:00",
+   "alt": 504,
+   "pasos_90d": 465,
+   "prom_dia": 5.17,
+   "pasos_48h": 10,
+   "min_dia_90d": 31.3,
+   "min_dia_48h": 31.5
+  },
+  "32954": {
+   "t": "2026-12-27T13:10+00:00",
+   "alt": 1494,
+   "pasos_90d": 354,
+   "prom_dia": 3.93,
+   "pasos_48h": 7,
+   "min_dia_90d": 54.9,
+   "min_dia_48h": 53.5
+  },
+  "39497": {
+   "t": "2026-12-27T13:10+00:00",
+   "alt": 1499,
+   "pasos_90d": 358,
+   "prom_dia": 3.98,
+   "pasos_48h": 9,
+   "min_dia_90d": 55.3,
+   "min_dia_48h": 51.0
+  },
+  "33408": {
+   "t": "2026-12-27T13:10+00:00",
+   "alt": 510,
+   "pasos_90d": 232,
+   "prom_dia": 2.58,
+   "pasos_48h": 6,
+   "min_dia_90d": 15.1,
+   "min_dia_48h": 13.5
   }
  },
  "diseno": {
@@ -17965,7 +18010,7 @@
   "fecha": "2026-12-26T19:50+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-27T13:00+00:00",
+  "t": "2026-12-27T13:10+00:00",
   "embalses": {
    "lista": [
     {
