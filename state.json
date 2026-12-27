@@ -161,9 +161,25 @@
   "2c1d22abf5a2": "2026-12-27T03:00:50+00:00",
   "71a7651937a5": "2026-12-27T03:40:34+00:00",
   "b91233b41713": "2026-12-27T04:00:40+00:00",
-  "69b6730f988c": "2026-12-27T05:00:45+00:00"
+  "69b6730f988c": "2026-12-27T05:00:45+00:00",
+  "1f825b3d4760": "2026-12-27T05:50:33+00:00"
  },
  "historial": [
+  {
+   "id": "1f825b3d4760",
+   "fuente": "IODA",
+   "categoria": "Interrupción internet",
+   "nivel": 3,
+   "nivel_txt": "ALTO",
+   "titulo": "Caída del proveedor AS19527 (GOOGLE-2) (US): -72%",
+   "detalle": "Fuente de datos: bgp",
+   "lat": null,
+   "lon": null,
+   "url": "https://ioda.inetintel.cc.gatech.edu/asn/19527",
+   "alcance": "familia",
+   "seccion": "eeuu",
+   "hora_utc": "2026-12-27T05:50:33+00:00"
+  },
   {
    "id": "69b6730f988c",
    "fuente": "Medidor de riesgo",
@@ -3148,26 +3164,10 @@
    "alcance": "global",
    "seccion": "medidores",
    "hora_utc": "2026-12-16T18:20:31+00:00"
-  },
-  {
-   "id": "2d45bc62615b",
-   "fuente": "Energía PR",
-   "categoria": "Energía PR",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "Electricidad en Puerto Rico: Relevos de carga o apagones amplios",
-   "detalle": "145,000 clientes sin servicio. Falta de generación provoca apagones",
-   "lat": null,
-   "lon": null,
-   "url": "https://miluma.lumapr.com/outages/outageMap",
-   "alcance": "familia",
-   "seccion": "pr",
-   "hora_utc": "2026-12-16T18:00:35+00:00"
   }
  ],
- "ultimo_nivel": 2,
+ "ultimo_nivel": 3,
  "mil_caribe": [
-  4,
   6,
   6,
   5,
@@ -3260,6 +3260,7 @@
   0,
   0,
   0,
+  1,
   1,
   1,
   1
@@ -3357,7 +3358,7 @@
    "lat": 27.86,
    "lon": -82.49,
    "alt": "ground",
-   "visto_utc": "2026-12-27T05:40+00:00",
+   "visto_utc": "2026-12-27T05:50+00:00",
    "dist_pr_km": 1945,
    "primera_vez_utc": "2026-12-26T07:40+00:00",
    "trazas": [
@@ -3381,6 +3382,14 @@
      "lat": 27.86,
      "lon": -82.49,
      "t": "2026-12-27T05:40+00:00",
+     "rumbo": null,
+     "nudos": 0.0,
+     "alt": "ground"
+    },
+    {
+     "lat": 27.86,
+     "lon": -82.49,
+     "t": "2026-12-27T05:50+00:00",
      "rumbo": null,
      "nudos": 0.0,
      "alt": "ground"
@@ -6812,7 +6821,6 @@
   2,
   2,
   2,
-  2,
   6,
   6,
   7,
@@ -6891,6 +6899,7 @@
   8,
   8,
   8,
+  6,
   6,
   6,
   6,
@@ -14229,15 +14238,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "21014": {
-   "t": "2026-12-26T05:50+00:00",
-   "alt": 805,
-   "pasos_90d": 298,
-   "prom_dia": 3.31,
-   "pasos_48h": 8,
-   "min_dia_90d": 28.1,
-   "min_dia_48h": 33.0
-  },
   "47857": {
    "t": "2026-12-26T06:00+00:00",
    "alt": 1241,
@@ -17837,6 +17837,15 @@
    "pasos_48h": 2,
    "min_dia_90d": 339.1,
    "min_dia_48h": 340.0
+  },
+  "57889": {
+   "t": "2026-12-27T05:50+00:00",
+   "alt": 524,
+   "pasos_90d": 482,
+   "prom_dia": 5.36,
+   "pasos_48h": 10,
+   "min_dia_90d": 33.2,
+   "min_dia_48h": 32.5
   }
  },
  "diseno": {
@@ -17844,7 +17853,7 @@
   "fecha": "2026-12-26T19:50+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-27T05:40+00:00",
+  "t": "2026-12-27T05:50+00:00",
   "embalses": {
    "lista": [
     {
