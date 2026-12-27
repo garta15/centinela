@@ -158,9 +158,25 @@
   "0ec2b49809b3": "2026-12-27T02:10:56+00:00",
   "223923541ef3": "2026-12-27T02:10:56+00:00",
   "b0d40a79c02c": "2026-12-27T03:00:50+00:00",
-  "2c1d22abf5a2": "2026-12-27T03:00:50+00:00"
+  "2c1d22abf5a2": "2026-12-27T03:00:50+00:00",
+  "71a7651937a5": "2026-12-27T03:40:34+00:00"
  },
  "historial": [
+  {
+   "id": "71a7651937a5",
+   "fuente": "Medidor de riesgo",
+   "categoria": "Medidor: Militar y naval en el Caribe",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "⚓ Militar y naval en el Caribe: riesgo 59/100 (1 evento(s) de riesgo)",
+   "detalle": "9 medios publicando sobre lo mismo durante 1.5 h · Trinidad and Tobago pulls diplomats from Cuba as fears of a US military intervention heighten",
+   "lat": null,
+   "lon": null,
+   "url": "https://www.local10.com/news/2026/12/25/trinidad-and-tobago-pulls-diplomats-from-cuba-amid-fears-of-a-us-military-intervention/",
+   "alcance": "global",
+   "seccion": "medidores",
+   "hora_utc": "2026-12-27T03:40:34+00:00"
+  },
   {
    "id": "2c1d22abf5a2",
    "fuente": "Energía PR",
@@ -3145,27 +3161,11 @@
    "alcance": "familia",
    "seccion": "pr",
    "hora_utc": "2026-12-16T17:00:38+00:00"
-  },
-  {
-   "id": "c1f9e60efbec",
-   "fuente": "ADS-B (adsb.lol)",
-   "categoria": "Militar Caribe",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "6 aeronave(s) militar(es) visibles sobre el Caribe (promedio 1)",
-   "detalle": "V-22 Osprey",
-   "lat": null,
-   "lon": null,
-   "url": "https://adsb.lol/?mil",
-   "alcance": "global",
-   "seccion": "militar",
-   "hora_utc": "2026-12-16T17:00:38+00:00"
   }
  ],
  "ultimo_nivel": 4,
  "mil_caribe": [
   1,
-  1,
   0,
   0,
   2,
@@ -3259,6 +3259,7 @@
   0,
   1,
   1,
+  0,
   0
  ],
  "medidores_base": {
@@ -6856,7 +6857,6 @@
   2,
   2,
   2,
-  2,
   6,
   6,
   7,
@@ -6935,6 +6935,7 @@
   8,
   8,
   8,
+  6,
   6,
   6,
   6,
@@ -14227,7 +14228,7 @@
  },
  "log_buques_ais": {},
  "defcon_cache": {
-  "t": "2026-12-27T02:33+00:00",
+  "t": "2026-12-27T03:40+00:00",
   "d": {
    "defcon": 3,
    "codigo": "Round House",
@@ -14255,29 +14256,11 @@
     "Diplomático": 1
    },
    "cambio": "Dec 27, 2026",
-   "leido_utc": "2026-12-27T02:33+00:00"
+   "leido_utc": "2026-12-27T03:40+00:00"
   }
  },
  "med_ver": 4,
  "sat_pasos": {
-  "42946": {
-   "t": "2026-12-26T03:40+00:00",
-   "alt": 559,
-   "pasos_90d": 510,
-   "prom_dia": 5.67,
-   "pasos_48h": 11,
-   "min_dia_90d": 36.7,
-   "min_dia_48h": 37.5
-  },
-  "26069": {
-   "t": "2026-12-26T03:40+00:00",
-   "alt": 864,
-   "pasos_90d": 299,
-   "prom_dia": 3.32,
-   "pasos_48h": 5,
-   "min_dia_90d": 30.1,
-   "min_dia_48h": 28.0
-  },
   "48425": {
    "t": "2026-12-26T03:50+00:00",
    "alt": 558,
@@ -17904,6 +17887,15 @@
    "pasos_48h": 4,
    "min_dia_90d": 6.8,
    "min_dia_48h": 7.5
+  },
+  "48860": {
+   "t": "2026-12-27T03:40+00:00",
+   "alt": 562,
+   "pasos_90d": 514,
+   "prom_dia": 5.71,
+   "pasos_48h": 11,
+   "min_dia_90d": 36.7,
+   "min_dia_48h": 37.0
   }
  },
  "diseno": {
@@ -17911,7 +17903,7 @@
   "fecha": "2026-12-26T19:50+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-27T03:30+00:00",
+  "t": "2026-12-27T03:40+00:00",
   "embalses": {
    "lista": [
     {
