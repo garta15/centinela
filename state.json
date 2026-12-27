@@ -150,9 +150,41 @@
   "7878b45f4bd8": "2026-12-26T22:00:37+00:00",
   "ceb545659824": "2026-12-26T22:00:37+00:00",
   "b4619a04d179": "2026-12-26T23:04:53+00:00",
-  "911ad5e0d070": "2026-12-26T23:04:53+00:00"
+  "911ad5e0d070": "2026-12-26T23:04:53+00:00",
+  "d72eb65c8cb5": "2026-12-27T00:00:43+00:00",
+  "50f5517c34d8": "2026-12-27T00:00:43+00:00"
  },
  "historial": [
+  {
+   "id": "50f5517c34d8",
+   "fuente": "Energía PR",
+   "categoria": "Energía PR",
+   "nivel": 3,
+   "nivel_txt": "ALTO",
+   "titulo": "Electricidad en Puerto Rico: Apagón extenso en curso",
+   "detalle": "68,000 clientes sin servicio. Georgie Navarro denuncia falta de respuesta de LUMA ante apagón",
+   "lat": null,
+   "lon": null,
+   "url": "https://miluma.lumapr.com/outages/outageMap",
+   "alcance": "familia",
+   "seccion": "pr",
+   "hora_utc": "2026-12-27T00:00:43+00:00"
+  },
+  {
+   "id": "d72eb65c8cb5",
+   "fuente": "IODA",
+   "categoria": "Internet",
+   "nivel": 4,
+   "nivel_txt": "CRÍTICO",
+   "titulo": "Caída de internet en Puerto Rico: -80% (merit-nt)",
+   "detalle": "Medido por IODA (Georgia Tech) en las últimas 3 h.",
+   "lat": null,
+   "lon": null,
+   "url": "https://ioda.inetintel.cc.gatech.edu/country/PR",
+   "alcance": "familia",
+   "seccion": "pr",
+   "hora_utc": "2026-12-27T00:00:43+00:00"
+  },
   {
    "id": "911ad5e0d070",
    "fuente": "Energía PR",
@@ -3122,36 +3154,6 @@
    "alcance": "global",
    "seccion": "militar",
    "hora_utc": "2026-12-16T00:00:34+00:00"
-  },
-  {
-   "id": "4c402cacafc8",
-   "fuente": "ADS-B (adsb.lol)",
-   "categoria": "Militar Caribe",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "7 aeronave(s) militar(es) visibles sobre el Caribe (promedio 2)",
-   "detalle": "Solo aeronaves con transpondedor encendido; muchas vuelan sin él.",
-   "lat": null,
-   "lon": null,
-   "url": "https://adsb.lol/?mil",
-   "alcance": "global",
-   "seccion": "militar",
-   "hora_utc": "2026-12-15T23:10:29+00:00"
-  },
-  {
-   "id": "c0d8165ac601",
-   "fuente": "FAA NAS (oficial)",
-   "categoria": "Espacio aéreo",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "Ground stop o cierre por motivo de seguridad/comunicaciones: FLL",
-   "detalle": "!FLL 12/108 FLL AD AP CLSD TO TRANSIENT ACFT EXC 48HR PPR CTC FBO NATIONAL JETS 954-359-9900, FOUNTAINBLEAU AVIATION 954",
-   "lat": null,
-   "lon": null,
-   "url": "https://nasstatus.faa.gov/",
-   "alcance": "global",
-   "seccion": "eeuu",
-   "hora_utc": "2026-12-15T23:00:34+00:00"
   }
  ],
  "ultimo_nivel": 4,
@@ -3169,7 +3171,6 @@
   0,
   0,
   0,
-  0,
   1,
   1,
   1,
@@ -3245,6 +3246,7 @@
   1,
   1,
   0,
+  1,
   1,
   1,
   1,
@@ -3343,21 +3345,13 @@
    "desc": "",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 26.99,
-   "lon": -82.33,
+   "lat": 27.79,
+   "lon": -82.64,
    "alt": 20000,
-   "visto_utc": "2026-12-26T23:50+00:00",
-   "dist_pr_km": 1884,
+   "visto_utc": "2026-12-27T00:00+00:00",
+   "dist_pr_km": 1954,
    "primera_vez_utc": "2026-12-26T15:00+00:00",
    "trazas": [
-    {
-     "lat": 26.89,
-     "lon": -81.83,
-     "t": "2026-12-26T21:00+00:00",
-     "rumbo": 172.0,
-     "nudos": 284.0,
-     "alt": 14725
-    },
     {
      "lat": 26.18,
      "lon": -81.69,
@@ -3380,6 +3374,14 @@
      "t": "2026-12-26T23:50+00:00",
      "rumbo": 341.0,
      "nudos": 291.0,
+     "alt": 20000
+    },
+    {
+     "lat": 27.79,
+     "lon": -82.64,
+     "t": "2026-12-27T00:00+00:00",
+     "rumbo": 341.0,
+     "nudos": 288.0,
      "alt": 20000
     }
    ]
@@ -6958,7 +6960,6 @@
   2,
   2,
   2,
-  2,
   6,
   6,
   7,
@@ -7036,7 +7037,8 @@
   8,
   8,
   8,
-  8
+  8,
+  6
  ],
  "tfr_geo": {
   "6/6925": {
@@ -14339,51 +14341,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "67433": {
-   "t": "2026-12-26T00:00+00:00",
-   "alt": 961,
-   "pasos_90d": 713,
-   "prom_dia": 7.92,
-   "pasos_48h": 16,
-   "min_dia_90d": 69.9,
-   "min_dia_48h": 70.5
-  },
-  "54214": {
-   "t": "2026-12-26T00:00+00:00",
-   "alt": 825,
-   "pasos_90d": 332,
-   "prom_dia": 3.69,
-   "pasos_48h": 6,
-   "min_dia_90d": 32.8,
-   "min_dia_48h": 29.5
-  },
-  "41473": {
-   "t": "2026-12-26T00:00+00:00",
-   "alt": 660,
-   "pasos_90d": 267,
-   "prom_dia": 2.97,
-   "pasos_48h": 7,
-   "min_dia_90d": 21.1,
-   "min_dia_48h": 23.0
-  },
-  "23792": {
-   "t": "2026-12-26T00:00+00:00",
-   "alt": 1414,
-   "pasos_90d": 349,
-   "prom_dia": 3.88,
-   "pasos_48h": 7,
-   "min_dia_90d": 51.9,
-   "min_dia_48h": 49.5
-  },
-  "27464": {
-   "t": "2026-12-26T00:00+00:00",
-   "alt": 1515,
-   "pasos_90d": 360,
-   "prom_dia": 4.0,
-   "pasos_48h": 8,
-   "min_dia_90d": 56.1,
-   "min_dia_48h": 56.5
-  },
   "25366": {
    "t": "2026-12-26T00:10+00:00",
    "alt": 1870,
@@ -17947,6 +17904,33 @@
    "pasos_48h": 5,
    "min_dia_90d": 16.2,
    "min_dia_48h": 15.5
+  },
+  "68687": {
+   "t": "2026-12-27T00:00+00:00",
+   "alt": 1167,
+   "pasos_90d": 329,
+   "prom_dia": 3.66,
+   "pasos_48h": 6,
+   "min_dia_90d": 41.6,
+   "min_dia_48h": 33.5
+  },
+  "20554": {
+   "t": "2026-12-27T00:00+00:00",
+   "alt": 1438,
+   "pasos_90d": 363,
+   "prom_dia": 4.03,
+   "pasos_48h": 8,
+   "min_dia_90d": 54.9,
+   "min_dia_48h": 53.5
+  },
+  "67433": {
+   "t": "2026-12-27T00:00+00:00",
+   "alt": 959,
+   "pasos_90d": 713,
+   "prom_dia": 7.92,
+   "pasos_48h": 16,
+   "min_dia_90d": 69.9,
+   "min_dia_48h": 71.5
   }
  },
  "diseno": {
@@ -17954,7 +17938,7 @@
   "fecha": "2026-12-26T19:50+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-26T23:50+00:00",
+  "t": "2026-12-27T00:00+00:00",
   "embalses": {
    "lista": [
     {
