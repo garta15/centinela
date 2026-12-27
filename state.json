@@ -156,9 +156,41 @@
   "4c3f92f6361d": "2026-12-27T01:00:42+00:00",
   "85a607a5a0f9": "2026-12-27T01:00:42+00:00",
   "0ec2b49809b3": "2026-12-27T02:10:56+00:00",
-  "223923541ef3": "2026-12-27T02:10:56+00:00"
+  "223923541ef3": "2026-12-27T02:10:56+00:00",
+  "b0d40a79c02c": "2026-12-27T03:00:50+00:00",
+  "2c1d22abf5a2": "2026-12-27T03:00:50+00:00"
  },
  "historial": [
+  {
+   "id": "2c1d22abf5a2",
+   "fuente": "Energía PR",
+   "categoria": "Energía PR",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "Electricidad en Puerto Rico: Relevos de carga o apagones amplios",
+   "detalle": "Georgie Navarro denuncia falta de respuesta de LUMA ante apagón",
+   "lat": null,
+   "lon": null,
+   "url": "https://miluma.lumapr.com/outages/outageMap",
+   "alcance": "familia",
+   "seccion": "pr",
+   "hora_utc": "2026-12-27T03:00:50+00:00"
+  },
+  {
+   "id": "b0d40a79c02c",
+   "fuente": "IODA",
+   "categoria": "Internet",
+   "nivel": 4,
+   "nivel_txt": "CRÍTICO",
+   "titulo": "Caída de internet en Puerto Rico: -80% (merit-nt)",
+   "detalle": "Medido por IODA (Georgia Tech) en las últimas 3 h.",
+   "lat": null,
+   "lon": null,
+   "url": "https://ioda.inetintel.cc.gatech.edu/country/PR",
+   "alcance": "familia",
+   "seccion": "pr",
+   "hora_utc": "2026-12-27T03:00:50+00:00"
+  },
   {
    "id": "223923541ef3",
    "fuente": "Energía PR",
@@ -3128,41 +3160,10 @@
    "alcance": "global",
    "seccion": "militar",
    "hora_utc": "2026-12-16T17:00:38+00:00"
-  },
-  {
-   "id": "39525ec7a1ac",
-   "fuente": "ADS-B (adsb.lol)",
-   "categoria": "Militar Caribe",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "8 aeronave(s) militar(es) visibles sobre el Caribe (promedio 1)",
-   "detalle": "Solo aeronaves con transpondedor encendido; muchas vuelan sin él.",
-   "lat": null,
-   "lon": null,
-   "url": "https://adsb.lol/?mil",
-   "alcance": "global",
-   "seccion": "militar",
-   "hora_utc": "2026-12-16T16:20:33+00:00"
-  },
-  {
-   "id": "a43e69924dff",
-   "fuente": "ADS-B (adsb.lol)",
-   "categoria": "Militar Caribe",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "6 aeronave(s) militar(es) visibles sobre el Caribe (promedio 1)",
-   "detalle": "C-17 (transporte)",
-   "lat": null,
-   "lon": null,
-   "url": "https://adsb.lol/?mil",
-   "alcance": "global",
-   "seccion": "militar",
-   "hora_utc": "2026-12-16T15:40:24+00:00"
   }
  ],
  "ultimo_nivel": 4,
  "mil_caribe": [
-  0,
   1,
   1,
   1,
@@ -3257,6 +3258,7 @@
   1,
   1,
   1,
+  0,
   0
  ],
  "medidores_base": {
@@ -3483,16 +3485,7 @@
    "visto_utc": "2026-12-27T00:00+00:00",
    "dist_pr_km": 1954,
    "primera_vez_utc": "2026-12-26T15:00+00:00",
-   "trazas": [
-    {
-     "lat": 27.79,
-     "lon": -82.64,
-     "t": "2026-12-27T00:00+00:00",
-     "rumbo": 341.0,
-     "nudos": 288.0,
-     "alt": 20000
-    }
-   ]
+   "trazas": []
   },
   {
    "hex": "0be2b0",
@@ -6858,7 +6851,6 @@
   2,
   2,
   2,
-  2,
   6,
   6,
   7,
@@ -6937,6 +6929,7 @@
   8,
   8,
   8,
+  6,
   6,
   6,
   6,
@@ -17920,6 +17913,15 @@
    "pasos_48h": 2,
    "min_dia_90d": 338.3,
    "min_dia_48h": 340.0
+  },
+  "20045": {
+   "t": "2026-12-27T03:00+00:00",
+   "alt": 1006,
+   "pasos_90d": 315,
+   "prom_dia": 3.5,
+   "pasos_48h": 6,
+   "min_dia_90d": 35.1,
+   "min_dia_48h": 30.5
   }
  },
  "diseno": {
@@ -17927,7 +17929,7 @@
   "fecha": "2026-12-26T19:50+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-27T02:50+00:00",
+  "t": "2026-12-27T03:00+00:00",
   "embalses": {
    "lista": [
     {
