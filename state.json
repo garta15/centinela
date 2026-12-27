@@ -3170,7 +3170,6 @@
  ],
  "ultimo_nivel": 1,
  "mil_caribe": [
-  2,
   1,
   2,
   1,
@@ -3231,6 +3230,7 @@
   1,
   1,
   1,
+  0,
   0,
   0,
   0,
@@ -6810,7 +6810,7 @@
   8,
   8,
   8,
-  8,
+  6,
   6,
   6,
   6,
@@ -14189,42 +14189,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "66648": {
-   "t": "2026-12-26T12:20+00:00",
-   "alt": 1514,
-   "pasos_90d": 358,
-   "prom_dia": 3.98,
-   "pasos_48h": 8,
-   "min_dia_90d": 56.0,
-   "min_dia_48h": 57.5
-  },
-  "29505": {
-   "t": "2026-12-26T12:20+00:00",
-   "alt": 525,
-   "pasos_90d": 238,
-   "prom_dia": 2.64,
-   "pasos_48h": 5,
-   "min_dia_90d": 15.8,
-   "min_dia_48h": 15.0
-  },
-  "67677": {
-   "t": "2026-12-26T12:20+00:00",
-   "alt": 499,
-   "pasos_90d": 230,
-   "prom_dia": 2.56,
-   "pasos_48h": 5,
-   "min_dia_90d": 14.7,
-   "min_dia_48h": 14.5
-  },
-  "43029": {
-   "t": "2026-12-26T12:20+00:00",
-   "alt": 556,
-   "pasos_90d": 508,
-   "prom_dia": 5.64,
-   "pasos_48h": 11,
-   "min_dia_90d": 36.2,
-   "min_dia_48h": 38.0
-  },
   "60947": {
    "t": "2026-12-26T12:30+00:00",
    "alt": 499,
@@ -17932,6 +17896,15 @@
    "pasos_48h": 8,
    "min_dia_90d": 54.5,
    "min_dia_48h": 56.0
+  },
+  "22446": {
+   "t": "2026-12-27T12:20+00:00",
+   "alt": 21314,
+   "pasos_90d": 104,
+   "prom_dia": 1.16,
+   "pasos_48h": 3,
+   "min_dia_90d": 435.4,
+   "min_dia_48h": 352.5
   }
  },
  "diseno": {
@@ -17939,22 +17912,22 @@
   "fecha": "2026-12-26T19:50+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-27T12:10+00:00",
+  "t": "2026-12-27T12:20+00:00",
   "embalses": {
    "lista": [
     {
      "nombre": "La Plata",
      "municipio": "Toa Alta",
      "principal": true,
-     "nivel_m": 41.26,
-     "cambio_24h_m": 0.39,
-     "medido_utc": "2026-12-27T09:50+00:00",
+     "nivel_m": 41.27,
+     "cambio_24h_m": 0.33,
+     "medido_utc": "2026-12-27T10:45+00:00",
      "categoria": "ajustes",
      "categoria_txt": "Ajustes operacionales",
      "categoria_aaa": "ajustes",
      "hasta_siguiente": {
       "nivel": "Control",
-      "metros": 0.76
+      "metros": 0.77
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50045000/"
     },
@@ -17963,8 +17936,8 @@
      "municipio": "Cidra",
      "principal": true,
      "nivel_m": 401.17,
-     "cambio_24h_m": 0.01,
-     "medido_utc": "2026-12-27T09:45+00:00",
+     "cambio_24h_m": 0.0,
+     "medido_utc": "2026-12-27T10:45+00:00",
      "categoria": "observacion",
      "categoria_txt": "Observación",
      "categoria_aaa": "observacion",
@@ -17978,15 +17951,15 @@
      "nombre": "Loco",
      "municipio": "Yauco",
      "principal": false,
-     "nivel_m": 69.21,
-     "cambio_24h_m": 0.56,
-     "medido_utc": "2026-12-27T09:45+00:00",
+     "nivel_m": 69.18,
+     "cambio_24h_m": 0.57,
+     "medido_utc": "2026-12-27T10:45+00:00",
      "categoria": "observacion",
      "categoria_txt": "Observación",
      "categoria_aaa": "observacion",
      "hasta_siguiente": {
       "nivel": "Ajustes operacionales",
-      "metros": 0.33
+      "metros": 0.3
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50128900/"
     },
@@ -17994,15 +17967,15 @@
      "nombre": "Caonillas",
      "municipio": "Utuado",
      "principal": true,
-     "nivel_m": 251.36,
+     "nivel_m": 251.37,
      "cambio_24h_m": 0.2,
-     "medido_utc": "2026-12-27T09:45+00:00",
+     "medido_utc": "2026-12-27T10:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 3.36
+      "metros": 3.37
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50026140/"
     },
@@ -18010,15 +17983,15 @@
      "nombre": "Carraízo",
      "municipio": "Trujillo Alto",
      "principal": true,
-     "nivel_m": 40.85,
-     "cambio_24h_m": -0.09,
-     "medido_utc": "2026-12-27T09:45+00:00",
+     "nivel_m": 40.84,
+     "cambio_24h_m": -0.1,
+     "medido_utc": "2026-12-27T10:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 1.15
+      "metros": 1.14
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50059000/"
     },
@@ -18026,15 +17999,15 @@
      "nombre": "Cerrillos",
      "municipio": "Ponce",
      "principal": true,
-     "nivel_m": 165.21,
-     "cambio_24h_m": -0.01,
-     "medido_utc": "2026-12-27T09:45+00:00",
+     "nivel_m": 165.2,
+     "cambio_24h_m": -0.02,
+     "medido_utc": "2026-12-27T10:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 4.31
+      "metros": 4.3
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50113950/"
     },
@@ -18042,15 +18015,15 @@
      "nombre": "Dos Bocas",
      "municipio": "Arecibo",
      "principal": true,
-     "nivel_m": 89.2,
-     "cambio_24h_m": 0.45,
-     "medido_utc": "2026-12-27T09:55+00:00",
+     "nivel_m": 89.21,
+     "cambio_24h_m": 0.43,
+     "medido_utc": "2026-12-27T10:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 1.11
+      "metros": 1.12
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50027100/"
     },
@@ -18060,7 +18033,7 @@
      "principal": true,
      "nivel_m": 195.67,
      "cambio_24h_m": 0.02,
-     "medido_utc": "2026-12-27T09:45+00:00",
+     "medido_utc": "2026-12-27T10:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -18076,7 +18049,7 @@
      "principal": true,
      "nivel_m": 62.23,
      "cambio_24h_m": 0.07,
-     "medido_utc": "2026-12-27T09:45+00:00",
+     "medido_utc": "2026-12-27T10:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -18088,8 +18061,8 @@
      "municipio": "Guayama",
      "principal": false,
      "nivel_m": 542.94,
-     "cambio_24h_m": 0.03,
-     "medido_utc": "2026-12-27T09:15+00:00",
+     "cambio_24h_m": 0.02,
+     "medido_utc": "2026-12-27T11:15+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -18103,9 +18076,9 @@
      "nombre": "Fajardo",
      "municipio": "Fajardo",
      "principal": false,
-     "nivel_m": 52.64,
-     "cambio_24h_m": -0.08,
-     "medido_utc": "2026-12-27T09:30+00:00",
+     "nivel_m": 52.65,
+     "cambio_24h_m": -0.07,
+     "medido_utc": "2026-12-27T10:30+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -18118,7 +18091,7 @@
      "principal": false,
      "nivel_m": 736.07,
      "cambio_24h_m": -0.02,
-     "medido_utc": "2026-12-27T09:45+00:00",
+     "medido_utc": "2026-12-27T10:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -18134,7 +18107,7 @@
      "principal": false,
      "nivel_m": 103.25,
      "cambio_24h_m": 0.02,
-     "medido_utc": "2026-12-27T09:45+00:00",
+     "medido_utc": "2026-12-27T10:50+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -18149,8 +18122,8 @@
      "municipio": "Lares",
      "principal": false,
      "nivel_m": 444.26,
-     "cambio_24h_m": 0.13,
-     "medido_utc": "2026-12-27T09:45+00:00",
+     "cambio_24h_m": 0.12,
+     "medido_utc": "2026-12-27T10:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -18165,8 +18138,8 @@
      "municipio": "Orocovis",
      "principal": false,
      "nivel_m": 902.43,
-     "cambio_24h_m": -0.06,
-     "medido_utc": "2026-12-27T09:45+00:00",
+     "cambio_24h_m": -0.07,
+     "medido_utc": "2026-12-27T10:45+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -18179,7 +18152,7 @@
      "principal": false,
      "nivel_m": 171.32,
      "cambio_24h_m": -0.17,
-     "medido_utc": "2026-12-27T09:45+00:00",
+     "medido_utc": "2026-12-27T10:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -18195,7 +18168,7 @@
      "principal": false,
      "nivel_m": 736.24,
      "cambio_24h_m": -0.15,
-     "medido_utc": "2026-12-27T09:45+00:00",
+     "medido_utc": "2026-12-27T10:45+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -18207,8 +18180,8 @@
      "municipio": "Naguabo",
      "principal": false,
      "nivel_m": 28.8,
-     "cambio_24h_m": -0.04,
-     "medido_utc": "2026-12-27T09:30+00:00",
+     "cambio_24h_m": -0.03,
+     "medido_utc": "2026-12-27T10:30+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -18219,9 +18192,9 @@
      "nombre": "Toa Vaca",
      "municipio": "Villalba",
      "principal": false,
-     "nivel_m": 148.11,
-     "cambio_24h_m": -0.0,
-     "medido_utc": "2026-12-27T09:15+00:00",
+     "nivel_m": 148.1,
+     "cambio_24h_m": -0.01,
+     "medido_utc": "2026-12-27T11:15+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
