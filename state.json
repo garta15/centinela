@@ -3163,7 +3163,6 @@
   0,
   0,
   0,
-  0,
   1,
   1,
   1,
@@ -3255,7 +3254,8 @@
   0,
   0,
   0,
-  0
+  0,
+  1
  ],
  "medidores_base": {
   "telecom": [
@@ -3340,6 +3340,30 @@
   ]
  },
  "log_aviones": [
+  {
+   "hex": "ae093a",
+   "callsign": "WING91",
+   "tipo": "C560",
+   "desc": "",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 27.84,
+   "lon": -82.68,
+   "alt": 850,
+   "visto_utc": "2026-12-27T01:40+00:00",
+   "dist_pr_km": 1960,
+   "primera_vez_utc": "2026-12-18T14:40+00:00",
+   "trazas": [
+    {
+     "lat": 27.84,
+     "lon": -82.68,
+     "t": "2026-12-27T01:40+00:00",
+     "rumbo": 350.91,
+     "nudos": 126.6,
+     "alt": 850
+    }
+   ]
+  },
   {
    "hex": "e40090",
    "callsign": "IWY774",
@@ -3473,16 +3497,7 @@
    "visto_utc": "2026-12-26T22:40+00:00",
    "dist_pr_km": 1784,
    "primera_vez_utc": "2026-12-26T14:40+00:00",
-   "trazas": [
-    {
-     "lat": 26.11,
-     "lon": -81.69,
-     "t": "2026-12-26T22:40+00:00",
-     "rumbo": 165.0,
-     "nudos": 266.0,
-     "alt": 14700
-    }
-   ]
+   "trazas": []
   },
   {
    "hex": "ae0359",
@@ -5435,21 +5450,6 @@
    "trazas": []
   },
   {
-   "hex": "ae093a",
-   "callsign": "WING43",
-   "tipo": "C560",
-   "desc": "",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 27.81,
-   "lon": -82.69,
-   "alt": 1900,
-   "visto_utc": "2026-12-19T01:00+00:00",
-   "dist_pr_km": 1960,
-   "primera_vez_utc": "2026-12-18T14:40+00:00",
-   "trazas": []
-  },
-  {
    "hex": "ae0506",
    "callsign": "61-0293",
    "tipo": "K35R",
@@ -6872,7 +6872,6 @@
   2,
   2,
   2,
-  2,
   6,
   6,
   7,
@@ -6951,6 +6950,7 @@
   8,
   8,
   8,
+  6,
   6,
   6,
   6,
@@ -14263,33 +14263,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "20692": {
-   "t": "2026-12-26T01:40+00:00",
-   "alt": 1638,
-   "pasos_90d": 461,
-   "prom_dia": 5.12,
-   "pasos_48h": 10,
-   "min_dia_90d": 64.6,
-   "min_dia_48h": 64.0
-  },
-  "64202": {
-   "t": "2026-12-26T01:40+00:00",
-   "alt": 20166,
-   "pasos_90d": 91,
-   "prom_dia": 1.01,
-   "pasos_48h": 2,
-   "min_dia_90d": 424.9,
-   "min_dia_48h": 427.5
-  },
-  "28361": {
-   "t": "2026-12-26T01:40+00:00",
-   "alt": 19841,
-   "pasos_90d": 91,
-   "prom_dia": 1.01,
-   "pasos_48h": 2,
-   "min_dia_90d": 329.0,
-   "min_dia_48h": 335.0
-  },
   "25590": {
    "t": "2026-12-26T01:50+00:00",
    "alt": 1006,
@@ -17916,6 +17889,24 @@
    "pasos_48h": 2,
    "min_dia_90d": 426.6,
    "min_dia_48h": 257.5
+  },
+  "64202": {
+   "t": "2026-12-27T01:40+00:00",
+   "alt": 20167,
+   "pasos_90d": 91,
+   "prom_dia": 1.01,
+   "pasos_48h": 2,
+   "min_dia_90d": 425.0,
+   "min_dia_48h": 430.0
+  },
+  "28361": {
+   "t": "2026-12-27T01:40+00:00",
+   "alt": 19850,
+   "pasos_90d": 91,
+   "prom_dia": 1.01,
+   "pasos_48h": 2,
+   "min_dia_90d": 329.1,
+   "min_dia_48h": 332.5
   }
  },
  "diseno": {
@@ -17923,7 +17914,7 @@
   "fecha": "2026-12-26T19:50+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-27T01:30+00:00",
+  "t": "2026-12-27T01:40+00:00",
   "embalses": {
    "lista": [
     {
@@ -18076,7 +18067,7 @@
      "principal": false,
      "nivel_m": 542.94,
      "cambio_24h_m": 0.05,
-     "medido_utc": "2026-12-27T00:15+00:00",
+     "medido_utc": "2026-12-27T01:15+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -18207,8 +18198,8 @@
      "municipio": "Villalba",
      "principal": false,
      "nivel_m": 148.11,
-     "cambio_24h_m": 0.01,
-     "medido_utc": "2026-12-27T00:15+00:00",
+     "cambio_24h_m": 0.0,
+     "medido_utc": "2026-12-27T01:15+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
