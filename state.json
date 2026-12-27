@@ -3170,7 +3170,6 @@
  ],
  "ultimo_nivel": 1,
  "mil_caribe": [
-  2,
   1,
   2,
   1,
@@ -3265,7 +3264,8 @@
   1,
   1,
   0,
-  0
+  0,
+  1
  ],
  "medidores_base": {
   "telecom": [
@@ -3350,6 +3350,30 @@
   ]
  },
  "log_aviones": [
+  {
+   "hex": "e40090",
+   "callsign": "IWY775",
+   "tipo": "E170",
+   "desc": "",
+   "clase": "militar",
+   "pais": "Brasil",
+   "lat": 17.94,
+   "lon": -76.79,
+   "alt": "ground",
+   "visto_utc": "2026-12-27T13:50+00:00",
+   "dist_pr_km": 1079,
+   "primera_vez_utc": "2026-11-24T17:20+00:00",
+   "trazas": [
+    {
+     "lat": 17.94,
+     "lon": -76.79,
+     "t": "2026-12-27T13:50+00:00",
+     "rumbo": null,
+     "nudos": 17.5,
+     "alt": "ground"
+    }
+   ]
+  },
   {
    "hex": "ae05a8",
    "callsign": "62-3551",
@@ -3479,21 +3503,6 @@
    "visto_utc": "2026-12-27T01:40+00:00",
    "dist_pr_km": 1960,
    "primera_vez_utc": "2026-12-18T14:40+00:00",
-   "trazas": []
-  },
-  {
-   "hex": "e40090",
-   "callsign": "IWY774",
-   "tipo": "E170",
-   "desc": "",
-   "clase": "militar",
-   "pais": "Brasil",
-   "lat": 17.91,
-   "lon": -76.73,
-   "alt": 1025,
-   "visto_utc": "2026-12-27T00:10+00:00",
-   "dist_pr_km": 1072,
-   "primera_vez_utc": "2026-11-24T17:20+00:00",
    "trazas": []
   },
   {
@@ -6826,7 +6835,7 @@
   8,
   8,
   8,
-  8,
+  6,
   6,
   6,
   6,
@@ -14213,33 +14222,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "47546": {
-   "t": "2026-12-26T13:50+00:00",
-   "alt": 912,
-   "pasos_90d": 325,
-   "prom_dia": 3.61,
-   "pasos_48h": 7,
-   "min_dia_90d": 34.4,
-   "min_dia_48h": 32.5
-  },
-  "40420": {
-   "t": "2026-12-26T13:50+00:00",
-   "alt": 547,
-   "pasos_90d": 241,
-   "prom_dia": 2.68,
-   "pasos_48h": 6,
-   "min_dia_90d": 16.5,
-   "min_dia_48h": 17.0
-  },
-  "65851": {
-   "t": "2026-12-26T13:50+00:00",
-   "alt": 597,
-   "pasos_90d": 546,
-   "prom_dia": 6.07,
-   "pasos_48h": 13,
-   "min_dia_90d": 40.5,
-   "min_dia_48h": 43.0
-  },
   "A1781": {
    "t": "2026-12-26T14:00+00:00",
    "alt": 527,
@@ -18028,6 +18010,42 @@
    "pasos_48h": 6,
    "min_dia_90d": 15.1,
    "min_dia_48h": 15.0
+  },
+  "20149": {
+   "t": "2026-12-27T13:50+00:00",
+   "alt": 996,
+   "pasos_90d": 316,
+   "prom_dia": 3.51,
+   "pasos_48h": 6,
+   "min_dia_90d": 34.6,
+   "min_dia_48h": 30.0
+  },
+  "40110": {
+   "t": "2026-12-27T13:50+00:00",
+   "alt": 1387,
+   "pasos_90d": 412,
+   "prom_dia": 4.58,
+   "pasos_48h": 10,
+   "min_dia_90d": 57.4,
+   "min_dia_48h": 59.5
+  },
+  "40109": {
+   "t": "2026-12-27T13:50+00:00",
+   "alt": 1366,
+   "pasos_90d": 409,
+   "prom_dia": 4.54,
+   "pasos_48h": 10,
+   "min_dia_90d": 56.3,
+   "min_dia_48h": 58.0
+  },
+  "40420": {
+   "t": "2026-12-27T13:50+00:00",
+   "alt": 547,
+   "pasos_90d": 242,
+   "prom_dia": 2.69,
+   "pasos_48h": 6,
+   "min_dia_90d": 16.5,
+   "min_dia_48h": 17.5
   }
  },
  "diseno": {
@@ -18035,7 +18053,7 @@
   "fecha": "2026-12-26T19:50+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-27T13:40+00:00",
+  "t": "2026-12-27T13:50+00:00",
   "embalses": {
    "lista": [
     {
@@ -18185,7 +18203,7 @@
      "principal": false,
      "nivel_m": 542.94,
      "cambio_24h_m": 0.01,
-     "medido_utc": "2026-12-27T12:15+00:00",
+     "medido_utc": "2026-12-27T13:15+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -18317,7 +18335,7 @@
      "principal": false,
      "nivel_m": 148.1,
      "cambio_24h_m": -0.01,
-     "medido_utc": "2026-12-27T12:15+00:00",
+     "medido_utc": "2026-12-27T13:15+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
