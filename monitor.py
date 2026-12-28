@@ -3329,6 +3329,50 @@ def _temporales(geo_pr):
     ESTADO_REF["seg_temp"] = [t for t in todos if t in act or datetime.fromisoformat(t["hasta"]) <= NOW]
     return [{k: v for k, v in t.items() if k != "tk"} for t in act]
 
+# ---------------- Conflicto militar EE. UU.–Cuba ----------------
+# Si EE. UU. ataca Cuba (o al revés), Puerto Rico queda expuesto: Roosevelt Roads y las bases de PR son apoyo de la operación.
+#  · ALTO (3) mientras haya ataques confirmados por varios medios en las últimas 72 h.
+#  · CRÍTICO (4) si Cuba o sus aliados responden contra objetivos de EE. UU., o si hay amenazas o ataques que nombran a Puerto Rico.
+_RX_GOLPE = re.compile(r"(ataque|ataca|atac[oó]|bombarde|strikes?|struck|attack|missiles? (on|at)|ofensiva|operaci[oó]n militar)", re.I)
+_RX_REPRESALIA = re.compile(r"(cuba|cuban[oa]s?|habana|havana|rusia|russia|ir[aá]n|venezuela|china)\W+(\w+\W+){0,6}?"
+                            r"(responde militarmente|contraataca|counterattack|retaliat|represalia (militar|armada)|lanza (misiles|drones)|fires? missiles|"
+                            r"launch(es|ed)? (missiles|drones)|ataca (a |la )?(base|buque|guant[aá]namo|puerto rico|florida))", re.I)
+_RX_PR_BLANCO = re.compile(r"(puerto rico|roosevelt roads|ceiba|ramey|aguadilla|base muñiz|fort buchanan)\W+(\w+\W+){0,8}?"
+                           r"(amenaza|blanco|objetivo militar|target|ataque|attack|threat|represalia|evacua|alerta)|"
+                           r"(amenaza|amenaz[oó]|threaten(s|ed)?|apunta|atacar[aá]n?)\W+(\w+\W+){0,6}?(a )?(puerto rico|roosevelt roads)", re.I)
+
+def conflicto_cuba():
+    lim = NOW - timedelta(hours=72)
+    notas = [(a["t"], a["titulo"].rsplit(" - ", 1)[0], a["medio"], a.get("url", "")) for a in (_pool() or []) if a["t"] >= lim]
+    for it in INTERNACIONAL:
+        try: t = datetime.fromisoformat(it["hora_utc"])
+        except Exception: continue
+        if t >= lim: notas.append((t, it["titulo"], it["medio"], it.get("url", "")))
+    golpe = [n for n in notas if _RX_CUBA.search(n[1]) and _RX_GOLPE.search(n[1]) and not re.search(r"\?|podr[ií]a|could|would|si (ee|estados)|plan(ea|s)|considera|amenaza con", n[1], re.I)]
+    medios = {n[2] for n in golpe}
+    guardado = ESTADO_REF.get("conflicto_cuba") or {}
+    if len(medios) >= 4:
+        guardado = {"desde": guardado.get("desde") or min(n[0] for n in golpe).isoformat(timespec="minutes"),
+                    "ultimo": max(n[0] for n in golpe).isoformat(timespec="minutes"), "medios": len(medios)}
+        ESTADO_REF["conflicto_cuba"] = guardado
+    if not guardado.get("ultimo") or NOW - datetime.fromisoformat(guardado["ultimo"]) > timedelta(hours=72):
+        return []
+    repres = [n for n in notas if _RX_REPRESALIA.search(n[1])]
+    contra_pr = [n for n in notas if _RX_PR_BLANCO.search(n[1])]
+    out = []
+    if len({n[2] for n in repres}) >= 2 or len({n[2] for n in contra_pr}) >= 2:
+        ej = sorted(contra_pr or repres, key=lambda n: n[0])[-1]
+        out.append(senal("Conflicto EE. UU.–Cuba", "Militar", 4,
+                         "Puerto Rico en riesgo: " + ("amenazas o ataques que nombran a Puerto Rico" if contra_pr else "Cuba o sus aliados responden militarmente") + " tras el ataque de EE. UU. a Cuba",
+                         ej[1][:200], url=ej[3], clave="conflicto-cuba", alcance="pr", seccion="militar"))
+    else:
+        ej = sorted(golpe, key=lambda n: (bool(re.search(r"[áéíóúñ]|\b(de|la|el|en)\b", n[1])), n[0]))[-1] if golpe else None
+        out.append(senal("Conflicto EE. UU.–Cuba", "Militar", 3,
+                         f"Conflicto militar EE. UU.–Cuba en curso: {len(medios) or guardado.get('medios', 0)} medios confirman ataques en las últimas 72 h. Puerto Rico tiene bases de EE. UU. activas (Roosevelt Roads)",
+                         ej[1][:200] if ej else "", url=ej[3] if ej else "", clave="conflicto-cuba", alcance="pr", seccion="militar"))
+    print(f"✓ Conflicto EE. UU.–Cuba: nivel {out[0]['nivel']} ({len(medios)} medios con ataques, {len(repres)} de represalia, {len(contra_pr)} nombran a PR)")
+    return out
+
 def seguimiento():
     import geo_pr
     out = {"temporales": _temporales(geo_pr)}
@@ -3843,6 +3887,7 @@ def main():
 
     calcular_riesgos()
     _seguro(f_internacional, None)   # medios internacionales de referencia (no cuentan para los medidores)
+    senales += _seguro(conflicto_cuba, []) or []
     nivel, resumen, senales = evaluar(senales)
     # Si muchas fuentes fallan a la vez, eso también es una señal
     caidas = sum(1 for v in fuentes.values() if not v["ok"])
