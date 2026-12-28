@@ -177,9 +177,25 @@
   "8d1444066b44": "2026-12-28T01:20:34+00:00",
   "d5b965513256": "2026-12-28T02:00:38+00:00",
   "b8dee99128aa": "2026-12-28T02:00:38+00:00",
-  "60f088aa73ea": "2026-12-28T02:00:38+00:00"
+  "60f088aa73ea": "2026-12-28T02:00:38+00:00",
+  "5b3b1e7f648b": "2026-12-28T03:00:42+00:00"
  },
  "historial": [
+  {
+   "id": "5b3b1e7f648b",
+   "fuente": "Medidor de riesgo",
+   "categoria": "Medidor: Militar y naval en el Caribe",
+   "nivel": 3,
+   "nivel_txt": "ALTO",
+   "titulo": "⚓ Militar y naval en el Caribe: riesgo 79/100 (1 evento(s) de riesgo)",
+   "detalle": "11 medios publicando sobre lo mismo durante 2.6 h · US Navy warship spotted off the coast of Cuba",
+   "lat": null,
+   "lon": null,
+   "url": "https://thehill.com/policy/defense/6302499-us-navy-warship-spotted-cuba/",
+   "alcance": "global",
+   "seccion": "medidores",
+   "hora_utc": "2026-12-28T03:00:42+00:00"
+  },
   {
    "id": "60f088aa73ea",
    "fuente": "Medidor de riesgo",
@@ -3164,26 +3180,10 @@
    "alcance": "global",
    "seccion": "medidores",
    "hora_utc": "2026-12-17T02:01:00+00:00"
-  },
-  {
-   "id": "d020e39f74ec",
-   "fuente": "Páginas de estado",
-   "categoria": "Interrupción servicios",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "☁️ Gigantes de la tecnología: índice 76/100 · 14 de 44 con problemas: Box, Elastic Cloud, Meta",
-   "detalle": "Box: Caída grave; Elastic Cloud: Caída grave; Meta (WhatsApp, Instagram, Facebook): Problemas importantes; Cloudflare: Problemas menores; Akamai: Problemas menores",
-   "lat": null,
-   "lon": null,
-   "url": "https://status.box.com",
-   "alcance": "global",
-   "seccion": "medidores",
-   "hora_utc": "2026-12-17T01:00:39+00:00"
   }
  ],
- "ultimo_nivel": 2,
+ "ultimo_nivel": 3,
  "mil_caribe": [
-  0,
   0,
   0,
   0,
@@ -3268,6 +3268,7 @@
   1,
   1,
   1,
+  0,
   0,
   0,
   0,
@@ -3378,14 +3379,6 @@
    "primera_vez_utc": "2026-12-17T17:20+00:00",
    "trazas": [
     {
-     "lat": 27.96,
-     "lon": -77.99,
-     "t": "2026-12-28T00:00+00:00",
-     "rumbo": 238.84,
-     "nudos": 245.4,
-     "alt": 31000
-    },
-    {
      "lat": 27.64,
      "lon": -78.59,
      "t": "2026-12-28T00:10+00:00",
@@ -3473,14 +3466,6 @@
    "dist_pr_km": 1077,
    "primera_vez_utc": "2026-12-04T18:40+00:00",
    "trazas": [
-    {
-     "lat": 17.94,
-     "lon": -76.77,
-     "t": "2026-12-28T00:00+00:00",
-     "rumbo": null,
-     "nudos": 5.2,
-     "alt": "ground"
-    },
     {
      "lat": 17.94,
      "lon": -76.77,
@@ -6912,7 +6897,6 @@
   6,
   6,
   6,
-  6,
   7,
   7,
   7,
@@ -6980,6 +6964,7 @@
   2,
   2,
   2,
+  3,
   3,
   3
  ],
@@ -14331,15 +14316,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "20045": {
-   "t": "2026-12-27T03:00+00:00",
-   "alt": 1006,
-   "pasos_90d": 315,
-   "prom_dia": 3.5,
-   "pasos_48h": 6,
-   "min_dia_90d": 35.1,
-   "min_dia_48h": 30.5
-  },
   "A1522": {
    "t": "2026-12-27T03:20+00:00",
    "alt": 534,
@@ -18092,6 +18068,15 @@
    "pasos_48h": 2,
    "min_dia_90d": 338.3,
    "min_dia_48h": 340.0
+  },
+  "A0176": {
+   "t": "2026-12-28T03:00+00:00",
+   "alt": 1160,
+   "pasos_90d": 363,
+   "prom_dia": 4.03,
+   "pasos_48h": 8,
+   "min_dia_90d": 46.6,
+   "min_dia_48h": 49.5
   }
  },
  "diseno": {
@@ -18099,7 +18084,7 @@
   "fecha": "2026-12-26T19:50+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-28T02:50+00:00",
+  "t": "2026-12-28T03:00+00:00",
   "embalses": {
    "lista": [
     {
