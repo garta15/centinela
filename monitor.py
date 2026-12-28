@@ -3373,6 +3373,86 @@ def conflicto_cuba():
     print(f"✓ Conflicto EE. UU.–Cuba: nivel {out[0]['nivel']} ({len(medios)} medios con ataques, {len(repres)} de represalia, {len(contra_pr)} nombran a PR)")
     return out
 
+# ---------------- Petróleo ----------------
+# Precio oficial diario del barril (EIA, dominio público, vía FRED de la Reserva Federal; llega con unos días de atraso)
+# y el precio de hoy tal como lo publican los medios en sus titulares. Las razones salen de los titulares sobre petróleo.
+_RX_PETRO = re.compile(r"petr[oó]leo|\bcrudo\b|\boil\b|\bbrent\b|\bwti\b|\bopep\b|\bopec\b|\bbarril|\bbarrel|gasolina|combustible", re.I)
+_RX_PRECIO = re.compile(r"\b(brent|wti|texas)\b[^0-9]{0,60}?(\d{2,3}[.,]\d{1,2})\s*(d[oó]lares|dollars|usd|\$)?", re.I)
+_RX_CAMBIO = re.compile(r"(sube|subi[oó]|gana|avanza|repunta|baja|baj[oó]|cae|cay[oó]|pierde|retrocede|rises?|gains?|falls?|drops?|slips?)\D{0,25}?(\d+[.,]\d+)\s*%", re.I)
+_PETRO_LUGAR = [(r"ormuz|hormuz", "Ormuz"), (r"\bir[aá]n", "Irán"), (r"\bopep\b|\bopec\b", "OPEP"), (r"arabia saud|saudi", "Arabia Saudita"),
+                (r"rusia|russia|ruso", "Rusia"), (r"venezuel", "Venezuela"), (r"\bcuba", "Cuba"), (r"israel|gaza|l[ií]bano", "Israel"),
+                (r"ucrania|ukrain", "Ucrania"), (r"china", "China"), (r"irak|iraq", "Irak"), (r"libia|libya", "Libia"), (r"nigeria", "Nigeria"),
+                (r"m[eé]xico|pemex", "México"), (r"inventario|reservas? de ee|eia|fed\b|reserva federal|estados unidos|ee\.? ?uu|\bu\.?s\.?\b", "EE. UU.")]
+
+def _fred(serie, desde):
+    txt = requests.get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={serie}&cosd={desde}",
+                       headers={"User-Agent": "AlertaPR/1.0 (+https://www.alertapr.com)"}, timeout=15).text.splitlines()[1:]
+    return [(l.split(",")[0], float(l.split(",")[1])) for l in txt if "," in l and l.split(",")[1] not in (".", "")]
+
+def f_petroleo():
+    c = ESTADO_REF.get("petroleo_fred") or {}
+    if c.get("dia") != NOW.date().isoformat() or not c.get("brent"):
+        ini = f"{NOW.year}-01-01" if NOW.month > 1 else f"{NOW.year - 1}-12-01"
+        try:
+            c = {"dia": NOW.date().isoformat(), "brent": _fred("DCOILBRENTEU", ini), "wti": _fred("DCOILWTICO", ini)}
+            ESTADO_REF["petroleo_fred"] = c
+        except Exception as e:
+            print("  ! petróleo FRED", str(e)[:80])
+            if not c.get("brent"): return {}
+    lim = NOW - timedelta(hours=48)
+    notas = [a for a in (_pool() or []) if a["t"] >= lim and _RX_PETRO.search(a["titulo"])]
+    for it in INTERNACIONAL:
+        try: ti = datetime.fromisoformat(it["hora_utc"])
+        except Exception: continue
+        if ti >= lim and _RX_PETRO.search(it["titulo"]): notas.append({"titulo": it["titulo"], "medio": it["medio"], "t": ti, "url": it.get("url", "")})
+    hoy_lim = NOW - timedelta(hours=24)
+    def es(t): return bool(re.search(r"[áéíóúñ]|\b(de|la|el|en|los|las|que|del|por)\b", t))
+    hoy = {}
+    for a in sorted([n for n in notas if n["t"] >= hoy_lim], key=lambda a: (not es(a["titulo"]), -a["t"].timestamp())):
+        t = a["titulo"].rsplit(" - ", 1)[0]
+        for m in re.finditer(r"\b(brent|wti|texas)\b", t, re.I):
+            tipo = "brent" if m.group(1).lower() == "brent" else "wti"
+            if tipo in hoy: continue
+            ofi = c[tipo][-1][1] if c.get(tipo) else None
+            v = None
+            for n in re.finditer(r"(\d{2,3}[.,]\d{1,2})(?!\s*%)", t[m.end():m.end() + 90]):   # la primera cifra que parezca un precio
+                x = float(n.group(1).replace(",", "."))
+                if ofi and 0.6 * ofi <= x <= 1.4 * ofi: v = x; break
+            if v is None: continue
+            cm = _RX_CAMBIO.search(t[m.start():])
+            pct = float(cm.group(2).replace(",", ".")) * (-1 if cm and re.match(r"(baj|cae|cay|pierde|retro|fall|drop|slip)", cm.group(1), re.I) else 1) if cm else None
+            hoy[tipo] = {"precio": v, "cambio_pct": pct, "medio": a["medio"], "h": a["t"].isoformat(timespec="minutes")}
+    def bloque(tipo):
+        serie = c.get(tipo) or []
+        if not serie: return None
+        ult_f, ult = serie[-1]
+        prev = serie[-2][1] if len(serie) > 1 else ult
+        b = {"precio": ult, "cambio_pct": round((ult - prev) / prev * 100, 2), "fecha": ult_f, "oficial": True}
+        if tipo in hoy:
+            h = hoy[tipo]
+            pct = h["cambio_pct"] if h["cambio_pct"] is not None else round((h["precio"] - ult) / ult * 100, 2)
+            b = {"precio": h["precio"], "cambio_pct": pct, "fecha": h["h"], "oficial": False, "medio": h["medio"]}
+        b["serie"] = [v for _, v in serie[-29:]] + ([b["precio"]] if not b["oficial"] else [])
+        return b
+    brent, wti = bloque("brent"), bloque("wti")
+    ini_b = next((v for f, v in c.get("brent", []) if f.startswith(str(NOW.year))), None)
+    razones, vistos = [], []
+    for a in sorted(notas, key=lambda a: (not es(a["titulo"]), -a["t"].timestamp())):
+        t = a["titulo"].rsplit(" - ", 1)[0]
+        if not es(t) and len(razones) >= 3: continue
+        tk = set(re.findall(r"[a-záéíóúñ]{4,}", t.lower()))
+        if any(len(tk & v) / max(1, min(len(tk), len(v))) >= 0.5 for v in vistos): continue
+        lugar = next((n for rx, n in _PETRO_LUGAR if re.search(rx, t, re.I)), "Mercado")
+        vistos.append(tk)
+        razones.append({"pais": lugar, "t": t[:200], "medio": a["medio"], "u": a.get("url", ""), "h": a["t"].isoformat(timespec="minutes")})
+        if len(razones) >= 8: break
+    medios_hoy = sorted({x["medio"] for x in (brent, wti) if x and not x["oficial"]})
+    out = {"brent": brent, "wti": wti, "razones": razones,
+           "anual_pct": round((brent["precio"] - ini_b) / ini_b * 100) if brent and ini_b else None,
+           "fuente_hoy": ("hoy, según " + " y ".join(medios_hoy)) if medios_hoy else (f"oficial del {brent['fecha']}" if brent else "")}
+    print(f"✓ Petróleo: Brent {brent and brent['precio']} ({'medios' if brent and not brent['oficial'] else 'oficial'}), WTI {wti and wti['precio']}, {len(razones)} razones")
+    return out
+
 def seguimiento():
     import geo_pr
     out = {"temporales": _temporales(geo_pr)}
@@ -3664,7 +3744,7 @@ def escribir_salidas(nivel, resumen, senales, estado_fuentes, historial):
                          "url": a["url"], "medio": a["medio"], "autor": a.get("autor", ""), "areas": a.get("areas", [])} for a in NOTICIAS_PR[:40]],
         "noticieros_pr": _NPR["fuentes"],
         "geo": _geo_seguro(senales) + _seguro(geo_internacional, []),
-        "internacional": sorted([x for x in INTERNACIONAL if x["confirmada"]] + [x for x in INTERNACIONAL if not x["confirmada"]][:max(0, 40 - sum(x["confirmada"] for x in INTERNACIONAL))], key=lambda x: x["hora_utc"], reverse=True), "tambien_en": TAMBIEN_EN, "seguimiento": _seguro(seguimiento, {}), "viaje": _seguro(viaje_mundo, {}), "internacionales_fuentes": _INTL_FUENTES,
+        "internacional": sorted([x for x in INTERNACIONAL if x["confirmada"]] + [x for x in INTERNACIONAL if not x["confirmada"]][:max(0, 40 - sum(x["confirmada"] for x in INTERNACIONAL))], key=lambda x: x["hora_utc"], reverse=True), "tambien_en": TAMBIEN_EN, "petroleo": _seguro(f_petroleo, {}), "seguimiento": _seguro(seguimiento, {}), "viaje": _seguro(viaje_mundo, {}), "internacionales_fuentes": _INTL_FUENTES,
         "aviones_militares": AVIONES[:60],
         "medidores": MEDIDORES,
         "grupos": agrupar_medidores(),

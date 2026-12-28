@@ -265,6 +265,17 @@ body.vmapa main{max-width:1240px}
 .ctarj.conaviso{box-shadow:0 0 0 2px #E5484D,0 8px 26px rgba(229,72,77,.4)}
 .ctarj-f{display:block;text-align:right;font-size:11px;opacity:.85;margin-top:4px}
 .fmil{grid-column:2/-1;align-self:stretch;min-width:0;height:auto;min-height:148px;box-sizing:border-box;display:flex;flex-direction:column;padding:10px 0;border-radius:16px;border:1px solid var(--line);background:var(--card);overflow:hidden;margin:10px 0 0;height:148px;min-height:0}
+.fpet{grid-column:1/-1;min-width:0;box-sizing:border-box;border-radius:16px;border:1px solid var(--line);background:var(--card);padding:12px 14px;margin:10px 0 0;text-align:left;color:inherit;font:inherit;width:100%;cursor:pointer}
+.fpet .ph{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--mut)}.fpet .ph .i{width:16px;height:16px;color:#E9A825}.fpet .ph span{margin-left:auto;font-weight:500;font-size:11px}
+.fpet .pp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);gap:10px;align-items:end;margin:8px 0 6px}
+.fpet .pv small{display:block;font-size:11.5px;color:var(--mut)}.fpet .pv b{font:800 28px/1 "Barlow Condensed",sans-serif;letter-spacing:.01em}.fpet .pv em{display:block;font-style:normal;font-size:12.5px;font-weight:600;margin-top:2px}
+.fpet .sube{color:#FF8A3D}.fpet .baja{color:#3FD4A0}
+.fpet svg.sp{width:100%;height:46px;display:block}.fpet .ano{font-size:11.5px;color:var(--mut);text-align:right;margin-top:2px}
+.fpet .pq{font-size:12px;font-weight:700;color:var(--mut);margin:8px 0 2px}
+.fpet ul{list-style:none;margin:0;padding:0}.fpet li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:13.5px;line-height:1.35}
+.fpet li .pa{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:rgba(233,168,37,.14);color:#F2C14E;align-self:start;white-space:nowrap}
+.fpet li small{display:block;color:var(--mut);font-size:11.5px;margin-top:1px}
+@media(max-width:600px){.fpet .pp{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fpet .pg{grid-column:1/-1}}
 .fm-h{display:flex;align-items:center;gap:8px;padding:0 12px 6px;font-size:12px;font-weight:700;color:var(--mut)}.fm-h span{margin-left:auto;font-size:11px;padding:1px 7px;border-radius:99px;background:rgba(255,255,255,.08)}
 .fmil.vacio p{padding:0 12px;margin:0}
 .fm-v{position:relative;flex:1;min-height:0;overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
@@ -486,7 +497,7 @@ function introOpciones(){if(INTRO_OP||INTRO_FIN)return;INTRO_OP=true;
     const n=d.nivel||0,b=document.getElementById("ibPanel");b.style.setProperty("--g",COL[n]);
     document.getElementById("ibNivel").textContent=`Nivel ${n} · ${FR[n]}`};pintar()}
 // abajo: cuándo se actualizó el diseño, escrito como en una terminal
-   let DISENO={"hash": "d5ec690", "fecha": "2026-12-26T19:50+00:00"};
+   let DISENO={"hash": "f61260b", "fecha": "2026-12-28T21:20+00:00"};
    function escribirVersion(){const el=document.getElementById("iver");if(!el||!DISENO.fecha)return;
      const en=window.APR_LANG==="en",f=new Date(DISENO.fecha),p=x=>String(x).padStart(2,"0");
      const pr=new Date(f.toLocaleString("en-US",{timeZone:"America/Puerto_Rico"}));
@@ -873,6 +884,21 @@ const CORTO={telecom:"Comunicaciones",ciber:"Ciberataques",electrica:"Red eléct
   emergencia:"Emergencia nacional",espacio:"Satélites y GPS",caribe:"Militar Caribe",suministros:"Suministros PR",economia:"Economía y banca",
   salud:"Salud",agua:"Agua potable",petroleo:"Petróleo",transporte:"Transporte",guerra:"Guerra mundial",pr:"Seguridad PR",
   nube:"Gigantes tech",embalses:"Embalses PR"};
+/* debajo del termómetro militar y su franja: precio del barril y por qué se mueve */
+function franjaPetroleo(d){const P=d.petroleo;if(!P||!P.brent)return"";
+  const dir=v=>v>0?"sube":v<0?"baja":"",fl=v=>v>0?"▲":v<0?"▼":"",num=v=>Number(v).toFixed(2);
+  const cuando=x=>x.oficial?"el "+new Date(x.fecha+"T12:00:00").toLocaleDateString("es-PR",{day:"numeric",month:"short"}):"hoy";
+  const pv=(n,x)=>x?`<div class="pv"><small>${n}</small><b>$${num(x.precio)}</b><em class="${dir(x.cambio_pct)}">${x.cambio_pct!=null?`${fl(x.cambio_pct)} ${Math.abs(x.cambio_pct).toFixed(2)}% `:""}${cuando(x)}</em></div>`:"";
+  const ser=(P.brent.serie||[]).map(Number),mn=Math.min(...ser),mx=Math.max(...ser),W=200,H=46;
+  const pts=ser.map((v,i)=>`${(i/(ser.length-1)*W).toFixed(1)},${(H-4-(v-mn)/((mx-mn)||1)*(H-10)).toFixed(1)}`).join(" ");
+  return`<button type="button" class="fpet" onclick="verPetroleo()" aria-label="Precio del petróleo"><div class="ph">${ic("gota")} Petróleo · precio del barril<span>${esc(P.fuente_hoy||"")}</span></div>
+    <div class="pp">${pv("Brent (referencia mundial)",P.brent)}${pv("WTI (EE. UU.)",P.wti)}<div class="pg"><svg class="sp" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="#E9A825" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><div class="ano">Brent, últimos 30 días · ${P.anual_pct>0?"+":""}${P.anual_pct}% en el año</div></div></div>
+    ${(P.razones||[]).length?`<div class="pq">Por qué se mueve</div><ul>${P.razones.slice(0,3).map(r=>`<li><span class="pa">${esc(r.pais)}</span><span>${esc(r.t)}<small>${esc(r.medio)} · ${hace(r.h)}</small></span></li>`).join("")}</ul>`:""}</button>`}
+function verPetroleo(){const P=(window.__ESTADO||{}).petroleo;if(!P)return;const f=x=>x?`$${Number(x.precio).toFixed(2)} ${x.oficial?`(precio oficial del ${esc(new Date(x.fecha+"T12:00:00").toLocaleDateString("es-PR",{day:"numeric",month:"long"}))})`:`(hoy, según ${esc(x.medio||"los medios")})`}`:"sin dato";
+  abrirHoja(`<h3 id="hojaTit">${ic("gota")} Petróleo · precio del barril</h3>
+    <dl><dt>Brent</dt><dd>${f(P.brent)}</dd><dt>WTI</dt><dd>${f(P.wti)}</dd>${P.anual_pct!=null?`<dt>En el año</dt><dd>${P.anual_pct>0?"+":""}${P.anual_pct}% (Brent)</dd>`:""}</dl>
+    <h4>Noticias sobre el petróleo (48 h)</h4>${(P.razones||[]).length?`<ul class="segl">${P.razones.map(r=>`<li><b style="color:#F2C14E">${esc(r.pais)}</b> · ${r.u?`<a href="${esc(safeUrl(r.u))}" target="_blank" rel="noopener">${esc(r.t)}</a>`:esc(r.t)}<small>${esc(r.medio)} · ${hace(r.h)}</small></li>`).join("")}</ul>`:`<p class="det">No hay noticias del petróleo en las últimas 48 horas.</p>`}
+    <p class="det" style="margin-top:12px">Información solo para estar al tanto, no es consejo financiero ni de inversión. El precio oficial diario viene de la Administración de Información Energética de EE. UU. (EIA), por medio de FRED de la Reserva Federal de St. Louis, y llega con unos días de atraso. El precio de "hoy" es el que publican los medios en sus titulares, y puede no ser el último del mercado. La etiqueta de país indica de qué lugar habla la noticia, no quién la publicó. Los titulares son de cada medio; aquí solo se enlazan. <a href="/fuentes#petroleo">Más sobre las fuentes</a>.</p>`)}
 /* al lado del termómetro militar: franja horizontal que corre con las noticias militares del mundo en desarrollo */
 function franjaMilitar(d){const g=(d.grupos||[]).find(x=>x.clave==="militar"),xs=(g&&g.desarrollo)||[];
   const nivelTxt={amarillo:"1 medio",naranja:"2 o 3 medios",rojo:"4 medios o más"};
@@ -1200,7 +1226,7 @@ function pintar(d){window.__ESTADO=d;
       +lista("En Puerto Rico",g.noticias_pr||[],"Nada importante en Puerto Rico ahora.")
       +lista(g.clave==="militar"?"Caribe, EE. UU. y el mundo":"EE. UU. y el mundo",g.noticias_resto||[],"Nada importante fuera de Puerto Rico ahora.")
       +inf+comp;
-    return mini(pct,c,ic(GIC[g.clave]||"medidor"),esc(GCORTO[g.clave]||g.nombre),g.nivel,`verMed('g-${g.clave}')`)+(g.clave==="militar"?franjaMilitar(d):"")}).join("");
+    return mini(pct,c,ic(GIC[g.clave]||"medidor"),esc(GCORTO[g.clave]||g.nombre),g.nivel,`verMed('g-${g.clave}')`)+(g.clave==="militar"?franjaMilitar(d)+franjaPetroleo(d):"")}).join("");
   const pts=(d.puertos||[]).map(p=>{const rep=(p.reportes||[]).map(r=>{const [h,f]=fuenteDe(r.titulo);
       return `<li><a href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener">${esc(h)}</a><div class="det">${esc(f)} · ${fechaPR(r.hora_utc)}</div></li>`}).join("");
     return `<div class="card puerto" style="border-left:6px solid ${COL[p.nivel]}"><div class="mtit">${emo(p.nombre)}</div>
