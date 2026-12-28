@@ -3222,7 +3222,6 @@
  ],
  "ultimo_nivel": 4,
  "mil_caribe": [
-  4,
   1,
   1,
   3,
@@ -3317,7 +3316,8 @@
   3,
   6,
   5,
-  6
+  6,
+  1
  ],
  "medidores_base": {
   "telecom": [
@@ -3402,6 +3402,54 @@
   ]
  },
  "log_aviones": [
+  {
+   "hex": "3b7b6a",
+   "callsign": "DRAG972",
+   "tipo": "EC45",
+   "desc": "",
+   "clase": "militar",
+   "pais": "Francia",
+   "lat": 16.34,
+   "lon": -61.53,
+   "alt": 125,
+   "visto_utc": "2026-12-28T22:20+00:00",
+   "dist_pr_km": 577,
+   "primera_vez_utc": "2026-12-18T20:40+00:00",
+   "trazas": [
+    {
+     "lat": 16.21,
+     "lon": -61.54,
+     "t": "2026-12-28T21:50+00:00",
+     "rumbo": 0.0,
+     "nudos": 0.7,
+     "alt": 175
+    },
+    {
+     "lat": 16.21,
+     "lon": -61.54,
+     "t": "2026-12-28T22:00+00:00",
+     "rumbo": 45.0,
+     "nudos": 4.3,
+     "alt": 200
+    },
+    {
+     "lat": 16.34,
+     "lon": -61.53,
+     "t": "2026-12-28T22:10+00:00",
+     "rumbo": 0.0,
+     "nudos": 0.7,
+     "alt": 75
+    },
+    {
+     "lat": 16.34,
+     "lon": -61.53,
+     "t": "2026-12-28T22:20+00:00",
+     "rumbo": 0.0,
+     "nudos": 0.7,
+     "alt": 125
+    }
+   ]
+  },
   {
    "hex": "ae0598",
    "callsign": "59-1521",
@@ -3511,46 +3559,6 @@
      "rumbo": 178.0,
      "nudos": 268.0,
      "alt": 13175
-    }
-   ]
-  },
-  {
-   "hex": "3b7b6a",
-   "callsign": "DRAG972",
-   "tipo": "EC45",
-   "desc": "",
-   "clase": "militar",
-   "pais": "Francia",
-   "lat": 16.34,
-   "lon": -61.53,
-   "alt": 75,
-   "visto_utc": "2026-12-28T22:10+00:00",
-   "dist_pr_km": 577,
-   "primera_vez_utc": "2026-12-18T20:40+00:00",
-   "trazas": [
-    {
-     "lat": 16.21,
-     "lon": -61.54,
-     "t": "2026-12-28T21:50+00:00",
-     "rumbo": 0.0,
-     "nudos": 0.7,
-     "alt": 175
-    },
-    {
-     "lat": 16.21,
-     "lon": -61.54,
-     "t": "2026-12-28T22:00+00:00",
-     "rumbo": 45.0,
-     "nudos": 4.3,
-     "alt": 200
-    },
-    {
-     "lat": 16.34,
-     "lon": -61.53,
-     "t": "2026-12-28T22:10+00:00",
-     "rumbo": 0.0,
-     "nudos": 0.7,
-     "alt": 75
     }
    ]
   },
@@ -4001,14 +4009,6 @@
    "primera_vez_utc": "2026-12-28T05:20+00:00",
    "trazas": [
     {
-     "lat": 26.62,
-     "lon": -78.53,
-     "t": "2026-12-28T19:20+00:00",
-     "rumbo": 117.0,
-     "nudos": 444.0,
-     "alt": 24025
-    },
-    {
      "lat": 26.39,
      "lon": -78.63,
      "t": "2026-12-28T19:30+00:00",
@@ -4064,14 +4064,6 @@
    "dist_pr_km": 1948,
    "primera_vez_utc": "2026-12-16T21:50+00:00",
    "trazas": [
-    {
-     "lat": 25.7,
-     "lon": -79.6,
-     "t": "2026-12-28T19:20+00:00",
-     "rumbo": 309.2,
-     "nudos": 440.0,
-     "alt": 28000
-    },
     {
      "lat": 26.44,
      "lon": -80.61,
@@ -4151,16 +4143,7 @@
    "visto_utc": "2026-12-28T19:20+00:00",
    "dist_pr_km": 1719,
    "primera_vez_utc": "2026-12-25T11:13+00:00",
-   "trazas": [
-    {
-     "lat": 9.32,
-     "lon": -79.62,
-     "t": "2026-12-28T19:20+00:00",
-     "rumbo": 6.01,
-     "nudos": 171.9,
-     "alt": 12250
-    }
-   ]
+   "trazas": []
   },
   {
    "hex": "ae0506",
@@ -7292,7 +7275,6 @@
   8,
   8,
   8,
-  8,
   2,
   2,
   2,
@@ -7431,6 +7413,7 @@
   3,
   3,
   3,
+  4,
   4
  ],
  "tfr_geo": {
@@ -14436,102 +14419,6 @@
    "texto": "!FDC 6/5193 ZAU IL..AIRSPACE CHICAGO, IL..TEMPORARY FLIGHT RESTRICTIONS. PURSUANT TO 49 U.S.C. SECTION 44812 AS AMENDED BY SECTION 935 OF THE FAA REAUTHORIZATION ACT OF 2024 FOR PROTECTION OF LARGE PUBLIC GATHERINGS. UAS FLT OPS ARE PROHIBITED WI AN AREA DEFINED AS 415530N0874203W (OBK150021) TO 415530N0873425W (OBK138024.5) TO 415018N0873425W (CGT358019.7) TO 415018N0873957W (CGT346020.1) TO 415233N0874000W (CGT347022.4) TO THE POINT OF ORIGIN SFC-400FT AGL EFFECTIVE 2612312359 UTC UNTIL 2701010730 UTC. DUE TO THE NAVY PIER NEW YEAR'S EVE FIREWORKS UNDER SEC 44812 C(2) TFR BORDERS ARE: NORTH-FULLERTON AVE, SOUTH-E 31ST ST, WEST-ASHLAND AVE, NORTHWEST-ASHLAND-290 NW TO INTERSECTION OF MILWAUKEE AVE AND FULLERTON AVE. UAS OPS FOR OPERATIONAL, SAFETY, SECURITY, OR COMPLIANCE OVERSIGHT PURPOSES MUST CTC POINT OF CONTACT. UAS OPR WHO DO NOT COMPLY WITH APPLICABLE AIRSPACE RESTRICTIONS ARE WARNED THAT PURSUANT TO 10 U.S.C.SECTION 130I AND 6 U.S.C.SECTION 124N, THE DEPARTMENT OF DEFENSE (DOD), THE DEPARTMENT OF HOMELAND SECURITY (DHS) OR THE DEPARTMENT OF JUSTICE (DOJ) MAY TAKE SECURITY ACTION THAT RESULTS IN THE INTERFERENCE, DISRUPTION, SEIZURE, DAMAGING, OR DESTRUCTION OF UNMANNED ACF",
    "altitud": "From the surface  up to and including 400 feet AGL"
   },
-  "6/5232": {
-   "areas": [
-    {
-     "tipo": "poligono",
-     "puntos": [
-      [
-       19.38777778,
-       -155.35944444
-      ],
-      [
-       19.34027778,
-       -155.265
-      ],
-      [
-       19.42138889,
-       -155.22527778
-      ],
-      [
-       19.44972222,
-       -155.2825
-      ],
-      [
-       19.38777778,
-       -155.35944444
-      ],
-      [
-       19.38777778,
-       -155.35944444
-      ],
-      [
-       19.38777778,
-       -155.35944444
-      ],
-      [
-       19.38777778,
-       -155.35944444
-      ],
-      [
-       19.38777778,
-       -155.35944444
-      ],
-      [
-       19.34027778,
-       -155.265
-      ],
-      [
-       19.34027778,
-       -155.265
-      ],
-      [
-       19.34027778,
-       -155.265
-      ],
-      [
-       19.34027778,
-       -155.265
-      ],
-      [
-       19.42138889,
-       -155.22527778
-      ],
-      [
-       19.42138889,
-       -155.22527778
-      ],
-      [
-       19.42138889,
-       -155.22527778
-      ],
-      [
-       19.42138889,
-       -155.22527778
-      ],
-      [
-       19.44972222,
-       -155.2825
-      ],
-      [
-       19.44972222,
-       -155.2825
-      ],
-      [
-       19.44972222,
-       -155.2825
-      ],
-      [
-       19.44972222,
-       -155.2825
-      ]
-     ]
-    }
-   ],
-   "motivo": "Temporary flight restrictions",
-   "texto": "!FDC 6/5232 ZHN HI..AIRSPACE HAWAII VOLCANOES NATIONAL PARK, HI..TEMPORARY FLIGHT RESTRICTION. PURSUANT TO 14 CFR SECTION 91.137(A)(1), TEMPORARY FLIGHT RESTRICTIONS ARE IN EFFECT WI AN AREA DEFINED AS 192316N1552134W (ITO214028.1) TO 192025N1551554W (ITO201027) TO 192517N1551331W (ITO203021.7) TO 192659N1551657W (ITO212022.4) TO THE POINT OF ORIGIN SFC-10000FT AGL EFFECTIVE 2612281806 UTC UNTIL 2612291000 UTC. HAWAII VOLCANOES NATIONAL PARK, PARK DISPATCH, TEL 808-985-6170, IS IN CHARGE OF THE OPS. THE HONOLULU CONTROL FACILITY /ZHN/ ARTCC, TEL 808-840-6201, IS THE CDN FAC. 2612281806-2612291000",
-   "altitud": "From the surface  up to and including 10000 feet AGL"
-  },
   "6/5273": {
    "areas": [
     {
@@ -15252,15 +15139,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "24953": {
-   "t": "2026-12-27T22:20+00:00",
-   "alt": 1007,
-   "pasos_90d": 317,
-   "prom_dia": 3.52,
-   "pasos_48h": 7,
-   "min_dia_90d": 35.4,
-   "min_dia_48h": 35.5
-  },
   "48340": {
    "t": "2026-12-27T22:30+00:00",
    "alt": 1121,
@@ -18995,6 +18873,24 @@
    "pasos_48h": 11,
    "min_dia_90d": 37.1,
    "min_dia_48h": 38.5
+  },
+  "28419": {
+   "t": "2026-12-28T22:20+00:00",
+   "alt": 1504,
+   "pasos_90d": 356,
+   "prom_dia": 3.96,
+   "pasos_48h": 8,
+   "min_dia_90d": 55.3,
+   "min_dia_48h": 53.5
+  },
+  "19903": {
+   "t": "2026-12-28T22:20+00:00",
+   "alt": 1410,
+   "pasos_90d": 359,
+   "prom_dia": 3.99,
+   "pasos_48h": 8,
+   "min_dia_90d": 53.9,
+   "min_dia_48h": 54.5
   }
  },
  "diseno": {
@@ -19002,7 +18898,7 @@
   "fecha": "2026-12-28T21:25+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-28T22:10+00:00",
+  "t": "2026-12-28T22:20+00:00",
   "embalses": {
    "lista": [
     {
