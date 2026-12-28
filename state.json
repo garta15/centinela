@@ -201,9 +201,25 @@
   "6c5c0c8d8768": "2026-12-28T16:00:45+00:00",
   "09e12839bdd3": "2026-12-28T16:00:45+00:00",
   "3e171431d7f0": "2026-12-28T16:00:45+00:00",
-  "9fe8883022cf": "2026-12-28T16:10:35+00:00"
+  "9fe8883022cf": "2026-12-28T16:10:35+00:00",
+  "75974ffaa6f3": "2026-12-28T16:40:36+00:00"
  },
  "historial": [
+  {
+   "id": "75974ffaa6f3",
+   "fuente": "ADS-B (adsb.lol)",
+   "categoria": "Militar Caribe",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "6 aeronave(s) militar(es) visibles sobre el Caribe (promedio 1)",
+   "detalle": "KC-135 (reabastecimiento)",
+   "lat": null,
+   "lon": null,
+   "url": "https://adsb.lol/?mil",
+   "alcance": "global",
+   "seccion": "militar",
+   "hora_utc": "2026-12-28T16:40:36+00:00"
+  },
   {
    "id": "9fe8883022cf",
    "fuente": "Medidor de riesgo",
@@ -3188,26 +3204,10 @@
    "alcance": "global",
    "seccion": "militar",
    "hora_utc": "2026-12-22T16:00:46+00:00"
-  },
-  {
-   "id": "591488e081f7",
-   "fuente": "ADS-B (adsb.lol)",
-   "categoria": "Militar Caribe",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "6 aeronave(s) militar(es) visibles sobre el Caribe (promedio 0)",
-   "detalle": "KC-135 (reabastecimiento)",
-   "lat": null,
-   "lon": null,
-   "url": "https://adsb.lol/?mil",
-   "alcance": "global",
-   "seccion": "militar",
-   "hora_utc": "2026-12-22T15:35:51+00:00"
   }
  ],
  "ultimo_nivel": 4,
  "mil_caribe": [
-  1,
   0,
   0,
   0,
@@ -3302,7 +3302,8 @@
   3,
   2,
   4,
-  5
+  5,
+  6
  ],
  "medidores_base": {
   "telecom": [
@@ -3389,26 +3390,18 @@
  "log_aviones": [
   {
    "hex": "ae2731",
-   "callsign": "2706",
+   "callsign": "C2706",
    "tipo": "C27J",
    "desc": "",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 27.35,
-   "lon": -82.68,
+   "lat": 27.8,
+   "lon": -82.76,
    "alt": 825,
-   "visto_utc": "2026-12-28T16:30+00:00",
-   "dist_pr_km": 1934,
+   "visto_utc": "2026-12-28T16:40+00:00",
+   "dist_pr_km": 1965,
    "primera_vez_utc": "2026-12-16T16:40+00:00",
    "trazas": [
-    {
-     "lat": 24.75,
-     "lon": -80.75,
-     "t": "2026-12-28T15:40+00:00",
-     "rumbo": 238.16,
-     "nudos": 180.1,
-     "alt": 375
-    },
     {
      "lat": 25.16,
      "lon": -81.19,
@@ -3448,38 +3441,14 @@
      "rumbo": null,
      "nudos": null,
      "alt": 825
-    }
-   ]
-  },
-  {
-   "hex": "ae63ce",
-   "callsign": "SHELL22",
-   "tipo": "B762",
-   "desc": "",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 26.09,
-   "lon": -78.32,
-   "alt": 29000,
-   "visto_utc": "2026-12-28T16:30+00:00",
-   "dist_pr_km": 1490,
-   "primera_vez_utc": "2026-12-28T06:40+00:00",
-   "trazas": [
-    {
-     "lat": 27.2,
-     "lon": -79.11,
-     "t": "2026-12-28T16:20+00:00",
-     "rumbo": 150.0,
-     "nudos": 499.0,
-     "alt": 29000
     },
     {
-     "lat": 26.09,
-     "lon": -78.32,
-     "t": "2026-12-28T16:30+00:00",
-     "rumbo": 143.0,
-     "nudos": 504.0,
-     "alt": 29000
+     "lat": 27.8,
+     "lon": -82.76,
+     "t": "2026-12-28T16:40+00:00",
+     "rumbo": 322.75,
+     "nudos": 152.0,
+     "alt": 825
     }
    ]
   },
@@ -3490,11 +3459,11 @@
    "desc": "",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 26.76,
-   "lon": -81.14,
-   "alt": 13925,
-   "visto_utc": "2026-12-28T16:30+00:00",
-   "dist_pr_km": 1768,
+   "lat": 26.6,
+   "lon": -80.21,
+   "alt": 6450,
+   "visto_utc": "2026-12-28T16:40+00:00",
+   "dist_pr_km": 1680,
    "primera_vez_utc": "2026-12-14T21:30+00:00",
    "trazas": [
     {
@@ -3512,6 +3481,14 @@
      "rumbo": 75.0,
      "nudos": 377.0,
      "alt": 13925
+    },
+    {
+     "lat": 26.6,
+     "lon": -80.21,
+     "t": "2026-12-28T16:40+00:00",
+     "rumbo": 112.0,
+     "nudos": 246.0,
+     "alt": 6450
     }
    ]
   },
@@ -3522,11 +3499,11 @@
    "desc": "KC-135 (reabastecimiento)",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 26.34,
-   "lon": -78.44,
-   "alt": 26000,
-   "visto_utc": "2026-12-28T16:30+00:00",
-   "dist_pr_km": 1516,
+   "lat": 26.51,
+   "lon": -78.68,
+   "alt": 26500,
+   "visto_utc": "2026-12-28T16:40+00:00",
+   "dist_pr_km": 1546,
    "primera_vez_utc": "2026-12-26T04:10+00:00",
    "trazas": [
     {
@@ -3560,6 +3537,150 @@
      "rumbo": 313.42,
      "nudos": 382.0,
      "alt": 26000
+    },
+    {
+     "lat": 26.51,
+     "lon": -78.68,
+     "t": "2026-12-28T16:40+00:00",
+     "rumbo": 201.0,
+     "nudos": 409.0,
+     "alt": 26500
+    }
+   ]
+  },
+  {
+   "hex": "adff10",
+   "callsign": "63-7995",
+   "tipo": "K35R",
+   "desc": "KC-135 (reabastecimiento)",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 18.75,
+   "lon": -75.56,
+   "alt": 15000,
+   "visto_utc": "2026-12-28T16:40+00:00",
+   "dist_pr_km": 948,
+   "primera_vez_utc": "2026-12-16T21:50+00:00",
+   "trazas": [
+    {
+     "lat": 27.82,
+     "lon": -82.11,
+     "t": "2026-12-28T13:50+00:00",
+     "rumbo": 140.0,
+     "nudos": 310.0,
+     "alt": 11250
+    },
+    {
+     "lat": 26.97,
+     "lon": -81.27,
+     "t": "2026-12-28T14:00+00:00",
+     "rumbo": 132.0,
+     "nudos": 420.0,
+     "alt": 19050
+    },
+    {
+     "lat": 26.23,
+     "lon": -80.36,
+     "t": "2026-12-28T14:10+00:00",
+     "rumbo": 132.0,
+     "nudos": 422.0,
+     "alt": 20000
+    },
+    {
+     "lat": 26.35,
+     "lon": -79.12,
+     "t": "2026-12-28T14:20+00:00",
+     "rumbo": 73.0,
+     "nudos": 428.0,
+     "alt": 20300
+    },
+    {
+     "lat": 18.75,
+     "lon": -75.56,
+     "t": "2026-12-28T16:40+00:00",
+     "rumbo": 270.19,
+     "nudos": 303.0,
+     "alt": 15000
+    }
+   ]
+  },
+  {
+   "hex": "ae574e",
+   "callsign": "SHELL10",
+   "tipo": "B762",
+   "desc": "",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 27.98,
+   "lon": -79.2,
+   "alt": 28025,
+   "visto_utc": "2026-12-28T16:40+00:00",
+   "dist_pr_km": 1683,
+   "primera_vez_utc": "2026-12-28T09:20+00:00",
+   "trazas": [
+    {
+     "lat": 27.98,
+     "lon": -79.2,
+     "t": "2026-12-28T16:40+00:00",
+     "rumbo": 304.0,
+     "nudos": 443.0,
+     "alt": 28025
+    }
+   ]
+  },
+  {
+   "hex": "ae7458",
+   "callsign": "RUNNR01",
+   "tipo": "B737",
+   "desc": "",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 27.85,
+   "lon": -84.06,
+   "alt": 22450,
+   "visto_utc": "2026-12-28T16:40+00:00",
+   "dist_pr_km": 2080,
+   "primera_vez_utc": "2026-12-28T16:40+00:00",
+   "trazas": [
+    {
+     "lat": 27.85,
+     "lon": -84.06,
+     "t": "2026-12-28T16:40+00:00",
+     "rumbo": 87.16,
+     "nudos": 444.5,
+     "alt": 22450
+    }
+   ]
+  },
+  {
+   "hex": "ae63ce",
+   "callsign": "SHELL22",
+   "tipo": "B762",
+   "desc": "",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 26.09,
+   "lon": -78.32,
+   "alt": 29000,
+   "visto_utc": "2026-12-28T16:30+00:00",
+   "dist_pr_km": 1490,
+   "primera_vez_utc": "2026-12-28T06:40+00:00",
+   "trazas": [
+    {
+     "lat": 27.2,
+     "lon": -79.11,
+     "t": "2026-12-28T16:20+00:00",
+     "rumbo": 150.0,
+     "nudos": 499.0,
+     "alt": 29000
+    },
+    {
+     "lat": 26.09,
+     "lon": -78.32,
+     "t": "2026-12-28T16:30+00:00",
+     "rumbo": 143.0,
+     "nudos": 504.0,
+     "alt": 29000
     }
    ]
   },
@@ -3836,54 +3957,6 @@
    ]
   },
   {
-   "hex": "adff10",
-   "callsign": "63-7995",
-   "tipo": "K35R",
-   "desc": "KC-135 (reabastecimiento)",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 26.35,
-   "lon": -79.12,
-   "alt": 20300,
-   "visto_utc": "2026-12-28T14:20+00:00",
-   "dist_pr_km": 1573,
-   "primera_vez_utc": "2026-12-16T21:50+00:00",
-   "trazas": [
-    {
-     "lat": 27.82,
-     "lon": -82.11,
-     "t": "2026-12-28T13:50+00:00",
-     "rumbo": 140.0,
-     "nudos": 310.0,
-     "alt": 11250
-    },
-    {
-     "lat": 26.97,
-     "lon": -81.27,
-     "t": "2026-12-28T14:00+00:00",
-     "rumbo": 132.0,
-     "nudos": 420.0,
-     "alt": 19050
-    },
-    {
-     "lat": 26.23,
-     "lon": -80.36,
-     "t": "2026-12-28T14:10+00:00",
-     "rumbo": 132.0,
-     "nudos": 422.0,
-     "alt": 20000
-    },
-    {
-     "lat": 26.35,
-     "lon": -79.12,
-     "t": "2026-12-28T14:20+00:00",
-     "rumbo": 73.0,
-     "nudos": 428.0,
-     "alt": 20300
-    }
-   ]
-  },
-  {
    "hex": "924924",
    "callsign": "sin identificar",
    "tipo": "?",
@@ -3921,14 +3994,6 @@
    "dist_pr_km": 1947,
    "primera_vez_utc": "2026-12-20T23:10+00:00",
    "trazas": [
-    {
-     "lat": 27.9,
-     "lon": -82.37,
-     "t": "2026-12-28T13:40+00:00",
-     "rumbo": 199.2,
-     "nudos": 261.5,
-     "alt": 6025
-    },
     {
      "lat": 27.86,
      "lon": -82.51,
@@ -4087,21 +4152,6 @@
    "visto_utc": "2026-12-28T10:00+00:00",
    "dist_pr_km": 1994,
    "primera_vez_utc": "2026-12-28T06:40+00:00",
-   "trazas": []
-  },
-  {
-   "hex": "ae574e",
-   "callsign": "SHELL10",
-   "tipo": "B762",
-   "desc": "",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 26.4,
-   "lon": -78.56,
-   "alt": 27000,
-   "visto_utc": "2026-12-28T09:40+00:00",
-   "dist_pr_km": 1529,
-   "primera_vez_utc": "2026-12-28T09:20+00:00",
    "trazas": []
   },
   {
@@ -6713,21 +6763,6 @@
    "dist_pr_km": 1556,
    "primera_vez_utc": "2026-12-13T13:50+00:00",
    "trazas": []
-  },
-  {
-   "hex": "ae67a5",
-   "callsign": "sin identificar",
-   "tipo": "?",
-   "desc": "",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 27.95,
-   "lon": -79.23,
-   "alt": 21475,
-   "visto_utc": "2026-12-17T01:00+00:00",
-   "dist_pr_km": 1683,
-   "primera_vez_utc": "2026-12-17T01:00+00:00",
-   "trazas": []
   }
  ],
  "log_buques": [
@@ -7132,7 +7167,6 @@
   7,
   7,
   7,
-  7,
   8,
   8,
   8,
@@ -7263,6 +7297,7 @@
   4,
   4,
   4,
+  3,
   3,
   3,
   3,
@@ -14547,7 +14582,7 @@
  },
  "log_buques_ais": {},
  "defcon_cache": {
-  "t": "2026-12-28T15:40+00:00",
+  "t": "2026-12-28T16:40+00:00",
   "d": {
    "defcon": 3,
    "codigo": "Round House",
@@ -14570,43 +14605,17 @@
    },
    "motivo": "U.S.-Iran Ceasefire, Blockade & Nuclear Standoff",
    "ult_24h": {
-    "Militar": 10,
+    "Militar": 11,
+    "Ciber": 3,
     "Terrorismo": 2,
-    "Diplomático": 1
+    "Diplomático": 2
    },
    "cambio": "Dec 28, 2026",
-   "leido_utc": "2026-12-28T15:40+00:00"
+   "leido_utc": "2026-12-28T16:40+00:00"
   }
  },
  "med_ver": 4,
  "sat_pasos": {
-  "47854": {
-   "t": "2026-12-27T16:34+00:00",
-   "alt": 1004,
-   "pasos_90d": 343,
-   "prom_dia": 3.81,
-   "pasos_48h": 8,
-   "min_dia_90d": 39.8,
-   "min_dia_48h": 42.0
-  },
-  "47856": {
-   "t": "2026-12-27T16:34+00:00",
-   "alt": 1006,
-   "pasos_90d": 342,
-   "prom_dia": 3.8,
-   "pasos_48h": 9,
-   "min_dia_90d": 39.8,
-   "min_dia_48h": 43.5
-  },
-  "16625": {
-   "t": "2026-12-27T16:34+00:00",
-   "alt": 1303,
-   "pasos_90d": 408,
-   "prom_dia": 4.53,
-   "pasos_48h": 8,
-   "min_dia_90d": 51.3,
-   "min_dia_48h": 48.0
-  },
   "47857": {
    "t": "2026-12-27T16:50+00:00",
    "alt": 954,
@@ -18422,6 +18431,33 @@
    "pasos_48h": 7,
    "min_dia_90d": 34.6,
    "min_dia_48h": 30.0
+  },
+  "66313": {
+   "t": "2026-12-28T16:40+00:00",
+   "alt": 7497,
+   "pasos_90d": 388,
+   "prom_dia": 4.31,
+   "pasos_48h": 8,
+   "min_dia_90d": 391.7,
+   "min_dia_48h": 365.0
+  },
+  "16625": {
+   "t": "2026-12-28T16:40+00:00",
+   "alt": 1556,
+   "pasos_90d": 451,
+   "prom_dia": 5.01,
+   "pasos_48h": 10,
+   "min_dia_90d": 62.2,
+   "min_dia_48h": 57.0
+  },
+  "22581": {
+   "t": "2026-12-28T16:40+00:00",
+   "alt": 21261,
+   "pasos_90d": 107,
+   "prom_dia": 1.19,
+   "pasos_48h": 4,
+   "min_dia_90d": 432.7,
+   "min_dia_48h": 487.5
   }
  },
  "diseno": {
@@ -18429,7 +18465,7 @@
   "fecha": "2026-12-26T19:50+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-28T16:30+00:00",
+  "t": "2026-12-28T16:40+00:00",
   "embalses": {
    "lista": [
     {
