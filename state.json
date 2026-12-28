@@ -171,9 +171,41 @@
   "fae82be854fb": "2026-12-27T22:10:33+00:00",
   "1185a3069fb3": "2026-12-27T23:00:59+00:00",
   "eac9992077f7": "2026-12-28T00:10:35+00:00",
-  "1696bc9a4821": "2026-12-28T00:10:35+00:00"
+  "1696bc9a4821": "2026-12-28T00:10:35+00:00",
+  "3198fbf292f4": "2026-12-28T01:00:43+00:00",
+  "27f4d2c090ab": "2026-12-28T01:00:43+00:00"
  },
  "historial": [
+  {
+   "id": "27f4d2c090ab",
+   "fuente": "Energía PR",
+   "categoria": "Energía PR",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "Electricidad en Puerto Rico: Relevos de carga o apagones amplios",
+   "detalle": "LUMA reclama que casi la totalidad del país ya tiene luz",
+   "lat": null,
+   "lon": null,
+   "url": "https://miluma.lumapr.com/outages/outageMap",
+   "alcance": "familia",
+   "seccion": "pr",
+   "hora_utc": "2026-12-28T01:00:43+00:00"
+  },
+  {
+   "id": "3198fbf292f4",
+   "fuente": "IODA",
+   "categoria": "Internet",
+   "nivel": 4,
+   "nivel_txt": "CRÍTICO",
+   "titulo": "Caída de internet en Puerto Rico: -76% (merit-nt)",
+   "detalle": "Medido por IODA (Georgia Tech) en las últimas 3 h.",
+   "lat": null,
+   "lon": null,
+   "url": "https://ioda.inetintel.cc.gatech.edu/country/PR",
+   "alcance": "familia",
+   "seccion": "pr",
+   "hora_utc": "2026-12-28T01:00:43+00:00"
+  },
   {
    "id": "1696bc9a4821",
    "fuente": "Energía PR",
@@ -3143,41 +3175,10 @@
    "alcance": "global",
    "seccion": "medidores",
    "hora_utc": "2026-12-16T23:00:45+00:00"
-  },
-  {
-   "id": "d09af238975b",
-   "fuente": "Energía PR",
-   "categoria": "Energía PR",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "Electricidad en Puerto Rico: Relevos de carga o apagones amplios",
-   "detalle": "145,000 clientes sin servicio. Apagón provoca la pérdida de vacunas valoradas en $10,000 en el Centro de Protección de Animales de San Juan",
-   "lat": null,
-   "lon": null,
-   "url": "https://miluma.lumapr.com/outages/outageMap",
-   "alcance": "familia",
-   "seccion": "pr",
-   "hora_utc": "2026-12-16T23:00:45+00:00"
-  },
-  {
-   "id": "ebc7415286f1",
-   "fuente": "Energía PR",
-   "categoria": "Energía PR",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "Electricidad en Puerto Rico: Relevos de carga o apagones amplios",
-   "detalle": "145,000 clientes sin servicio. Jenniffer González se reúne en La Fortaleza con Duke Austin, presidente de la matriz de LUMA Energy",
-   "lat": null,
-   "lon": null,
-   "url": "https://miluma.lumapr.com/outages/outageMap",
-   "alcance": "familia",
-   "seccion": "pr",
-   "hora_utc": "2026-12-16T22:10:28+00:00"
   }
  ],
  "ultimo_nivel": 4,
  "mil_caribe": [
-  0,
   0,
   0,
   0,
@@ -3272,6 +3273,7 @@
   0,
   0,
   1,
+  1,
   1
  ],
  "medidores_base": {
@@ -3364,11 +3366,11 @@
    "desc": "",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 27.9,
-   "lon": -82.24,
+   "lat": 27.81,
+   "lon": -82.69,
    "alt": 22000,
-   "visto_utc": "2026-12-28T00:55+00:00",
-   "dist_pr_km": 1926,
+   "visto_utc": "2026-12-28T01:00+00:00",
+   "dist_pr_km": 1959,
    "primera_vez_utc": "2026-12-17T17:20+00:00",
    "trazas": [
     {
@@ -3409,6 +3411,14 @@
      "t": "2026-12-28T00:55+00:00",
      "rumbo": 257.8,
      "nudos": 265.0,
+     "alt": 22000
+    },
+    {
+     "lat": 27.81,
+     "lon": -82.69,
+     "t": "2026-12-28T01:00+00:00",
+     "rumbo": 258.14,
+     "nudos": 267.7,
      "alt": 22000
     }
    ]
@@ -3554,16 +3564,7 @@
    "visto_utc": "2026-12-27T22:00+00:00",
    "dist_pr_km": 1672,
    "primera_vez_utc": "2026-12-27T21:30+00:00",
-   "trazas": [
-    {
-     "lat": 26.37,
-     "lon": -80.26,
-     "t": "2026-12-27T22:00+00:00",
-     "rumbo": 164.94,
-     "nudos": 504.3,
-     "alt": 28525
-    }
-   ]
+   "trazas": []
   },
   {
    "hex": "ae062c",
@@ -6951,7 +6952,6 @@
   6,
   6,
   6,
-  6,
   7,
   7,
   7,
@@ -7002,6 +7002,7 @@
   8,
   8,
   8,
+  2,
   2,
   2,
   2,
@@ -14431,42 +14432,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "60465": {
-   "t": "2026-12-27T01:00+00:00",
-   "alt": 471,
-   "pasos_90d": 443,
-   "prom_dia": 4.92,
-   "pasos_48h": 9,
-   "min_dia_90d": 28.4,
-   "min_dia_48h": 28.5
-  },
-  "25594": {
-   "t": "2026-12-27T01:00+00:00",
-   "alt": 19105,
-   "pasos_90d": 124,
-   "prom_dia": 1.38,
-   "pasos_48h": 3,
-   "min_dia_90d": 396.3,
-   "min_dia_48h": 430.0
-  },
-  "28510": {
-   "t": "2026-12-27T01:00+00:00",
-   "alt": 19141,
-   "pasos_90d": 124,
-   "prom_dia": 1.38,
-   "pasos_48h": 3,
-   "min_dia_90d": 398.1,
-   "min_dia_48h": 432.5
-  },
-  "25365": {
-   "t": "2026-12-27T01:00+00:00",
-   "alt": 1483,
-   "pasos_90d": 349,
-   "prom_dia": 3.88,
-   "pasos_48h": 7,
-   "min_dia_90d": 55.2,
-   "min_dia_48h": 50.0
-  },
   "37165": {
    "t": "2026-12-27T01:10+00:00",
    "alt": 612,
@@ -18226,7 +18191,7 @@
   "fecha": "2026-12-26T19:50+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-28T00:55+00:00",
+  "t": "2026-12-28T01:00+00:00",
   "embalses": {
    "lista": [
     {
