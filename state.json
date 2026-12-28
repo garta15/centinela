@@ -1,6 +1,5 @@
 {
  "enviadas": {
-  "b7d16b37f995": "2026-12-21T16:00:58+00:00",
   "f9c36f302a9f": "2026-12-21T17:40:48+00:00",
   "6cc91cdca306": "2026-12-21T19:30:38+00:00",
   "591488e081f7": "2026-12-22T15:35:51+00:00",
@@ -201,9 +200,25 @@
   "8a7953e943b7": "2026-12-28T15:10:32+00:00",
   "6c5c0c8d8768": "2026-12-28T16:00:45+00:00",
   "09e12839bdd3": "2026-12-28T16:00:45+00:00",
-  "3e171431d7f0": "2026-12-28T16:00:45+00:00"
+  "3e171431d7f0": "2026-12-28T16:00:45+00:00",
+  "9fe8883022cf": "2026-12-28T16:10:35+00:00"
  },
  "historial": [
+  {
+   "id": "9fe8883022cf",
+   "fuente": "Medidor de riesgo",
+   "categoria": "Medidor: Militar y naval en el Caribe",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "⚓ Militar y naval en el Caribe: riesgo 40/100 (1 evento(s) de riesgo)",
+   "detalle": "3 medios publicando sobre lo mismo durante 1.3 h · Cuba entre los apagones y la presión militar",
+   "lat": null,
+   "lon": null,
+   "url": "https://www.metro.pr/noticias/2026/12/28/cuba-entre-los-apagones-y-la-presion-militar/",
+   "alcance": "global",
+   "seccion": "medidores",
+   "hora_utc": "2026-12-28T16:10:35+00:00"
+  },
   {
    "id": "3e171431d7f0",
    "fuente": "Energía PR",
@@ -3188,26 +3203,10 @@
    "alcance": "global",
    "seccion": "militar",
    "hora_utc": "2026-12-22T15:35:51+00:00"
-  },
-  {
-   "id": "6cc91cdca306",
-   "fuente": "ADS-B (adsb.lol)",
-   "categoria": "Militar Caribe",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "6 aeronave(s) militar(es) visibles sobre el Caribe (promedio 1)",
-   "detalle": "Solo aeronaves con transpondedor encendido; muchas vuelan sin él.",
-   "lat": null,
-   "lon": null,
-   "url": "https://adsb.lol/?mil",
-   "alcance": "global",
-   "seccion": "militar",
-   "hora_utc": "2026-12-21T19:30:38+00:00"
   }
  ],
  "ultimo_nivel": 4,
  "mil_caribe": [
-  0,
   1,
   1,
   1,
@@ -3302,7 +3301,8 @@
   3,
   4,
   4,
-  3
+  3,
+  2
  ],
  "medidores_base": {
   "telecom": [
@@ -3394,21 +3394,13 @@
    "desc": "",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 25.78,
-   "lon": -81.54,
+   "lat": 26.3,
+   "lon": -82.0,
    "alt": 12350,
-   "visto_utc": "2026-12-28T16:00+00:00",
-   "dist_pr_km": 1754,
+   "visto_utc": "2026-12-28T16:10+00:00",
+   "dist_pr_km": 1820,
    "primera_vez_utc": "2026-12-16T16:40+00:00",
    "trazas": [
-    {
-     "lat": 25.42,
-     "lon": -80.47,
-     "t": "2026-12-28T15:10+00:00",
-     "rumbo": 49.26,
-     "nudos": 133.3,
-     "alt": 1475
-    },
     {
      "lat": 25.48,
      "lon": -80.31,
@@ -3448,6 +3440,14 @@
      "rumbo": 327.69,
      "nudos": 241.4,
      "alt": 12350
+    },
+    {
+     "lat": 26.3,
+     "lon": -82.0,
+     "t": "2026-12-28T16:10+00:00",
+     "rumbo": 317.76,
+     "nudos": 249.9,
+     "alt": 12350
     }
    ]
   },
@@ -3458,11 +3458,11 @@
    "desc": "KC-135 (reabastecimiento)",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 26.23,
-   "lon": -79.85,
-   "alt": 18975,
-   "visto_utc": "2026-12-28T16:00+00:00",
-   "dist_pr_km": 1628,
+   "lat": 26.44,
+   "lon": -78.94,
+   "alt": 19000,
+   "visto_utc": "2026-12-28T16:10+00:00",
+   "dist_pr_km": 1563,
    "primera_vez_utc": "2026-12-27T03:10+00:00",
    "trazas": [
     {
@@ -3496,6 +3496,14 @@
      "rumbo": 133.77,
      "nudos": 324.0,
      "alt": 18975
+    },
+    {
+     "lat": 26.44,
+     "lon": -78.94,
+     "t": "2026-12-28T16:10+00:00",
+     "rumbo": 61.88,
+     "nudos": 314.0,
+     "alt": 19000
     }
    ]
   },
@@ -3553,14 +3561,6 @@
    "dist_pr_km": 1627,
    "primera_vez_utc": "2026-12-28T12:50+00:00",
    "trazas": [
-    {
-     "lat": 26.36,
-     "lon": -79.08,
-     "t": "2026-12-28T13:10+00:00",
-     "rumbo": 70.0,
-     "nudos": 418.0,
-     "alt": 27000
-    },
     {
      "lat": 26.55,
      "lon": -78.69,
@@ -3857,14 +3857,6 @@
    "dist_pr_km": 1023,
    "primera_vez_utc": "2026-11-24T17:20+00:00",
    "trazas": [
-    {
-     "lat": 10.6,
-     "lon": -61.34,
-     "t": "2026-12-28T13:10+00:00",
-     "rumbo": null,
-     "nudos": 0.0,
-     "alt": "ground"
-    },
     {
      "lat": 10.71,
      "lon": -61.1,
@@ -7101,7 +7093,6 @@
   7,
   7,
   7,
-  7,
   8,
   8,
   8,
@@ -7232,6 +7223,7 @@
   4,
   4,
   4,
+  3,
   3,
   3
  ],
@@ -14546,42 +14538,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "65269": {
-   "t": "2026-12-27T16:10+00:00",
-   "alt": 288,
-   "pasos_90d": 162,
-   "prom_dia": 1.8,
-   "pasos_48h": 4,
-   "min_dia_90d": 6.8,
-   "min_dia_48h": 9.0
-  },
-  "59557": {
-   "t": "2026-12-27T16:10+00:00",
-   "alt": 508,
-   "pasos_90d": 474,
-   "prom_dia": 5.27,
-   "pasos_48h": 10,
-   "min_dia_90d": 31.8,
-   "min_dia_48h": 31.0
-  },
-  "20552": {
-   "t": "2026-12-27T16:10+00:00",
-   "alt": 1456,
-   "pasos_90d": 365,
-   "prom_dia": 4.06,
-   "pasos_48h": 8,
-   "min_dia_90d": 55.9,
-   "min_dia_48h": 55.0
-  },
-  "63431": {
-   "t": "2026-12-27T16:10+00:00",
-   "alt": 525,
-   "pasos_90d": 266,
-   "prom_dia": 2.96,
-   "pasos_48h": 7,
-   "min_dia_90d": 18.9,
-   "min_dia_48h": 19.5
-  },
   "52202": {
    "t": "2026-12-27T16:20+00:00",
    "alt": 914,
@@ -18406,6 +18362,33 @@
    "pasos_48h": 7,
    "min_dia_90d": 29.1,
    "min_dia_48h": 28.5
+  },
+  "21028": {
+   "t": "2026-12-28T16:10+00:00",
+   "alt": 1426,
+   "pasos_90d": 351,
+   "prom_dia": 3.9,
+   "pasos_48h": 7,
+   "min_dia_90d": 52.4,
+   "min_dia_48h": 51.0
+  },
+  "61730": {
+   "t": "2026-12-28T16:10+00:00",
+   "alt": 503,
+   "pasos_90d": 229,
+   "prom_dia": 2.54,
+   "pasos_48h": 4,
+   "min_dia_90d": 14.7,
+   "min_dia_48h": 13.5
+  },
+  "59557": {
+   "t": "2026-12-28T16:10+00:00",
+   "alt": 498,
+   "pasos_90d": 466,
+   "prom_dia": 5.18,
+   "pasos_48h": 10,
+   "min_dia_90d": 30.8,
+   "min_dia_48h": 29.0
   }
  },
  "diseno": {
@@ -18413,7 +18396,7 @@
   "fecha": "2026-12-26T19:50+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-28T16:00+00:00",
+  "t": "2026-12-28T16:10+00:00",
   "embalses": {
    "lista": [
     {
