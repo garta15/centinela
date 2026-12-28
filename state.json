@@ -181,9 +181,25 @@
   "5b3b1e7f648b": "2026-12-28T03:00:42+00:00",
   "62c09fe45e40": "2026-12-28T04:00:41+00:00",
   "bb63aabc89da": "2026-12-28T04:20:34+00:00",
-  "cc75a08ab464": "2026-12-28T05:00:41+00:00"
+  "cc75a08ab464": "2026-12-28T05:00:41+00:00",
+  "6a7fca026c10": "2026-12-28T08:31:01+00:00"
  },
  "historial": [
+  {
+   "id": "6a7fca026c10",
+   "fuente": "Medidor de riesgo",
+   "categoria": "Medidor: Militar y naval en el Caribe",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "⚓ Militar y naval en el Caribe: riesgo 59/100 (2 evento(s) de riesgo)",
+   "detalle": "8 medios publicando sobre lo mismo durante 1.1 h · Cassidy, Gallego, Kim lead latest bipartisan push against military intervention in Cuba",
+   "lat": null,
+   "lon": null,
+   "url": "https://thehill.com/policy/defense/6302564-lawmakers-oppose-cuba-military-action/",
+   "alcance": "global",
+   "seccion": "medidores",
+   "hora_utc": "2026-12-28T08:31:01+00:00"
+  },
   {
    "id": "cc75a08ab464",
    "fuente": "Medidor de riesgo",
@@ -3168,26 +3184,10 @@
    "alcance": "global",
    "seccion": "medidores",
    "hora_utc": "2026-12-17T06:00:38+00:00"
-  },
-  {
-   "id": "f01879a4d548",
-   "fuente": "Páginas de estado",
-   "categoria": "Interrupción servicios",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "☁️ Gigantes de la tecnología: índice 76/100 · 14 de 44 con problemas: Box, Elastic Cloud, Meta",
-   "detalle": "Box: Caída grave; Elastic Cloud: Caída grave; Meta (WhatsApp, Instagram, Facebook): Problemas importantes; Cloudflare: Problemas menores; Akamai: Problemas menores",
-   "lat": null,
-   "lon": null,
-   "url": "https://status.box.com",
-   "alcance": "global",
-   "seccion": "medidores",
-   "hora_utc": "2026-12-17T05:00:34+00:00"
   }
  ],
- "ultimo_nivel": 1,
+ "ultimo_nivel": 2,
  "mil_caribe": [
-  2,
   2,
   2,
   4,
@@ -3282,6 +3282,7 @@
   2,
   2,
   1,
+  1,
   1
  ],
  "medidores_base": {
@@ -3374,11 +3375,11 @@
    "desc": "KC-135 (reabastecimiento)",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 27.18,
-   "lon": -81.48,
-   "alt": 23950,
-   "visto_utc": "2026-12-28T08:20+00:00",
-   "dist_pr_km": 1821,
+   "lat": 26.43,
+   "lon": -80.35,
+   "alt": 25025,
+   "visto_utc": "2026-12-28T08:31+00:00",
+   "dist_pr_km": 1682,
    "primera_vez_utc": "2026-12-21T22:20+00:00",
    "trazas": [
     {
@@ -3396,6 +3397,14 @@
      "rumbo": 126.0,
      "nudos": 459.0,
      "alt": 23950
+    },
+    {
+     "lat": 26.43,
+     "lon": -80.35,
+     "t": "2026-12-28T08:31+00:00",
+     "rumbo": 126.91,
+     "nudos": 480.0,
+     "alt": 25025
     }
    ]
   },
@@ -3686,14 +3695,6 @@
    "primera_vez_utc": "2026-12-28T05:30+00:00",
    "trazas": [
     {
-     "lat": 27.66,
-     "lon": -81.0,
-     "t": "2026-12-28T05:30+00:00",
-     "rumbo": 117.61,
-     "nudos": 515.7,
-     "alt": 19000
-    },
-    {
      "lat": 27.0,
      "lon": -79.61,
      "t": "2026-12-28T05:40+00:00",
@@ -3724,16 +3725,7 @@
    "visto_utc": "2026-12-28T05:30+00:00",
    "dist_pr_km": 1514,
    "primera_vez_utc": "2026-12-25T23:10+00:00",
-   "trazas": [
-    {
-     "lat": 26.28,
-     "lon": -78.47,
-     "t": "2026-12-28T05:30+00:00",
-     "rumbo": 143.61,
-     "nudos": 450.0,
-     "alt": 26975
-    }
-   ]
+   "trazas": []
   },
   {
    "hex": "ae0114",
@@ -7048,7 +7040,6 @@
   6,
   6,
   6,
-  6,
   7,
   7,
   7,
@@ -7119,6 +7110,7 @@
   3,
   3,
   3,
+  4,
   4,
   4,
   4,
@@ -14501,15 +14493,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "22626": {
-   "t": "2026-12-27T08:30+00:00",
-   "alt": 570,
-   "pasos_90d": 245,
-   "prom_dia": 2.72,
-   "pasos_48h": 6,
-   "min_dia_90d": 17.6,
-   "min_dia_48h": 17.5
-  },
   "58693": {
    "t": "2026-12-27T08:40+00:00",
    "alt": 1112,
@@ -18397,6 +18380,24 @@
    "pasos_48h": 8,
    "min_dia_90d": 35.7,
    "min_dia_48h": 39.5
+  },
+  "22626": {
+   "t": "2026-12-28T08:31+00:00",
+   "alt": 568,
+   "pasos_90d": 241,
+   "prom_dia": 2.68,
+   "pasos_48h": 4,
+   "min_dia_90d": 17.3,
+   "min_dia_48h": 15.0
+  },
+  "68754": {
+   "t": "2026-12-28T08:31+00:00",
+   "alt": 569,
+   "pasos_90d": 249,
+   "prom_dia": 2.77,
+   "pasos_48h": 4,
+   "min_dia_90d": 17.3,
+   "min_dia_48h": 16.0
   }
  },
  "diseno": {
@@ -18404,7 +18405,7 @@
   "fecha": "2026-12-26T19:50+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-28T08:20+00:00",
+  "t": "2026-12-28T08:31+00:00",
   "embalses": {
    "lista": [
     {
