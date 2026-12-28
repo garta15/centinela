@@ -169,9 +169,41 @@
   "60d505b218d0": "2026-12-27T21:02:58+00:00",
   "937c0815e0fd": "2026-12-27T21:02:58+00:00",
   "fae82be854fb": "2026-12-27T22:10:33+00:00",
-  "1185a3069fb3": "2026-12-27T23:00:59+00:00"
+  "1185a3069fb3": "2026-12-27T23:00:59+00:00",
+  "eac9992077f7": "2026-12-28T00:10:35+00:00",
+  "1696bc9a4821": "2026-12-28T00:10:35+00:00"
  },
  "historial": [
+  {
+   "id": "1696bc9a4821",
+   "fuente": "Energía PR",
+   "categoria": "Energía PR",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "Electricidad en Puerto Rico: Relevos de carga o apagones amplios",
+   "detalle": "LUMA reclama que casi la totalidad del país ya tiene luz",
+   "lat": null,
+   "lon": null,
+   "url": "https://miluma.lumapr.com/outages/outageMap",
+   "alcance": "familia",
+   "seccion": "pr",
+   "hora_utc": "2026-12-28T00:10:35+00:00"
+  },
+  {
+   "id": "eac9992077f7",
+   "fuente": "IODA",
+   "categoria": "Internet",
+   "nivel": 4,
+   "nivel_txt": "CRÍTICO",
+   "titulo": "Caída de internet en Puerto Rico: -76% (merit-nt)",
+   "detalle": "Medido por IODA (Georgia Tech) en las últimas 3 h.",
+   "lat": null,
+   "lon": null,
+   "url": "https://ioda.inetintel.cc.gatech.edu/country/PR",
+   "alcance": "familia",
+   "seccion": "pr",
+   "hora_utc": "2026-12-28T00:10:35+00:00"
+  },
   {
    "id": "1185a3069fb3",
    "fuente": "Medidor de riesgo",
@@ -3141,41 +3173,10 @@
    "alcance": "familia",
    "seccion": "pr",
    "hora_utc": "2026-12-16T22:10:28+00:00"
-  },
-  {
-   "id": "8e690dd7af3f",
-   "fuente": "Páginas de estado",
-   "categoria": "Interrupción servicios",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "☁️ Gigantes de la tecnología: índice 76/100 · 14 de 44 con problemas: Box, Elastic Cloud, Meta",
-   "detalle": "Box: Caída grave; Elastic Cloud: Caída grave; Meta (WhatsApp, Instagram, Facebook): Problemas importantes; Cloudflare: Problemas menores; Akamai: Problemas menores",
-   "lat": null,
-   "lon": null,
-   "url": "https://status.box.com",
-   "alcance": "global",
-   "seccion": "medidores",
-   "hora_utc": "2026-12-16T22:00:36+00:00"
-  },
-  {
-   "id": "b9ce5e13208b",
-   "fuente": "ADS-B (adsb.lol)",
-   "categoria": "Militar Caribe",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "6 aeronave(s) militar(es) visibles sobre el Caribe (promedio 2)",
-   "detalle": "KC-135 (reabastecimiento)",
-   "lat": null,
-   "lon": null,
-   "url": "https://adsb.lol/?mil",
-   "alcance": "global",
-   "seccion": "militar",
-   "hora_utc": "2026-12-16T22:00:36+00:00"
   }
  ],
- "ultimo_nivel": 1,
+ "ultimo_nivel": 4,
  "mil_caribe": [
-  0,
   0,
   0,
   0,
@@ -3270,7 +3271,8 @@
   0,
   0,
   1,
-  2
+  2,
+  3
  ],
  "medidores_base": {
   "telecom": [
@@ -3365,7 +3367,7 @@
    "lat": 17.94,
    "lon": -76.77,
    "alt": "ground",
-   "visto_utc": "2026-12-28T00:00+00:00",
+   "visto_utc": "2026-12-28T00:10+00:00",
    "dist_pr_km": 1077,
    "primera_vez_utc": "2026-12-04T18:40+00:00",
    "trazas": [
@@ -3384,6 +3386,14 @@
      "rumbo": null,
      "nudos": 5.2,
      "alt": "ground"
+    },
+    {
+     "lat": 17.94,
+     "lon": -76.77,
+     "t": "2026-12-28T00:10+00:00",
+     "rumbo": null,
+     "nudos": 9.2,
+     "alt": "ground"
     }
    ]
   },
@@ -3394,11 +3404,11 @@
    "desc": "",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 27.96,
-   "lon": -77.99,
+   "lat": 27.64,
+   "lon": -78.59,
    "alt": 31000,
-   "visto_utc": "2026-12-28T00:00+00:00",
-   "dist_pr_km": 1590,
+   "visto_utc": "2026-12-28T00:10+00:00",
+   "dist_pr_km": 1613,
    "primera_vez_utc": "2026-12-17T17:20+00:00",
    "trazas": [
     {
@@ -3408,6 +3418,70 @@
      "rumbo": 238.84,
      "nudos": 245.4,
      "alt": 31000
+    },
+    {
+     "lat": 27.64,
+     "lon": -78.59,
+     "t": "2026-12-28T00:10+00:00",
+     "rumbo": 238.91,
+     "nudos": 238.2,
+     "alt": 31000
+    }
+   ]
+  },
+  {
+   "hex": "e40090",
+   "callsign": "IWY752",
+   "tipo": "E170",
+   "desc": "",
+   "clase": "militar",
+   "pais": "Brasil",
+   "lat": 10.7,
+   "lon": -61.51,
+   "alt": 5300,
+   "visto_utc": "2026-12-28T00:10+00:00",
+   "dist_pr_km": 998,
+   "primera_vez_utc": "2026-11-24T17:20+00:00",
+   "trazas": [
+    {
+     "lat": 16.82,
+     "lon": -62.19,
+     "t": "2026-12-27T21:20+00:00",
+     "rumbo": 131.52,
+     "nudos": 325.9,
+     "alt": 13000
+    },
+    {
+     "lat": 16.13,
+     "lon": -61.49,
+     "t": "2026-12-27T21:30+00:00",
+     "rumbo": 147.15,
+     "nudos": 379.7,
+     "alt": 24000
+    },
+    {
+     "lat": 15.11,
+     "lon": -60.81,
+     "t": "2026-12-27T21:40+00:00",
+     "rumbo": 147.4,
+     "nudos": 467.7,
+     "alt": 29000
+    },
+    {
+     "lat": 14.02,
+     "lon": -60.13,
+     "t": "2026-12-27T21:50+00:00",
+     "rumbo": 156.36,
+     "nudos": 429.0,
+     "alt": 23775
+    },
+    {
+     "lat": 10.7,
+     "lon": -61.51,
+     "t": "2026-12-28T00:10+00:00",
+     "rumbo": 217.33,
+     "nudos": 249.0,
+     "alt": 5300
     }
    ]
   },
@@ -3516,54 +3590,6 @@
    ]
   },
   {
-   "hex": "e40090",
-   "callsign": "IWY735",
-   "tipo": "E170",
-   "desc": "",
-   "clase": "militar",
-   "pais": "Brasil",
-   "lat": 14.02,
-   "lon": -60.13,
-   "alt": 23775,
-   "visto_utc": "2026-12-27T21:50+00:00",
-   "dist_pr_km": 833,
-   "primera_vez_utc": "2026-11-24T17:20+00:00",
-   "trazas": [
-    {
-     "lat": 16.82,
-     "lon": -62.19,
-     "t": "2026-12-27T21:20+00:00",
-     "rumbo": 131.52,
-     "nudos": 325.9,
-     "alt": 13000
-    },
-    {
-     "lat": 16.13,
-     "lon": -61.49,
-     "t": "2026-12-27T21:30+00:00",
-     "rumbo": 147.15,
-     "nudos": 379.7,
-     "alt": 24000
-    },
-    {
-     "lat": 15.11,
-     "lon": -60.81,
-     "t": "2026-12-27T21:40+00:00",
-     "rumbo": 147.4,
-     "nudos": 467.7,
-     "alt": 29000
-    },
-    {
-     "lat": 14.02,
-     "lon": -60.13,
-     "t": "2026-12-27T21:50+00:00",
-     "rumbo": 156.36,
-     "nudos": 429.0,
-     "alt": 23775
-    }
-   ]
-  },
-  {
    "hex": "ae062c",
    "callsign": "63-8874",
    "tipo": "K35R",
@@ -3576,16 +3602,7 @@
    "visto_utc": "2026-12-27T21:02+00:00",
    "dist_pr_km": 1945,
    "primera_vez_utc": "2026-12-27T21:02+00:00",
-   "trazas": [
-    {
-     "lat": 27.92,
-     "lon": -82.44,
-     "t": "2026-12-27T21:02+00:00",
-     "rumbo": 223.0,
-     "nudos": 163.0,
-     "alt": 1500
-    }
-   ]
+   "trazas": []
   },
   {
    "hex": "e4a93c",
@@ -3600,16 +3617,7 @@
    "visto_utc": "2026-12-27T21:02+00:00",
    "dist_pr_km": 338,
    "primera_vez_utc": "2026-12-27T21:02+00:00",
-   "trazas": [
-    {
-     "lat": 16.79,
-     "lon": -63.78,
-     "t": "2026-12-27T21:02+00:00",
-     "rumbo": 122.99,
-     "nudos": 479.3,
-     "alt": 45000
-    }
-   ]
+   "trazas": []
   },
   {
    "hex": "ae0945",
@@ -6973,7 +6981,6 @@
   6,
   6,
   6,
-  6,
   7,
   7,
   7,
@@ -7024,6 +7031,7 @@
   8,
   8,
   8,
+  2,
   2
  ],
  "tfr_geo": {
@@ -14447,24 +14455,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "22187": {
-   "t": "2026-12-27T00:10+00:00",
-   "alt": 1411,
-   "pasos_90d": 349,
-   "prom_dia": 3.88,
-   "pasos_48h": 7,
-   "min_dia_90d": 51.6,
-   "min_dia_48h": 50.0
-  },
-  "26407": {
-   "t": "2026-12-27T00:10+00:00",
-   "alt": 20338,
-   "pasos_90d": 91,
-   "prom_dia": 1.01,
-   "pasos_48h": 2,
-   "min_dia_90d": 370.4,
-   "min_dia_48h": 370.0
-  },
   "A1715": {
    "t": "2026-12-27T00:20+00:00",
    "alt": 957,
@@ -18244,6 +18234,33 @@
    "pasos_48h": 11,
    "min_dia_90d": 36.3,
    "min_dia_48h": 35.0
+  },
+  "38354": {
+   "t": "2026-12-28T00:10+00:00",
+   "alt": 1200,
+   "pasos_90d": 346,
+   "prom_dia": 3.84,
+   "pasos_48h": 8,
+   "min_dia_90d": 43.7,
+   "min_dia_48h": 44.0
+  },
+  "26407": {
+   "t": "2026-12-28T00:10+00:00",
+   "alt": 20330,
+   "pasos_90d": 91,
+   "prom_dia": 1.01,
+   "pasos_48h": 2,
+   "min_dia_90d": 370.5,
+   "min_dia_48h": 370.0
+  },
+  "20361": {
+   "t": "2026-12-28T00:10+00:00",
+   "alt": 21200,
+   "pasos_90d": 107,
+   "prom_dia": 1.19,
+   "pasos_48h": 2,
+   "min_dia_90d": 426.4,
+   "min_dia_48h": 277.5
   }
  },
  "diseno": {
@@ -18251,7 +18268,7 @@
   "fecha": "2026-12-26T19:50+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-28T00:00+00:00",
+  "t": "2026-12-28T00:10+00:00",
   "embalses": {
    "lista": [
     {
