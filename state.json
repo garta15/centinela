@@ -180,9 +180,25 @@
   "60f088aa73ea": "2026-12-28T02:00:38+00:00",
   "5b3b1e7f648b": "2026-12-28T03:00:42+00:00",
   "62c09fe45e40": "2026-12-28T04:00:41+00:00",
-  "bb63aabc89da": "2026-12-28T04:20:34+00:00"
+  "bb63aabc89da": "2026-12-28T04:20:34+00:00",
+  "cc75a08ab464": "2026-12-28T05:00:41+00:00"
  },
  "historial": [
+  {
+   "id": "cc75a08ab464",
+   "fuente": "Medidor de riesgo",
+   "categoria": "Medidor: Militar y naval en el Caribe",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "⚓ Militar y naval en el Caribe: riesgo 59/100 (1 evento(s) de riesgo)",
+   "detalle": "11 medios publicando sobre lo mismo durante 2.6 h · U.S. warship spotted near Cuba as Trump weighs military action",
+   "lat": null,
+   "lon": null,
+   "url": "https://www.nbcmiami.com/news/national-international/us-warship-cuba-trump-military-action/3904515/",
+   "alcance": "global",
+   "seccion": "medidores",
+   "hora_utc": "2026-12-28T05:00:41+00:00"
+  },
   {
    "id": "bb63aabc89da",
    "fuente": "Medidor de riesgo",
@@ -3167,26 +3183,10 @@
    "alcance": "global",
    "seccion": "medidores",
    "hora_utc": "2026-12-17T05:00:34+00:00"
-  },
-  {
-   "id": "1443abd132f5",
-   "fuente": "Páginas de estado",
-   "categoria": "Interrupción servicios",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "☁️ Gigantes de la tecnología: índice 76/100 · 14 de 44 con problemas: Box, Elastic Cloud, Meta",
-   "detalle": "Box: Caída grave; Elastic Cloud: Caída grave; Meta (WhatsApp, Instagram, Facebook): Problemas importantes; Cloudflare: Problemas menores; Akamai: Problemas menores",
-   "lat": null,
-   "lon": null,
-   "url": "https://status.box.com",
-   "alcance": "global",
-   "seccion": "medidores",
-   "hora_utc": "2026-12-17T04:00:35+00:00"
   }
  ],
  "ultimo_nivel": 2,
  "mil_caribe": [
-  0,
   1,
   1,
   1,
@@ -3281,7 +3281,8 @@
   0,
   0,
   0,
-  0
+  0,
+  1
  ],
  "medidores_base": {
   "telecom": [
@@ -3366,6 +3367,30 @@
   ]
  },
  "log_aviones": [
+  {
+   "hex": "ae07a5",
+   "callsign": "59-1471",
+   "tipo": "K35R",
+   "desc": "KC-135 (reabastecimiento)",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 27.49,
+   "lon": -81.94,
+   "alt": 13625,
+   "visto_utc": "2026-12-28T05:00+00:00",
+   "dist_pr_km": 1878,
+   "primera_vez_utc": "2026-12-25T23:10+00:00",
+   "trazas": [
+    {
+     "lat": 27.49,
+     "lon": -81.94,
+     "t": "2026-12-28T05:00+00:00",
+     "rumbo": 173.0,
+     "nudos": 360.0,
+     "alt": 13625
+    }
+   ]
+  },
   {
    "hex": "ae0114",
    "callsign": "TEAL73",
@@ -4114,21 +4139,6 @@
    "visto_utc": "2026-12-25T23:50+00:00",
    "dist_pr_km": 1953,
    "primera_vez_utc": "2026-12-25T23:50+00:00",
-   "trazas": []
-  },
-  {
-   "hex": "ae07a5",
-   "callsign": "59-1471",
-   "tipo": "K35R",
-   "desc": "KC-135 (reabastecimiento)",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 27.72,
-   "lon": -82.64,
-   "alt": 1225,
-   "visto_utc": "2026-12-25T23:10+00:00",
-   "dist_pr_km": 1950,
-   "primera_vez_utc": "2026-12-25T23:10+00:00",
    "trazas": []
   },
   {
@@ -6821,7 +6831,6 @@
   6,
   6,
   6,
-  6,
   7,
   7,
   7,
@@ -6892,6 +6901,7 @@
   3,
   3,
   3,
+  4,
   4,
   4,
   4,
@@ -14252,42 +14262,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "28915": {
-   "t": "2026-12-27T05:00+00:00",
-   "alt": 19165,
-   "pasos_90d": 125,
-   "prom_dia": 1.39,
-   "pasos_48h": 4,
-   "min_dia_90d": 396.2,
-   "min_dia_48h": 382.5
-  },
-  "19458": {
-   "t": "2026-12-27T05:00+00:00",
-   "alt": 12410,
-   "pasos_90d": 91,
-   "prom_dia": 1.01,
-   "pasos_48h": 2,
-   "min_dia_90d": 702.4,
-   "min_dia_48h": 705.0
-  },
-  "67588": {
-   "t": "2026-12-27T05:00+00:00",
-   "alt": 20227,
-   "pasos_90d": 91,
-   "prom_dia": 1.01,
-   "pasos_48h": 2,
-   "min_dia_90d": 363.3,
-   "min_dia_48h": 362.5
-  },
-  "16624": {
-   "t": "2026-12-27T05:00+00:00",
-   "alt": 436,
-   "pasos_90d": 202,
-   "prom_dia": 2.24,
-   "pasos_48h": 4,
-   "min_dia_90d": 13.0,
-   "min_dia_48h": 13.0
-  },
   "58559": {
    "t": "2026-12-27T05:10+00:00",
    "alt": 524,
@@ -18067,6 +18041,42 @@
    "pasos_48h": 6,
    "min_dia_90d": 34.7,
    "min_dia_48h": 30.5
+  },
+  "39239": {
+   "t": "2026-12-28T05:00+00:00",
+   "alt": 765,
+   "pasos_90d": 288,
+   "prom_dia": 3.2,
+   "pasos_48h": 7,
+   "min_dia_90d": 28.5,
+   "min_dia_48h": 29.5
+  },
+  "19458": {
+   "t": "2026-12-28T05:00+00:00",
+   "alt": 11467,
+   "pasos_90d": 91,
+   "prom_dia": 1.01,
+   "pasos_48h": 2,
+   "min_dia_90d": 701.9,
+   "min_dia_48h": 702.5
+  },
+  "16624": {
+   "t": "2026-12-28T05:00+00:00",
+   "alt": 1244,
+   "pasos_90d": 396,
+   "prom_dia": 4.4,
+   "pasos_48h": 8,
+   "min_dia_90d": 48.6,
+   "min_dia_48h": 47.5
+  },
+  "67588": {
+   "t": "2026-12-28T05:00+00:00",
+   "alt": 20228,
+   "pasos_90d": 91,
+   "prom_dia": 1.01,
+   "pasos_48h": 2,
+   "min_dia_90d": 363.4,
+   "min_dia_48h": 365.0
   }
  },
  "diseno": {
@@ -18074,7 +18084,7 @@
   "fecha": "2026-12-26T19:50+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-28T04:50+00:00",
+  "t": "2026-12-28T05:00+00:00",
   "embalses": {
    "lista": [
     {
@@ -18163,7 +18173,7 @@
      "principal": true,
      "nivel_m": 165.21,
      "cambio_24h_m": -0.01,
-     "medido_utc": "2026-12-28T03:45+00:00",
+     "medido_utc": "2026-12-28T04:30+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -18222,15 +18232,15 @@
      "nombre": "Carite",
      "municipio": "Guayama",
      "principal": false,
-     "nivel_m": 542.95,
+     "nivel_m": 542.96,
      "cambio_24h_m": 0.01,
-     "medido_utc": "2026-12-28T04:00+00:00",
+     "medido_utc": "2026-12-28T04:30+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 1.79
+      "metros": 1.8
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50039995/"
     },
@@ -18238,9 +18248,9 @@
      "nombre": "Fajardo",
      "municipio": "Fajardo",
      "principal": false,
-     "nivel_m": 52.62,
-     "cambio_24h_m": -0.03,
-     "medido_utc": "2026-12-28T03:30+00:00",
+     "nivel_m": 52.63,
+     "cambio_24h_m": -0.02,
+     "medido_utc": "2026-12-28T04:30+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -18343,7 +18353,7 @@
      "principal": false,
      "nivel_m": 28.78,
      "cambio_24h_m": -0.02,
-     "medido_utc": "2026-12-28T03:30+00:00",
+     "medido_utc": "2026-12-28T04:30+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -18356,7 +18366,7 @@
      "principal": false,
      "nivel_m": 148.11,
      "cambio_24h_m": 0.0,
-     "medido_utc": "2026-12-28T03:15+00:00",
+     "medido_utc": "2026-12-28T04:15+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
