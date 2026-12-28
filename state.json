@@ -192,9 +192,41 @@
   "68cd5619b3a6": "2026-12-28T12:10:31+00:00",
   "47eb28844f71": "2026-12-28T13:00:48+00:00",
   "da2039800829": "2026-12-28T13:10:34+00:00",
-  "76bd54867bef": "2026-12-28T14:00:41+00:00"
+  "76bd54867bef": "2026-12-28T14:00:41+00:00",
+  "c62c5f68bb58": "2026-12-28T14:10:34+00:00",
+  "b11b112e1565": "2026-12-28T14:10:34+00:00"
  },
  "historial": [
+  {
+   "id": "b11b112e1565",
+   "fuente": "Energía PR",
+   "categoria": "Energía PR",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "Electricidad en Puerto Rico: Relevos de carga o apagones amplios",
+   "detalle": "Sin luz por varias horas: LUMA realizará trabajos en estos ocho municipios",
+   "lat": null,
+   "lon": null,
+   "url": "https://miluma.lumapr.com/outages/outageMap",
+   "alcance": "familia",
+   "seccion": "pr",
+   "hora_utc": "2026-12-28T14:10:34+00:00"
+  },
+  {
+   "id": "c62c5f68bb58",
+   "fuente": "IODA",
+   "categoria": "Internet",
+   "nivel": 4,
+   "nivel_txt": "CRÍTICO",
+   "titulo": "Caída de internet en Puerto Rico: -84% (merit-nt)",
+   "detalle": "Medido por IODA (Georgia Tech) en las últimas 3 h.",
+   "lat": null,
+   "lon": null,
+   "url": "https://ioda.inetintel.cc.gatech.edu/country/PR",
+   "alcance": "familia",
+   "seccion": "pr",
+   "hora_utc": "2026-12-28T14:10:34+00:00"
+  },
   {
    "id": "76bd54867bef",
    "fuente": "Medidor de riesgo",
@@ -3164,42 +3196,11 @@
    "alcance": "global",
    "seccion": "militar",
    "hora_utc": "2026-12-19T18:00:42+00:00"
-  },
-  {
-   "id": "5984d07b0a4c",
-   "fuente": "ADS-B (adsb.lol)",
-   "categoria": "Militar Caribe",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "8 aeronave(s) militar(es) visibles sobre el Caribe (promedio 0)",
-   "detalle": "Solo aeronaves con transpondedor encendido; muchas vuelan sin él.",
-   "lat": null,
-   "lon": null,
-   "url": "https://adsb.lol/?mil",
-   "alcance": "global",
-   "seccion": "militar",
-   "hora_utc": "2026-12-19T17:00:39+00:00"
-  },
-  {
-   "id": "8f1708713fed",
-   "fuente": "ADS-B (adsb.lol)",
-   "categoria": "Militar Caribe",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "7 aeronave(s) militar(es) visibles sobre el Caribe (promedio 0)",
-   "detalle": "Solo aeronaves con transpondedor encendido; muchas vuelan sin él.",
-   "lat": null,
-   "lon": null,
-   "url": "https://adsb.lol/?mil",
-   "alcance": "global",
-   "seccion": "militar",
-   "hora_utc": "2026-12-19T14:10:29+00:00"
   }
  ],
  "ultimo_nivel": 4,
  "mil_caribe": [
   0,
-  0,
   1,
   1,
   0,
@@ -3292,6 +3293,7 @@
   2,
   0,
   1,
+  2,
   2,
   2
  ],
@@ -3385,11 +3387,11 @@
    "desc": "KC-135 (reabastecimiento)",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 26.97,
-   "lon": -81.27,
-   "alt": 19050,
-   "visto_utc": "2026-12-28T14:00+00:00",
-   "dist_pr_km": 1791,
+   "lat": 26.23,
+   "lon": -80.36,
+   "alt": 20000,
+   "visto_utc": "2026-12-28T14:10+00:00",
+   "dist_pr_km": 1673,
    "primera_vez_utc": "2026-12-16T21:50+00:00",
    "trazas": [
     {
@@ -3407,6 +3409,38 @@
      "rumbo": 132.0,
      "nudos": 420.0,
      "alt": 19050
+    },
+    {
+     "lat": 26.23,
+     "lon": -80.36,
+     "t": "2026-12-28T14:10+00:00",
+     "rumbo": 132.0,
+     "nudos": 422.0,
+     "alt": 20000
+    }
+   ]
+  },
+  {
+   "hex": "ae2731",
+   "callsign": "C2706",
+   "tipo": "C27J",
+   "desc": "",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 27.79,
+   "lon": -82.63,
+   "alt": 10825,
+   "visto_utc": "2026-12-28T14:10+00:00",
+   "dist_pr_km": 1953,
+   "primera_vez_utc": "2026-12-16T16:40+00:00",
+   "trazas": [
+    {
+     "lat": 27.79,
+     "lon": -82.63,
+     "t": "2026-12-28T14:10+00:00",
+     "rumbo": 141.96,
+     "nudos": 215.8,
+     "alt": 10825
     }
    ]
   },
@@ -3833,14 +3867,6 @@
    "primera_vez_utc": "2026-12-23T19:20+00:00",
    "trazas": [
     {
-     "lat": 27.9,
-     "lon": -82.43,
-     "t": "2026-12-28T11:10+00:00",
-     "rumbo": 74.0,
-     "nudos": 244.0,
-     "alt": 1425
-    },
-    {
      "lat": 27.31,
      "lon": -81.69,
      "t": "2026-12-28T11:20+00:00",
@@ -3903,16 +3929,7 @@
    "visto_utc": "2026-12-28T11:01+00:00",
    "dist_pr_km": 1500,
    "primera_vez_utc": "2026-12-28T06:20+00:00",
-   "trazas": [
-    {
-     "lat": 27.14,
-     "lon": -77.58,
-     "t": "2026-12-28T11:01+00:00",
-     "rumbo": 357.08,
-     "nudos": 431.6,
-     "alt": 24025
-    }
-   ]
+   "trazas": []
   },
   {
    "hex": "ae574d",
@@ -4212,21 +4229,6 @@
    "visto_utc": "2026-12-27T16:34+00:00",
    "dist_pr_km": 1410,
    "primera_vez_utc": "2026-12-15T18:00+00:00",
-   "trazas": []
-  },
-  {
-   "hex": "ae2731",
-   "callsign": "C2706",
-   "tipo": "C27J",
-   "desc": "",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 27.91,
-   "lon": -82.69,
-   "alt": "ground",
-   "visto_utc": "2026-12-27T16:29+00:00",
-   "dist_pr_km": 1965,
-   "primera_vez_utc": "2026-12-16T16:40+00:00",
    "trazas": []
   },
   {
@@ -7104,7 +7106,6 @@
   6,
   6,
   6,
-  6,
   7,
   7,
   7,
@@ -7175,6 +7176,7 @@
   3,
   3,
   3,
+  4,
   4,
   4,
   4,
@@ -14900,33 +14902,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "51511": {
-   "t": "2026-12-27T14:10+00:00",
-   "alt": 2000,
-   "pasos_90d": 408,
-   "prom_dia": 4.53,
-   "pasos_48h": 8,
-   "min_dia_90d": 82.4,
-   "min_dia_48h": 74.0
-  },
-  "21875": {
-   "t": "2026-12-27T14:10+00:00",
-   "alt": 1026,
-   "pasos_90d": 301,
-   "prom_dia": 3.34,
-   "pasos_48h": 6,
-   "min_dia_90d": 35.9,
-   "min_dia_48h": 34.0
-  },
-  "27663": {
-   "t": "2026-12-27T14:10+00:00",
-   "alt": 19847,
-   "pasos_90d": 91,
-   "prom_dia": 1.01,
-   "pasos_48h": 2,
-   "min_dia_90d": 440.2,
-   "min_dia_48h": 450.0
-  },
   "66988": {
    "t": "2026-12-27T14:20+00:00",
    "alt": 502,
@@ -18742,6 +18717,42 @@
    "pasos_48h": 8,
    "min_dia_90d": 23.7,
    "min_dia_48h": 21.5
+  },
+  "23092": {
+   "t": "2026-12-28T14:10+00:00",
+   "alt": 954,
+   "pasos_90d": 306,
+   "prom_dia": 3.4,
+   "pasos_48h": 6,
+   "min_dia_90d": 33.0,
+   "min_dia_48h": 28.0
+  },
+  "21100": {
+   "t": "2026-12-28T14:10+00:00",
+   "alt": 1474,
+   "pasos_90d": 368,
+   "prom_dia": 4.09,
+   "pasos_48h": 9,
+   "min_dia_90d": 56.7,
+   "min_dia_48h": 54.5
+  },
+  "54374": {
+   "t": "2026-12-28T14:10+00:00",
+   "alt": 502,
+   "pasos_90d": 468,
+   "prom_dia": 5.2,
+   "pasos_48h": 10,
+   "min_dia_90d": 31.0,
+   "min_dia_48h": 32.0
+  },
+  "27663": {
+   "t": "2026-12-28T14:10+00:00",
+   "alt": 19839,
+   "pasos_90d": 91,
+   "prom_dia": 1.01,
+   "pasos_48h": 2,
+   "min_dia_90d": 440.4,
+   "min_dia_48h": 450.0
   }
  },
  "diseno": {
@@ -18749,7 +18760,7 @@
   "fecha": "2026-12-26T19:50+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-28T14:00+00:00",
+  "t": "2026-12-28T14:10+00:00",
   "embalses": {
    "lista": [
     {
@@ -18885,8 +18896,8 @@
      "municipio": "Patillas",
      "principal": true,
      "nivel_m": 62.44,
-     "cambio_24h_m": 0.2,
-     "medido_utc": "2026-12-28T12:45+00:00",
+     "cambio_24h_m": 0.23,
+     "medido_utc": "2026-12-28T13:35+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -18897,9 +18908,9 @@
      "nombre": "Carite",
      "municipio": "Guayama",
      "principal": false,
-     "nivel_m": 543.04,
-     "cambio_24h_m": 0.1,
-     "medido_utc": "2026-12-28T13:15+00:00",
+     "nivel_m": 543.05,
+     "cambio_24h_m": 0.11,
+     "medido_utc": "2026-12-28T13:40+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -18912,7 +18923,7 @@
      "principal": false,
      "nivel_m": 52.63,
      "cambio_24h_m": -0.01,
-     "medido_utc": "2026-12-28T12:30+00:00",
+     "medido_utc": "2026-12-28T13:30+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -19014,8 +19025,8 @@
      "municipio": "Naguabo",
      "principal": false,
      "nivel_m": 28.78,
-     "cambio_24h_m": -0.01,
-     "medido_utc": "2026-12-28T12:30+00:00",
+     "cambio_24h_m": 0.0,
+     "medido_utc": "2026-12-28T13:30+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -19026,9 +19037,9 @@
      "nombre": "Toa Vaca",
      "municipio": "Villalba",
      "principal": false,
-     "nivel_m": 148.1,
+     "nivel_m": 148.11,
      "cambio_24h_m": 0.0,
-     "medido_utc": "2026-12-28T12:15+00:00",
+     "medido_utc": "2026-12-28T13:15+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
