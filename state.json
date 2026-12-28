@@ -3196,7 +3196,6 @@
   0,
   0,
   0,
-  0,
   1,
   0,
   1,
@@ -3274,7 +3273,8 @@
   0,
   1,
   1,
-  1
+  1,
+  0
  ],
  "medidores_base": {
   "telecom": [
@@ -6951,7 +6951,6 @@
   6,
   6,
   6,
-  6,
   7,
   7,
   7,
@@ -7002,6 +7001,7 @@
   8,
   8,
   8,
+  2,
   2,
   2,
   2,
@@ -14432,51 +14432,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "37165": {
-   "t": "2026-12-27T01:10+00:00",
-   "alt": 612,
-   "pasos_90d": 255,
-   "prom_dia": 2.83,
-   "pasos_48h": 5,
-   "min_dia_90d": 19.2,
-   "min_dia_48h": 18.0
-  },
-  "23908": {
-   "t": "2026-12-27T01:10+00:00",
-   "alt": 1740,
-   "pasos_90d": 454,
-   "prom_dia": 5.04,
-   "pasos_48h": 11,
-   "min_dia_90d": 70.1,
-   "min_dia_48h": 75.0
-  },
-  "20682": {
-   "t": "2026-12-27T01:10+00:00",
-   "alt": 1199,
-   "pasos_90d": 386,
-   "prom_dia": 4.29,
-   "pasos_48h": 8,
-   "min_dia_90d": 45.5,
-   "min_dia_48h": 45.0
-  },
-  "16591": {
-   "t": "2026-12-27T01:10+00:00",
-   "alt": 1182,
-   "pasos_90d": 399,
-   "prom_dia": 4.43,
-   "pasos_48h": 9,
-   "min_dia_90d": 46.1,
-   "min_dia_48h": 44.5
-  },
-  "23907": {
-   "t": "2026-12-27T01:10+00:00",
-   "alt": 572,
-   "pasos_90d": 241,
-   "prom_dia": 2.68,
-   "pasos_48h": 6,
-   "min_dia_90d": 18.9,
-   "min_dia_48h": 18.0
-  },
   "41744": {
    "t": "2026-12-27T01:20+00:00",
    "alt": 36181,
@@ -18184,6 +18139,60 @@
    "pasos_48h": 0,
    "min_dia_90d": 1440.0,
    "min_dia_48h": 1440.0
+  },
+  "28113": {
+   "t": "2026-12-28T01:10+00:00",
+   "alt": 19120,
+   "pasos_90d": 135,
+   "prom_dia": 1.5,
+   "pasos_48h": 3,
+   "min_dia_90d": 400.7,
+   "min_dia_48h": 430.0
+  },
+  "20233": {
+   "t": "2026-12-28T01:10+00:00",
+   "alt": 1405,
+   "pasos_90d": 345,
+   "prom_dia": 3.83,
+   "pasos_48h": 7,
+   "min_dia_90d": 51.2,
+   "min_dia_48h": 50.0
+  },
+  "23908": {
+   "t": "2026-12-28T01:10+00:00",
+   "alt": 457,
+   "pasos_90d": 213,
+   "prom_dia": 2.37,
+   "pasos_48h": 6,
+   "min_dia_90d": 14.4,
+   "min_dia_48h": 17.0
+  },
+  "23907": {
+   "t": "2026-12-28T01:10+00:00",
+   "alt": 1578,
+   "pasos_90d": 443,
+   "prom_dia": 4.92,
+   "pasos_48h": 10,
+   "min_dia_90d": 63.3,
+   "min_dia_48h": 66.0
+  },
+  "16591": {
+   "t": "2026-12-28T01:10+00:00",
+   "alt": 687,
+   "pasos_90d": 287,
+   "prom_dia": 3.19,
+   "pasos_48h": 7,
+   "min_dia_90d": 24.1,
+   "min_dia_48h": 27.5
+  },
+  "20682": {
+   "t": "2026-12-28T01:10+00:00",
+   "alt": 1551,
+   "pasos_90d": 447,
+   "prom_dia": 4.97,
+   "pasos_48h": 10,
+   "min_dia_90d": 60.8,
+   "min_dia_48h": 58.5
   }
  },
  "diseno": {
@@ -18191,7 +18200,7 @@
   "fecha": "2026-12-26T19:50+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-28T01:00+00:00",
+  "t": "2026-12-28T01:10+00:00",
   "embalses": {
    "lista": [
     {
@@ -18357,7 +18366,7 @@
      "principal": false,
      "nivel_m": 52.62,
      "cambio_24h_m": -0.04,
-     "medido_utc": "2026-12-27T23:30+00:00",
+     "medido_utc": "2026-12-28T00:30+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -18458,9 +18467,9 @@
      "nombre": "Río Blanco",
      "municipio": "Naguabo",
      "principal": false,
-     "nivel_m": 28.78,
+     "nivel_m": 28.77,
      "cambio_24h_m": -0.03,
-     "medido_utc": "2026-12-27T23:40+00:00",
+     "medido_utc": "2026-12-28T00:30+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -18473,7 +18482,7 @@
      "principal": false,
      "nivel_m": 148.11,
      "cambio_24h_m": -0.0,
-     "medido_utc": "2026-12-27T23:15+00:00",
+     "medido_utc": "2026-12-28T00:15+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
