@@ -208,9 +208,41 @@
   "6416660b6948": "2026-12-28T17:50:37+00:00",
   "e036d4e3c7f4": "2026-12-28T18:00:52+00:00",
   "9459b95751b0": "2026-12-28T18:00:52+00:00",
-  "abd62a9331d0": "2026-12-28T18:00:52+00:00"
+  "abd62a9331d0": "2026-12-28T18:00:52+00:00",
+  "29f6903bd549": "2026-12-28T19:00:47+00:00",
+  "6931a75448f8": "2026-12-28T19:00:47+00:00"
  },
  "historial": [
+  {
+   "id": "6931a75448f8",
+   "fuente": "Energía PR",
+   "categoria": "Energía PR",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "Electricidad en Puerto Rico: Relevos de carga o apagones amplios",
+   "detalle": "¿Tienes luz? LUMA realiza trabajos en cinco municipios",
+   "lat": null,
+   "lon": null,
+   "url": "https://miluma.lumapr.com/outages/outageMap",
+   "alcance": "familia",
+   "seccion": "pr",
+   "hora_utc": "2026-12-28T19:00:47+00:00"
+  },
+  {
+   "id": "29f6903bd549",
+   "fuente": "IODA",
+   "categoria": "Internet",
+   "nivel": 4,
+   "nivel_txt": "CRÍTICO",
+   "titulo": "Caída de internet en Puerto Rico: -80% (merit-nt)",
+   "detalle": "Medido por IODA (Georgia Tech) en las últimas 3 h.",
+   "lat": null,
+   "lon": null,
+   "url": "https://ioda.inetintel.cc.gatech.edu/country/PR",
+   "alcance": "familia",
+   "seccion": "pr",
+   "hora_utc": "2026-12-28T19:00:47+00:00"
+  },
   {
    "id": "abd62a9331d0",
    "fuente": "Medidor de riesgo",
@@ -3180,36 +3212,6 @@
    "alcance": "familia",
    "seccion": "pr",
    "hora_utc": "2026-12-23T05:25:55+00:00"
-  },
-  {
-   "id": "76f2676191ca",
-   "fuente": "Energía PR",
-   "categoria": "Energía PR",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "Electricidad en Puerto Rico: Relevos de carga o apagones amplios",
-   "detalle": "Anthony Cuevas ordena a LUMA Energy sustentar su estimado de gastos de transición de salida",
-   "lat": null,
-   "lon": null,
-   "url": "https://miluma.lumapr.com/outages/outageMap",
-   "alcance": "familia",
-   "seccion": "pr",
-   "hora_utc": "2026-12-23T02:00:40+00:00"
-  },
-  {
-   "id": "5b566f2c751f",
-   "fuente": "IODA",
-   "categoria": "Internet",
-   "nivel": 4,
-   "nivel_txt": "CRÍTICO",
-   "titulo": "Caída de internet en Puerto Rico: -80% (merit-nt)",
-   "detalle": "Medido por IODA (Georgia Tech) en las últimas 3 h.",
-   "lat": null,
-   "lon": null,
-   "url": "https://ioda.inetintel.cc.gatech.edu/country/PR",
-   "alcance": "familia",
-   "seccion": "pr",
-   "hora_utc": "2026-12-23T02:00:40+00:00"
   }
  ],
  "ultimo_nivel": 4,
@@ -3222,7 +3224,6 @@
   0,
   0,
   0,
-  0,
   1,
   1,
   2,
@@ -3307,6 +3308,7 @@
   4,
   3,
   2,
+  1,
   1,
   1,
   1
@@ -3401,11 +3403,11 @@
    "desc": "",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 26.63,
-   "lon": -79.05,
-   "alt": 24650,
-   "visto_utc": "2026-12-28T18:55+00:00",
-   "dist_pr_km": 1584,
+   "lat": 26.45,
+   "lon": -78.49,
+   "alt": 24025,
+   "visto_utc": "2026-12-28T19:00+00:00",
+   "dist_pr_km": 1527,
    "primera_vez_utc": "2026-12-28T05:20+00:00",
    "trazas": [
     {
@@ -3423,6 +3425,14 @@
      "rumbo": 145.0,
      "nudos": 383.0,
      "alt": 24650
+    },
+    {
+     "lat": 26.45,
+     "lon": -78.49,
+     "t": "2026-12-28T19:00+00:00",
+     "rumbo": 154.0,
+     "nudos": 383.0,
+     "alt": 24025
     }
    ]
   },
@@ -4057,14 +4067,6 @@
    "primera_vez_utc": "2026-12-26T04:10+00:00",
    "trazas": [
     {
-     "lat": 26.6,
-     "lon": -79.41,
-     "t": "2026-12-28T16:00+00:00",
-     "rumbo": 93.52,
-     "nudos": 536.0,
-     "alt": 27025
-    },
-    {
      "lat": 26.34,
      "lon": -78.44,
      "t": "2026-12-28T16:30+00:00",
@@ -4104,14 +4106,6 @@
    "dist_pr_km": 1965,
    "primera_vez_utc": "2026-12-16T16:40+00:00",
    "trazas": [
-    {
-     "lat": 25.78,
-     "lon": -81.54,
-     "t": "2026-12-28T16:00+00:00",
-     "rumbo": 327.69,
-     "nudos": 241.4,
-     "alt": 12350
-    },
     {
      "lat": 26.3,
      "lon": -82.0,
@@ -4256,14 +4250,6 @@
    "dist_pr_km": 1505,
    "primera_vez_utc": "2026-12-27T03:10+00:00",
    "trazas": [
-    {
-     "lat": 26.23,
-     "lon": -79.85,
-     "t": "2026-12-28T16:00+00:00",
-     "rumbo": 133.77,
-     "nudos": 324.0,
-     "alt": 18975
-    },
     {
      "lat": 26.44,
      "lon": -78.94,
@@ -6970,6 +6956,20 @@
  ],
  "log_buques": [
   {
+   "id": "a2b581e741d5",
+   "fecha_utc": "2026-12-28T18:58+00:00",
+   "fuente": "USNI Fleet Tracker",
+   "texto": "In the Caribbean Sea USNS Comfort (T-AH 20) departs Naval Station Norfolk on Dec.",
+   "url": "https://news.usni.org/2026/12/28/usni-news-fleet-and-marine-tracker-dec-28-2026"
+  },
+  {
+   "id": "cb7e6bc79d90",
+   "fecha_utc": "2026-12-28T18:58+00:00",
+   "fuente": "USNI Fleet Tracker",
+   "texto": "Comfort is deploying to the U.S. Southern Command area of operations as part of the Continuing Promise 2027 mission.",
+   "url": "https://news.usni.org/2026/12/28/usni-news-fleet-and-marine-tracker-dec-28-2026"
+  },
+  {
    "id": "2923b78da9ca",
    "fecha_utc": "2026-12-26T19:27+00:00",
    "fuente": "Prensa: ABC News",
@@ -7388,7 +7388,6 @@
   8,
   8,
   8,
-  8,
   2,
   2,
   2,
@@ -7487,6 +7486,7 @@
   4,
   4,
   4,
+  3,
   3,
   3,
   3,
@@ -18758,6 +18758,15 @@
    "pasos_48h": 8,
    "min_dia_90d": 17.0,
    "min_dia_48h": 17.0
+  },
+  "43275": {
+   "t": "2026-12-28T19:00+00:00",
+   "alt": 878,
+   "pasos_90d": 316,
+   "prom_dia": 3.51,
+   "pasos_48h": 7,
+   "min_dia_90d": 33.7,
+   "min_dia_48h": 29.0
   }
  },
  "diseno": {
@@ -18765,7 +18774,7 @@
   "fecha": "2026-12-26T19:50+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-28T18:55+00:00",
+  "t": "2026-12-28T19:00+00:00",
   "embalses": {
    "lista": [
     {
