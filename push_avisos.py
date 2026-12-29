@@ -111,6 +111,9 @@ def _historias_pr(d):
     return list(g.values())
 
 
+_REACCION = re.compile(r"preocupaci[oó]n|condena|rechaz|expresa|reacci|lamenta|pide (calma|di[aá]logo)|llama a|subraya|compromiso con la paz|"
+                       r"wall street|bolsa|mercado|d[oó]lar|petr[oó]leo|acciones|an[aá]lisis|escenario|claves|qu[eé] se sabe|por qu[eé]|"
+                       r"divisi[oó]n|divide|opini|editorial|columna|entrevista|niega|desmiente|c[aá]rteles|m[eé]xico descarta", re.I)
 ORDEN_CAT = ["desborde", "seguridad", "observacion", "ajustes", "control", "fuera"]
 _ESCALADA = re.compile(r"atac[aó]|bombarde|invad[ei]|invasi[oó]n (de|a) cuba (comenz|empez|inici)|desembarc|bloqueo naval|cuarentena naval|"
                        r"evacua(ci[oó]n|n) (de la |la )?embajada|declara(ci[oó]n de)? guerra|ataques? (a|contra|sobre) cuba|operaci[oó]n militar (en|contra) cuba (comenz|empez|inici)", re.I)
@@ -195,6 +198,7 @@ def decidir(d, est):
         hh = _hora_pr(h.get("h"))
         if not hh or ahora - hh.astimezone(timezone.utc) > timedelta(hours=2): continue
         if not re.search(r"[áéíóúñ¿¡]|\b(de|la|el|en|los|las|que)\b", h["t"]): continue      # solo titulares en español
+        if _REACCION.search(h["t"]): continue      # reacciones, mercados y análisis: se ven en el panel, no merecen aviso
         fuerte = bool(_ESCALADA.search(h["t"]))
         if noche and not fuerte: continue
         if not fuerte and time.time() - ult < 3600: continue                                # máximo uno por hora
