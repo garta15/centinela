@@ -226,9 +226,41 @@
   "0c588b96dd11": "2026-12-29T01:01:05+00:00",
   "4a8dcd5bfa41": "2026-12-29T01:01:05+00:00",
   "3df8388a1158": "2026-12-29T02:05:26+00:00",
-  "e2c9c745b079": "2026-12-29T02:05:26+00:00"
+  "e2c9c745b079": "2026-12-29T02:05:26+00:00",
+  "cd91f7d37dab": "2026-12-29T03:00:47+00:00",
+  "cfe1fa1ead26": "2026-12-29T03:00:47+00:00"
  },
  "historial": [
+  {
+   "id": "cfe1fa1ead26",
+   "fuente": "Energía PR",
+   "categoria": "Energía PR",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "Electricidad en Puerto Rico: Relevos de carga o apagones amplios",
+   "detalle": "13 municipios pudieran quedarse sin luz este martes por trabajos de LUMA",
+   "lat": null,
+   "lon": null,
+   "url": "https://miluma.lumapr.com/outages/outageMap",
+   "alcance": "familia",
+   "seccion": "pr",
+   "hora_utc": "2026-12-29T03:00:47+00:00"
+  },
+  {
+   "id": "cd91f7d37dab",
+   "fuente": "IODA",
+   "categoria": "Internet",
+   "nivel": 4,
+   "nivel_txt": "CRÍTICO",
+   "titulo": "Caída de internet en Puerto Rico: -84% (merit-nt)",
+   "detalle": "Medido por IODA (Georgia Tech) en las últimas 3 h.",
+   "lat": null,
+   "lon": null,
+   "url": "https://ioda.inetintel.cc.gatech.edu/country/PR",
+   "alcance": "familia",
+   "seccion": "pr",
+   "hora_utc": "2026-12-29T03:00:47+00:00"
+  },
   {
    "id": "e2c9c745b079",
    "fuente": "Energía PR",
@@ -3198,41 +3230,10 @@
    "alcance": "familia",
    "seccion": "pr",
    "hora_utc": "2026-12-24T02:00:44+00:00"
-  },
-  {
-   "id": "737f888fedea",
-   "fuente": "Energía PR",
-   "categoria": "Energía PR",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "Electricidad en Puerto Rico: Relevos de carga o apagones amplios",
-   "detalle": "Avanza la reorganización de la matriz de LUMA Energy con otra empresa canadiense",
-   "lat": null,
-   "lon": null,
-   "url": "https://miluma.lumapr.com/outages/outageMap",
-   "alcance": "familia",
-   "seccion": "pr",
-   "hora_utc": "2026-12-24T01:13:04+00:00"
-  },
-  {
-   "id": "7e37b02bb968",
-   "fuente": "IODA",
-   "categoria": "Internet",
-   "nivel": 4,
-   "nivel_txt": "CRÍTICO",
-   "titulo": "Caída de internet en Puerto Rico: -84% (merit-nt)",
-   "detalle": "Medido por IODA (Georgia Tech) en las últimas 3 h.",
-   "lat": null,
-   "lon": null,
-   "url": "https://ioda.inetintel.cc.gatech.edu/country/PR",
-   "alcance": "familia",
-   "seccion": "pr",
-   "hora_utc": "2026-12-24T01:13:04+00:00"
   }
  ],
  "ultimo_nivel": 4,
  "mil_caribe": [
-  4,
   4,
   3,
   3,
@@ -3327,6 +3328,7 @@
   1,
   1,
   1,
+  3,
   3
  ],
  "medidores_base": {
@@ -3419,21 +3421,13 @@
    "desc": "KC-135 (reabastecimiento)",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 18.82,
-   "lon": -75.73,
-   "alt": 24000,
-   "visto_utc": "2026-12-29T02:50+00:00",
-   "dist_pr_km": 965,
+   "lat": 18.75,
+   "lon": -75.37,
+   "alt": 23975,
+   "visto_utc": "2026-12-29T03:00+00:00",
+   "dist_pr_km": 927,
    "primera_vez_utc": "2026-12-26T02:40+00:00",
    "trazas": [
-    {
-     "lat": 18.82,
-     "lon": -75.34,
-     "t": "2026-12-29T02:10+00:00",
-     "rumbo": 270.0,
-     "nudos": 439.0,
-     "alt": 24000
-    },
     {
      "lat": 18.75,
      "lon": -75.99,
@@ -3473,6 +3467,62 @@
      "rumbo": 267.61,
      "nudos": 432.4,
      "alt": 24000
+    },
+    {
+     "lat": 18.75,
+     "lon": -75.37,
+     "t": "2026-12-29T03:00+00:00",
+     "rumbo": 316.59,
+     "nudos": 432.2,
+     "alt": 23975
+    }
+   ]
+  },
+  {
+   "hex": "ae596e",
+   "callsign": "13-5785",
+   "tipo": "C30J",
+   "desc": "",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 26.22,
+   "lon": -81.99,
+   "alt": 20000,
+   "visto_utc": "2026-12-29T03:00+00:00",
+   "dist_pr_km": 1815,
+   "primera_vez_utc": "2026-12-26T15:00+00:00",
+   "trazas": [
+    {
+     "lat": 26.22,
+     "lon": -81.99,
+     "t": "2026-12-29T03:00+00:00",
+     "rumbo": 340.0,
+     "nudos": 300.0,
+     "alt": 20000
+    }
+   ]
+  },
+  {
+   "hex": "ae0384",
+   "callsign": "59-1458",
+   "tipo": "K35R",
+   "desc": "KC-135 (reabastecimiento)",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 27.85,
+   "lon": -82.13,
+   "alt": 8375,
+   "visto_utc": "2026-12-29T03:00+00:00",
+   "dist_pr_km": 1914,
+   "primera_vez_utc": "2026-12-26T18:00+00:00",
+   "trazas": [
+    {
+     "lat": 27.85,
+     "lon": -82.13,
+     "t": "2026-12-29T03:00+00:00",
+     "rumbo": 121.0,
+     "nudos": 296.0,
+     "alt": 8375
     }
    ]
   },
@@ -3658,14 +3708,6 @@
    "dist_pr_km": 1645,
    "primera_vez_utc": "2026-12-27T14:10+00:00",
    "trazas": [
-    {
-     "lat": 25.9,
-     "lon": -80.25,
-     "t": "2026-12-29T00:00+00:00",
-     "rumbo": 87.83,
-     "nudos": 79.1,
-     "alt": 400
-    },
     {
      "lat": 26.0,
      "lon": -80.05,
@@ -4107,14 +4149,6 @@
    "primera_vez_utc": "2026-12-29T00:00+00:00",
    "trazas": [
     {
-     "lat": 27.32,
-     "lon": -80.27,
-     "t": "2026-12-29T00:00+00:00",
-     "rumbo": 156.33,
-     "nudos": 256.6,
-     "alt": 6925
-    },
-    {
      "lat": 26.72,
      "lon": -80.28,
      "t": "2026-12-29T00:10+00:00",
@@ -4161,16 +4195,7 @@
    "visto_utc": "2026-12-29T00:00+00:00",
    "dist_pr_km": 1415,
    "primera_vez_utc": "2026-12-28T23:10+00:00",
-   "trazas": [
-    {
-     "lat": 25.36,
-     "lon": -77.95,
-     "t": "2026-12-29T00:00+00:00",
-     "rumbo": 126.26,
-     "nudos": 470.0,
-     "alt": 31000
-    }
-   ]
+   "trazas": []
   },
   {
    "hex": "af9e2a",
@@ -4260,21 +4285,6 @@
    "visto_utc": "2026-12-28T22:10+00:00",
    "dist_pr_km": 1948,
    "primera_vez_utc": "2026-12-26T02:30+00:00",
-   "trazas": []
-  },
-  {
-   "hex": "ae596e",
-   "callsign": "KING16",
-   "tipo": "C30J",
-   "desc": "",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 25.48,
-   "lon": -81.72,
-   "alt": 13175,
-   "visto_utc": "2026-12-28T22:10+00:00",
-   "dist_pr_km": 1756,
-   "primera_vez_utc": "2026-12-26T15:00+00:00",
    "trazas": []
   },
   {
@@ -5025,21 +5035,6 @@
    "visto_utc": "2026-12-26T18:20+00:00",
    "dist_pr_km": 35,
    "primera_vez_utc": "2026-12-26T16:50+00:00",
-   "trazas": []
-  },
-  {
-   "hex": "ae0384",
-   "callsign": "FIAT65",
-   "tipo": "K35R",
-   "desc": "KC-135 (reabastecimiento)",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 27.67,
-   "lon": -82.61,
-   "alt": 1175,
-   "visto_utc": "2026-12-26T18:00+00:00",
-   "dist_pr_km": 1945,
-   "primera_vez_utc": "2026-12-26T18:00+00:00",
    "trazas": []
   },
   {
@@ -7339,7 +7334,6 @@
   4,
   4,
   4,
-  4,
   3,
   3,
   3,
@@ -7391,6 +7385,7 @@
   3,
   3,
   3,
+  1,
   1,
   1,
   1,
@@ -14451,15 +14446,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "A0176": {
-   "t": "2026-12-28T03:00+00:00",
-   "alt": 1160,
-   "pasos_90d": 363,
-   "prom_dia": 4.03,
-   "pasos_48h": 8,
-   "min_dia_90d": 46.6,
-   "min_dia_48h": 49.5
-  },
   "21930": {
    "t": "2026-12-28T03:10+00:00",
    "alt": 21428,
@@ -18165,7 +18151,7 @@
   "fecha": "2026-12-28T21:25+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-29T02:50+00:00",
+  "t": "2026-12-29T03:00+00:00",
   "embalses": {
    "lista": [
     {
