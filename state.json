@@ -3238,7 +3238,6 @@
  ],
  "ultimo_nivel": 4,
  "mil_caribe": [
-  5,
   6,
   2,
   4,
@@ -3333,7 +3332,8 @@
   2,
   2,
   2,
-  2
+  2,
+  3
  ],
  "medidores_base": {
   "telecom": [
@@ -3425,21 +3425,13 @@
    "desc": "",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 26.15,
-   "lon": -78.53,
+   "lat": 26.56,
+   "lon": -78.87,
    "alt": 24000,
-   "visto_utc": "2026-12-29T07:50+00:00",
-   "dist_pr_km": 1511,
+   "visto_utc": "2026-12-29T08:00+00:00",
+   "dist_pr_km": 1564,
    "primera_vez_utc": "2026-12-28T06:40+00:00",
    "trazas": [
-    {
-     "lat": 26.68,
-     "lon": -79.14,
-     "t": "2026-12-29T07:05+00:00",
-     "rumbo": 90.0,
-     "nudos": 526.0,
-     "alt": 27000
-    },
     {
      "lat": 26.36,
      "lon": -78.6,
@@ -3479,6 +3471,62 @@
      "rumbo": 167.0,
      "nudos": 333.0,
      "alt": 24000
+    },
+    {
+     "lat": 26.56,
+     "lon": -78.87,
+     "t": "2026-12-29T08:00+00:00",
+     "rumbo": 220.0,
+     "nudos": 318.0,
+     "alt": 24000
+    }
+   ]
+  },
+  {
+   "hex": "ae67c0",
+   "callsign": "BLKCAT6",
+   "tipo": "P8",
+   "desc": "P-8 Poseidon (patrulla marítima)",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 27.62,
+   "lon": -83.57,
+   "alt": 48000,
+   "visto_utc": "2026-12-29T08:00+00:00",
+   "dist_pr_km": 2026,
+   "primera_vez_utc": "2026-12-28T19:30+00:00",
+   "trazas": [
+    {
+     "lat": 27.62,
+     "lon": -83.57,
+     "t": "2026-12-29T08:00+00:00",
+     "rumbo": 19.0,
+     "nudos": 346.0,
+     "alt": 48000
+    }
+   ]
+  },
+  {
+   "hex": "ae058d",
+   "callsign": "58-0016",
+   "tipo": "K35R",
+   "desc": "KC-135 (reabastecimiento)",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 27.93,
+   "lon": -82.42,
+   "alt": 2250,
+   "visto_utc": "2026-12-29T08:00+00:00",
+   "dist_pr_km": 1943,
+   "primera_vez_utc": "2026-12-26T06:50+00:00",
+   "trazas": [
+    {
+     "lat": 27.93,
+     "lon": -82.42,
+     "t": "2026-12-29T08:00+00:00",
+     "rumbo": 93.0,
+     "nudos": 253.0,
+     "alt": 2250
     }
    ]
   },
@@ -4257,21 +4305,6 @@
    "trazas": []
   },
   {
-   "hex": "ae67c0",
-   "callsign": "BLKCAT6",
-   "tipo": "P8",
-   "desc": "P-8 Poseidon (patrulla marítima)",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 27.73,
-   "lon": -84.16,
-   "alt": 46975,
-   "visto_utc": "2026-12-28T19:40+00:00",
-   "dist_pr_km": 2082,
-   "primera_vez_utc": "2026-12-28T19:30+00:00",
-   "trazas": []
-  },
-  {
    "hex": "ae0506",
    "callsign": "61-0293",
    "tipo": "K35R",
@@ -4314,21 +4347,6 @@
    "visto_utc": "2026-12-28T18:20+00:00",
    "dist_pr_km": 1948,
    "primera_vez_utc": "2026-12-23T19:20+00:00",
-   "trazas": []
-  },
-  {
-   "hex": "ae058d",
-   "callsign": "58-0016",
-   "tipo": "K35R",
-   "desc": "KC-135 (reabastecimiento)",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 27.86,
-   "lon": -82.51,
-   "alt": "ground",
-   "visto_utc": "2026-12-28T18:10+00:00",
-   "dist_pr_km": 1947,
-   "primera_vez_utc": "2026-12-26T06:50+00:00",
    "trazas": []
   },
   {
@@ -7094,7 +7112,6 @@
   4,
   4,
   4,
-  4,
   3,
   3,
   3,
@@ -7188,6 +7205,7 @@
   1,
   2,
   2,
+  1,
   1,
   1,
   1,
@@ -14236,15 +14254,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "68196": {
-   "t": "2026-12-28T07:56+00:00",
-   "alt": 961,
-   "pasos_90d": 713,
-   "prom_dia": 7.92,
-   "pasos_48h": 16,
-   "min_dia_90d": 69.8,
-   "min_dia_48h": 70.5
-  },
   "21902": {
    "t": "2026-12-28T08:10+00:00",
    "alt": 996,
@@ -17925,6 +17934,33 @@
    "pasos_48h": 10,
    "min_dia_90d": 65.7,
    "min_dia_48h": 66.5
+  },
+  "39763": {
+   "t": "2026-12-29T08:00+00:00",
+   "alt": 1483,
+   "pasos_90d": 353,
+   "prom_dia": 3.92,
+   "pasos_48h": 8,
+   "min_dia_90d": 54.6,
+   "min_dia_48h": 57.5
+  },
+  "40275": {
+   "t": "2026-12-29T08:00+00:00",
+   "alt": 1212,
+   "pasos_90d": 349,
+   "prom_dia": 3.88,
+   "pasos_48h": 8,
+   "min_dia_90d": 44.3,
+   "min_dia_48h": 41.5
+  },
+  "18025": {
+   "t": "2026-12-29T08:00+00:00",
+   "alt": 647,
+   "pasos_90d": 270,
+   "prom_dia": 3.0,
+   "pasos_48h": 7,
+   "min_dia_90d": 22.0,
+   "min_dia_48h": 25.0
   }
  },
  "diseno": {
@@ -17932,7 +17968,7 @@
   "fecha": "2026-12-28T21:25+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-29T07:50+00:00",
+  "t": "2026-12-29T08:00+00:00",
   "embalses": {
    "lista": [
     {
