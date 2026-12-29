@@ -3380,8 +3380,13 @@ def conflicto_cuba():
                          "Puerto Rico en riesgo: " + ("amenazas o ataques que nombran a Puerto Rico" if contra_pr else "Cuba o sus aliados responden militarmente") + " tras el ataque de EE. UU. a Cuba",
                          ej[1][:200], url=ej[3], clave="conflicto-cuba", alcance="pr", seccion="militar"))
     else:
-        ej = sorted(golpe, key=lambda n: (bool(re.search(r"[áéíóúñ]|\b(de|la|el|en)\b", n[1])), n[0]))[-1] if golpe else None
-        out.append(senal("Conflicto EE. UU.–Cuba", "Militar", 3,
+        ej = sorted(golpe, key=lambda n: (not _RX_REACCION.search(n[1]) and bool(re.search(r"bombarde|ataca|atac[oó]|ataques? (a|contra|de)|misil|ofensiva militar|strikes? on|bombs?|bombing", n[1], re.I)) and not re.search(r"chef|experiencia|libr(ar|a)la|dictadura|lleg[oó]|respald|apoy", n[1], re.I), bool(re.search(r"[áéíóúñ]|\b(de|la|el|en)\b", n[1])), n[0]))[-1] if golpe else None
+        # Decisión editorial de Alerta PR: Nivel 4 mientras dure el seguimiento prioritario, por la tensión en el Caribe
+        n_ed = 4 if NOW < SEG_HASTA else 3
+        out.append(senal("Conflicto EE. UU.–Cuba", "Militar", n_ed,
+                         (f"Tensión en el Caribe por el ataque de EE. UU. a Cuba: {len(medios) or guardado.get('medios', 0)} medios confirman ataques en las últimas 72 h. "
+                          "Puerto Rico tiene bases de EE. UU. activas (Roosevelt Roads). Nivel 4 por decisión editorial de Alerta PR; hasta ahora ningún medio reporta amenazas contra Puerto Rico")
+                         if n_ed == 4 else
                          f"Conflicto militar EE. UU.–Cuba en curso: {len(medios) or guardado.get('medios', 0)} medios confirman ataques en las últimas 72 h. Puerto Rico tiene bases de EE. UU. activas (Roosevelt Roads)",
                          ej[1][:200] if ej else "", url=ej[3] if ej else "", clave="conflicto-cuba", alcance="pr", seccion="militar"))
     print(f"✓ Conflicto EE. UU.–Cuba: nivel {out[0]['nivel']} ({len(medios)} medios con ataques, {len(repres)} de represalia, {len(contra_pr)} nombran a PR)")
