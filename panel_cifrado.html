@@ -1077,7 +1077,7 @@ function seguimientoHTML(d){const S=d.seguimiento||{},C=S.cuba,E=S.embalses,T=S.
       <div class="scn"><span><b>${t.medios}</b> medios lo publican</span><span>Hasta ${esc(segHora(t.hasta))}</span></div><ul><li>${esc(t.titulo)}</li></ul></button>`});
   if(C){const av=(C.aviones||[]).length;
     h+=`<button type="button" class="segc" onclick="verSegCuba()"><div class="sct">${ic("escudo")} ${esc(C.titulo)}</div>
-      <div class="scn"><span><b>${C.noticias_24h}</b> noticias en 24 h</span><span><b>${C.medios_24h}</b> medios</span>${C.movimiento_24h?`<span class="mov"><b>${C.movimiento_24h}</b> de movimiento militar</span>`:""}<span><b>${av}</b> avión${av===1?"":"es"} militar${av===1?"":"es"} cerca</span></div>
+      <div class="scn"><span><b>${C.noticias_24h}</b> noticias en 24 h</span><span><b>${C.medios_24h}</b> medios</span>${C.movimiento_24h?`<span class="mov"><b>${C.movimiento_24h}</b> de movimiento militar</span>`:""}<span><b>${av}</b> ${av===1?"avión militar":"aviones militares"} cerca</span></div>
       <ul>${(C.historias||[]).slice(0,3).map(x=>`<li${x.g===2?' class="mov"':""}>${esc(x.t)}<small>${esc(segHora(x.h))}${x.m>1?` · ${x.m} medios`:""}</small></li>`).join("")}</ul></button>`}
   if(E&&(E.criticos||[]).length){const f=E.criticos[0];
     const linea=x=>`${esc(x.nombre)}: <b>${Number(x.nivel_m).toFixed(2)} m</b>, ${esc(x.categoria_txt)}${x.cambio_24h_m?` · ${x.cambio_24h_m<0?"bajó":"subió"} ${Math.abs(x.cambio_24h_m*100).toFixed(0)} cm en 24 h`:""}`;

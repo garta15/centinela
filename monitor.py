@@ -3275,6 +3275,11 @@ _RX_CUBA_MOV = re.compile(r"despliegue|deploy|buques?|warships?|destructor|destr
                           r"evacua|embajada|embassy|ejercicios|exercises|drill|sobrevuel|aviones|aircraft|fighter|cazas|submarin|"
                           r"misil|missile|movilizaci|mobiliz|alerta|alert|guardacostas|coast guard|espacio a[eé]reo|airspace", re.I)
 CUBA_CAJA = (19.3, 24.8, -86.0, -73.0)
+# reacciones, mercados y análisis: hablan del ataque pero no son movimiento militar
+_RX_REACCION = re.compile(r"preocupaci[oó]n|condena|rechaz|expresa|reacci|lamenta|pide (calma|di[aá]logo)|llama a|subraya|compromiso con la paz|"
+                          r"wall street|bolsa|mercado|d[oó]lar|petr[oó]leo|acciones|an[aá]lisis|escenario|claves|qu[eé] se sabe|por qu[eé]|"
+                          r"divisi[oó]n|divide|opini|editorial|columna|entrevista|c[aá]rteles|concerns?|condemn|reacts?|markets?|stocks|analysis|explainer|"
+                          r"what we know|opinion|protest|manifiest", re.I)
 # Hasta cuándo son prioridad los temas fijos (lo pidió el dueño): 1 de enero de 2027, 10:30 pm hora de PR
 SEG_HASTA = datetime(2027, 1, 2, 2, 30, tzinfo=timezone.utc)
 # Algo mucho más fuerte sube a prioridad temporal: 3 horas, o 4 si es muy grave
@@ -3478,7 +3483,7 @@ def seguimiento():
     hs = []
     for n in sorted(notas, key=lambda n: n["t"]):
         if not _RX_CUBA.search(n["tit"]) or _V_NO.search(n["tit"]): continue
-        g = 2 if (_V_GRAVE.search(n["tit"]) or _RX_CUBA_MOV.search(n["tit"])) else 1
+        g = 2 if (_V_GRAVE.search(n["tit"]) or _RX_CUBA_MOV.search(n["tit"])) and not _RX_REACCION.search(n["tit"]) else 1
         tk = geo_pr._tokens(n["tit"]); es = n["medio"] in _V_ES or n["medio"] in {"DW Español", "France 24", "RT en Español", "Al Jazeera"} and bool(re.search(r"[áéíóúñ¿]| de | la | el ", n["tit"]))
         for h in hs:
             if len(tk & h["tk"]) / max(1, len(tk | h["tk"])) >= 0.3:
