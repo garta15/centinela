@@ -3334,12 +3334,19 @@ def _temporales(geo_pr):
 #  · ALTO (3) mientras haya ataques confirmados por varios medios en las últimas 72 h.
 #  · CRÍTICO (4) si Cuba o sus aliados responden contra objetivos de EE. UU., o si hay amenazas o ataques que nombran a Puerto Rico.
 _RX_GOLPE = re.compile(r"(ataque|ataca|atac[oó]|bombarde|strikes?|struck|attack|missiles? (on|at)|ofensiva|operaci[oó]n militar)", re.I)
-_RX_REPRESALIA = re.compile(r"(cuba|cuban[oa]s?|habana|havana|rusia|russia|ir[aá]n|venezuela|china)\W+(\w+\W+){0,6}?"
-                            r"(responde militarmente|contraataca|counterattack|retaliat|represalia (militar|armada)|lanza (misiles|drones)|fires? missiles|"
-                            r"launch(es|ed)? (missiles|drones)|ataca (a |la )?(base|buque|guant[aá]namo|puerto rico|florida))", re.I)
-_RX_PR_BLANCO = re.compile(r"(puerto rico|roosevelt roads|ceiba|ramey|aguadilla|base muñiz|fort buchanan)\W+(\w+\W+){0,8}?"
-                           r"(amenaza|blanco|objetivo militar|target|ataque|attack|threat|represalia|evacua|alerta)|"
-                           r"(amenaza|amenaz[oó]|threaten(s|ed)?|apunta|atacar[aá]n?)\W+(\w+\W+){0,6}?(a )?(puerto rico|roosevelt roads)", re.I)
+_RX_REPRESALIA = re.compile(r"\b(cuba|cuban|cuban[oa]s?|la habana|havana|rusia|russia|ir[aá]n|venezuela)\b\W+(\w+\W+){0,5}?"
+                            r"(contraatac[aó]|counterattack(ed|s)|retaliated|retaliates with|respondi[oó] con (misiles|drones|un ataque)|"
+                            r"lanz[oó] (misiles|drones|cohetes)|fired (missiles|rockets|drones)|launched (missiles|rockets|drones)|"
+                            r"atac[oó] (la |una |el )?(base|buque|destructor|guant[aá]namo|florida|cayo hueso|key west|puerto rico)|"
+                            r"(struck|attacked|hit) (a |the )?(u\.?s\.? )?(base|ship|warship|destroyer|guant[aá]namo|florida|key west|puerto rico))", re.I)
+# Solo ataques o amenazas dirigidos A Puerto Rico; no protestas, marchas ni opiniones dentro de Puerto Rico
+_RX_PR_BLANCO = re.compile(r"(atac(ar|a|ó|an|aron)|ataque (a|contra)|bombarde\w*|misil(es)? (hacia|contra|sobre)|amenaz\w*( con atacar)?|"
+                           r"(attack(s|ed)?|strike(s)?|threaten(s|ed)?( to attack)?|missiles? (at|toward|on)))\s+(a |la |el |to )?"
+                           r"(puerto rico|roosevelt roads|ceiba|ramey|aguadilla|fort buchanan|base muñiz)|"
+                           r"(puerto rico|roosevelt roads)\W+(\w+\W+){0,4}?(es|ser[aá]|ser[ií]a|como|is|as|becomes?|would be)\W+(un |una |a )?(blanco|objetivo militar|target)", re.I)
+_RX_NO_PR = re.compile(r"\?|manifiest|protest|marcha|rechaz|condena|opini|an[aá]lisis|analysis|explainer|qu[eé] (pasar|significa)|podr[ií]a|could|might", re.I)
+_RX_NO_HECHO = re.compile(r"\?|podr[ií]a|could|would|might|si (cuba|ee|estados)|ability to|capacidad de|warn|advierte|amenaza con|"
+                          r"manifiest|protest|marcha|rechaz|condena|opini|an[aá]lisis|analysis|explainer|qu[eé] (pasar|significa)", re.I)
 
 def conflicto_cuba():
     lim = NOW - timedelta(hours=72)
@@ -3357,10 +3364,12 @@ def conflicto_cuba():
         ESTADO_REF["conflicto_cuba"] = guardado
     if not guardado.get("ultimo") or NOW - datetime.fromisoformat(guardado["ultimo"]) > timedelta(hours=72):
         return []
-    repres = [n for n in notas if _RX_REPRESALIA.search(n[1])]
-    contra_pr = [n for n in notas if _RX_PR_BLANCO.search(n[1])]
+    lim24 = NOW - timedelta(hours=24)
+    repres = [n for n in notas if n[0] >= lim24 and _RX_REPRESALIA.search(n[1]) and not _RX_NO_HECHO.search(n[1])]
+    contra_pr = [n for n in notas if n[0] >= lim24 and _RX_PR_BLANCO.search(n[1]) and not _RX_NO_PR.search(n[1])]
     out = []
-    if len({n[2] for n in repres}) >= 2 or len({n[2] for n in contra_pr}) >= 2:
+    # CRÍTICO solo con hechos (no análisis, advertencias ni protestas) confirmados por 3 medios distintos en 24 h
+    if len({n[2] for n in repres}) >= 3 or len({n[2] for n in contra_pr}) >= 3:
         ej = sorted(contra_pr or repres, key=lambda n: n[0])[-1]
         out.append(senal("Conflicto EE. UU.–Cuba", "Militar", 4,
                          "Puerto Rico en riesgo: " + ("amenazas o ataques que nombran a Puerto Rico" if contra_pr else "Cuba o sus aliados responden militarmente") + " tras el ataque de EE. UU. a Cuba",
