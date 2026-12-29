@@ -926,7 +926,7 @@ function pintarTiempo(){const r=((D||{}).clima||{}).resumen||{},el=document.getE
 function segHora(iso){try{return new Date(iso).toLocaleString(LOC||"es-PR",{weekday:"short",hour:"numeric",minute:"2-digit"})}catch(e){return""}}
 function verTemp(){const T=(D&&D.seguimiento||{}).temporales||[];if(!T.length)return;
   abrir(T.map(t=>`<h3 id="htit">Prioridad temporal <span class="met">· ${t.medios} medios · hasta ${esc(segHora(t.hasta))}</span></h3><ul class="segl">${(t.historias||[]).map(x=>`<li>${x.u?`<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a>`:esc(x.t)}<small>${esc(x.medio)} · ${esc(segHora(x.h))}</small></li>`).join("")}</ul>`).join(""))}
-function verCuba(){const C=(D&&D.seguimiento||{}).cuba;if(!C)return;volar(MOVIL?11.5:21.6,-79.5,MOVIL?1.25:.85);const av=C.aviones||[];
+function verCuba(){const C=(D&&D.seguimiento||{}).cuba;if(!C)return;volar(MOVIL?7.5:21.6,-79.5,MOVIL?.9:.85);const av=C.aviones||[];
   abrir(`<h3 id="htit">Cuba y EE. UU. <span class="met">· seguimiento prioritario</span></h3>
   <p class="met">${C.noticias_24h} noticias en 24 h de ${C.medios_24h} medios${C.movimiento_24h?` · <span style="color:#FF8A3D">${C.movimiento_24h} hablan de movimiento militar</span>`:""} · ${av.length} ${av.length===1?"avión militar":"aviones militares"} cerca de la isla (6 h)</p>
   ${av.length?`<ul class="segl">${av.map(a=>`<li>${esc(a.callsign)} · ${esc(a.tipo||"tipo desconocido")}${a.pais?` · ${esc(a.pais)}`:""}<small>Visto ${esc(segHora(a.visto_utc))}</small></li>`).join("")}</ul>`:`<p class="met">No se ve ningún avión militar cerca ahora. Muchos apagan el transpondedor: no verlos no quiere decir que no estén.</p>`}
