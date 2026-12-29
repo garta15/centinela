@@ -230,9 +230,41 @@
   "cd91f7d37dab": "2026-12-29T03:00:47+00:00",
   "cfe1fa1ead26": "2026-12-29T03:00:47+00:00",
   "7f006430a380": "2026-12-29T04:00:43+00:00",
-  "f23b4dd04a51": "2026-12-29T04:00:43+00:00"
+  "f23b4dd04a51": "2026-12-29T04:00:43+00:00",
+  "c692724e0611": "2026-12-29T05:00:45+00:00",
+  "2ef5e9a61510": "2026-12-29T05:00:45+00:00"
  },
  "historial": [
+  {
+   "id": "2ef5e9a61510",
+   "fuente": "Energía PR",
+   "categoria": "Energía PR",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "Electricidad en Puerto Rico: Relevos de carga o apagones amplios",
+   "detalle": "La salida de LUMA y la quiebra: los retos que enfrentará Jaime López al regresar a la AEE",
+   "lat": null,
+   "lon": null,
+   "url": "https://miluma.lumapr.com/outages/outageMap",
+   "alcance": "familia",
+   "seccion": "pr",
+   "hora_utc": "2026-12-29T05:00:45+00:00"
+  },
+  {
+   "id": "c692724e0611",
+   "fuente": "IODA",
+   "categoria": "Internet",
+   "nivel": 4,
+   "nivel_txt": "CRÍTICO",
+   "titulo": "Caída de internet en Puerto Rico: -80% (merit-nt)",
+   "detalle": "Medido por IODA (Georgia Tech) en las últimas 3 h.",
+   "lat": null,
+   "lon": null,
+   "url": "https://ioda.inetintel.cc.gatech.edu/country/PR",
+   "alcance": "familia",
+   "seccion": "pr",
+   "hora_utc": "2026-12-29T05:00:45+00:00"
+  },
   {
    "id": "f23b4dd04a51",
    "fuente": "Energía PR",
@@ -3202,41 +3234,10 @@
    "alcance": "familia",
    "seccion": "eeuu",
    "hora_utc": "2026-12-24T04:11:45+00:00"
-  },
-  {
-   "id": "910e6b171b90",
-   "fuente": "Energía PR",
-   "categoria": "Energía PR",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "Electricidad en Puerto Rico: Relevos de carga o apagones amplios",
-   "detalle": "Avanza la reorganización de la matriz de LUMA Energy con otra empresa canadiense",
-   "lat": null,
-   "lon": null,
-   "url": "https://miluma.lumapr.com/outages/outageMap",
-   "alcance": "familia",
-   "seccion": "pr",
-   "hora_utc": "2026-12-24T03:05:37+00:00"
-  },
-  {
-   "id": "16ad5a353ebc",
-   "fuente": "IODA",
-   "categoria": "Internet",
-   "nivel": 4,
-   "nivel_txt": "CRÍTICO",
-   "titulo": "Caída de internet en Puerto Rico: -84% (merit-nt)",
-   "detalle": "Medido por IODA (Georgia Tech) en las últimas 3 h.",
-   "lat": null,
-   "lon": null,
-   "url": "https://ioda.inetintel.cc.gatech.edu/country/PR",
-   "alcance": "familia",
-   "seccion": "pr",
-   "hora_utc": "2026-12-24T03:05:37+00:00"
   }
  ],
  "ultimo_nivel": 4,
  "mil_caribe": [
-  0,
   1,
   2,
   2,
@@ -3331,7 +3332,8 @@
   3,
   4,
   1,
-  1
+  1,
+  0
  ],
  "medidores_base": {
   "telecom": [
@@ -3558,14 +3560,6 @@
    "dist_pr_km": 1938,
    "primera_vez_utc": "2026-12-15T10:20+00:00",
    "trazas": [
-    {
-     "lat": 27.85,
-     "lon": -82.5,
-     "t": "2026-12-29T01:59+00:00",
-     "rumbo": null,
-     "nudos": 0.0,
-     "alt": "ground"
-    },
     {
      "lat": 27.85,
      "lon": -82.5,
@@ -7161,7 +7155,6 @@
   4,
   4,
   4,
-  4,
   3,
   3,
   3,
@@ -7213,6 +7206,7 @@
   3,
   3,
   3,
+  1,
   1,
   1,
   1,
@@ -14285,42 +14279,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "39239": {
-   "t": "2026-12-28T05:00+00:00",
-   "alt": 765,
-   "pasos_90d": 288,
-   "prom_dia": 3.2,
-   "pasos_48h": 7,
-   "min_dia_90d": 28.5,
-   "min_dia_48h": 29.5
-  },
-  "19458": {
-   "t": "2026-12-28T05:00+00:00",
-   "alt": 11467,
-   "pasos_90d": 91,
-   "prom_dia": 1.01,
-   "pasos_48h": 2,
-   "min_dia_90d": 701.9,
-   "min_dia_48h": 702.5
-  },
-  "16624": {
-   "t": "2026-12-28T05:00+00:00",
-   "alt": 1244,
-   "pasos_90d": 396,
-   "prom_dia": 4.4,
-   "pasos_48h": 8,
-   "min_dia_90d": 48.6,
-   "min_dia_48h": 47.5
-  },
-  "67588": {
-   "t": "2026-12-28T05:00+00:00",
-   "alt": 20228,
-   "pasos_90d": 91,
-   "prom_dia": 1.01,
-   "pasos_48h": 2,
-   "min_dia_90d": 363.4,
-   "min_dia_48h": 365.0
-  },
   "58559": {
    "t": "2026-12-28T05:10+00:00",
    "alt": 529,
@@ -17920,6 +17878,51 @@
    "pasos_48h": 7,
    "min_dia_90d": 52.0,
    "min_dia_48h": 50.0
+  },
+  "26564": {
+   "t": "2026-12-29T05:00+00:00",
+   "alt": 19139,
+   "pasos_90d": 137,
+   "prom_dia": 1.52,
+   "pasos_48h": 5,
+   "min_dia_90d": 401.2,
+   "min_dia_48h": 407.5
+  },
+  "19458": {
+   "t": "2026-12-29T05:00+00:00",
+   "alt": 10472,
+   "pasos_90d": 91,
+   "prom_dia": 1.01,
+   "pasos_48h": 2,
+   "min_dia_90d": 701.3,
+   "min_dia_48h": 700.0
+  },
+  "67588": {
+   "t": "2026-12-29T05:00+00:00",
+   "alt": 20230,
+   "pasos_90d": 91,
+   "prom_dia": 1.01,
+   "pasos_48h": 2,
+   "min_dia_90d": 363.4,
+   "min_dia_48h": 365.0
+  },
+  "27704": {
+   "t": "2026-12-29T05:00+00:00",
+   "alt": 21038,
+   "pasos_90d": 107,
+   "prom_dia": 1.19,
+   "pasos_48h": 2,
+   "min_dia_90d": 432.4,
+   "min_dia_48h": 320.0
+  },
+  "21930": {
+   "t": "2026-12-29T05:00+00:00",
+   "alt": 21437,
+   "pasos_90d": 104,
+   "prom_dia": 1.16,
+   "pasos_48h": 2,
+   "min_dia_90d": 429.9,
+   "min_dia_48h": 275.0
   }
  },
  "diseno": {
@@ -17927,7 +17930,7 @@
   "fecha": "2026-12-28T21:25+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-29T04:50+00:00",
+  "t": "2026-12-29T05:00+00:00",
   "embalses": {
    "lista": [
     {
