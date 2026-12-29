@@ -3236,7 +3236,6 @@
  ],
  "ultimo_nivel": 4,
  "mil_caribe": [
-  4,
   1,
   1,
   0,
@@ -3331,6 +3330,7 @@
   5,
   3,
   1,
+  1,
   1
  ],
  "medidores_base": {
@@ -3423,11 +3423,11 @@
    "desc": "KC-135 (reabastecimiento)",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 26.31,
-   "lon": -80.65,
+   "lat": 25.88,
+   "lon": -79.88,
    "alt": 19000,
-   "visto_utc": "2026-12-29T19:40+00:00",
-   "dist_pr_km": 1702,
+   "visto_utc": "2026-12-29T19:50+00:00",
+   "dist_pr_km": 1612,
    "primera_vez_utc": "2026-12-19T00:31+00:00",
    "trazas": [
     {
@@ -3452,6 +3452,14 @@
      "t": "2026-12-29T19:40+00:00",
      "rumbo": 168.0,
      "nudos": 398.0,
+     "alt": 19000
+    },
+    {
+     "lat": 25.88,
+     "lon": -79.88,
+     "t": "2026-12-29T19:50+00:00",
+     "rumbo": 99.65,
+     "nudos": 399.7,
      "alt": 19000
     }
    ]
@@ -3903,14 +3911,6 @@
    "primera_vez_utc": "2026-12-26T17:30+00:00",
    "trazas": [
     {
-     "lat": 27.3,
-     "lon": -81.8,
-     "t": "2026-12-29T16:50+00:00",
-     "rumbo": 112.0,
-     "nudos": 380.0,
-     "alt": 15400
-    },
-    {
      "lat": 26.82,
      "lon": -80.48,
      "t": "2026-12-29T17:00+00:00",
@@ -3942,14 +3942,6 @@
    "dist_pr_km": 1965,
    "primera_vez_utc": "2026-12-12T16:41+00:00",
    "trazas": [
-    {
-     "lat": 26.97,
-     "lon": -82.47,
-     "t": "2026-12-29T16:50+00:00",
-     "rumbo": 348.4,
-     "nudos": 228.7,
-     "alt": 5875
-    },
     {
      "lat": 27.57,
      "lon": -82.65,
@@ -4013,16 +4005,7 @@
    "visto_utc": "2026-12-29T16:50+00:00",
    "dist_pr_km": 1765,
    "primera_vez_utc": "2026-12-28T17:20+00:00",
-   "trazas": [
-    {
-     "lat": 24.62,
-     "lon": -82.21,
-     "t": "2026-12-29T16:50+00:00",
-     "rumbo": 297.36,
-     "nudos": 354.7,
-     "alt": 16900
-    }
-   ]
+   "trazas": []
   },
   {
    "hex": "ae2709",
@@ -7224,7 +7207,6 @@
   3,
   3,
   3,
-  3,
   4,
   4,
   4,
@@ -7355,6 +7337,7 @@
   1,
   1,
   1,
+  2,
   2,
   2,
   2,
@@ -14719,7 +14702,7 @@
  },
  "log_buques_ais": {},
  "defcon_cache": {
-  "t": "2026-12-29T18:50+00:00",
+  "t": "2026-12-29T19:50+00:00",
   "d": {
    "defcon": 3,
    "codigo": "Round House",
@@ -14744,41 +14727,14 @@
    "ult_24h": {
     "Militar": 22,
     "Ciber": 5,
-    "Diplomático": 8
+    "Diplomático": 7
    },
    "cambio": "Dec 29, 2026",
-   "leido_utc": "2026-12-29T18:50+00:00"
+   "leido_utc": "2026-12-29T19:50+00:00"
   }
  },
  "med_ver": 4,
  "sat_pasos": {
-  "24772": {
-   "t": "2026-12-28T19:50+00:00",
-   "alt": 1009,
-   "pasos_90d": 312,
-   "prom_dia": 3.47,
-   "pasos_48h": 6,
-   "min_dia_90d": 35.2,
-   "min_dia_48h": 33.0
-  },
-  "68140": {
-   "t": "2026-12-28T19:50+00:00",
-   "alt": 597,
-   "pasos_90d": 545,
-   "prom_dia": 6.06,
-   "pasos_48h": 12,
-   "min_dia_90d": 40.4,
-   "min_dia_48h": 43.5
-  },
-  "41032": {
-   "t": "2026-12-28T19:50+00:00",
-   "alt": 12155,
-   "pasos_90d": 91,
-   "prom_dia": 1.01,
-   "pasos_48h": 2,
-   "min_dia_90d": 692.9,
-   "min_dia_48h": 697.5
-  },
   "39177": {
    "t": "2026-12-28T20:01+00:00",
    "alt": 699,
@@ -18504,6 +18460,33 @@
    "pasos_48h": 6,
    "min_dia_90d": 34.0,
    "min_dia_48h": 31.5
+  },
+  "41032": {
+   "t": "2026-12-29T19:50+00:00",
+   "alt": 12769,
+   "pasos_90d": 91,
+   "prom_dia": 1.01,
+   "pasos_48h": 2,
+   "min_dia_90d": 693.3,
+   "min_dia_48h": 697.5
+  },
+  "21902": {
+   "t": "2026-12-29T19:50+00:00",
+   "alt": 996,
+   "pasos_90d": 312,
+   "prom_dia": 3.47,
+   "pasos_48h": 6,
+   "min_dia_90d": 34.8,
+   "min_dia_48h": 33.5
+  },
+  "03129": {
+   "t": "2026-12-29T19:50+00:00",
+   "alt": 1195,
+   "pasos_90d": 344,
+   "prom_dia": 3.82,
+   "pasos_48h": 8,
+   "min_dia_90d": 44.7,
+   "min_dia_48h": 40.5
   }
  },
  "diseno": {
@@ -18511,7 +18494,7 @@
   "fecha": "2026-12-29T11:40+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-29T19:40+00:00",
+  "t": "2026-12-29T19:50+00:00",
   "embalses": {
    "lista": [
     {
@@ -18658,7 +18641,7 @@
      "principal": false,
      "nivel_m": 52.58,
      "cambio_24h_m": -0.04,
-     "medido_utc": "2026-12-29T17:30+00:00",
+     "medido_utc": "2026-12-29T18:30+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -18776,8 +18759,8 @@
      "municipio": "Naguabo",
      "principal": false,
      "nivel_m": 28.77,
-     "cambio_24h_m": -0.0,
-     "medido_utc": "2026-12-29T17:30+00:00",
+     "cambio_24h_m": 0.0,
+     "medido_utc": "2026-12-29T18:30+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -18790,7 +18773,7 @@
      "principal": false,
      "nivel_m": 148.11,
      "cambio_24h_m": -0.01,
-     "medido_utc": "2026-12-29T17:15+00:00",
+     "medido_utc": "2026-12-29T18:15+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
