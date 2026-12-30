@@ -3230,7 +3230,6 @@
  ],
  "ultimo_nivel": 4,
  "mil_caribe": [
-  5,
   3,
   3,
   2,
@@ -3325,7 +3324,8 @@
   4,
   4,
   2,
-  1
+  1,
+  2
  ],
  "medidores_base": {
   "telecom": [
@@ -3410,6 +3410,54 @@
   ]
  },
  "log_aviones": [
+  {
+   "hex": "ae058d",
+   "callsign": "58-0016",
+   "tipo": "K35R",
+   "desc": "KC-135 (reabastecimiento)",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 25.71,
+   "lon": -78.7,
+   "alt": 28000,
+   "visto_utc": "2026-12-30T18:08+00:00",
+   "dist_pr_km": 1499,
+   "primera_vez_utc": "2026-12-26T06:50+00:00",
+   "trazas": [
+    {
+     "lat": 25.71,
+     "lon": -78.7,
+     "t": "2026-12-30T18:08+00:00",
+     "rumbo": 288.46,
+     "nudos": 390.0,
+     "alt": 28000
+    }
+   ]
+  },
+  {
+   "hex": "ae4eb2",
+   "callsign": "168428",
+   "tipo": "P8",
+   "desc": "P-8 Poseidon (patrulla marítima)",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 27.87,
+   "lon": -83.95,
+   "alt": 14725,
+   "visto_utc": "2026-12-30T18:08+00:00",
+   "dist_pr_km": 2071,
+   "primera_vez_utc": "2026-12-30T18:08+00:00",
+   "trazas": [
+    {
+     "lat": 27.87,
+     "lon": -83.95,
+     "t": "2026-12-30T18:08+00:00",
+     "rumbo": 258.75,
+     "nudos": 199.8,
+     "alt": 14725
+    }
+   ]
+  },
   {
    "hex": "3b7b6a",
    "callsign": "DRAG972",
@@ -3999,16 +4047,7 @@
    "visto_utc": "2026-12-30T15:01+00:00",
    "dist_pr_km": 1493,
    "primera_vez_utc": "2026-12-28T06:40+00:00",
-   "trazas": [
-    {
-     "lat": 26.12,
-     "lon": -78.34,
-     "t": "2026-12-30T15:01+00:00",
-     "rumbo": 143.0,
-     "nudos": 479.0,
-     "alt": 35025
-    }
-   ]
+   "trazas": []
   },
   {
    "hex": "e200dd",
@@ -4128,21 +4167,6 @@
    "visto_utc": "2026-12-30T13:20+00:00",
    "dist_pr_km": 1948,
    "primera_vez_utc": "2026-12-26T07:40+00:00",
-   "trazas": []
-  },
-  {
-   "hex": "ae058d",
-   "callsign": "58-0016",
-   "tipo": "K35R",
-   "desc": "KC-135 (reabastecimiento)",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 26.24,
-   "lon": -78.44,
-   "alt": 27025,
-   "visto_utc": "2026-12-30T13:20+00:00",
-   "dist_pr_km": 1509,
-   "primera_vez_utc": "2026-12-26T06:50+00:00",
    "trazas": []
   },
   {
@@ -6754,21 +6778,6 @@
    "dist_pr_km": 1856,
    "primera_vez_utc": "2026-12-16T20:00+00:00",
    "trazas": []
-  },
-  {
-   "hex": "ae0940",
-   "callsign": "VM374",
-   "tipo": "C560",
-   "desc": "",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 27.85,
-   "lon": -82.52,
-   "alt": -75,
-   "visto_utc": "2026-12-18T17:20+00:00",
-   "dist_pr_km": 1947,
-   "primera_vez_utc": "2026-12-18T16:20+00:00",
-   "trazas": []
   }
  ],
  "log_buques": [
@@ -7190,7 +7199,6 @@
  },
  "tfr_base": [
   1,
-  1,
   2,
   2,
   2,
@@ -7324,6 +7332,7 @@
   5,
   5,
   5,
+  4,
   4,
   4,
   4,
@@ -18174,7 +18183,7 @@
   "fecha": "2026-12-29T11:40+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-30T18:00+00:00",
+  "t": "2026-12-30T18:08+00:00",
   "embalses": {
    "lista": [
     {
