@@ -1,7 +1,5 @@
 {
  "enviadas": {
-  "14e66d4487f8": "2026-12-23T06:00:37+00:00",
-  "b070bf3d8948": "2026-12-23T06:00:37+00:00",
   "a09570185d8b": "2026-12-23T07:00:37+00:00",
   "b836f0c97a6f": "2026-12-23T07:00:37+00:00",
   "f1272688069d": "2026-12-23T08:50:12+00:00",
@@ -237,9 +235,25 @@
   "e3f1d29ad92f": "2026-12-30T03:30:41+00:00",
   "64c794877881": "2026-12-30T04:00:40+00:00",
   "b93edf6bc9aa": "2026-12-30T04:50:34+00:00",
-  "55de6e316275": "2026-12-30T05:00:43+00:00"
+  "55de6e316275": "2026-12-30T05:00:43+00:00",
+  "5f883e5b1cb8": "2026-12-30T06:00:48+00:00"
  },
  "historial": [
+  {
+   "id": "5f883e5b1cb8",
+   "fuente": "Medidor de riesgo",
+   "categoria": "Medidor: Militar y naval en el Caribe",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "⚓ Militar y naval en el Caribe: riesgo 59/100 (1 evento(s) de riesgo)",
+   "detalle": "9 medios publicando sobre lo mismo durante 2.2 h · US launches ‘precision strike’ on Cuba, destroys military facility/naval shipyard in Havana, Trump says",
+   "lat": null,
+   "lon": null,
+   "url": "https://www.local10.com/news/world/2026/12/28/us-has-launched-precision-strike-on-cuba-has-destroyed-havana-naval-shipyard-trump-says/",
+   "alcance": "global",
+   "seccion": "medidores",
+   "hora_utc": "2026-12-30T06:00:48+00:00"
+  },
   {
    "id": "55de6e316275",
    "fuente": "Medidor de riesgo",
@@ -3224,27 +3238,11 @@
    "alcance": "familia",
    "seccion": "pr",
    "hora_utc": "2026-12-24T21:10:30+00:00"
-  },
-  {
-   "id": "64a0470ddc4b",
-   "fuente": "Energía PR",
-   "categoria": "Energía PR",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "Electricidad en Puerto Rico: Relevos de carga o apagones amplios",
-   "detalle": "AEE y AAPP acusan a LUMA Energy de retener información financiera tras inicio de proceso de salida",
-   "lat": null,
-   "lon": null,
-   "url": "https://miluma.lumapr.com/outages/outageMap",
-   "alcance": "familia",
-   "seccion": "pr",
-   "hora_utc": "2026-12-24T19:13:15+00:00"
   }
  ],
  "ultimo_nivel": 4,
  "mil_caribe": [
   9,
-  9,
   8,
   8,
   5,
@@ -3338,7 +3336,8 @@
   1,
   3,
   4,
-  3
+  3,
+  2
  ],
  "medidores_base": {
   "telecom": [
@@ -3430,21 +3429,13 @@
    "desc": "KC-135 (reabastecimiento)",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 18.7,
-   "lon": -75.31,
-   "alt": 23975,
-   "visto_utc": "2026-12-30T05:50+00:00",
-   "dist_pr_km": 921,
+   "lat": 18.52,
+   "lon": -75.85,
+   "alt": 24000,
+   "visto_utc": "2026-12-30T06:00+00:00",
+   "dist_pr_km": 977,
    "primera_vez_utc": "2026-12-26T01:30+00:00",
    "trazas": [
-    {
-     "lat": 18.6,
-     "lon": -76.0,
-     "t": "2026-12-30T05:00+00:00",
-     "rumbo": 155.35,
-     "nudos": 429.1,
-     "alt": 24000
-    },
     {
      "lat": 18.83,
      "lon": -75.31,
@@ -3484,6 +3475,78 @@
      "rumbo": 353.41,
      "nudos": 453.0,
      "alt": 23975
+    },
+    {
+     "lat": 18.52,
+     "lon": -75.85,
+     "t": "2026-12-30T06:00+00:00",
+     "rumbo": 88.31,
+     "nudos": 407.2,
+     "alt": 24000
+    }
+   ]
+  },
+  {
+   "hex": "e940fb",
+   "callsign": "FAB002",
+   "tipo": "FA50",
+   "desc": "",
+   "clase": "militar",
+   "pais": "otro",
+   "lat": 19.61,
+   "lon": -84.41,
+   "alt": 39000,
+   "visto_utc": "2026-12-30T06:00+00:00",
+   "dist_pr_km": 1880,
+   "primera_vez_utc": "2026-12-29T11:20+00:00",
+   "trazas": [
+    {
+     "lat": 26.38,
+     "lon": -80.11,
+     "t": "2026-12-30T04:20+00:00",
+     "rumbo": null,
+     "nudos": 8.2,
+     "alt": "ground"
+    },
+    {
+     "lat": 26.58,
+     "lon": -80.33,
+     "t": "2026-12-30T04:30+00:00",
+     "rumbo": 298.44,
+     "nudos": 272.9,
+     "alt": 11025
+    },
+    {
+     "lat": 26.09,
+     "lon": -80.78,
+     "t": "2026-12-30T04:40+00:00",
+     "rumbo": 187.95,
+     "nudos": 361.5,
+     "alt": 25175
+    },
+    {
+     "lat": 25.03,
+     "lon": -80.9,
+     "t": "2026-12-30T04:50+00:00",
+     "rumbo": 185.61,
+     "nudos": 409.0,
+     "alt": 34675
+    },
+    {
+     "lat": 23.98,
+     "lon": -81.14,
+     "t": "2026-12-30T05:00+00:00",
+     "rumbo": 261.3,
+     "nudos": 344.0,
+     "alt": 39000
+    },
+    {
+     "lat": 19.61,
+     "lon": -84.41,
+     "t": "2026-12-30T06:00+00:00",
+     "rumbo": 159.15,
+     "nudos": 471.9,
+     "alt": 39000
     }
    ]
   },
@@ -3636,62 +3699,6 @@
      "rumbo": 308.0,
      "nudos": 392.0,
      "alt": 34000
-    }
-   ]
-  },
-  {
-   "hex": "e940fb",
-   "callsign": "FAB002",
-   "tipo": "FA50",
-   "desc": "",
-   "clase": "militar",
-   "pais": "otro",
-   "lat": 23.98,
-   "lon": -81.14,
-   "alt": 39000,
-   "visto_utc": "2026-12-30T05:00+00:00",
-   "dist_pr_km": 1639,
-   "primera_vez_utc": "2026-12-29T11:20+00:00",
-   "trazas": [
-    {
-     "lat": 26.38,
-     "lon": -80.11,
-     "t": "2026-12-30T04:20+00:00",
-     "rumbo": null,
-     "nudos": 8.2,
-     "alt": "ground"
-    },
-    {
-     "lat": 26.58,
-     "lon": -80.33,
-     "t": "2026-12-30T04:30+00:00",
-     "rumbo": 298.44,
-     "nudos": 272.9,
-     "alt": 11025
-    },
-    {
-     "lat": 26.09,
-     "lon": -80.78,
-     "t": "2026-12-30T04:40+00:00",
-     "rumbo": 187.95,
-     "nudos": 361.5,
-     "alt": 25175
-    },
-    {
-     "lat": 25.03,
-     "lon": -80.9,
-     "t": "2026-12-30T04:50+00:00",
-     "rumbo": 185.61,
-     "nudos": 409.0,
-     "alt": 34675
-    },
-    {
-     "lat": 23.98,
-     "lon": -81.14,
-     "t": "2026-12-30T05:00+00:00",
-     "rumbo": 261.3,
-     "nudos": 344.0,
-     "alt": 39000
     }
    ]
   },
@@ -3853,14 +3860,6 @@
    "dist_pr_km": 1600,
    "primera_vez_utc": "2026-12-28T23:30+00:00",
    "trazas": [
-    {
-     "lat": 18.83,
-     "lon": -74.62,
-     "t": "2026-12-30T03:00+00:00",
-     "rumbo": 79.33,
-     "nudos": 421.3,
-     "alt": 25000
-    },
     {
      "lat": 26.86,
      "lon": -77.49,
@@ -7322,7 +7321,6 @@
   1,
   1,
   1,
-  1,
   2,
   2,
   2,
@@ -7355,6 +7353,7 @@
   3,
   3,
   2,
+  4,
   4,
   4,
   4,
@@ -15095,7 +15094,7 @@
  },
  "log_buques_ais": {},
  "defcon_cache": {
-  "t": "2026-12-30T05:00+00:00",
+  "t": "2026-12-30T06:00+00:00",
   "d": {
    "defcon": 3,
    "codigo": "Round House",
@@ -15123,38 +15122,11 @@
     "Diplomático": 7
    },
    "cambio": "Dec 30, 2026",
-   "leido_utc": "2026-12-30T05:00+00:00"
+   "leido_utc": "2026-12-30T06:00+00:00"
   }
  },
  "med_ver": 4,
  "sat_pasos": {
-  "40922": {
-   "t": "2026-12-29T06:00+00:00",
-   "alt": 1494,
-   "pasos_90d": 355,
-   "prom_dia": 3.94,
-   "pasos_48h": 8,
-   "min_dia_90d": 55.0,
-   "min_dia_48h": 54.0
-  },
-  "59395": {
-   "t": "2026-12-29T06:00+00:00",
-   "alt": 501,
-   "pasos_90d": 471,
-   "prom_dia": 5.23,
-   "pasos_48h": 10,
-   "min_dia_90d": 31.1,
-   "min_dia_48h": 31.5
-  },
-  "44506": {
-   "t": "2026-12-29T06:00+00:00",
-   "alt": 20177,
-   "pasos_90d": 91,
-   "prom_dia": 1.01,
-   "pasos_48h": 2,
-   "min_dia_90d": 337.8,
-   "min_dia_48h": 340.0
-  },
   "54699": {
    "t": "2026-12-29T06:20+00:00",
    "alt": 814,
@@ -18520,6 +18492,42 @@
    "pasos_48h": 0,
    "min_dia_90d": 561.9,
    "min_dia_48h": 1440.0
+  },
+  "55244": {
+   "t": "2026-12-30T06:00+00:00",
+   "alt": 526,
+   "pasos_90d": 355,
+   "prom_dia": 3.94,
+   "pasos_48h": 8,
+   "min_dia_90d": 25.0,
+   "min_dia_48h": 27.0
+  },
+  "59395": {
+   "t": "2026-12-30T06:00+00:00",
+   "alt": 502,
+   "pasos_90d": 470,
+   "prom_dia": 5.22,
+   "pasos_48h": 10,
+   "min_dia_90d": 31.2,
+   "min_dia_48h": 32.0
+  },
+  "44506": {
+   "t": "2026-12-30T06:00+00:00",
+   "alt": 20171,
+   "pasos_90d": 91,
+   "prom_dia": 1.01,
+   "pasos_48h": 2,
+   "min_dia_90d": 337.8,
+   "min_dia_48h": 340.0
+  },
+  "20361": {
+   "t": "2026-12-30T06:00+00:00",
+   "alt": 21286,
+   "pasos_90d": 107,
+   "prom_dia": 1.19,
+   "pasos_48h": 2,
+   "min_dia_90d": 429.9,
+   "min_dia_48h": 392.5
   }
  },
  "diseno": {
@@ -18527,7 +18535,7 @@
   "fecha": "2026-12-29T11:40+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-30T05:50+00:00",
+  "t": "2026-12-30T06:00+00:00",
   "embalses": {
    "lista": [
     {
