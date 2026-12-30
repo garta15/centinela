@@ -235,9 +235,25 @@
   "d7f6430eab41": "2026-12-29T22:54:52+00:00",
   "3021caa591cd": "2026-12-29T23:01:10+00:00",
   "646d6f2d0ecf": "2026-12-30T00:00:46+00:00",
-  "eaae3214aadb": "2026-12-30T00:10:35+00:00"
+  "eaae3214aadb": "2026-12-30T00:10:35+00:00",
+  "4e05b53a2453": "2026-12-30T01:00:47+00:00"
  },
  "historial": [
+  {
+   "id": "4e05b53a2453",
+   "fuente": "Medidor de riesgo",
+   "categoria": "Medidor: Militar y naval en el Caribe",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "⚓ Militar y naval en el Caribe: riesgo 59/100 (1 evento(s) de riesgo)",
+   "detalle": "7 medios publicando sobre lo mismo durante 1.1 h · Trump says Phase 1 of military strikes on Cuba ‘is not the end'",
+   "lat": null,
+   "lon": null,
+   "url": "https://www.nbcmiami.com/news/national-international/live-updates-us-launches-strike-against-cuba/3904700/",
+   "alcance": "global",
+   "seccion": "medidores",
+   "hora_utc": "2026-12-30T01:00:47+00:00"
+  },
   {
    "id": "eaae3214aadb",
    "fuente": "Medidor de riesgo",
@@ -3222,26 +3238,10 @@
    "alcance": "familia",
    "seccion": "eeuu",
    "hora_utc": "2026-12-24T16:03:05+00:00"
-  },
-  {
-   "id": "b789d2268637",
-   "fuente": "IODA",
-   "categoria": "Interrupción internet",
-   "nivel": 3,
-   "nivel_txt": "ALTO",
-   "titulo": "Caída del proveedor AS396982 (GOOGLE-CLOUD-PLATFORM) (US): -83%",
-   "detalle": "Fuente de datos: merit-nt",
-   "lat": null,
-   "lon": null,
-   "url": "https://ioda.inetintel.cc.gatech.edu/asn/396982",
-   "alcance": "familia",
-   "seccion": "eeuu",
-   "hora_utc": "2026-12-24T15:29:00+00:00"
   }
  ],
  "ultimo_nivel": 4,
  "mil_caribe": [
-  3,
   4,
   3,
   3,
@@ -3336,7 +3336,8 @@
   3,
   3,
   2,
-  4
+  4,
+  2
  ],
  "medidores_base": {
   "telecom": [
@@ -3428,21 +3429,13 @@
    "desc": "",
    "clase": "militar",
    "pais": "Jamaica",
-   "lat": 19.12,
-   "lon": -77.81,
+   "lat": 19.04,
+   "lon": -78.0,
    "alt": 9500,
-   "visto_utc": "2026-12-30T00:50+00:00",
-   "dist_pr_km": 1186,
+   "visto_utc": "2026-12-30T01:00+00:00",
+   "dist_pr_km": 1205,
    "primera_vez_utc": "2026-12-04T18:40+00:00",
    "trazas": [
-    {
-     "lat": 18.43,
-     "lon": -76.84,
-     "t": "2026-12-30T00:00+00:00",
-     "rumbo": 319.43,
-     "nudos": 173.8,
-     "alt": 9575
-    },
     {
      "lat": 18.87,
      "lon": -76.96,
@@ -3482,6 +3475,38 @@
      "rumbo": 188.53,
      "nudos": 161.8,
      "alt": 9500
+    },
+    {
+     "lat": 19.04,
+     "lon": -78.0,
+     "t": "2026-12-30T01:00+00:00",
+     "rumbo": 7.37,
+     "nudos": 171.4,
+     "alt": 9500
+    }
+   ]
+  },
+  {
+   "hex": "ae0361",
+   "callsign": "EXXON14",
+   "tipo": "K35R",
+   "desc": "KC-135 (reabastecimiento)",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 25.3,
+   "lon": -79.37,
+   "alt": 18975,
+   "visto_utc": "2026-12-30T01:00+00:00",
+   "dist_pr_km": 1536,
+   "primera_vez_utc": "2026-12-26T17:00+00:00",
+   "trazas": [
+    {
+     "lat": 25.3,
+     "lon": -79.37,
+     "t": "2026-12-30T01:00+00:00",
+     "rumbo": 309.2,
+     "nudos": 316.0,
+     "alt": 18975
     }
    ]
   },
@@ -3715,14 +3740,6 @@
    "dist_pr_km": 1077,
    "primera_vez_utc": "2026-11-24T17:20+00:00",
    "trazas": [
-    {
-     "lat": 14.85,
-     "lon": -63.78,
-     "t": "2026-12-29T22:00+00:00",
-     "rumbo": 292.64,
-     "nudos": 379.2,
-     "alt": 36000
-    },
     {
      "lat": 15.29,
      "lon": -64.82,
@@ -3981,14 +3998,6 @@
    "trazas": [
     {
      "lat": 16.19,
-     "lon": -61.69,
-     "t": "2026-12-29T22:00+00:00",
-     "rumbo": 261.67,
-     "nudos": 41.4,
-     "alt": 1000
-    },
-    {
-     "lat": 16.19,
      "lon": -61.68,
      "t": "2026-12-29T22:10+00:00",
      "rumbo": 0.0,
@@ -4026,16 +4035,7 @@
    "visto_utc": "2026-12-29T22:00+00:00",
    "dist_pr_km": 1583,
    "primera_vez_utc": "2026-12-28T17:10+00:00",
-   "trazas": [
-    {
-     "lat": 27.47,
-     "lon": -78.35,
-     "t": "2026-12-29T22:00+00:00",
-     "rumbo": 303.0,
-     "nudos": 452.0,
-     "alt": 28025
-    }
-   ]
+   "trazas": []
   },
   {
    "hex": "ae0375",
@@ -4125,21 +4125,6 @@
    "visto_utc": "2026-12-29T20:50+00:00",
    "dist_pr_km": 1942,
    "primera_vez_utc": "2026-12-23T19:20+00:00",
-   "trazas": []
-  },
-  {
-   "hex": "ae0361",
-   "callsign": "EXXON14",
-   "tipo": "K35R",
-   "desc": "KC-135 (reabastecimiento)",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 25.69,
-   "lon": -79.36,
-   "alt": 30925,
-   "visto_utc": "2026-12-29T20:40+00:00",
-   "dist_pr_km": 1556,
-   "primera_vez_utc": "2026-12-26T17:00+00:00",
    "trazas": []
   },
   {
@@ -7288,7 +7273,6 @@
   1,
   1,
   1,
-  1,
   2,
   2,
   1,
@@ -7400,6 +7384,7 @@
   3,
   3,
   2,
+  4,
   4,
   4,
   4,
@@ -15285,7 +15270,7 @@
  },
  "log_buques_ais": {},
  "defcon_cache": {
-  "t": "2026-12-30T00:00+00:00",
+  "t": "2026-12-30T01:00+00:00",
   "d": {
    "defcon": 3,
    "codigo": "Round House",
@@ -15308,12 +15293,12 @@
    },
    "motivo": "U.S.-Iran Conflict, Blockade & Nuclear Standoff",
    "ult_24h": {
-    "Militar": 23,
+    "Militar": 21,
     "Ciber": 4,
-    "Diplomático": 8
+    "Diplomático": 7
    },
-   "cambio": "Dec 29, 2026",
-   "leido_utc": "2026-12-30T00:00+00:00"
+   "cambio": "Dec 30, 2026",
+   "leido_utc": "2026-12-30T01:00+00:00"
   }
  },
  "med_ver": 4,
@@ -18764,6 +18749,15 @@
    "pasos_48h": 0,
    "min_dia_90d": 1440.0,
    "min_dia_48h": 1440.0
+  },
+  "28114": {
+   "t": "2026-12-30T01:00+00:00",
+   "alt": 19099,
+   "pasos_90d": 134,
+   "prom_dia": 1.49,
+   "pasos_48h": 3,
+   "min_dia_90d": 397.6,
+   "min_dia_48h": 432.5
   }
  },
  "diseno": {
@@ -18771,7 +18765,7 @@
   "fecha": "2026-12-29T11:40+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-30T00:50+00:00",
+  "t": "2026-12-30T01:00+00:00",
   "embalses": {
    "lista": [
     {
