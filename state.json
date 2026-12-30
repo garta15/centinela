@@ -235,9 +235,25 @@
   "4e05b53a2453": "2026-12-30T01:00:47+00:00",
   "03d898dc6a7b": "2026-12-30T01:10:41+00:00",
   "b925f7331a8d": "2026-12-30T02:30:38+00:00",
-  "19fa5f16dcb4": "2026-12-30T03:00:45+00:00"
+  "19fa5f16dcb4": "2026-12-30T03:00:45+00:00",
+  "e3f1d29ad92f": "2026-12-30T03:30:41+00:00"
  },
  "historial": [
+  {
+   "id": "e3f1d29ad92f",
+   "fuente": "Medidor de riesgo",
+   "categoria": "Medidor: Militar y naval en el Caribe",
+   "nivel": 3,
+   "nivel_txt": "ALTO",
+   "titulo": "⚓ Militar y naval en el Caribe: riesgo 79/100 (1 evento(s) de riesgo)",
+   "detalle": "9 medios publicando sobre lo mismo durante 2.2 h · Trump says Phase 1 of military strikes on Cuba ‘is not the end'",
+   "lat": null,
+   "lon": null,
+   "url": "https://www.nbcmiami.com/news/national-international/live-updates-us-launches-strike-against-cuba/3904700/",
+   "alcance": "global",
+   "seccion": "medidores",
+   "hora_utc": "2026-12-30T03:30:41+00:00"
+  },
   {
    "id": "19fa5f16dcb4",
    "fuente": "Medidor de riesgo",
@@ -3222,28 +3238,12 @@
    "alcance": "familia",
    "seccion": "pr",
    "hora_utc": "2026-12-24T18:03:03+00:00"
-  },
-  {
-   "id": "be11bb6a7ccf",
-   "fuente": "Energía PR",
-   "categoria": "Energía PR",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "Electricidad en Puerto Rico: Relevos de carga o apagones amplios",
-   "detalle": "AEE y AAPP acusan a LUMA Energy de retener información financiera tras inicio de proceso de salida",
-   "lat": null,
-   "lon": null,
-   "url": "https://miluma.lumapr.com/outages/outageMap",
-   "alcance": "familia",
-   "seccion": "pr",
-   "hora_utc": "2026-12-24T17:10:51+00:00"
   }
  ],
  "ultimo_nivel": 4,
  "mil_caribe": [
   1,
   1,
-  1,
   2,
   1,
   2,
@@ -3336,7 +3336,8 @@
   2,
   1,
   2,
-  2
+  2,
+  3
  ],
  "medidores_base": {
   "telecom": [
@@ -3428,11 +3429,11 @@
    "desc": "",
    "clase": "militar",
    "pais": "otro",
-   "lat": 24.47,
+   "lat": 23.37,
    "lon": -80.99,
-   "alt": 43000,
-   "visto_utc": "2026-12-30T03:20+00:00",
-   "dist_pr_km": 1644,
+   "alt": 45000,
+   "visto_utc": "2026-12-30T03:30+00:00",
+   "dist_pr_km": 1601,
    "primera_vez_utc": "2026-12-28T21:50+00:00",
    "trazas": [
     {
@@ -3474,6 +3475,14 @@
      "rumbo": 181.84,
      "nudos": 404.2,
      "alt": 43000
+    },
+    {
+     "lat": 23.37,
+     "lon": -80.99,
+     "t": "2026-12-30T03:30+00:00",
+     "rumbo": 177.8,
+     "nudos": 390.3,
+     "alt": 45000
     }
    ]
   },
@@ -3484,21 +3493,13 @@
    "desc": "KC-135 (reabastecimiento)",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 18.83,
-   "lon": -75.17,
+   "lat": 18.82,
+   "lon": -75.55,
    "alt": 23000,
-   "visto_utc": "2026-12-30T03:20+00:00",
-   "dist_pr_km": 907,
+   "visto_utc": "2026-12-30T03:30+00:00",
+   "dist_pr_km": 947,
    "primera_vez_utc": "2026-12-26T01:30+00:00",
    "trazas": [
-    {
-     "lat": 27.12,
-     "lon": -80.87,
-     "t": "2026-12-30T01:50+00:00",
-     "rumbo": 112.03,
-     "nudos": 474.6,
-     "alt": 25025
-    },
     {
      "lat": 26.68,
      "lon": -79.42,
@@ -3538,6 +3539,78 @@
      "rumbo": 269.31,
      "nudos": 413.0,
      "alt": 23000
+    },
+    {
+     "lat": 18.82,
+     "lon": -75.55,
+     "t": "2026-12-30T03:30+00:00",
+     "rumbo": 267.4,
+     "nudos": 418.4,
+     "alt": 23000
+    }
+   ]
+  },
+  {
+   "hex": "0be2b0",
+   "callsign": "EAGLE06",
+   "tipo": "B350",
+   "desc": "",
+   "clase": "militar",
+   "pais": "Jamaica",
+   "lat": 17.93,
+   "lon": -76.78,
+   "alt": 25,
+   "visto_utc": "2026-12-30T03:30+00:00",
+   "dist_pr_km": 1077,
+   "primera_vez_utc": "2026-12-04T18:40+00:00",
+   "trazas": [
+    {
+     "lat": 19.34,
+     "lon": -79.26,
+     "t": "2026-12-30T01:40+00:00",
+     "rumbo": 278.48,
+     "nudos": 183.0,
+     "alt": 9500
+    },
+    {
+     "lat": 18.7,
+     "lon": -78.08,
+     "t": "2026-12-30T02:20+00:00",
+     "rumbo": 4.27,
+     "nudos": 174.5,
+     "alt": 9500
+    },
+    {
+     "lat": 18.81,
+     "lon": -77.65,
+     "t": "2026-12-30T02:30+00:00",
+     "rumbo": 92.47,
+     "nudos": 162.2,
+     "alt": 9500
+    },
+    {
+     "lat": 18.79,
+     "lon": -77.18,
+     "t": "2026-12-30T02:40+00:00",
+     "rumbo": 92.43,
+     "nudos": 165.1,
+     "alt": 9500
+    },
+    {
+     "lat": 18.53,
+     "lon": -76.88,
+     "t": "2026-12-30T02:50+00:00",
+     "rumbo": 161.78,
+     "nudos": 169.5,
+     "alt": 9500
+    },
+    {
+     "lat": 17.93,
+     "lon": -76.78,
+     "t": "2026-12-30T03:30+00:00",
+     "rumbo": 291.7,
+     "nudos": 100.1,
+     "alt": 25
     }
    ]
   },
@@ -3602,70 +3675,6 @@
      "rumbo": 79.33,
      "nudos": 421.3,
      "alt": 25000
-    }
-   ]
-  },
-  {
-   "hex": "0be2b0",
-   "callsign": "EAGLE06",
-   "tipo": "B350",
-   "desc": "",
-   "clase": "militar",
-   "pais": "Jamaica",
-   "lat": 18.53,
-   "lon": -76.88,
-   "alt": 9500,
-   "visto_utc": "2026-12-30T02:50+00:00",
-   "dist_pr_km": 1086,
-   "primera_vez_utc": "2026-12-04T18:40+00:00",
-   "trazas": [
-    {
-     "lat": 19.3,
-     "lon": -78.89,
-     "t": "2026-12-30T01:30+00:00",
-     "rumbo": 347.47,
-     "nudos": 175.2,
-     "alt": 9525
-    },
-    {
-     "lat": 19.34,
-     "lon": -79.26,
-     "t": "2026-12-30T01:40+00:00",
-     "rumbo": 278.48,
-     "nudos": 183.0,
-     "alt": 9500
-    },
-    {
-     "lat": 18.7,
-     "lon": -78.08,
-     "t": "2026-12-30T02:20+00:00",
-     "rumbo": 4.27,
-     "nudos": 174.5,
-     "alt": 9500
-    },
-    {
-     "lat": 18.81,
-     "lon": -77.65,
-     "t": "2026-12-30T02:30+00:00",
-     "rumbo": 92.47,
-     "nudos": 162.2,
-     "alt": 9500
-    },
-    {
-     "lat": 18.79,
-     "lon": -77.18,
-     "t": "2026-12-30T02:40+00:00",
-     "rumbo": 92.43,
-     "nudos": 165.1,
-     "alt": 9500
-    },
-    {
-     "lat": 18.53,
-     "lon": -76.88,
-     "t": "2026-12-30T02:50+00:00",
-     "rumbo": 161.78,
-     "nudos": 169.5,
-     "alt": 9500
     }
    ]
   },
@@ -3923,14 +3932,6 @@
    "dist_pr_km": 1532,
    "primera_vez_utc": "2026-12-26T15:30+00:00",
    "trazas": [
-    {
-     "lat": 27.38,
-     "lon": -80.93,
-     "t": "2026-12-30T00:30+00:00",
-     "rumbo": 88.0,
-     "nudos": 453.0,
-     "alt": 23000
-    },
     {
      "lat": 27.37,
      "lon": -79.52,
@@ -7223,7 +7224,6 @@
   1,
   1,
   1,
-  1,
   2,
   2,
   1,
@@ -7335,6 +7335,7 @@
   3,
   3,
   2,
+  4,
   4,
   4,
   4,
@@ -15269,15 +15270,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "53947": {
-   "t": "2026-12-29T03:30+00:00",
-   "alt": 438,
-   "pasos_90d": 421,
-   "prom_dia": 4.68,
-   "pasos_48h": 9,
-   "min_dia_90d": 25.4,
-   "min_dia_48h": 24.0
-  },
   "48423": {
    "t": "2026-12-29T03:40+00:00",
    "alt": 564,
@@ -18713,7 +18705,7 @@
   "fecha": "2026-12-29T11:40+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-30T03:20+00:00",
+  "t": "2026-12-30T03:30+00:00",
   "embalses": {
    "lista": [
     {
