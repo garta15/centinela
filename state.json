@@ -3217,7 +3217,6 @@
  ],
  "ultimo_nivel": 4,
  "mil_caribe": [
-  5,
   6,
   8,
   5,
@@ -3312,7 +3311,8 @@
   2,
   3,
   2,
-  2
+  2,
+  3
  ],
  "medidores_base": {
   "telecom": [
@@ -3404,11 +3404,11 @@
    "desc": "KC-135 (reabastecimiento)",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 27.65,
-   "lon": -78.86,
-   "alt": 38000,
-   "visto_utc": "2026-12-31T11:10+00:00",
-   "dist_pr_km": 1635,
+   "lat": 27.73,
+   "lon": -80.03,
+   "alt": 22000,
+   "visto_utc": "2026-12-31T11:20+00:00",
+   "dist_pr_km": 1733,
    "primera_vez_utc": "2026-12-25T23:50+00:00",
    "trazas": [
     {
@@ -3418,6 +3418,14 @@
      "rumbo": 274.57,
      "nudos": 386.0,
      "alt": 38000
+    },
+    {
+     "lat": 27.73,
+     "lon": -80.03,
+     "t": "2026-12-31T11:20+00:00",
+     "rumbo": 274.0,
+     "nudos": 357.0,
+     "alt": 22000
     }
    ]
   },
@@ -3428,11 +3436,11 @@
    "desc": "C-17 (transporte)",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 26.16,
-   "lon": -78.78,
+   "lat": 27.0,
+   "lon": -79.67,
    "alt": 30000,
-   "visto_utc": "2026-12-31T11:10+00:00",
-   "dist_pr_km": 1533,
+   "visto_utc": "2026-12-31T11:20+00:00",
+   "dist_pr_km": 1658,
    "primera_vez_utc": "2026-12-15T10:20+00:00",
    "trazas": [
     {
@@ -3442,6 +3450,38 @@
      "rumbo": 317.0,
      "nudos": 412.0,
      "alt": 30000
+    },
+    {
+     "lat": 27.0,
+     "lon": -79.67,
+     "t": "2026-12-31T11:20+00:00",
+     "rumbo": 317.0,
+     "nudos": 409.0,
+     "alt": 30000
+    }
+   ]
+  },
+  {
+   "hex": "0c4058",
+   "callsign": "FAD7507",
+   "tipo": "TUCR",
+   "desc": "",
+   "clase": "militar",
+   "pais": "Rep. Dominicana",
+   "lat": 19.46,
+   "lon": -71.04,
+   "alt": 6525,
+   "visto_utc": "2026-12-31T11:20+00:00",
+   "dist_pr_km": 488,
+   "primera_vez_utc": "2026-12-31T11:20+00:00",
+   "trazas": [
+    {
+     "lat": 19.46,
+     "lon": -71.04,
+     "t": "2026-12-31T11:20+00:00",
+     "rumbo": 291.71,
+     "nudos": 116.2,
+     "alt": 6525
     }
    ]
   },
@@ -3722,16 +3762,7 @@
    "visto_utc": "2026-12-31T08:20+00:00",
    "dist_pr_km": 1546,
    "primera_vez_utc": "2026-12-25T23:10+00:00",
-   "trazas": [
-    {
-     "lat": 25.87,
-     "lon": -79.12,
-     "t": "2026-12-31T08:20+00:00",
-     "rumbo": 168.4,
-     "nudos": 266.0,
-     "alt": 17975
-    }
-   ]
+   "trazas": []
   },
   {
    "hex": "ae023c",
@@ -6582,21 +6613,6 @@
    "dist_pr_km": 37,
    "primera_vez_utc": "2026-12-08T12:20+00:00",
    "trazas": []
-  },
-  {
-   "hex": "aed4a6",
-   "callsign": "STGRY47",
-   "tipo": "BE20",
-   "desc": "",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 27.95,
-   "lon": -82.72,
-   "alt": 925,
-   "visto_utc": "2026-12-18T22:00+00:00",
-   "dist_pr_km": 1970,
-   "primera_vez_utc": "2026-12-18T21:50+00:00",
-   "trazas": []
   }
  ],
  "log_buques": [
@@ -7035,7 +7051,6 @@
   4,
   4,
   4,
-  4,
   5,
   5,
   5,
@@ -7106,6 +7121,7 @@
   3,
   3,
   3,
+  4,
   4,
   4,
   4,
@@ -14430,7 +14446,7 @@
  },
  "log_buques_ais": {},
  "defcon_cache": {
-  "t": "2026-12-31T10:20+00:00",
+  "t": "2026-12-31T11:20+00:00",
   "d": {
    "defcon": 3,
    "codigo": "Round House",
@@ -14453,43 +14469,16 @@
    },
    "motivo": "U.S.-Iran Conflict, Blockade & Nuclear Standoff",
    "ult_24h": {
-    "Militar": 31,
+    "Militar": 28,
     "Ciber": 2,
-    "Diplomático": 5
+    "Diplomático": 6
    },
    "cambio": "Dec 31, 2026",
-   "leido_utc": "2026-12-31T10:20+00:00"
+   "leido_utc": "2026-12-31T11:20+00:00"
   }
  },
  "med_ver": 4,
  "sat_pasos": {
-  "36414": {
-   "t": "2026-12-30T11:20+00:00",
-   "alt": 1513,
-   "pasos_90d": 433,
-   "prom_dia": 4.81,
-   "pasos_48h": 11,
-   "min_dia_90d": 62.7,
-   "min_dia_48h": 64.5
-  },
-  "23792": {
-   "t": "2026-12-30T11:20+00:00",
-   "alt": 1439,
-   "pasos_90d": 353,
-   "prom_dia": 3.92,
-   "pasos_48h": 8,
-   "min_dia_90d": 52.7,
-   "min_dia_48h": 53.5
-  },
-  "28129": {
-   "t": "2026-12-30T11:20+00:00",
-   "alt": 20912,
-   "pasos_90d": 109,
-   "prom_dia": 1.21,
-   "pasos_48h": 2,
-   "min_dia_90d": 429.1,
-   "min_dia_48h": 315.0
-  },
   "32289": {
    "t": "2026-12-30T11:30+00:00",
    "alt": 605,
@@ -17846,6 +17835,15 @@
    "pasos_48h": 6,
    "min_dia_90d": 34.0,
    "min_dia_48h": 30.5
+  },
+  "38354": {
+   "t": "2026-12-31T11:20+00:00",
+   "alt": 1215,
+   "pasos_90d": 352,
+   "prom_dia": 3.91,
+   "pasos_48h": 7,
+   "min_dia_90d": 44.4,
+   "min_dia_48h": 40.0
   }
  },
  "diseno": {
@@ -17853,7 +17851,7 @@
   "fecha": "2026-12-29T11:40+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-31T11:10+00:00",
+  "t": "2026-12-31T11:20+00:00",
   "embalses": {
    "lista": [
     {
