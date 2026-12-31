@@ -3229,7 +3229,6 @@
  "ultimo_nivel": 4,
  "mil_caribe": [
   0,
-  0,
   1,
   0,
   0,
@@ -3323,7 +3322,8 @@
   1,
   1,
   1,
-  0
+  0,
+  2
  ],
  "medidores_base": {
   "telecom": [
@@ -3408,6 +3408,54 @@
   ]
  },
  "log_aviones": [
+  {
+   "hex": "ae6cf1",
+   "callsign": "SAM380",
+   "tipo": "GLF5",
+   "desc": "",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 26.94,
+   "lon": -80.6,
+   "alt": 16600,
+   "visto_utc": "2026-12-31T02:10+00:00",
+   "dist_pr_km": 1732,
+   "primera_vez_utc": "2026-12-14T20:40+00:00",
+   "trazas": [
+    {
+     "lat": 26.94,
+     "lon": -80.6,
+     "t": "2026-12-31T02:10+00:00",
+     "rumbo": 278.0,
+     "nudos": 342.0,
+     "alt": 16600
+    }
+   ]
+  },
+  {
+   "hex": "ae5f93",
+   "callsign": "18-46040",
+   "tipo": "B762",
+   "desc": "",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 25.87,
+   "lon": -76.99,
+   "alt": 34000,
+   "visto_utc": "2026-12-31T02:10+00:00",
+   "dist_pr_km": 1368,
+   "primera_vez_utc": "2026-12-28T06:20+00:00",
+   "trazas": [
+    {
+     "lat": 25.87,
+     "lon": -76.99,
+     "t": "2026-12-31T02:10+00:00",
+     "rumbo": 325.48,
+     "nudos": 443.0,
+     "alt": 34000
+    }
+   ]
+  },
   {
    "hex": "ae07a9",
    "callsign": "59-1515",
@@ -4071,14 +4119,6 @@
    "primera_vez_utc": "2026-12-28T17:10+00:00",
    "trazas": [
     {
-     "lat": 27.0,
-     "lon": -79.81,
-     "t": "2026-12-30T23:10+00:00",
-     "rumbo": 262.0,
-     "nudos": 363.0,
-     "alt": 32000
-    },
-    {
      "lat": 27.06,
      "lon": -79.4,
      "t": "2026-12-30T23:20+00:00",
@@ -4101,16 +4141,7 @@
    "visto_utc": "2026-12-30T23:10+00:00",
    "dist_pr_km": 1816,
    "primera_vez_utc": "2026-12-14T21:30+00:00",
-   "trazas": [
-    {
-     "lat": 27.97,
-     "lon": -80.87,
-     "t": "2026-12-30T23:10+00:00",
-     "rumbo": 344.0,
-     "nudos": 496.0,
-     "alt": 29000
-    }
-   ]
+   "trazas": []
   },
   {
    "hex": "ae595e",
@@ -4233,21 +4264,6 @@
    "trazas": []
   },
   {
-   "hex": "ae6cf1",
-   "callsign": "SAM380",
-   "tipo": "GLF5",
-   "desc": "",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 26.78,
-   "lon": -79.88,
-   "alt": 2400,
-   "visto_utc": "2026-12-30T20:30+00:00",
-   "dist_pr_km": 1663,
-   "primera_vez_utc": "2026-12-14T20:40+00:00",
-   "trazas": []
-  },
-  {
    "hex": "ae2731",
    "callsign": "C2706",
    "tipo": "C27J",
@@ -4260,21 +4276,6 @@
    "visto_utc": "2026-12-30T20:20+00:00",
    "dist_pr_km": 1959,
    "primera_vez_utc": "2026-12-16T16:40+00:00",
-   "trazas": []
-  },
-  {
-   "hex": "ae5f93",
-   "callsign": "SHELL66",
-   "tipo": "B762",
-   "desc": "",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 25.89,
-   "lon": -78.15,
-   "alt": 29000,
-   "visto_utc": "2026-12-30T20:20+00:00",
-   "dist_pr_km": 1464,
-   "primera_vez_utc": "2026-12-28T06:20+00:00",
    "trazas": []
   },
   {
@@ -7273,10 +7274,10 @@
   "6/5496": "2026-12-30T14:50+00:00",
   "6/5530": "2026-12-30T20:10+00:00",
   "6/5545": "2026-12-30T23:10+00:00",
-  "6/5546": "2026-12-31T00:20+00:00"
+  "6/5546": "2026-12-31T00:20+00:00",
+  "6/5548": "2026-12-31T02:10+00:00"
  },
  "tfr_base": [
-  4,
   4,
   4,
   4,
@@ -7419,7 +7420,8 @@
   3,
   3,
   3,
-  3
+  3,
+  4
  ],
  "tfr_geo": {
   "6/6925": {
@@ -15006,6 +15008,142 @@
    "motivo": "TO PROVIDE A SAFE ENVIRONMENT FOR FIRE FIGHTING ACFT OPS",
    "texto": "!FDC 6/5546 ZHU TX..AIRSPACE NE BRYAN, TX..TEMPORARY FLIGHT RESTRICTION. PURSUANT TO 14 CFR SECTION 91.137(A)(2), TEMPORARY FLIGHT RESTRICTIONS ARE IN EFFECT WI AN AREA DEFINED AS 1NM RADIUS OF 304647N0961536W (CLL030013.4) SFC-500FT AGL EFFECTIVE 2612310015 UTC UNTIL 2701020015 UTC. TO PROVIDE A SAFE ENVIRONMENT FOR FIRE FIGHTING ACFT OPS BRAZOS COUNTY EMERGENCY SERVICES, KEVIN DAVIS , COLLEGE STATION FIRE, TEL 336-978-4407, IS IN CHARGE OF ON SCENE EMERGENCY RESPONSE ACTIVITIES. THE HOUSTON /ZHU/ ARTCC, TEL 281-230-5560, IS THE CDN FAC. 2612310015-2701020015",
    "altitud": ""
+  },
+  "6/5548": {
+   "areas": [
+    {
+     "tipo": "poligono",
+     "puntos": [
+      [
+       34.14634764,
+       -118.1987187
+      ],
+      [
+       34.13475074,
+       -118.1987133
+      ],
+      [
+       34.12385464,
+       -118.19393893
+      ],
+      [
+       34.11497307,
+       -118.18497289
+      ],
+      [
+       34.10917654,
+       -118.17289694
+      ],
+      [
+       34.10716352,
+       -118.15916667
+      ],
+      [
+       34.10915953,
+       -118.1455524
+      ],
+      [
+       34.10914367,
+       -118.14554552
+      ],
+      [
+       34.10917654,
+       -118.1454364
+      ],
+      [
+       34.12886599,
+       -118.07970902
+      ],
+      [
+       34.12888185,
+       -118.0797159
+      ],
+      [
+       34.12889886,
+       -118.07959988
+      ],
+      [
+       34.13469537,
+       -118.06752112
+      ],
+      [
+       34.14357691,
+       -118.05855299
+      ],
+      [
+       34.15447297,
+       -118.05377751
+      ],
+      [
+       34.16606984,
+       -118.0537721
+      ],
+      [
+       34.17696875,
+       -118.0585393
+      ],
+      [
+       34.18585465,
+       -118.06750555
+      ],
+      [
+       34.191655,
+       -118.07958971
+      ],
+      [
+       34.19366953,
+       -118.09333333
+      ],
+      [
+       34.19167202,
+       -118.10696085
+      ],
+      [
+       34.1916879,
+       -118.10696774
+      ],
+      [
+       34.191655,
+       -118.10707695
+      ],
+      [
+       34.17196578,
+       -118.1727979
+      ],
+      [
+       34.1719499,
+       -118.17279102
+      ],
+      [
+       34.17193288,
+       -118.17290709
+      ],
+      [
+       34.16613251,
+       -118.18498845
+      ],
+      [
+       34.15724659,
+       -118.19395261
+      ],
+      [
+       34.14634764,
+       -118.1987187
+      ],
+      [
+       34.14055556,
+       -118.15916667
+      ],
+      [
+       34.16027778,
+       -118.09333333
+      ]
+     ]
+    }
+   ],
+   "motivo": "Temporary flight restrictions for Special Security Reasons",
+   "texto": "!FDC 6/5548 ZLA CA..AIRSPACE PASADENA, CA..TEMPORARY FLIGHT RESTRICTIONS. JANUARY 2, 2027 LOCAL. PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. ANY OF THE FOLLOWING ADDITIONAL ACTIONS MAY ALSO BE TAKEN AGAINST A PILOT WHO DOES NOT COMPLY WITH THE RQMNTS OR ANY SPECIAL INSTRUCTIONS OR PROC ANNOUNCED IN THIS NOTAM:\nA) THE FAA MAY TAKE ADMINISTRATIVE ACTION, INCLUDING IMPOSING CIVIL PENALTIES AND THE SUSPENSION OR REVOCATION OF AIRMEN CERTIFICATES; OR \nB) THE UNITED STATES GOVERNMENT MAY PURSUE CRIMINAL CHARGES, INCLUDING CHARGES UNDER 49 USC SECTION 46307; OR \nC) THE UNITED STATES GOVERNMENT MAY USE DEADLY FORCE AGAINST THE AIRBORNE ACFT, IF IT IS DETERMINED THAT THE ACFT POSES AN IMMINENT SECURITY THREAT. \nPURSUANT TO 14 CFR 99.7, SPECIAL SECURITY INSTRUCTIONS, ALL ACFT FLT OPS ARE PROHIBITED: WI 2 NM FM ANY POINT ALONG A LINE STARTING AT 340826N1180933W ENDING AT 340937N1180536W SFC-2000FT AGL EFFECTIVE 2701021400 UTC (0600 LOCAL 01/02/27) UNTIL 270102220",
+   "altitud": "From the surface  up to and including 2000 feet AGL"
   }
  },
  "log_buques_ais": {},
@@ -15043,24 +15181,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "A1715": {
-   "t": "2026-12-30T02:10+00:00",
-   "alt": 954,
-   "pasos_90d": 712,
-   "prom_dia": 7.91,
-   "pasos_48h": 16,
-   "min_dia_90d": 69.1,
-   "min_dia_48h": 69.5
-  },
-  "23092": {
-   "t": "2026-12-30T02:10+00:00",
-   "alt": 1013,
-   "pasos_90d": 317,
-   "prom_dia": 3.52,
-   "pasos_48h": 7,
-   "min_dia_90d": 35.3,
-   "min_dia_48h": 33.5
-  },
   "20045": {
    "t": "2026-12-30T02:20+00:00",
    "alt": 1020,
@@ -18282,6 +18402,24 @@
    "pasos_48h": 3,
    "min_dia_90d": 431.6,
    "min_dia_48h": 325.0
+  },
+  "A1715": {
+   "t": "2026-12-31T02:10+00:00",
+   "alt": 954,
+   "pasos_90d": 712,
+   "prom_dia": 7.91,
+   "pasos_48h": 16,
+   "min_dia_90d": 69.2,
+   "min_dia_48h": 70.0
+  },
+  "60948": {
+   "t": "2026-12-31T02:10+00:00",
+   "alt": 504,
+   "pasos_90d": 468,
+   "prom_dia": 5.2,
+   "pasos_48h": 10,
+   "min_dia_90d": 31.3,
+   "min_dia_48h": 31.0
   }
  },
  "diseno": {
@@ -18289,7 +18427,7 @@
   "fecha": "2026-12-29T11:40+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-31T02:00+00:00",
+  "t": "2026-12-31T02:10+00:00",
   "embalses": {
    "lista": [
     {
