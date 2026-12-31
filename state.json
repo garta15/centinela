@@ -3217,7 +3217,6 @@
  ],
  "ultimo_nivel": 4,
  "mil_caribe": [
-  3,
   4,
   4,
   4,
@@ -3312,7 +3311,8 @@
   1,
   0,
   0,
-  0
+  0,
+  1
  ],
  "medidores_base": {
   "telecom": [
@@ -3397,6 +3397,30 @@
   ]
  },
  "log_aviones": [
+  {
+   "hex": "ae023c",
+   "callsign": "63-8888",
+   "tipo": "K35R",
+   "desc": "KC-135 (reabastecimiento)",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 25.64,
+   "lon": -78.48,
+   "alt": 31975,
+   "visto_utc": "2026-12-31T12:20+00:00",
+   "dist_pr_km": 1476,
+   "primera_vez_utc": "2026-12-23T02:00+00:00",
+   "trazas": [
+    {
+     "lat": 25.64,
+     "lon": -78.48,
+     "t": "2026-12-31T12:20+00:00",
+     "rumbo": 292.32,
+     "nudos": 380.0,
+     "alt": 31975
+    }
+   ]
+  },
   {
    "hex": "ae07bb",
    "callsign": "62-3561",
@@ -3692,14 +3716,6 @@
    "primera_vez_utc": "2026-12-28T23:10+00:00",
    "trazas": [
     {
-     "lat": 27.48,
-     "lon": -81.45,
-     "t": "2026-12-31T09:20+00:00",
-     "rumbo": 266.94,
-     "nudos": 318.5,
-     "alt": 14225
-    },
-    {
      "lat": 27.51,
      "lon": -82.35,
      "t": "2026-12-31T09:30+00:00",
@@ -3745,21 +3761,6 @@
    "visto_utc": "2026-12-31T08:20+00:00",
    "dist_pr_km": 1546,
    "primera_vez_utc": "2026-12-25T23:10+00:00",
-   "trazas": []
-  },
-  {
-   "hex": "ae023c",
-   "callsign": "63-8888",
-   "tipo": "K35R",
-   "desc": "KC-135 (reabastecimiento)",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 26.75,
-   "lon": -78.56,
-   "alt": 23925,
-   "visto_utc": "2026-12-31T08:10+00:00",
-   "dist_pr_km": 1551,
-   "primera_vez_utc": "2026-12-23T02:00+00:00",
    "trazas": []
   },
   {
@@ -7027,7 +7028,6 @@
   4,
   4,
   4,
-  4,
   5,
   5,
   5,
@@ -7098,6 +7098,7 @@
   3,
   3,
   3,
+  4,
   4,
   4,
   4,
@@ -14429,7 +14430,7 @@
  },
  "log_buques_ais": {},
  "defcon_cache": {
-  "t": "2026-12-31T11:20+00:00",
+  "t": "2026-12-31T12:20+00:00",
   "d": {
    "defcon": 3,
    "codigo": "Round House",
@@ -14453,24 +14454,15 @@
    "motivo": "U.S.-Iran Conflict, Blockade & Nuclear Standoff",
    "ult_24h": {
     "Militar": 28,
-    "Ciber": 2,
+    "Ciber": 1,
     "Diplomático": 6
    },
    "cambio": "Dec 31, 2026",
-   "leido_utc": "2026-12-31T11:20+00:00"
+   "leido_utc": "2026-12-31T12:20+00:00"
   }
  },
  "med_ver": 4,
  "sat_pasos": {
-  "29506": {
-   "t": "2026-12-30T12:20+00:00",
-   "alt": 582,
-   "pasos_90d": 266,
-   "prom_dia": 2.96,
-   "pasos_48h": 4,
-   "min_dia_90d": 18.5,
-   "min_dia_48h": 15.5
-  },
   "53524": {
    "t": "2026-12-30T12:30+00:00",
    "alt": 454,
@@ -17852,7 +17844,7 @@
   "fecha": "2026-12-29T11:40+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-31T12:10+00:00",
+  "t": "2026-12-31T12:20+00:00",
   "embalses": {
    "lista": [
     {
