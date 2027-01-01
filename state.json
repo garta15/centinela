@@ -206,9 +206,25 @@
   "8c37f60328fd": "2027-01-01T16:00:39+00:00",
   "1d30a9144aef": "2027-01-01T17:00:38+00:00",
   "838cc39adf70": "2027-01-01T18:00:41+00:00",
-  "c82928922175": "2027-01-01T19:00:40+00:00"
+  "c82928922175": "2027-01-01T19:00:40+00:00",
+  "8752c741da51": "2027-01-01T20:00:40+00:00"
  },
  "historial": [
+  {
+   "id": "8752c741da51",
+   "fuente": "Páginas de estado",
+   "categoria": "Interrupción servicios",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "☁️ Gigantes de la tecnología: índice 67/100 · 8 de 44 con problemas: Palo Alto Networks, Cloudflare, Akamai",
+   "detalle": "Palo Alto Networks: Caída grave; Cloudflare: Problemas menores; Akamai: Problemas menores; Twilio (SMS y llamadas): Problemas menores; Akamai Cloud (Linode): Problemas menores",
+   "lat": null,
+   "lon": null,
+   "url": "https://status.paloaltonetworks.com",
+   "alcance": "global",
+   "seccion": "medidores",
+   "hora_utc": "2027-01-01T20:00:40+00:00"
+  },
   {
    "id": "c82928922175",
    "fuente": "Páginas de estado",
@@ -3193,26 +3209,10 @@
    "alcance": "familia",
    "seccion": "pr",
    "hora_utc": "2026-12-26T00:00:46+00:00"
-  },
-  {
-   "id": "c05b56712877",
-   "fuente": "Energía PR",
-   "categoria": "Energía PR",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "Electricidad en Puerto Rico: Relevos de carga o apagones amplios",
-   "detalle": "Sin luz en Manatí en plena Navidad",
-   "lat": null,
-   "lon": null,
-   "url": "https://miluma.lumapr.com/outages/outageMap",
-   "alcance": "familia",
-   "seccion": "pr",
-   "hora_utc": "2026-12-25T23:00:45+00:00"
   }
  ],
  "ultimo_nivel": 2,
  "mil_caribe": [
-  2,
   1,
   1,
   2,
@@ -3307,7 +3307,8 @@
   0,
   4,
   2,
-  2
+  2,
+  4
  ],
  "medidores_base": {
   "telecom": [
@@ -3399,11 +3400,11 @@
    "desc": "",
    "clase": "militar",
    "pais": "Brasil",
-   "lat": 15.97,
-   "lon": -61.25,
-   "alt": 32000,
-   "visto_utc": "2027-01-01T19:50+00:00",
-   "dist_pr_km": 620,
+   "lat": 16.76,
+   "lon": -62.12,
+   "alt": 14600,
+   "visto_utc": "2027-01-01T20:00+00:00",
+   "dist_pr_km": 501,
    "primera_vez_utc": "2026-11-24T17:20+00:00",
    "trazas": [
     {
@@ -3429,6 +3430,62 @@
      "rumbo": 316.48,
      "nudos": 437.1,
      "alt": 32000
+    },
+    {
+     "lat": 16.76,
+     "lon": -62.12,
+     "t": "2027-01-01T20:00+00:00",
+     "rumbo": 311.67,
+     "nudos": 365.5,
+     "alt": 14600
+    }
+   ]
+  },
+  {
+   "hex": "ae574e",
+   "callsign": "SHELL22",
+   "tipo": "B762",
+   "desc": "",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 27.84,
+   "lon": -78.54,
+   "alt": 24025,
+   "visto_utc": "2027-01-01T20:00+00:00",
+   "dist_pr_km": 1623,
+   "primera_vez_utc": "2026-12-28T09:20+00:00",
+   "trazas": [
+    {
+     "lat": 27.84,
+     "lon": -78.54,
+     "t": "2027-01-01T20:00+00:00",
+     "rumbo": 186.0,
+     "nudos": 451.0,
+     "alt": 24025
+    }
+   ]
+  },
+  {
+   "hex": "ae0805",
+   "callsign": "RCH808",
+   "tipo": "C17",
+   "desc": "C-17 (transporte)",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 27.38,
+   "lon": -84.44,
+   "alt": 35000,
+   "visto_utc": "2027-01-01T20:00+00:00",
+   "dist_pr_km": 2091,
+   "primera_vez_utc": "2026-12-22T22:33+00:00",
+   "trazas": [
+    {
+     "lat": 27.38,
+     "lon": -84.44,
+     "t": "2027-01-01T20:00+00:00",
+     "rumbo": 32.0,
+     "nudos": 418.0,
+     "alt": 35000
     }
    ]
   },
@@ -3679,14 +3736,6 @@
    "primera_vez_utc": "2026-12-19T19:00+00:00",
    "trazas": [
     {
-     "lat": 25.42,
-     "lon": -80.07,
-     "t": "2027-01-01T17:00+00:00",
-     "rumbo": 210.23,
-     "nudos": 174.8,
-     "alt": 1250
-    },
-    {
      "lat": 25.03,
      "lon": -80.37,
      "t": "2027-01-01T17:10+00:00",
@@ -3718,14 +3767,6 @@
    "dist_pr_km": 1935,
    "primera_vez_utc": "2026-12-26T04:10+00:00",
    "trazas": [
-    {
-     "lat": 27.16,
-     "lon": -81.9,
-     "t": "2027-01-01T17:00+00:00",
-     "rumbo": 322.0,
-     "nudos": 283.0,
-     "alt": 11125
-    },
     {
      "lat": 27.56,
      "lon": -82.57,
@@ -3974,21 +4015,6 @@
    "visto_utc": "2027-01-01T06:20+00:00",
    "dist_pr_km": 1709,
    "primera_vez_utc": "2026-12-28T06:40+00:00",
-   "trazas": []
-  },
-  {
-   "hex": "ae574e",
-   "callsign": "SHELL73",
-   "tipo": "B762",
-   "desc": "",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 27.46,
-   "lon": -79.12,
-   "alt": 34000,
-   "visto_utc": "2027-01-01T05:00+00:00",
-   "dist_pr_km": 1643,
-   "primera_vez_utc": "2026-12-28T09:20+00:00",
    "trazas": []
   },
   {
@@ -5897,21 +5923,6 @@
    "trazas": []
   },
   {
-   "hex": "ae0805",
-   "callsign": "RCH808",
-   "tipo": "C17",
-   "desc": "C-17 (transporte)",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 26.02,
-   "lon": -81.91,
-   "alt": 33000,
-   "visto_utc": "2026-12-22T22:40+00:00",
-   "dist_pr_km": 1799,
-   "primera_vez_utc": "2026-12-22T22:33+00:00",
-   "trazas": []
-  },
-  {
    "hex": "ae2fab",
    "callsign": "RCH135",
    "tipo": "C17",
@@ -7026,7 +7037,6 @@
   9,
   9,
   9,
-  9,
   6,
   6,
   6,
@@ -7130,6 +7140,7 @@
   6,
   6,
   6,
+  7,
   7,
   7,
   7,
@@ -13481,51 +13492,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "58558": {
-   "t": "2026-12-31T19:52+00:00",
-   "alt": 519,
-   "pasos_90d": 481,
-   "prom_dia": 5.34,
-   "pasos_48h": 11,
-   "min_dia_90d": 32.7,
-   "min_dia_48h": 37.0
-  },
-  "49383": {
-   "t": "2026-12-31T19:52+00:00",
-   "alt": 693,
-   "pasos_90d": 270,
-   "prom_dia": 3.0,
-   "pasos_48h": 6,
-   "min_dia_90d": 22.5,
-   "min_dia_48h": 23.5
-  },
-  "49384": {
-   "t": "2026-12-31T19:52+00:00",
-   "alt": 694,
-   "pasos_90d": 270,
-   "prom_dia": 3.0,
-   "pasos_48h": 6,
-   "min_dia_90d": 22.3,
-   "min_dia_48h": 23.5
-  },
-  "54045": {
-   "t": "2026-12-31T20:00+00:00",
-   "alt": 357,
-   "pasos_90d": 364,
-   "prom_dia": 4.04,
-   "pasos_48h": 8,
-   "min_dia_90d": 18.8,
-   "min_dia_48h": 19.0
-  },
-  "03129": {
-   "t": "2026-12-31T20:00+00:00",
-   "alt": 1205,
-   "pasos_90d": 346,
-   "prom_dia": 3.84,
-   "pasos_48h": 7,
-   "min_dia_90d": 45.3,
-   "min_dia_48h": 46.5
-  },
   "40275": {
    "t": "2026-12-31T20:10+00:00",
    "alt": 1214,
@@ -16835,7 +16801,7 @@
   "fecha": "2027-01-01T05:36+00:00"
  },
  "embalses_ult": {
-  "t": "2027-01-01T19:50+00:00",
+  "t": "2027-01-01T20:00+00:00",
   "embalses": {
    "lista": [
     {
