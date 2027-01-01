@@ -1,8 +1,5 @@
 {
  "enviadas": {
-  "933f00e41805": "2026-12-25T00:00:45+00:00",
-  "9abcec505f91": "2026-12-25T00:00:45+00:00",
-  "935e4a68fdb7": "2026-12-25T00:00:45+00:00",
   "641fc8f93b64": "2026-12-25T01:02:57+00:00",
   "744cb05935aa": "2026-12-25T01:02:57+00:00",
   "9d53d3cf8f12": "2026-12-25T02:02:54+00:00",
@@ -199,9 +196,25 @@
   "9c2c3f5c24d3": "2026-12-31T00:00:58+00:00",
   "8e742a6cca8b": "2026-12-31T15:40:36+00:00",
   "365d648ff188": "2026-12-31T16:00:43+00:00",
-  "b1113e90e99d": "2026-12-31T16:20:32+00:00"
+  "b1113e90e99d": "2026-12-31T16:20:32+00:00",
+  "d87a728e5dd8": "2027-01-01T00:00:53+00:00"
  },
  "historial": [
+  {
+   "id": "d87a728e5dd8",
+   "fuente": "Páginas de estado",
+   "categoria": "Interrupción servicios",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "☁️ Gigantes de la tecnología: índice 68/100 · 9 de 44 con problemas: Palo Alto Networks, Cloudflare, Akamai",
+   "detalle": "Palo Alto Networks: Caída grave; Cloudflare: Problemas menores; Akamai: Problemas menores; Twilio (SMS y llamadas): Problemas menores; Akamai Cloud (Linode): Problemas menores",
+   "lat": null,
+   "lon": null,
+   "url": "https://status.paloaltonetworks.com",
+   "alcance": "global",
+   "seccion": "medidores",
+   "hora_utc": "2027-01-01T00:00:53+00:00"
+  },
   {
    "id": "b1113e90e99d",
    "fuente": "ADS-B (adsb.lol)",
@@ -3186,26 +3199,10 @@
    "alcance": "familia",
    "seccion": "pr",
    "hora_utc": "2026-12-25T00:00:45+00:00"
-  },
-  {
-   "id": "933f00e41805",
-   "fuente": "IODA",
-   "categoria": "Internet",
-   "nivel": 4,
-   "nivel_txt": "CRÍTICO",
-   "titulo": "Caída de internet en Puerto Rico: -92% (merit-nt)",
-   "detalle": "Medido por IODA (Georgia Tech) en las últimas 3 h.",
-   "lat": null,
-   "lon": null,
-   "url": "https://ioda.inetintel.cc.gatech.edu/country/PR",
-   "alcance": "familia",
-   "seccion": "pr",
-   "hora_utc": "2026-12-25T00:00:45+00:00"
   }
  ],
  "ultimo_nivel": 4,
  "mil_caribe": [
-  2,
   2,
   2,
   1,
@@ -3300,7 +3297,8 @@
   1,
   1,
   1,
-  2
+  2,
+  0
  ],
  "medidores_base": {
   "telecom": [
@@ -3808,14 +3806,6 @@
    "primera_vez_utc": "2026-12-31T20:50+00:00",
    "trazas": [
     {
-     "lat": 27.42,
-     "lon": -82.69,
-     "t": "2026-12-31T21:00+00:00",
-     "rumbo": 42.81,
-     "nudos": 185.4,
-     "alt": 4500
-    },
-    {
      "lat": 27.82,
      "lon": -82.53,
      "t": "2026-12-31T21:10+00:00",
@@ -3848,14 +3838,6 @@
    "primera_vez_utc": "2026-12-26T06:50+00:00",
    "trazas": [
     {
-     "lat": 27.71,
-     "lon": -82.43,
-     "t": "2026-12-31T21:00+00:00",
-     "rumbo": 234.0,
-     "nudos": 257.0,
-     "alt": 1425
-    },
-    {
      "lat": 27.86,
      "lon": -82.51,
      "t": "2026-12-31T21:10+00:00",
@@ -3878,16 +3860,7 @@
    "visto_utc": "2026-12-31T21:00+00:00",
    "dist_pr_km": 1954,
    "primera_vez_utc": "2026-12-31T20:50+00:00",
-   "trazas": [
-    {
-     "lat": 27.97,
-     "lon": -82.53,
-     "t": "2026-12-31T21:00+00:00",
-     "rumbo": null,
-     "nudos": 10.2,
-     "alt": "ground"
-    }
-   ]
+   "trazas": []
   },
   {
    "hex": "ae0143",
@@ -7154,7 +7127,6 @@
   3,
   3,
   3,
-  3,
   4,
   4,
   4,
@@ -7288,7 +7260,8 @@
   9,
   9,
   9,
-  9
+  9,
+  6
  ],
  "tfr_geo": {
   "6/6925": {
@@ -15196,15 +15169,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "33408": {
-   "t": "2026-12-31T00:00+00:00",
-   "alt": 531,
-   "pasos_90d": 240,
-   "prom_dia": 2.67,
-   "pasos_48h": 5,
-   "min_dia_90d": 15.8,
-   "min_dia_48h": 14.5
-  },
   "60460": {
    "t": "2026-12-31T00:10+00:00",
    "alt": 506,
@@ -19029,6 +18993,24 @@
    "pasos_48h": 4,
    "min_dia_90d": 18.7,
    "min_dia_48h": 15.5
+  },
+  "39484": {
+   "t": "2027-01-01T00:00+00:00",
+   "alt": 1523,
+   "pasos_90d": 359,
+   "prom_dia": 3.99,
+   "pasos_48h": 8,
+   "min_dia_90d": 56.1,
+   "min_dia_48h": 58.0
+  },
+  "21033": {
+   "t": "2027-01-01T00:00+00:00",
+   "alt": 1401,
+   "pasos_90d": 351,
+   "prom_dia": 3.9,
+   "pasos_48h": 7,
+   "min_dia_90d": 51.1,
+   "min_dia_48h": 49.0
   }
  },
  "diseno": {
@@ -19036,7 +19018,7 @@
   "fecha": "2026-12-29T11:40+00:00"
  },
  "embalses_ult": {
-  "t": "2026-12-31T23:50+00:00",
+  "t": "2027-01-01T00:00+00:00",
   "embalses": {
    "lista": [
     {
