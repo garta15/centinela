@@ -1,7 +1,5 @@
 {
  "enviadas": {
-  "9b69008df0bc": "2026-12-25T06:00:43+00:00",
-  "bcc9bfb879db": "2026-12-25T06:00:43+00:00",
   "e1e9ca7989bd": "2026-12-25T19:10:36+00:00",
   "7a7052536b14": "2026-12-25T19:10:36+00:00",
   "41f74182950b": "2026-12-25T20:00:55+00:00",
@@ -191,9 +189,25 @@
   "2acf4810441b": "2027-01-01T02:00:38+00:00",
   "64bdee2c1017": "2027-01-01T03:00:41+00:00",
   "0b308cbf248f": "2027-01-01T04:00:37+00:00",
-  "b3ed121b5824": "2027-01-01T05:00:58+00:00"
+  "b3ed121b5824": "2027-01-01T05:00:58+00:00",
+  "88c06085a22f": "2027-01-01T06:00:55+00:00"
  },
  "historial": [
+  {
+   "id": "88c06085a22f",
+   "fuente": "Páginas de estado",
+   "categoria": "Interrupción servicios",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "☁️ Gigantes de la tecnología: índice 85/100 · 9 de 44 con problemas: Palo Alto Networks, Elastic Cloud, Cloudflare",
+   "detalle": "Palo Alto Networks: Caída grave; Elastic Cloud: Caída grave; Cloudflare: Problemas menores; Akamai: Problemas menores; Twilio (SMS y llamadas): Problemas menores",
+   "lat": null,
+   "lon": null,
+   "url": "https://status.paloaltonetworks.com",
+   "alcance": "global",
+   "seccion": "medidores",
+   "hora_utc": "2027-01-01T06:00:55+00:00"
+  },
   {
    "id": "b3ed121b5824",
    "fuente": "Páginas de estado",
@@ -3178,26 +3192,10 @@
    "alcance": "familia",
    "seccion": "pr",
    "hora_utc": "2026-12-25T03:13:11+00:00"
-  },
-  {
-   "id": "f8c438a010e8",
-   "fuente": "Energía PR",
-   "categoria": "Energía PR",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "Electricidad en Puerto Rico: Relevos de carga o apagones amplios",
-   "detalle": "PREPA and the Authority for Public-Private Partnerships accuse LUMA Energy of withholding financial information",
-   "lat": null,
-   "lon": null,
-   "url": "https://miluma.lumapr.com/outages/outageMap",
-   "alcance": "familia",
-   "seccion": "pr",
-   "hora_utc": "2026-12-25T02:02:54+00:00"
   }
  ],
  "ultimo_nivel": 4,
  "mil_caribe": [
-  5,
   5,
   2,
   5,
@@ -3292,7 +3290,8 @@
   1,
   2,
   2,
-  0
+  0,
+  2
  ],
  "medidores_base": {
   "telecom": [
@@ -3384,11 +3383,11 @@
    "desc": "KC-135 (reabastecimiento)",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 25.09,
-   "lon": -81.11,
-   "alt": 22950,
-   "visto_utc": "2027-01-01T05:40+00:00",
-   "dist_pr_km": 1683,
+   "lat": 25.29,
+   "lon": -80.83,
+   "alt": 23975,
+   "visto_utc": "2027-01-01T06:00+00:00",
+   "dist_pr_km": 1666,
    "primera_vez_utc": "2026-12-25T23:50+00:00",
    "trazas": [
     {
@@ -3422,6 +3421,38 @@
      "rumbo": 162.25,
      "nudos": 416.0,
      "alt": 22950
+    },
+    {
+     "lat": 25.29,
+     "lon": -80.83,
+     "t": "2027-01-01T06:00+00:00",
+     "rumbo": 325.37,
+     "nudos": 320.0,
+     "alt": 23975
+    }
+   ]
+  },
+  {
+   "hex": "ae63ce",
+   "callsign": "SHELL74",
+   "tipo": "B762",
+   "desc": "",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 26.09,
+   "lon": -78.45,
+   "alt": 27000,
+   "visto_utc": "2027-01-01T06:00+00:00",
+   "dist_pr_km": 1501,
+   "primera_vez_utc": "2026-12-28T06:40+00:00",
+   "trazas": [
+    {
+     "lat": 26.09,
+     "lon": -78.45,
+     "t": "2027-01-01T06:00+00:00",
+     "rumbo": 324.0,
+     "nudos": 422.0,
+     "alt": 27000
     }
    ]
   },
@@ -3648,21 +3679,6 @@
      "alt": "ground"
     }
    ]
-  },
-  {
-   "hex": "ae63ce",
-   "callsign": "SHELL74",
-   "tipo": "B762",
-   "desc": "",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 26.27,
-   "lon": -78.47,
-   "alt": 29000,
-   "visto_utc": "2027-01-01T02:50+00:00",
-   "dist_pr_km": 1514,
-   "primera_vez_utc": "2026-12-28T06:40+00:00",
-   "trazas": []
   },
   {
    "hex": "ae07a5",
@@ -7056,7 +7072,6 @@
   4,
   4,
   4,
-  4,
   6,
   6,
   6,
@@ -7080,6 +7095,7 @@
   9,
   9,
   9,
+  6,
   6,
   6,
   6,
@@ -14678,42 +14694,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "55244": {
-   "t": "2026-12-31T06:00+00:00",
-   "alt": 535,
-   "pasos_90d": 359,
-   "prom_dia": 3.99,
-   "pasos_48h": 8,
-   "min_dia_90d": 25.4,
-   "min_dia_48h": 25.5
-  },
-  "59557": {
-   "t": "2026-12-31T06:00+00:00",
-   "alt": 498,
-   "pasos_90d": 465,
-   "prom_dia": 5.17,
-   "pasos_48h": 10,
-   "min_dia_90d": 30.8,
-   "min_dia_48h": 28.0
-  },
-  "59395": {
-   "t": "2026-12-31T06:00+00:00",
-   "alt": 504,
-   "pasos_90d": 471,
-   "prom_dia": 5.23,
-   "pasos_48h": 11,
-   "min_dia_90d": 31.6,
-   "min_dia_48h": 35.0
-  },
-  "44506": {
-   "t": "2026-12-31T06:00+00:00",
-   "alt": 20165,
-   "pasos_90d": 91,
-   "prom_dia": 1.01,
-   "pasos_48h": 2,
-   "min_dia_90d": 337.8,
-   "min_dia_48h": 340.0
-  },
   "22688": {
    "t": "2026-12-31T06:10+00:00",
    "alt": 1423,
@@ -18637,6 +18617,42 @@
    "pasos_48h": 10,
    "min_dia_90d": 56.5,
    "min_dia_48h": 57.5
+  },
+  "59557": {
+   "t": "2027-01-01T06:00+00:00",
+   "alt": 506,
+   "pasos_90d": 471,
+   "prom_dia": 5.23,
+   "pasos_48h": 10,
+   "min_dia_90d": 31.5,
+   "min_dia_48h": 29.5
+  },
+  "46809": {
+   "t": "2027-01-01T06:00+00:00",
+   "alt": 567,
+   "pasos_90d": 520,
+   "prom_dia": 5.78,
+   "pasos_48h": 12,
+   "min_dia_90d": 37.3,
+   "min_dia_48h": 37.5
+  },
+  "66545": {
+   "t": "2027-01-01T06:00+00:00",
+   "alt": 532,
+   "pasos_90d": 296,
+   "prom_dia": 3.29,
+   "pasos_48h": 4,
+   "min_dia_90d": 21.0,
+   "min_dia_48h": 16.0
+  },
+  "44506": {
+   "t": "2027-01-01T06:00+00:00",
+   "alt": 20158,
+   "pasos_90d": 91,
+   "prom_dia": 1.01,
+   "pasos_48h": 2,
+   "min_dia_90d": 337.8,
+   "min_dia_48h": 340.0
   }
  },
  "diseno": {
@@ -18644,7 +18660,7 @@
   "fecha": "2027-01-01T05:36+00:00"
  },
  "embalses_ult": {
-  "t": "2027-01-01T05:50+00:00",
+  "t": "2027-01-01T06:00+00:00",
   "embalses": {
    "lista": [
     {
