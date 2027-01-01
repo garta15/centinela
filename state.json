@@ -204,9 +204,25 @@
   "e2cb52687081": "2027-01-01T14:00:54+00:00",
   "fe195ac3e209": "2027-01-01T15:00:40+00:00",
   "61036c78c96f": "2027-01-01T15:00:40+00:00",
-  "0f020de3a346": "2027-01-01T15:30:38+00:00"
+  "0f020de3a346": "2027-01-01T15:30:38+00:00",
+  "8c37f60328fd": "2027-01-01T16:00:39+00:00"
  },
  "historial": [
+  {
+   "id": "8c37f60328fd",
+   "fuente": "Páginas de estado",
+   "categoria": "Interrupción servicios",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "☁️ Gigantes de la tecnología: índice 67/100 · 8 de 44 con problemas: Palo Alto Networks, Cloudflare, Akamai",
+   "detalle": "Palo Alto Networks: Caída grave; Cloudflare: Problemas menores; Akamai: Problemas menores; Twilio (SMS y llamadas): Problemas menores; Akamai Cloud (Linode): Problemas menores",
+   "lat": null,
+   "lon": null,
+   "url": "https://status.paloaltonetworks.com",
+   "alcance": "global",
+   "seccion": "medidores",
+   "hora_utc": "2027-01-01T16:00:39+00:00"
+  },
   {
    "id": "0f020de3a346",
    "fuente": "ADS-B (adsb.lol)",
@@ -3191,26 +3207,10 @@
    "alcance": "familia",
    "seccion": "pr",
    "hora_utc": "2026-12-25T22:00:48+00:00"
-  },
-  {
-   "id": "08260451a985",
-   "fuente": "Energía PR",
-   "categoria": "Energía PR",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "Electricidad en Puerto Rico: Relevos de carga o apagones amplios",
-   "detalle": "Liga Atlética Policiaca visita hospitales y comunidades de Mayagüez",
-   "lat": null,
-   "lon": null,
-   "url": "https://miluma.lumapr.com/outages/outageMap",
-   "alcance": "familia",
-   "seccion": "pr",
-   "hora_utc": "2026-12-25T21:02:57+00:00"
   }
  ],
  "ultimo_nivel": 2,
  "mil_caribe": [
-  0,
   0,
   0,
   0,
@@ -3305,7 +3305,8 @@
   4,
   6,
   4,
-  4
+  4,
+  3
  ],
  "medidores_base": {
   "telecom": [
@@ -3397,11 +3398,11 @@
    "desc": "",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 25.48,
-   "lon": -80.39,
-   "alt": 0,
-   "visto_utc": "2027-01-01T15:50+00:00",
-   "dist_pr_km": 1636,
+   "lat": 25.24,
+   "lon": -80.22,
+   "alt": 1850,
+   "visto_utc": "2027-01-01T16:00+00:00",
+   "dist_pr_km": 1608,
    "primera_vez_utc": "2026-12-19T19:00+00:00",
    "trazas": [
     {
@@ -3443,6 +3444,102 @@
      "rumbo": 49.51,
      "nudos": 107.8,
      "alt": 0
+    },
+    {
+     "lat": 25.24,
+     "lon": -80.22,
+     "t": "2027-01-01T16:00+00:00",
+     "rumbo": 35.62,
+     "nudos": 164.8,
+     "alt": 1850
+    }
+   ]
+  },
+  {
+   "hex": "ae2689",
+   "callsign": "C6551",
+   "tipo": "AS65",
+   "desc": "",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 25.92,
+   "lon": -80.14,
+   "alt": -75,
+   "visto_utc": "2027-01-01T16:00+00:00",
+   "dist_pr_km": 1636,
+   "primera_vez_utc": "2026-11-20T01:26+00:00",
+   "trazas": [
+    {
+     "lat": 25.63,
+     "lon": -80.39,
+     "t": "2027-01-01T15:00+00:00",
+     "rumbo": 264.41,
+     "nudos": 92.4,
+     "alt": 300
+    },
+    {
+     "lat": 25.65,
+     "lon": -80.43,
+     "t": "2027-01-01T15:10+00:00",
+     "rumbo": 87.23,
+     "nudos": 62.1,
+     "alt": -250
+    },
+    {
+     "lat": 25.66,
+     "lon": -80.44,
+     "t": "2027-01-01T15:30+00:00",
+     "rumbo": 268.64,
+     "nudos": 84.0,
+     "alt": 200
+    },
+    {
+     "lat": 25.68,
+     "lon": -80.26,
+     "t": "2027-01-01T15:40+00:00",
+     "rumbo": 70.18,
+     "nudos": 118.0,
+     "alt": 250
+    },
+    {
+     "lat": 25.88,
+     "lon": -80.16,
+     "t": "2027-01-01T15:50+00:00",
+     "rumbo": 45.73,
+     "nudos": 55.9,
+     "alt": 0
+    },
+    {
+     "lat": 25.92,
+     "lon": -80.14,
+     "t": "2027-01-01T16:00+00:00",
+     "rumbo": 296.57,
+     "nudos": 2.3,
+     "alt": -75
+    }
+   ]
+  },
+  {
+   "hex": "ae4a81",
+   "callsign": "SAM404",
+   "tipo": "GLF5",
+   "desc": "",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 27.32,
+   "lon": -83.84,
+   "alt": 39975,
+   "visto_utc": "2027-01-01T16:00+00:00",
+   "dist_pr_km": 2034,
+   "primera_vez_utc": "2026-12-26T17:40+00:00",
+   "trazas": [
+    {
+     "lat": 27.32,
+     "lon": -83.84,
+     "t": "2027-01-01T16:00+00:00",
+     "rumbo": 102.0,
+     "nudos": 509.0,
+     "alt": 39975
     }
    ]
   },
@@ -3507,70 +3604,6 @@
      "rumbo": 107.42,
      "nudos": 481.1,
      "alt": 27775
-    }
-   ]
-  },
-  {
-   "hex": "ae2689",
-   "callsign": "C6551",
-   "tipo": "AS65",
-   "desc": "",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 25.88,
-   "lon": -80.16,
-   "alt": 0,
-   "visto_utc": "2027-01-01T15:50+00:00",
-   "dist_pr_km": 1635,
-   "primera_vez_utc": "2026-11-20T01:26+00:00",
-   "trazas": [
-    {
-     "lat": 25.56,
-     "lon": -80.43,
-     "t": "2027-01-01T14:50+00:00",
-     "rumbo": 306.14,
-     "nudos": 78.0,
-     "alt": 275
-    },
-    {
-     "lat": 25.63,
-     "lon": -80.39,
-     "t": "2027-01-01T15:00+00:00",
-     "rumbo": 264.41,
-     "nudos": 92.4,
-     "alt": 300
-    },
-    {
-     "lat": 25.65,
-     "lon": -80.43,
-     "t": "2027-01-01T15:10+00:00",
-     "rumbo": 87.23,
-     "nudos": 62.1,
-     "alt": -250
-    },
-    {
-     "lat": 25.66,
-     "lon": -80.44,
-     "t": "2027-01-01T15:30+00:00",
-     "rumbo": 268.64,
-     "nudos": 84.0,
-     "alt": 200
-    },
-    {
-     "lat": 25.68,
-     "lon": -80.26,
-     "t": "2027-01-01T15:40+00:00",
-     "rumbo": 70.18,
-     "nudos": 118.0,
-     "alt": 250
-    },
-    {
-     "lat": 25.88,
-     "lon": -80.16,
-     "t": "2027-01-01T15:50+00:00",
-     "rumbo": 45.73,
-     "nudos": 55.9,
-     "alt": 0
     }
    ]
   },
@@ -3965,14 +3998,6 @@
    "primera_vez_utc": "2026-12-31T09:50+00:00",
    "trazas": [
     {
-     "lat": 27.36,
-     "lon": -82.03,
-     "t": "2027-01-01T13:00+00:00",
-     "rumbo": 309.0,
-     "nudos": 282.0,
-     "alt": 10725
-    },
-    {
      "lat": 27.6,
      "lon": -82.68,
      "t": "2027-01-01T13:10+00:00",
@@ -3997,14 +4022,6 @@
    "primera_vez_utc": "2026-12-26T15:30+00:00",
    "trazas": [
     {
-     "lat": 26.73,
-     "lon": -79.41,
-     "t": "2027-01-01T13:00+00:00",
-     "rumbo": 101.07,
-     "nudos": 456.0,
-     "alt": 24975
-    },
-    {
      "lat": 26.16,
      "lon": -78.37,
      "t": "2027-01-01T13:10+00:00",
@@ -4027,16 +4044,7 @@
    "visto_utc": "2027-01-01T13:00+00:00",
    "dist_pr_km": 1945,
    "primera_vez_utc": "2026-12-26T17:00+00:00",
-   "trazas": [
-    {
-     "lat": 27.87,
-     "lon": -82.48,
-     "t": "2027-01-01T13:00+00:00",
-     "rumbo": 73.0,
-     "nudos": 180.0,
-     "alt": 1325
-    }
-   ]
+   "trazas": []
   },
   {
    "hex": "ae04c5",
@@ -5794,21 +5802,6 @@
    "trazas": []
   },
   {
-   "hex": "ae4a81",
-   "callsign": "SAM366",
-   "tipo": "GLF5",
-   "desc": "",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 27.33,
-   "lon": -79.28,
-   "alt": 20450,
-   "visto_utc": "2026-12-26T19:20+00:00",
-   "dist_pr_km": 1647,
-   "primera_vez_utc": "2026-12-26T17:40+00:00",
-   "trazas": []
-  },
-  {
    "hex": "ae115d",
    "callsign": "SAM276",
    "tipo": "B737",
@@ -7043,7 +7036,6 @@
   }
  ],
  "tfr_vistos": {
-  "6/0520": "2026-12-02T16:00+00:00",
   "6/0643": "2026-12-02T20:10+00:00",
   "6/0766": "2026-12-02T21:30+00:00",
   "6/0862": "2026-12-03T03:30+00:00",
@@ -7271,7 +7263,6 @@
   4,
   4,
   4,
-  4,
   6,
   6,
   6,
@@ -7398,6 +7389,7 @@
   6,
   6,
   6,
+  7,
   7
  ],
  "tfr_geo": {
@@ -13724,15 +13716,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "53943": {
-   "t": "2026-12-31T16:00+00:00",
-   "alt": 492,
-   "pasos_90d": 459,
-   "prom_dia": 5.1,
-   "pasos_48h": 10,
-   "min_dia_90d": 30.2,
-   "min_dia_48h": 28.0
-  },
   "21890": {
    "t": "2026-12-31T16:20+00:00",
    "alt": 20849,
@@ -17512,6 +17495,15 @@
    "pasos_48h": 6,
    "min_dia_90d": 13.7,
    "min_dia_48h": 15.0
+  },
+  "61730": {
+   "t": "2027-01-01T16:00+00:00",
+   "alt": 497,
+   "pasos_90d": 228,
+   "prom_dia": 2.53,
+   "pasos_48h": 5,
+   "min_dia_90d": 14.5,
+   "min_dia_48h": 14.5
   }
  },
  "diseno": {
@@ -17519,7 +17511,7 @@
   "fecha": "2027-01-01T05:36+00:00"
  },
  "embalses_ult": {
-  "t": "2027-01-01T15:50+00:00",
+  "t": "2027-01-01T16:00+00:00",
   "embalses": {
    "lista": [
     {
