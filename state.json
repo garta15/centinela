@@ -197,9 +197,41 @@
   "a37a4956faa7": "2027-01-01T10:00:35+00:00",
   "9486677df4ad": "2027-01-01T11:00:43+00:00",
   "a036debb229d": "2027-01-01T12:00:38+00:00",
-  "1d464c88c1bf": "2027-01-01T12:30:32+00:00"
+  "1d464c88c1bf": "2027-01-01T12:30:32+00:00",
+  "1cb6fc944c86": "2027-01-01T13:00:58+00:00",
+  "26d1e9387735": "2027-01-01T13:00:58+00:00"
  },
  "historial": [
+  {
+   "id": "26d1e9387735",
+   "fuente": "Páginas de estado",
+   "categoria": "Interrupción servicios",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "☁️ Gigantes de la tecnología: índice 68/100 · 9 de 44 con problemas: Palo Alto Networks, Cloudflare, Akamai",
+   "detalle": "Palo Alto Networks: Caída grave; Cloudflare: Problemas menores; Akamai: Problemas menores; Twilio (SMS y llamadas): Problemas menores; Akamai Cloud (Linode): Problemas menores",
+   "lat": null,
+   "lon": null,
+   "url": "https://status.paloaltonetworks.com",
+   "alcance": "global",
+   "seccion": "medidores",
+   "hora_utc": "2027-01-01T13:00:58+00:00"
+  },
+  {
+   "id": "1cb6fc944c86",
+   "fuente": "IODA",
+   "categoria": "Internet",
+   "nivel": 3,
+   "nivel_txt": "ALTO",
+   "titulo": "Caída de internet en Us Virgin Islands: -41% (ping-slash24)",
+   "detalle": "Medido por IODA (Georgia Tech) en las últimas 3 h.",
+   "lat": null,
+   "lon": null,
+   "url": "https://ioda.inetintel.cc.gatech.edu/country/VI",
+   "alcance": "familia",
+   "seccion": "pr",
+   "hora_utc": "2027-01-01T13:00:58+00:00"
+  },
   {
    "id": "1d464c88c1bf",
    "fuente": "IODA",
@@ -3169,41 +3201,10 @@
    "alcance": "familia",
    "seccion": "pr",
    "hora_utc": "2026-12-25T19:10:36+00:00"
-  },
-  {
-   "id": "bcc9bfb879db",
-   "fuente": "Energía PR",
-   "categoria": "Energía PR",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "Electricidad en Puerto Rico: Relevos de carga o apagones amplios",
-   "detalle": "PREPA and the Authority for Public-Private Partnerships accuse LUMA Energy of withholding financial information",
-   "lat": null,
-   "lon": null,
-   "url": "https://miluma.lumapr.com/outages/outageMap",
-   "alcance": "familia",
-   "seccion": "pr",
-   "hora_utc": "2026-12-25T06:00:43+00:00"
-  },
-  {
-   "id": "9b69008df0bc",
-   "fuente": "IODA",
-   "categoria": "Internet",
-   "nivel": 4,
-   "nivel_txt": "CRÍTICO",
-   "titulo": "Caída de internet en Puerto Rico: -88% (merit-nt)",
-   "detalle": "Medido por IODA (Georgia Tech) en las últimas 3 h.",
-   "lat": null,
-   "lon": null,
-   "url": "https://ioda.inetintel.cc.gatech.edu/country/PR",
-   "alcance": "familia",
-   "seccion": "pr",
-   "hora_utc": "2026-12-25T06:00:43+00:00"
   }
  ],
  "ultimo_nivel": 3,
  "mil_caribe": [
-  3,
   2,
   2,
   4,
@@ -3298,7 +3299,8 @@
   0,
   1,
   2,
-  2
+  2,
+  3
  ],
  "medidores_base": {
   "telecom": [
@@ -3390,21 +3392,13 @@
    "desc": "KC-135 (reabastecimiento)",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 26.83,
-   "lon": -81.3,
-   "alt": 19100,
-   "visto_utc": "2027-01-01T12:50+00:00",
-   "dist_pr_km": 1786,
+   "lat": 27.36,
+   "lon": -82.03,
+   "alt": 10725,
+   "visto_utc": "2027-01-01T13:00+00:00",
+   "dist_pr_km": 1878,
    "primera_vez_utc": "2026-12-31T09:50+00:00",
    "trazas": [
-    {
-     "lat": 25.98,
-     "lon": -78.23,
-     "t": "2027-01-01T10:00+00:00",
-     "rumbo": 143.44,
-     "nudos": 504.0,
-     "alt": 32950
-    },
     {
      "lat": 25.57,
      "lon": -79.25,
@@ -3428,6 +3422,14 @@
      "rumbo": 309.0,
      "nudos": 333.0,
      "alt": 19100
+    },
+    {
+     "lat": 27.36,
+     "lon": -82.03,
+     "t": "2027-01-01T13:00+00:00",
+     "rumbo": 309.0,
+     "nudos": 282.0,
+     "alt": 10725
     }
    ]
   },
@@ -3438,11 +3440,11 @@
    "desc": "KC-135 (reabastecimiento)",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 26.99,
-   "lon": -80.88,
-   "alt": 25000,
-   "visto_utc": "2027-01-01T12:50+00:00",
-   "dist_pr_km": 1759,
+   "lat": 26.73,
+   "lon": -79.41,
+   "alt": 24975,
+   "visto_utc": "2027-01-01T13:00+00:00",
+   "dist_pr_km": 1620,
    "primera_vez_utc": "2026-12-26T15:30+00:00",
    "trazas": [
     {
@@ -3460,6 +3462,38 @@
      "rumbo": 94.0,
      "nudos": 446.0,
      "alt": 25000
+    },
+    {
+     "lat": 26.73,
+     "lon": -79.41,
+     "t": "2027-01-01T13:00+00:00",
+     "rumbo": 101.07,
+     "nudos": 456.0,
+     "alt": 24975
+    }
+   ]
+  },
+  {
+   "hex": "ae0361",
+   "callsign": "59-1444",
+   "tipo": "K35R",
+   "desc": "KC-135 (reabastecimiento)",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 27.87,
+   "lon": -82.48,
+   "alt": 1325,
+   "visto_utc": "2027-01-01T13:00+00:00",
+   "dist_pr_km": 1945,
+   "primera_vez_utc": "2026-12-26T17:00+00:00",
+   "trazas": [
+    {
+     "lat": 27.87,
+     "lon": -82.48,
+     "t": "2027-01-01T13:00+00:00",
+     "rumbo": 73.0,
+     "nudos": 180.0,
+     "alt": 1325
     }
    ]
   },
@@ -3518,14 +3552,6 @@
    "primera_vez_utc": "2026-12-28T23:10+00:00",
    "trazas": [
     {
-     "lat": 27.88,
-     "lon": -82.49,
-     "t": "2027-01-01T10:00+00:00",
-     "rumbo": 67.87,
-     "nudos": 196.5,
-     "alt": 1125
-    },
-    {
      "lat": 27.42,
      "lon": -81.76,
      "t": "2027-01-01T10:10+00:00",
@@ -3572,16 +3598,7 @@
    "visto_utc": "2027-01-01T10:00+00:00",
    "dist_pr_km": 1615,
    "primera_vez_utc": "2027-01-01T02:20+00:00",
-   "trazas": [
-    {
-     "lat": 27.25,
-     "lon": -78.95,
-     "t": "2027-01-01T10:00+00:00",
-     "rumbo": 319.0,
-     "nudos": 432.0,
-     "alt": 30000
-    }
-   ]
+   "trazas": []
   },
   {
    "hex": "ae63c4",
@@ -4796,21 +4813,6 @@
    "visto_utc": "2026-12-30T01:50+00:00",
    "dist_pr_km": 1615,
    "primera_vez_utc": "2026-12-28T05:30+00:00",
-   "trazas": []
-  },
-  {
-   "hex": "ae0361",
-   "callsign": "EXXON14",
-   "tipo": "K35R",
-   "desc": "KC-135 (reabastecimiento)",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 27.64,
-   "lon": -82.62,
-   "alt": 1375,
-   "visto_utc": "2026-12-30T01:40+00:00",
-   "dist_pr_km": 1944,
-   "primera_vez_utc": "2026-12-26T17:00+00:00",
    "trazas": []
   },
   {
@@ -6962,7 +6964,6 @@
   4,
   4,
   4,
-  4,
   6,
   6,
   6,
@@ -6986,6 +6987,7 @@
   9,
   9,
   9,
+  6,
   6,
   6,
   6,
@@ -13165,33 +13167,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "35635": {
-   "t": "2026-12-31T13:00+00:00",
-   "alt": 958,
-   "pasos_90d": 310,
-   "prom_dia": 3.44,
-   "pasos_48h": 8,
-   "min_dia_90d": 33.3,
-   "min_dia_48h": 36.5
-  },
-  "43651": {
-   "t": "2026-12-31T13:00+00:00",
-   "alt": 35988,
-   "pasos_90d": 1,
-   "prom_dia": 0.01,
-   "pasos_48h": 0,
-   "min_dia_90d": 1440.0,
-   "min_dia_48h": 1440.0
-  },
-  "20533": {
-   "t": "2026-12-31T13:00+00:00",
-   "alt": 21085,
-   "pasos_90d": 107,
-   "prom_dia": 1.19,
-   "pasos_48h": 2,
-   "min_dia_90d": 430.9,
-   "min_dia_48h": 282.5
-  },
   "A1786": {
    "t": "2026-12-31T13:20+00:00",
    "alt": 523,
@@ -17007,6 +16982,24 @@
    "pasos_48h": 2,
    "min_dia_90d": 485.9,
    "min_dia_48h": 487.5
+  },
+  "32954": {
+   "t": "2027-01-01T13:00+00:00",
+   "alt": 1495,
+   "pasos_90d": 355,
+   "prom_dia": 3.94,
+   "pasos_48h": 9,
+   "min_dia_90d": 55.1,
+   "min_dia_48h": 59.5
+  },
+  "43651": {
+   "t": "2027-01-01T13:00+00:00",
+   "alt": 35984,
+   "pasos_90d": 1,
+   "prom_dia": 0.01,
+   "pasos_48h": 0,
+   "min_dia_90d": 1440.0,
+   "min_dia_48h": 1440.0
   }
  },
  "diseno": {
@@ -17014,7 +17007,7 @@
   "fecha": "2027-01-01T05:36+00:00"
  },
  "embalses_ult": {
-  "t": "2027-01-01T12:50+00:00",
+  "t": "2027-01-01T13:00+00:00",
   "embalses": {
    "lista": [
     {
@@ -17023,7 +17016,7 @@
      "principal": true,
      "nivel_m": 44.89,
      "cambio_24h_m": 0.08,
-     "medido_utc": "2027-01-01T09:45+00:00",
+     "medido_utc": "2027-01-01T10:45+00:00",
      "categoria": "ajustes",
      "categoria_txt": "Ajustes operacionales",
      "categoria_aaa": "ajustes",
@@ -17039,7 +17032,7 @@
      "principal": true,
      "nivel_m": 401.42,
      "cambio_24h_m": 0.0,
-     "medido_utc": "2027-01-01T09:45+00:00",
+     "medido_utc": "2027-01-01T10:45+00:00",
      "categoria": "observacion",
      "categoria_txt": "Observación",
      "categoria_aaa": "observacion",
@@ -17055,7 +17048,7 @@
      "principal": true,
      "nivel_m": 251.53,
      "cambio_24h_m": 0.02,
-     "medido_utc": "2027-01-01T09:45+00:00",
+     "medido_utc": "2027-01-01T10:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -17071,7 +17064,7 @@
      "principal": true,
      "nivel_m": 40.9,
      "cambio_24h_m": 0.02,
-     "medido_utc": "2027-01-01T09:45+00:00",
+     "medido_utc": "2027-01-01T10:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -17086,8 +17079,8 @@
      "municipio": "Ponce",
      "principal": true,
      "nivel_m": 165.02,
-     "cambio_24h_m": -0.05,
-     "medido_utc": "2027-01-01T09:45+00:00",
+     "cambio_24h_m": -0.04,
+     "medido_utc": "2027-01-01T10:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -17102,8 +17095,8 @@
      "municipio": "Arecibo",
      "principal": true,
      "nivel_m": 89.22,
-     "cambio_24h_m": -0.08,
-     "medido_utc": "2027-01-01T10:20+00:00",
+     "cambio_24h_m": -0.09,
+     "medido_utc": "2027-01-01T10:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -17117,15 +17110,15 @@
      "nombre": "Guajataca",
      "municipio": "Quebradillas",
      "principal": true,
-     "nivel_m": 195.55,
+     "nivel_m": 195.54,
      "cambio_24h_m": -0.03,
-     "medido_utc": "2027-01-01T09:45+00:00",
+     "medido_utc": "2027-01-01T10:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 1.55
+      "metros": 1.54
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50010800/"
     },
@@ -17135,7 +17128,7 @@
      "principal": true,
      "nivel_m": 65.69,
      "cambio_24h_m": 0.08,
-     "medido_utc": "2027-01-01T09:45+00:00",
+     "medido_utc": "2027-01-01T10:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -17148,7 +17141,7 @@
      "principal": false,
      "nivel_m": 542.98,
      "cambio_24h_m": -0.02,
-     "medido_utc": "2027-01-01T10:15+00:00",
+     "medido_utc": "2027-01-01T11:15+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -17174,7 +17167,7 @@
      "principal": false,
      "nivel_m": 736.07,
      "cambio_24h_m": -0.0,
-     "medido_utc": "2027-01-01T09:45+00:00",
+     "medido_utc": "2027-01-01T10:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -17190,7 +17183,7 @@
      "principal": false,
      "nivel_m": 103.33,
      "cambio_24h_m": -0.01,
-     "medido_utc": "2027-01-01T09:45+00:00",
+     "medido_utc": "2027-01-01T10:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -17205,8 +17198,8 @@
      "municipio": "Lares",
      "principal": false,
      "nivel_m": 443.66,
-     "cambio_24h_m": -0.23,
-     "medido_utc": "2027-01-01T09:45+00:00",
+     "cambio_24h_m": -0.22,
+     "medido_utc": "2027-01-01T10:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -17220,9 +17213,9 @@
      "nombre": "Guineo",
      "municipio": "Orocovis",
      "principal": false,
-     "nivel_m": 902.43,
+     "nivel_m": 902.42,
      "cambio_24h_m": 0.0,
-     "medido_utc": "2027-01-01T09:45+00:00",
+     "medido_utc": "2027-01-01T10:45+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -17233,15 +17226,15 @@
      "nombre": "Loco",
      "municipio": "Yauco",
      "principal": false,
-     "nivel_m": 69.73,
-     "cambio_24h_m": -0.27,
-     "medido_utc": "2027-01-01T09:45+00:00",
+     "nivel_m": 69.7,
+     "cambio_24h_m": -0.31,
+     "medido_utc": "2027-01-01T10:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 0.24
+      "metros": 0.22
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50128900/"
     },
@@ -17249,15 +17242,15 @@
      "nombre": "Lucchetti",
      "municipio": "Yauco",
      "principal": false,
-     "nivel_m": 171.92,
-     "cambio_24h_m": 0.25,
-     "medido_utc": "2027-01-01T09:45+00:00",
+     "nivel_m": 171.94,
+     "cambio_24h_m": 0.27,
+     "medido_utc": "2027-01-01T10:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 1.23
+      "metros": 1.25
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50125780/"
     },
@@ -17266,8 +17259,8 @@
      "municipio": "Orocovis",
      "principal": false,
      "nivel_m": 736.23,
-     "cambio_24h_m": -0.0,
-     "medido_utc": "2027-01-01T09:45+00:00",
+     "cambio_24h_m": 0.0,
+     "medido_utc": "2027-01-01T10:45+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -17280,7 +17273,7 @@
      "principal": false,
      "nivel_m": 28.76,
      "cambio_24h_m": -0.01,
-     "medido_utc": "2027-01-01T09:30+00:00",
+     "medido_utc": "2027-01-01T11:30+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -17292,8 +17285,8 @@
      "municipio": "Villalba",
      "principal": false,
      "nivel_m": 148.07,
-     "cambio_24h_m": -0.02,
-     "medido_utc": "2027-01-01T10:15+00:00",
+     "cambio_24h_m": -0.01,
+     "medido_utc": "2027-01-01T11:15+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
