@@ -1,7 +1,5 @@
 {
  "enviadas": {
-  "a2c45d08ad04": "2026-12-25T05:00:40+00:00",
-  "7160a753c60d": "2026-12-25T05:00:40+00:00",
   "9b69008df0bc": "2026-12-25T06:00:43+00:00",
   "bcc9bfb879db": "2026-12-25T06:00:43+00:00",
   "e1e9ca7989bd": "2026-12-25T19:10:36+00:00",
@@ -192,9 +190,25 @@
   "f8725a1448c7": "2027-01-01T01:04:50+00:00",
   "2acf4810441b": "2027-01-01T02:00:38+00:00",
   "64bdee2c1017": "2027-01-01T03:00:41+00:00",
-  "0b308cbf248f": "2027-01-01T04:00:37+00:00"
+  "0b308cbf248f": "2027-01-01T04:00:37+00:00",
+  "b3ed121b5824": "2027-01-01T05:00:58+00:00"
  },
  "historial": [
+  {
+   "id": "b3ed121b5824",
+   "fuente": "Páginas de estado",
+   "categoria": "Interrupción servicios",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "☁️ Gigantes de la tecnología: índice 74/100 · 9 de 44 con problemas: Palo Alto Networks, Elastic Cloud, Cloudflare",
+   "detalle": "Palo Alto Networks: Caída grave; Elastic Cloud: Problemas importantes; Cloudflare: Problemas menores; Akamai: Problemas menores; Twilio (SMS y llamadas): Problemas menores",
+   "lat": null,
+   "lon": null,
+   "url": "https://status.paloaltonetworks.com",
+   "alcance": "global",
+   "seccion": "medidores",
+   "hora_utc": "2027-01-01T05:00:58+00:00"
+  },
   {
    "id": "0b308cbf248f",
    "fuente": "Páginas de estado",
@@ -3179,26 +3193,10 @@
    "alcance": "familia",
    "seccion": "pr",
    "hora_utc": "2026-12-25T02:02:54+00:00"
-  },
-  {
-   "id": "9d53d3cf8f12",
-   "fuente": "IODA",
-   "categoria": "Internet",
-   "nivel": 4,
-   "nivel_txt": "CRÍTICO",
-   "titulo": "Caída de internet en Puerto Rico: -84% (merit-nt)",
-   "detalle": "Medido por IODA (Georgia Tech) en las últimas 3 h.",
-   "lat": null,
-   "lon": null,
-   "url": "https://ioda.inetintel.cc.gatech.edu/country/PR",
-   "alcance": "familia",
-   "seccion": "pr",
-   "hora_utc": "2026-12-25T02:02:54+00:00"
   }
  ],
  "ultimo_nivel": 4,
  "mil_caribe": [
-  2,
   3,
   2,
   3,
@@ -3293,7 +3291,8 @@
   2,
   1,
   1,
-  2
+  2,
+  1
  ],
  "medidores_base": {
   "telecom": [
@@ -3379,6 +3378,38 @@
  },
  "log_aviones": [
   {
+   "hex": "ae574e",
+   "callsign": "SHELL73",
+   "tipo": "B762",
+   "desc": "",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 27.46,
+   "lon": -79.12,
+   "alt": 34000,
+   "visto_utc": "2027-01-01T05:00+00:00",
+   "dist_pr_km": 1643,
+   "primera_vez_utc": "2026-12-28T09:20+00:00",
+   "trazas": [
+    {
+     "lat": 26.61,
+     "lon": -78.24,
+     "t": "2027-01-01T04:50+00:00",
+     "rumbo": 318.0,
+     "nudos": 414.0,
+     "alt": 34000
+    },
+    {
+     "lat": 27.46,
+     "lon": -79.12,
+     "t": "2027-01-01T05:00+00:00",
+     "rumbo": 317.0,
+     "nudos": 410.0,
+     "alt": 34000
+    }
+   ]
+  },
+  {
    "hex": "ae63c4",
    "callsign": "SHELL75",
    "tipo": "B762",
@@ -3439,30 +3470,6 @@
      "rumbo": 270.18,
      "nudos": 326.0,
      "alt": 11775
-    }
-   ]
-  },
-  {
-   "hex": "ae574e",
-   "callsign": "SHELL73",
-   "tipo": "B762",
-   "desc": "",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 26.61,
-   "lon": -78.24,
-   "alt": 34000,
-   "visto_utc": "2027-01-01T04:50+00:00",
-   "dist_pr_km": 1516,
-   "primera_vez_utc": "2026-12-28T09:20+00:00",
-   "trazas": [
-    {
-     "lat": 26.61,
-     "lon": -78.24,
-     "t": "2027-01-01T04:50+00:00",
-     "rumbo": 318.0,
-     "nudos": 414.0,
-     "alt": 34000
     }
    ]
   },
@@ -3640,14 +3647,6 @@
    "dist_pr_km": 1950,
    "primera_vez_utc": "2026-12-25T23:10+00:00",
    "trazas": [
-    {
-     "lat": 26.44,
-     "lon": -80.88,
-     "t": "2027-01-01T02:00+00:00",
-     "rumbo": 303.0,
-     "nudos": 310.0,
-     "alt": 22275
-    },
     {
      "lat": 26.91,
      "lon": -81.59,
@@ -7099,7 +7098,6 @@
   4,
   4,
   4,
-  4,
   6,
   6,
   6,
@@ -7123,6 +7121,7 @@
   9,
   9,
   9,
+  6,
   6,
   6,
   6,
@@ -15066,33 +15065,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "23704": {
-   "t": "2026-12-31T05:00+00:00",
-   "alt": 854,
-   "pasos_90d": 313,
-   "prom_dia": 3.48,
-   "pasos_48h": 5,
-   "min_dia_90d": 30.8,
-   "min_dia_48h": 23.5
-  },
-  "19458": {
-   "t": "2026-12-31T05:00+00:00",
-   "alt": 8416,
-   "pasos_90d": 91,
-   "prom_dia": 1.01,
-   "pasos_48h": 2,
-   "min_dia_90d": 699.3,
-   "min_dia_48h": 700.0
-  },
-  "67588": {
-   "t": "2026-12-31T05:00+00:00",
-   "alt": 20232,
-   "pasos_90d": 91,
-   "prom_dia": 1.01,
-   "pasos_48h": 2,
-   "min_dia_90d": 363.5,
-   "min_dia_48h": 365.0
-  },
   "16624": {
    "t": "2026-12-31T05:10+00:00",
    "alt": 420,
@@ -19016,6 +18988,51 @@
    "pasos_48h": 4,
    "min_dia_90d": 6.6,
    "min_dia_48h": 8.0
+  },
+  "47856": {
+   "t": "2027-01-01T05:00+00:00",
+   "alt": 1181,
+   "pasos_90d": 373,
+   "prom_dia": 4.14,
+   "pasos_48h": 9,
+   "min_dia_90d": 48.1,
+   "min_dia_48h": 49.5
+  },
+  "47857": {
+   "t": "2027-01-01T05:00+00:00",
+   "alt": 1181,
+   "pasos_90d": 375,
+   "prom_dia": 4.17,
+   "pasos_48h": 9,
+   "min_dia_90d": 48.1,
+   "min_dia_48h": 50.5
+  },
+  "47854": {
+   "t": "2027-01-01T05:00+00:00",
+   "alt": 1179,
+   "pasos_90d": 375,
+   "prom_dia": 4.17,
+   "pasos_48h": 9,
+   "min_dia_90d": 47.9,
+   "min_dia_48h": 50.5
+  },
+  "19458": {
+   "t": "2027-01-01T05:00+00:00",
+   "alt": 7380,
+   "pasos_90d": 91,
+   "prom_dia": 1.01,
+   "pasos_48h": 2,
+   "min_dia_90d": 698.0,
+   "min_dia_48h": 700.0
+  },
+  "67588": {
+   "t": "2027-01-01T05:00+00:00",
+   "alt": 20233,
+   "pasos_90d": 91,
+   "prom_dia": 1.01,
+   "pasos_48h": 2,
+   "min_dia_90d": 363.4,
+   "min_dia_48h": 362.5
   }
  },
  "diseno": {
@@ -19023,7 +19040,7 @@
   "fecha": "2027-01-01T04:11+00:00"
  },
  "embalses_ult": {
-  "t": "2027-01-01T04:50+00:00",
+  "t": "2027-01-01T05:00+00:00",
   "embalses": {
    "lista": [
     {
