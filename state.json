@@ -192,9 +192,25 @@
   "b3ed121b5824": "2027-01-01T05:00:58+00:00",
   "88c06085a22f": "2027-01-01T06:00:55+00:00",
   "5499219e8300": "2027-01-01T07:00:34+00:00",
-  "83866ca84dff": "2027-01-01T08:00:40+00:00"
+  "83866ca84dff": "2027-01-01T08:00:40+00:00",
+  "7d0d705ca540": "2027-01-01T09:00:40+00:00"
  },
  "historial": [
+  {
+   "id": "7d0d705ca540",
+   "fuente": "Páginas de estado",
+   "categoria": "Interrupción servicios",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "☁️ Gigantes de la tecnología: índice 67/100 · 8 de 44 con problemas: Palo Alto Networks, Cloudflare, Akamai",
+   "detalle": "Palo Alto Networks: Caída grave; Cloudflare: Problemas menores; Akamai: Problemas menores; Twilio (SMS y llamadas): Problemas menores; Akamai Cloud (Linode): Problemas menores",
+   "lat": null,
+   "lon": null,
+   "url": "https://status.paloaltonetworks.com",
+   "alcance": "global",
+   "seccion": "medidores",
+   "hora_utc": "2027-01-01T09:00:40+00:00"
+  },
   {
    "id": "83866ca84dff",
    "fuente": "Páginas de estado",
@@ -3179,21 +3195,6 @@
    "alcance": "familia",
    "seccion": "pr",
    "hora_utc": "2026-12-25T04:00:41+00:00"
-  },
-  {
-   "id": "81a2861bae14",
-   "fuente": "NWS (oficial)",
-   "categoria": "Alerta civil EE. UU.",
-   "nivel": 3,
-   "nivel_txt": "ALTO",
-   "titulo": "Civil Emergency Message: Glacier, MT",
-   "detalle": "Civil Emergency Message issued December 24 at 8:31PM MST by NWS Great Falls MT",
-   "lat": null,
-   "lon": null,
-   "url": "https://alerts.weather.gov/",
-   "alcance": "global",
-   "seccion": "eeuu",
-   "hora_utc": "2026-12-25T03:53:03+00:00"
   }
  ],
  "ultimo_nivel": 4,
@@ -3202,7 +3203,6 @@
   1,
   1,
   1,
-  1,
   0,
   0,
   1,
@@ -3293,6 +3293,7 @@
   1,
   1,
   1,
+  0,
   0
  ],
  "medidores_base": {
@@ -3585,14 +3586,6 @@
    "primera_vez_utc": "2026-12-25T23:50+00:00",
    "trazas": [
     {
-     "lat": 25.29,
-     "lon": -80.83,
-     "t": "2027-01-01T06:00+00:00",
-     "rumbo": 325.37,
-     "nudos": 320.0,
-     "alt": 23975
-    },
-    {
      "lat": 25.94,
      "lon": -81.33,
      "t": "2027-01-01T06:10+00:00",
@@ -3640,14 +3633,6 @@
    "dist_pr_km": 1709,
    "primera_vez_utc": "2026-12-28T06:40+00:00",
    "trazas": [
-    {
-     "lat": 26.09,
-     "lon": -78.45,
-     "t": "2027-01-01T06:00+00:00",
-     "rumbo": 324.0,
-     "nudos": 422.0,
-     "alt": 27000
-    },
     {
      "lat": 26.85,
      "lon": -79.08,
@@ -7056,7 +7041,6 @@
   4,
   4,
   4,
-  4,
   6,
   6,
   6,
@@ -7080,6 +7064,7 @@
   9,
   9,
   9,
+  6,
   6,
   6,
   6,
@@ -13763,78 +13748,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "58148": {
-   "t": "2026-12-31T09:00+00:00",
-   "alt": 915,
-   "pasos_90d": 331,
-   "prom_dia": 3.68,
-   "pasos_48h": 7,
-   "min_dia_90d": 34.7,
-   "min_dia_48h": 32.0
-  },
-  "68754": {
-   "t": "2026-12-31T09:00+00:00",
-   "alt": 542,
-   "pasos_90d": 238,
-   "prom_dia": 2.64,
-   "pasos_48h": 4,
-   "min_dia_90d": 16.4,
-   "min_dia_48h": 15.0
-  },
-  "43028": {
-   "t": "2026-12-31T09:00+00:00",
-   "alt": 563,
-   "pasos_90d": 512,
-   "prom_dia": 5.69,
-   "pasos_48h": 11,
-   "min_dia_90d": 37.1,
-   "min_dia_48h": 37.0
-  },
-  "57988": {
-   "t": "2026-12-31T09:00+00:00",
-   "alt": 535,
-   "pasos_90d": 496,
-   "prom_dia": 5.51,
-   "pasos_48h": 12,
-   "min_dia_90d": 34.4,
-   "min_dia_48h": 34.5
-  },
-  "65572": {
-   "t": "2026-12-31T09:00+00:00",
-   "alt": 964,
-   "pasos_90d": 312,
-   "prom_dia": 3.47,
-   "pasos_48h": 7,
-   "min_dia_90d": 33.7,
-   "min_dia_48h": 33.0
-  },
-  "65582": {
-   "t": "2026-12-31T09:00+00:00",
-   "alt": 967,
-   "pasos_90d": 311,
-   "prom_dia": 3.46,
-   "pasos_48h": 7,
-   "min_dia_90d": 33.9,
-   "min_dia_48h": 31.0
-  },
-  "65580": {
-   "t": "2026-12-31T09:00+00:00",
-   "alt": 965,
-   "pasos_90d": 317,
-   "prom_dia": 3.52,
-   "pasos_48h": 7,
-   "min_dia_90d": 34.4,
-   "min_dia_48h": 33.0
-  },
-  "65570": {
-   "t": "2026-12-31T09:00+00:00",
-   "alt": 963,
-   "pasos_90d": 310,
-   "prom_dia": 3.44,
-   "pasos_48h": 7,
-   "min_dia_90d": 33.6,
-   "min_dia_48h": 34.5
-  },
   "40362": {
    "t": "2026-12-31T09:10+00:00",
    "alt": 415,
@@ -17686,6 +17599,60 @@
    "pasos_48h": 6,
    "min_dia_90d": 34.0,
    "min_dia_48h": 29.5
+  },
+  "68196": {
+   "t": "2027-01-01T09:00+00:00",
+   "alt": 961,
+   "pasos_90d": 713,
+   "prom_dia": 7.92,
+   "pasos_48h": 16,
+   "min_dia_90d": 69.8,
+   "min_dia_48h": 71.0
+  },
+  "57988": {
+   "t": "2027-01-01T09:00+00:00",
+   "alt": 521,
+   "pasos_90d": 483,
+   "prom_dia": 5.37,
+   "pasos_48h": 11,
+   "min_dia_90d": 32.8,
+   "min_dia_48h": 36.5
+  },
+  "22646": {
+   "t": "2027-01-01T09:00+00:00",
+   "alt": 1411,
+   "pasos_90d": 349,
+   "prom_dia": 3.88,
+   "pasos_48h": 7,
+   "min_dia_90d": 51.8,
+   "min_dia_48h": 50.0
+  },
+  "21729": {
+   "t": "2027-01-01T09:00+00:00",
+   "alt": 1421,
+   "pasos_90d": 353,
+   "prom_dia": 3.92,
+   "pasos_48h": 7,
+   "min_dia_90d": 52.0,
+   "min_dia_48h": 51.0
+  },
+  "65565": {
+   "t": "2027-01-01T09:00+00:00",
+   "alt": 965,
+   "pasos_90d": 308,
+   "prom_dia": 3.42,
+   "pasos_48h": 7,
+   "min_dia_90d": 33.7,
+   "min_dia_48h": 35.0
+  },
+  "65575": {
+   "t": "2027-01-01T09:00+00:00",
+   "alt": 959,
+   "pasos_90d": 310,
+   "prom_dia": 3.44,
+   "pasos_48h": 7,
+   "min_dia_90d": 33.4,
+   "min_dia_48h": 36.0
   }
  },
  "diseno": {
@@ -17693,7 +17660,7 @@
   "fecha": "2027-01-01T05:36+00:00"
  },
  "embalses_ult": {
-  "t": "2027-01-01T08:50+00:00",
+  "t": "2027-01-01T09:00+00:00",
   "embalses": {
    "lista": [
     {
@@ -17959,7 +17926,7 @@
      "principal": false,
      "nivel_m": 28.76,
      "cambio_24h_m": -0.01,
-     "medido_utc": "2027-01-01T04:30+00:00",
+     "medido_utc": "2027-01-01T05:30+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -17991,8 +17958,8 @@
     "fuera": 0
    },
    "motivo": "1 en observación, 1 en ajustes operacionales",
-   "grafica_aaa": "http://appweb.acueductospr.com/AAA_Embalses/ImageFiles/current_chart_20261231045504297.png",
-   "fecha_grafica": "2026-12-31",
+   "grafica_aaa": "http://appweb.acueductospr.com/AAA_Embalses/ImageFiles/current_chart_20270101045503708.png",
+   "fecha_grafica": "2027-01-01",
    "fuentes": [
     {
      "nombre": "USGS Water Data (nivel en tiempo real)",
