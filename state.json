@@ -1,6 +1,5 @@
 {
  "enviadas": {
-  "81a2861bae14": "2026-12-25T03:53:03+00:00",
   "23a366ce01ea": "2026-12-25T04:00:41+00:00",
   "1bd3f02b7681": "2026-12-25T04:00:41+00:00",
   "a2c45d08ad04": "2026-12-25T05:00:40+00:00",
@@ -194,9 +193,25 @@
   "d87a728e5dd8": "2027-01-01T00:00:53+00:00",
   "f8725a1448c7": "2027-01-01T01:04:50+00:00",
   "2acf4810441b": "2027-01-01T02:00:38+00:00",
-  "64bdee2c1017": "2027-01-01T03:00:41+00:00"
+  "64bdee2c1017": "2027-01-01T03:00:41+00:00",
+  "0b308cbf248f": "2027-01-01T04:00:37+00:00"
  },
  "historial": [
+  {
+   "id": "0b308cbf248f",
+   "fuente": "Páginas de estado",
+   "categoria": "Interrupción servicios",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "☁️ Gigantes de la tecnología: índice 67/100 · 8 de 44 con problemas: Palo Alto Networks, Cloudflare, Akamai",
+   "detalle": "Palo Alto Networks: Caída grave; Cloudflare: Problemas menores; Akamai: Problemas menores; Twilio (SMS y llamadas): Problemas menores; Akamai Cloud (Linode): Problemas menores",
+   "lat": null,
+   "lon": null,
+   "url": "https://status.paloaltonetworks.com",
+   "alcance": "global",
+   "seccion": "medidores",
+   "hora_utc": "2027-01-01T04:00:37+00:00"
+  },
   {
    "id": "64bdee2c1017",
    "fuente": "Páginas de estado",
@@ -3181,26 +3196,10 @@
    "alcance": "familia",
    "seccion": "pr",
    "hora_utc": "2026-12-25T02:02:54+00:00"
-  },
-  {
-   "id": "744cb05935aa",
-   "fuente": "Energía PR",
-   "categoria": "Energía PR",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "Electricidad en Puerto Rico: Relevos de carga o apagones amplios",
-   "detalle": "PREPA and the Authority for Public-Private Partnerships accuse LUMA Energy of withholding financial information",
-   "lat": null,
-   "lon": null,
-   "url": "https://miluma.lumapr.com/outages/outageMap",
-   "alcance": "familia",
-   "seccion": "pr",
-   "hora_utc": "2026-12-25T01:02:57+00:00"
   }
  ],
  "ultimo_nivel": 4,
  "mil_caribe": [
-  1,
   1,
   1,
   1,
@@ -3295,7 +3294,8 @@
   1,
   1,
   0,
-  1
+  1,
+  3
  ],
  "medidores_base": {
   "telecom": [
@@ -3387,11 +3387,11 @@
    "desc": "",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 19.04,
-   "lon": -74.53,
-   "alt": 29025,
-   "visto_utc": "2027-01-01T03:50+00:00",
-   "dist_pr_km": 841,
+   "lat": 18.79,
+   "lon": -75.52,
+   "alt": 27025,
+   "visto_utc": "2027-01-01T04:00+00:00",
+   "dist_pr_km": 943,
    "primera_vez_utc": "2026-12-28T17:10+00:00",
    "trazas": [
     {
@@ -3425,6 +3425,14 @@
      "rumbo": 226.91,
      "nudos": 361.5,
      "alt": 29025
+    },
+    {
+     "lat": 18.79,
+     "lon": -75.52,
+     "t": "2027-01-01T04:00+00:00",
+     "rumbo": 276.27,
+     "nudos": 348.1,
+     "alt": 27025
     }
    ]
   },
@@ -3435,21 +3443,13 @@
    "desc": "",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 27.04,
-   "lon": -79.77,
-   "alt": 125,
-   "visto_utc": "2027-01-01T03:30+00:00",
-   "dist_pr_km": 1669,
+   "lat": 27.14,
+   "lon": -80.05,
+   "alt": 325,
+   "visto_utc": "2027-01-01T04:00+00:00",
+   "dist_pr_km": 1699,
    "primera_vez_utc": "2026-11-20T01:26+00:00",
    "trazas": [
-    {
-     "lat": 26.21,
-     "lon": -80.39,
-     "t": "2027-01-01T02:50+00:00",
-     "rumbo": 309.54,
-     "nudos": 111.5,
-     "alt": 325
-    },
     {
      "lat": 26.47,
      "lon": -80.46,
@@ -3489,6 +3489,38 @@
      "rumbo": 19.72,
      "nudos": 56.3,
      "alt": 125
+    },
+    {
+     "lat": 27.14,
+     "lon": -80.05,
+     "t": "2027-01-01T04:00+00:00",
+     "rumbo": 278.2,
+     "nudos": 112.1,
+     "alt": 325
+    }
+   ]
+  },
+  {
+   "hex": "ae574d",
+   "callsign": "SHELL79",
+   "tipo": "B762",
+   "desc": "",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 27.58,
+   "lon": -78.65,
+   "alt": 26025,
+   "visto_utc": "2027-01-01T04:00+00:00",
+   "dist_pr_km": 1613,
+   "primera_vez_utc": "2026-12-28T06:40+00:00",
+   "trazas": [
+    {
+     "lat": 27.58,
+     "lon": -78.65,
+     "t": "2027-01-01T04:00+00:00",
+     "rumbo": 182.0,
+     "nudos": 489.0,
+     "alt": 26025
     }
    ]
   },
@@ -4461,21 +4493,6 @@
    "visto_utc": "2026-12-30T22:40+00:00",
    "dist_pr_km": 1452,
    "primera_vez_utc": "2026-12-03T14:40+00:00",
-   "trazas": []
-  },
-  {
-   "hex": "ae574d",
-   "callsign": "SHELL70",
-   "tipo": "B762",
-   "desc": "",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 27.65,
-   "lon": -79.0,
-   "alt": 36025,
-   "visto_utc": "2026-12-30T22:00+00:00",
-   "dist_pr_km": 1646,
-   "primera_vez_utc": "2026-12-28T06:40+00:00",
    "trazas": []
   },
   {
@@ -7074,7 +7091,6 @@
   4,
   4,
   4,
-  4,
   6,
   6,
   6,
@@ -7098,6 +7114,7 @@
   9,
   9,
   9,
+  6,
   6,
   6,
   6,
@@ -15034,42 +15051,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "36519": {
-   "t": "2026-12-31T03:55+00:00",
-   "alt": 1020,
-   "pasos_90d": 315,
-   "prom_dia": 3.5,
-   "pasos_48h": 6,
-   "min_dia_90d": 35.7,
-   "min_dia_48h": 34.5
-  },
-  "21230": {
-   "t": "2026-12-31T03:55+00:00",
-   "alt": 967,
-   "pasos_90d": 309,
-   "prom_dia": 3.43,
-   "pasos_48h": 7,
-   "min_dia_90d": 33.5,
-   "min_dia_48h": 33.5
-  },
-  "27055": {
-   "t": "2026-12-31T04:00+00:00",
-   "alt": 1429,
-   "pasos_90d": 351,
-   "prom_dia": 3.9,
-   "pasos_48h": 8,
-   "min_dia_90d": 52.3,
-   "min_dia_48h": 54.0
-  },
-  "32260": {
-   "t": "2026-12-31T04:00+00:00",
-   "alt": 20168,
-   "pasos_90d": 91,
-   "prom_dia": 1.01,
-   "pasos_48h": 2,
-   "min_dia_90d": 425.8,
-   "min_dia_48h": 427.5
-  },
   "25327": {
    "t": "2026-12-31T04:10+00:00",
    "alt": 35197,
@@ -18948,6 +18929,33 @@
    "pasos_48h": 0,
    "min_dia_90d": 1440.0,
    "min_dia_48h": 1440.0
+  },
+  "62216": {
+   "t": "2027-01-01T04:00+00:00",
+   "alt": 913,
+   "pasos_90d": 332,
+   "prom_dia": 3.69,
+   "pasos_48h": 7,
+   "min_dia_90d": 34.6,
+   "min_dia_48h": 30.0
+  },
+  "21230": {
+   "t": "2027-01-01T04:00+00:00",
+   "alt": 998,
+   "pasos_90d": 316,
+   "prom_dia": 3.51,
+   "pasos_48h": 8,
+   "min_dia_90d": 34.9,
+   "min_dia_48h": 35.0
+  },
+  "32260": {
+   "t": "2027-01-01T04:00+00:00",
+   "alt": 20153,
+   "pasos_90d": 91,
+   "prom_dia": 1.01,
+   "pasos_48h": 2,
+   "min_dia_90d": 426.0,
+   "min_dia_48h": 427.5
   }
  },
  "diseno": {
@@ -18955,7 +18963,7 @@
   "fecha": "2027-01-01T03:18+00:00"
  },
  "embalses_ult": {
-  "t": "2027-01-01T03:50+00:00",
+  "t": "2027-01-01T04:00+00:00",
   "embalses": {
    "lista": [
     {
