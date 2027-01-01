@@ -401,6 +401,15 @@ body.nivel5 .hero2{background:#000;border:1px solid #F2F2F2}body.nivel5 .pel.on{
 .wm-pr{grid-column:2;grid-row:1/3;font:800 37px/.8 "Barlow Condensed",sans-serif;color:#fff;letter-spacing:.01em;text-shadow:0 0 14px rgba(62,224,200,.35)}
 
 /* ---------- intro ---------- */
+#intro .iesp{display:none;width:min(560px,92vw);font:500 12.5px/1.55 "IBM Plex Mono",ui-monospace,monospace;color:#3EE0C8;text-align:left;pointer-events:auto;text-shadow:0 0 6px rgba(62,224,200,.45)}
+#intro.espera .iesp{display:block}#intro .iesp .l{padding:3px 0}#intro .iesp a{color:#E9FBFF;text-decoration:none;border-bottom:1px dotted rgba(233,251,255,.4)}
+#intro .iesp .m{color:#FFD36E}#intro .iesp .pc{color:#FF8A3D;margin-top:6px}#intro .iesp .pc a{color:#FFD9BD}#intro .iesp .hasta{color:#6E8FA8;font-size:11px}
+#intro .iesp .dots::after{content:"";animation:idots 1.4s steps(1) infinite}
+@keyframes idots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+#intro .iesp .cur{display:inline-block;width:7px;height:12px;background:#FF8A3D;vertical-align:-1px;margin-left:4px;box-shadow:0 0 6px #FF8A3D;animation:icur 1s steps(1) infinite}
+#intro.espera .iop,#intro.espera .isaltar,#intro.espera .ilang,#intro.espera .icarga,#intro.espera .iver{display:none!important}
+@media (prefers-reduced-motion:reduce){#intro .iesp .dots::after{animation:none;content:"..."}#intro .iesp .cur{animation:none}}
+
 #intro{position:fixed;inset:0;z-index:9000;background:#050B14;transition:opacity .9s ease;overflow:hidden}
 #intro.sale{opacity:0;pointer-events:none}
 #intro canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -486,16 +495,38 @@ function reducirIr(){try{return matchMedia("(prefers-reduced-motion: reduce)").m
 <div id="intro" hidden role="img" aria-label="Introducción: radar sobre Puerto Rico">
   <canvas id="ic"></canvas><button class="isaltar" type="button" onclick="introOpciones()">Saltar</button><div class="ilang" id="ilang" role="group" aria-label="Idioma / Language" data-noi18n><button type="button" data-l="es" onclick="aprIdioma('es')">ES</button><button type="button" data-l="en" onclick="aprIdioma('en')">EN</button></div>
   <div class="iui"><div class="imarca" id="imarca"><span class="iwm"><span class="iwm-a">ALERTA</span><span class="iwm-o">OSINT</span><span class="iwm-pr">PR</span></span></div>
-    <div class="icarga" id="icarga"><div class="iest" id="iest" data-noi18n>Encendiendo el radar…</div><div class="ibarra"><i id="ifill"></i><b id="ipunta"></b></div></div>
+    <div class="iesp" id="iesp" aria-live="polite"></div><div class="icarga" id="icarga"><div class="iest" id="iest" data-noi18n>Encendiendo el radar…</div><div class="ibarra"><i id="ifill"></i><b id="ipunta"></b></div></div>
     <div class="iop" id="iop" hidden><button type="button" class="ibt prim" id="ibPanel" onclick="entrarPanel()"><span>Panel de noticias</span><small id="ibNivel">Nivel de alerta</small></button>
       <button type="button" class="ibt" onclick="entrarMapa()"><span>Ver el mapa</span><small>Moderno, en 3D</small></button>
       <a class="ibt via" href="/viaje" id="ibViaje"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20h20"/><path d="M4 17l1.5-5h13L20 17"/><path d="M9 12V7h6v5"/></svg>Modo viaje</span><small id="ibViajeT">Crucero o avión</small></a></div><div class="iver" id="iver" data-noi18n></div></div>
   <div class="iscan" id="iscan"></div></div>
 <script>
+// Año Nuevo 2027 (hora de PR, no del teléfono): conteo antes de medianoche; de 12 a 6 am, modo espera sin botones.
+const AN_M=Date.UTC(2027,0,1,4,0,0),AN_6=Date.UTC(2027,0,1,10,0,0);
+function anFase(){const t=Date.now();return t<AN_M?(t>AN_M-24*3600e3?"cuenta":""):t<AN_6?"espera":""}
+function anEsc(x){return String(x||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c])}
+function anHora(iso){try{return new Date(iso).toLocaleTimeString("es-PR",{timeZone:"America/Puerto_Rico",hour:"numeric",minute:"2-digit"})}catch(e){return""}}
+function pintarEspera(){const el=document.getElementById("iesp");if(!el)return;const d=window.__ESTADO||{};
+  const T=((d.ano_nuevo||{}).top||[]).filter(x=>x.m>=3).slice(0,5),url=u=>/^https?:\/\//i.test(u||"")?anEsc(u):"#";
+  let h=T.length?T.map(x=>`<div class="l">&gt; <span class="m">[${x.m} medios]</span> ${anHora(x.h)} · <a href="${url(x.u)}" target="_blank" rel="noopener">${anEsc(x.t)}</a></div>`).join("")
+    :`<div class="l">&gt; escaneando medios<span class="dots"></span> en espera de noticias importantes</div>`;
+  const C=(d.seguimiento||{}).cuba,hc=C&&(C.historias||[]).find(x=>x.g===2&&Date.now()-new Date(x.h)<3*3600e3);
+  h+=`<div class="l pc">&gt; pendiente cuba<span class="dots"></span>${hc?` <a href="${url(hc.u)}" target="_blank" rel="noopener">${anEsc(hc.t)}</a> <span class="m">${anHora(hc.h)}</span>`:""}<span class="cur"></span></div>`
+    +`<div class="l hasta">&gt; el panel vuelve a las 6:00 a. m.</div>`;
+  el.innerHTML=h}
+function modoEspera(){const el=document.getElementById("intro");if(!el||el.classList.contains("espera"))return;INTRO_OP=true;
+  el.classList.add("espera");el.setAttribute("aria-label","Alerta PR en modo espera hasta las 6:00 a. m.");
+  const m=document.getElementById("imarca");if(m)m.style.opacity=1;pintarEspera();
+  setInterval(async()=>{try{const r=await fetch("estado.json?t="+Date.now(),{cache:"no-store"});if(r.ok)window.__ESTADO=await r.json()}catch(e){}pintarEspera()},60000)}
+let AN_F0=anFase();
+setInterval(()=>{const f=anFase();if(f===AN_F0)return;const antes=AN_F0;AN_F0=f;
+  if("mapa"!=="panel")return;
+  if(f==="espera"){if(document.getElementById("intro"))modoEspera();else location.replace("./?intro=1")}
+  else if(antes==="espera")location.replace("./?intro=1")},1000);
 // Pantalla de inicio: sale al abrir el panel (una vez por visita). Al terminar la carga ofrece entrar al panel o al mapa.
 let INTRO_FIN=false,INTRO_OP=false;
 function cerrarIntro(){if(INTRO_FIN)return;INTRO_FIN=true;const el=document.getElementById("intro");el&&el.remove()}
-function introOpciones(){if(INTRO_OP||INTRO_FIN)return;INTRO_OP=true;
+function introOpciones(){if(INTRO_OP||INTRO_FIN)return;if(anFase()==="espera"){modoEspera();return}INTRO_OP=true;
   document.getElementById("icarga").classList.add("fuera");document.getElementById("imarca").style.opacity=1;
   const op=document.getElementById("iop");op.hidden=false;requestAnimationFrame(()=>op.classList.add("on"));
   document.querySelector("#intro .isaltar").remove();
@@ -505,7 +536,7 @@ function introOpciones(){if(INTRO_OP||INTRO_FIN)return;INTRO_OP=true;
     const n=d.nivel||0,b=document.getElementById("ibPanel");b.style.setProperty("--g",COL[n]);
     document.getElementById("ibNivel").textContent=`Nivel ${n} · ${FR[n]}`};pintar()}
 // abajo: cuándo se actualizó el diseño, escrito como en una terminal
-   let DISENO={"hash": "0e02d01", "fecha": "2027-01-01T01:18+00:00"};
+   let DISENO={"hash": "31cdf09", "fecha": "2027-01-01T01:38+00:00"};
    function escribirVersion(){const el=document.getElementById("iver");if(!el||!DISENO.fecha)return;
      const en=window.APR_LANG==="en",f=new Date(DISENO.fecha),p=x=>String(x).padStart(2,"0");
      const pr=new Date(f.toLocaleString("en-US",{timeZone:"America/Puerto_Rico"}));
@@ -529,7 +560,7 @@ function entrarMapa(){const el=document.getElementById("intro");if(!el)return;el
   const reducirI=matchMedia("(prefers-reduced-motion: reduce)").matches;
   let sesion="";try{sesion=sessionStorage.getItem("apr_inicio")||""}catch(e){}
   const recarga=(performance.getEntriesByType&&performance.getEntriesByType("navigation")[0]||{}).type==="reload";
-  if("mapa"!=="panel"||(!q.has("intro")&&!recarga&&(sesion||reducirI))){document.getElementById("intro").remove();INTRO_FIN=true;return}
+  if("mapa"!=="panel"||(!anFase()&&!q.has("intro")&&!recarga&&(sesion||reducirI))){document.getElementById("intro").remove();INTRO_FIN=true;return}
   try{sessionStorage.setItem("apr_inicio","1")}catch(e){}
   if(q.has("intro"))try{history.replaceState(null,"",location.pathname)}catch(e){}
   document.getElementById("intro").hidden=false;
@@ -571,6 +602,28 @@ async function cargarDatos(){try{if(window.__ESTADO){const d=window.__ESTADO;if(
   const T={};((d.clima||{}).pueblos||[]).forEach(p=>{if(p.temp_c!=null)T[p.nombre]=Math.round(p.temp_c*9/5+32)});datos.temps=T;
   datos.sismos=(d.temblores||[]).filter(s=>s.mag>=2.5).slice(0,7);}catch(e){}}
 const MENSAJES=[[0,"Encendiendo el radar…","Powering up the radar…"],[1300,"Escuchando satélites…","Listening to satellites…"],[2500,"Rastreando aviones y barcos…","Tracking aircraft and ships…"],[3700,"Leyendo sismos…","Reading earthquakes…"],[4500,"Midiendo temperaturas por pueblo…","Measuring temperatures by town…"],[6200,"Listo","Ready"]];
+// conteo / espera con estilo de terminal, dentro de la silueta de Puerto Rico
+const GLI="0123456789ABCDEF#$%&*";
+function dibujarAN(t){const f=anFase();if(!f)return;const a=Math.min(1,Math.max(0,(t-2400)/900));if(a<=0)return;
+  const[x0]=P(-67.27,18.2),[x1]=P(-65.6,18.2),cx=(x0+x1)/2,iw=x1-x0,p=n=>String(n).padStart(2,"0");
+  let txt,sub,col="#3EE0C8";
+  if(f==="cuenta"){const s=Math.max(0,Math.floor((AN_M-Date.now())/1000));txt=`${p(Math.floor(s/3600))}:${p(Math.floor(s%3600/60))}:${p(s%60)}`;sub="> año nuevo 2027 · hora de puerto rico"}
+  else if(Date.now()-AN_M<90e3){txt="2027";col="#FFD36E";sub="> feliz año nuevo"}
+  else{txt="EN ESPERA"+(Math.floor(t/530)%2?"_":" ");sub="> monitoreando medios · "+anHora(new Date().toISOString())}
+  const sh=[...txt].map(c=>/[0-9A-Z]/.test(c)&&Math.random()<.03?GLI[Math.floor(Math.random()*GLI.length)]:c).join("");
+  const fs=Math.max(18,Math.min(iw/(txt.length*.64),f==="cuenta"?60:48));
+  // antes de medianoche va sobre la costa norte (la marca ocupa el centro); en espera, en el centro de la isla
+  const cy=f==="cuenta"?P(-66.45,18.52)[1]-fs*.35:P(-66.45,18.25)[1];
+  ctx.save();ctx.globalAlpha=a;ctx.font=`600 ${fs}px "IBM Plex Mono",ui-monospace,Menlo,monospace`;ctx.textAlign="center";ctx.textBaseline="middle";
+  const w=ctx.measureText(txt).width;ctx.fillStyle="rgba(3,10,20,.62)";ctx.fillRect(cx-w/2-12,cy-fs*.66,w+24,fs*1.32);
+  ctx.strokeStyle=col+"55";ctx.lineWidth=1;ctx.strokeRect(cx-w/2-12+.5,cy-fs*.66+.5,w+23,fs*1.32-1);
+  ctx.shadowColor=col;ctx.shadowBlur=16;ctx.fillStyle=col;ctx.fillText(sh,cx,cy);
+  if(Math.random()<.05){ctx.shadowBlur=0;ctx.globalAlpha=a*.55;ctx.fillStyle="#FF3B6B";ctx.fillText(sh,cx+2.5,cy);ctx.fillStyle="#3BA0FF";ctx.fillText(sh,cx-2.5,cy)}
+  ctx.shadowBlur=0;ctx.globalAlpha=a*.22;ctx.fillStyle="#000";for(let y=cy-fs*.66;y<cy+fs*.66;y+=3)ctx.fillRect(cx-w/2-12,y,w+24,1);
+  const fs2=Math.max(10,Math.round(fs*.21));ctx.globalAlpha=a;ctx.font=`500 ${fs2}px "IBM Plex Mono",ui-monospace,Menlo,monospace`;
+  const w2=ctx.measureText(sub).width;ctx.fillStyle="rgba(3,10,20,.75)";ctx.fillRect(cx-w2/2-6,cy+fs*.66,w2+12,fs2+8);
+  ctx.fillStyle="#9FD9CF";ctx.fillText(sub,cx,cy+fs*.66+fs2/2+4);
+  ctx.restore()}
 function cuadro(ahora){if(INTRO_FIN||!document.getElementById("ic"))return;const t=ahora-t0,k=Math.min(1,t/DUR);
   ctx.clearRect(0,0,W,H);
   const g=ctx.createRadialGradient(W/2,H*.44,0,W/2,H*.44,Math.max(W,H)*.75);g.addColorStop(0,"#0D2240");g.addColorStop(1,"#040912");ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
@@ -624,6 +677,7 @@ function cuadro(ahora){if(INTRO_FIN||!document.getElementById("ic"))return;const
   ctx.font="600 11px IBM Plex Sans";ctx.textAlign="center";ctx.textBaseline="middle";const puestos=[];
   temps.forEach(p=>{const dt=t-p.t;if(dt<0)return;const[x,y]=P(p.lon,p.lat);if(puestos.some(q=>Math.abs(q[0]-x)<30&&Math.abs(q[1]-y)<15))return;puestos.push([x,y]);
     ctx.globalAlpha=Math.min(1,dt/500);ctx.shadowColor="#000";ctx.shadowBlur=5;ctx.fillStyle="#fff";ctx.fillText(p.v+"°",x,y);ctx.shadowBlur=0;ctx.globalAlpha=1});
+  dibujarAN(t);
   // carga
   document.getElementById("ifill").style.width=(k*100)+"%";document.getElementById("ipunta").style.left=(k*100)+"%";
   const m=MENSAJES.filter(x=>x[0]<=t).pop(),ie=document.getElementById("iest"),tx=m?(window.APR_LANG==="en"?m[2]:m[1]):"";if(ie.textContent!==tx)ie.textContent=tx;
@@ -1165,23 +1219,6 @@ function energiaHTML(d){const e=d.energia||{},pr=e.pr||{},us=e.us||{};
    <div class="bloque"><h3>Estados Unidos ${est(us.nivel||0)}</h3>
      <p class="det">Consumo real comparado con lo esperado. Una caída fuerte puede indicar apagones.</p>${rg}
      <p class="det">${enlace(us.url||"https://www.eia.gov/electricity/gridmonitor/",us.fuente||"EIA")}</p></div>`;}
-/* Año Nuevo 2027: conteo regresivo a la hora de Puerto Rico (no depende del reloj o la zona del teléfono para la meta) */
-const AN_META=Date.UTC(2027,0,1,4,0,0),AN_FIN=AN_META+2*3600e3;
-function anFase(){const t=Date.now();return t<AN_META-24*3600e3?"":t<AN_META?"antes":t<AN_FIN?"despues":""}
-function anoNuevoHTML(d){const f=anFase();if(!f)return"";
-  if(f==="antes")return`<section class="anv" id="anv" data-f="antes" aria-label="Conteo regresivo para el Año Nuevo 2027"><div class="ant">${ic("reloj")}Año Nuevo 2027 · hora de Puerto Rico</div>
-    <div class="anr" id="anr" role="timer" aria-live="off">${anDig()}</div><p class="anp">Después de la medianoche, aquí verás por 2 horas las primeras noticias del año más mencionadas por los medios.</p></section>`;
-  const A=(d&&d.ano_nuevo)||{},T=A.top||[];const hp=iso=>{try{return new Date(iso).toLocaleTimeString("es-PR",{timeZone:"America/Puerto_Rico",hour:"numeric",minute:"2-digit"})}catch(e){return""}};
-  return`<section class="anv" id="anv" data-f="despues"><div class="ant">${ic("reloj")}1 de enero de 2027 · hora de Puerto Rico</div><div class="anf">Feliz 2027</div>
-    <p class="anp">Lo más mencionado desde la medianoche (se muestra hasta las 2:00 a. m.)</p>
-    ${T.length?`<ol>${T.slice(0,6).map(x=>`<li><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a><small><span class="anm">${x.m} ${x.m===1?"medio":"medios"}</span> · ${esc(x.medio)} · ${hp(x.h)}</small></li>`).join("")}</ol>`
-      :`<p class="anp">Recogiendo las primeras noticias del año. Se actualiza cada 10 minutos.</p>`}</section>`}
-function anTick(){const el=document.getElementById("anv");const f=anFase();
-  if(el&&el.dataset.f!==f){if(!f){el.remove();return}el.outerHTML=anoNuevoHTML(window.__ESTADO);return}
-  const r=document.getElementById("anr");if(r)r.innerHTML=anDig()}
-function anDig(){let s=Math.max(0,Math.floor((AN_META-Date.now())/1000));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),z=s%60,p=n=>String(n).padStart(2,"0");
-  return`<span>${p(h)}<small>horas</small></span><i>:</i><span>${p(m)}<small>min</small></span><i>:</i><span>${p(z)}<small>seg</small></span>`}
-setInterval(anTick,1000);
 function pintar(d){window.__ESTADO=d;
   const n=d.nivel, sen=d.senales||[];
   const tarjetas=Object.entries(SEC).map(([k,[ico,nom]])=>{
@@ -1318,7 +1355,6 @@ function pintar(d){window.__ESTADO=d;
       <div class="nivel">${FR[n]}</div><div class="nnum">Nivel ${n} de 5</div><ol class="escalera" aria-label="Escala de amenaza">${esc5}</ol>
       <p class="que">${QUE[n]}</p>
       ${n>0?`<details class="porque"><summary>¿Por qué?</summary><p>${emo(d.resumen)}</p></details>`:""}</section>
-    ${anoNuevoHTML(d)}
     ${tsuTarjeta(d)}
     ${seguimientoHTML(d)}
     ${riesgoHTML(d)}

@@ -3281,7 +3281,7 @@ _RX_REACCION = re.compile(r"preocupaci[oó]n|condena|rechaz|expresa|reacci|lamen
                           r"divisi[oó]n|divide|opini|editorial|columna|entrevista|c[aá]rteles|concerns?|condemn|reacts?|markets?|stocks|analysis|explainer|"
                           r"what we know|opinion|protest|manifiest", re.I)
 # Hasta cuándo son prioridad los temas fijos (lo pidió el dueño): 1 de enero de 2027, 10:30 pm hora de PR
-SEG_HASTA = datetime(2027, 1, 2, 2, 30, tzinfo=timezone.utc)
+SEG_HASTA = datetime(2027, 1, 1, 10, 0, tzinfo=timezone.utc)   # 1 de enero de 2027, 6:00 a. m. en PR: todo vuelve a como era antes
 # Algo mucho más fuerte sube a prioridad temporal: 3 horas, o 4 si es muy grave
 _RX_EXTREMO = re.compile(r"muert[oe]s|fallecid|v[ií]ctimas|heridos|killed|dead|casualt|terremoto|earthquake|tsunami|hurac[aá]n categor|"
                          r"explosi[oó]n|explosion|atentado|tiroteo masivo|mass shooting|ataque (a|contra)|invadi|invasi[oó]n|guerra|declares war|"
@@ -3354,6 +3354,7 @@ _RX_NO_HECHO = re.compile(r"\?|podr[ií]a|could|would|might|si (cuba|ee|estados)
                           r"manifiest|protest|marcha|rechaz|condena|opini|an[aá]lisis|analysis|explainer|qu[eé] (pasar|significa)", re.I)
 
 def conflicto_cuba():
+    if NOW >= SEG_HASTA: return []     # después del 1 de enero 6 am se vuelve a evaluar como antes (solo medidores)
     lim = NOW - timedelta(hours=72)
     notas = [(a["t"], a["titulo"].rsplit(" - ", 1)[0], a["medio"], a.get("url", "")) for a in (_pool() or []) if a["t"] >= lim]
     for it in INTERNACIONAL:
@@ -3394,7 +3395,7 @@ def conflicto_cuba():
 
 # ---------------- Año Nuevo 2027: las noticias más mencionadas de la madrugada ----------------
 AN_INI = datetime(2027, 1, 1, 4, 0, tzinfo=timezone.utc)     # 12:00 a. m. en Puerto Rico
-AN_FIN = AN_INI + timedelta(hours=2)                         # 2:00 a. m.
+AN_FIN = AN_INI + timedelta(hours=6)                         # 6:00 a. m. (modo espera)
 
 def f_ano_nuevo():
     if not (AN_INI - timedelta(hours=6) <= NOW < AN_FIN): return {}
@@ -3505,9 +3506,9 @@ def f_petroleo():
 
 def seguimiento():
     import geo_pr
+    if NOW >= SEG_HASTA:      # venció el seguimiento prioritario: el panel vuelve a funcionar como antes
+        return {}
     out = {"temporales": _temporales(geo_pr)}
-    if NOW >= SEG_HASTA:      # los temas fijos ya vencieron; solo quedan los temporales
-        return out
     out["hasta"] = SEG_HASTA.isoformat(timespec="minutes")
     # --- Cuba y Estados Unidos: noticias de todos los medios + aviones militares cerca de la isla ---
     lim = NOW - timedelta(hours=48)

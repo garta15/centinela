@@ -188,8 +188,8 @@ def decidir(d, est):
     # 4) Seguimiento prioritario
     seg = d.get("seguimiento") or {}
     noche = pr.hour >= 23 or pr.hour < 6
-    # Vigilancia especial de Cuba esta noche: avisos activos de madrugada hasta el 1 de enero de 2027, 5:00 am (PR)
-    vigilia = ahora < datetime(2027, 1, 1, 9, 0, tzinfo=timezone.utc)
+    # Vigilancia especial de Cuba esta noche: avisos activos de madrugada hasta el 1 de enero de 2027, 6:00 am (PR)
+    vigilia = ahora < datetime(2027, 1, 1, 10, 0, tzinfo=timezone.utc)
     c = seg.get("cuba") or {}
     ya = set(est.get("seg_cuba", []))
     ult = est.get("seg_cuba_t", 0)
