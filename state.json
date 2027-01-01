@@ -195,9 +195,25 @@
   "83866ca84dff": "2027-01-01T08:00:40+00:00",
   "7d0d705ca540": "2027-01-01T09:00:40+00:00",
   "a37a4956faa7": "2027-01-01T10:00:35+00:00",
-  "9486677df4ad": "2027-01-01T11:00:43+00:00"
+  "9486677df4ad": "2027-01-01T11:00:43+00:00",
+  "a036debb229d": "2027-01-01T12:00:38+00:00"
  },
  "historial": [
+  {
+   "id": "a036debb229d",
+   "fuente": "Páginas de estado",
+   "categoria": "Interrupción servicios",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "☁️ Gigantes de la tecnología: índice 68/100 · 9 de 44 con problemas: Palo Alto Networks, Cloudflare, Akamai",
+   "detalle": "Palo Alto Networks: Caída grave; Cloudflare: Problemas menores; Akamai: Problemas menores; Twilio (SMS y llamadas): Problemas menores; Akamai Cloud (Linode): Problemas menores",
+   "lat": null,
+   "lon": null,
+   "url": "https://status.paloaltonetworks.com",
+   "alcance": "global",
+   "seccion": "medidores",
+   "hora_utc": "2027-01-01T12:00:38+00:00"
+  },
   {
    "id": "9486677df4ad",
    "fuente": "Páginas de estado",
@@ -3182,26 +3198,10 @@
    "alcance": "familia",
    "seccion": "pr",
    "hora_utc": "2026-12-25T05:00:40+00:00"
-  },
-  {
-   "id": "a2c45d08ad04",
-   "fuente": "IODA",
-   "categoria": "Internet",
-   "nivel": 4,
-   "nivel_txt": "CRÍTICO",
-   "titulo": "Caída de internet en Puerto Rico: -80% (merit-nt)",
-   "detalle": "Medido por IODA (Georgia Tech) en las últimas 3 h.",
-   "lat": null,
-   "lon": null,
-   "url": "https://ioda.inetintel.cc.gatech.edu/country/PR",
-   "alcance": "familia",
-   "seccion": "pr",
-   "hora_utc": "2026-12-25T05:00:40+00:00"
   }
  ],
  "ultimo_nivel": 2,
  "mil_caribe": [
-  4,
   3,
   4,
   4,
@@ -3294,6 +3294,7 @@
   0,
   1,
   1,
+  0,
   0,
   0,
   0
@@ -6949,7 +6950,6 @@
   4,
   4,
   4,
-  4,
   6,
   6,
   6,
@@ -6973,6 +6973,7 @@
   9,
   9,
   9,
+  6,
   6,
   6,
   6,
@@ -13146,78 +13147,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "39483": {
-   "t": "2026-12-31T12:00+00:00",
-   "alt": 1485,
-   "pasos_90d": 356,
-   "prom_dia": 3.96,
-   "pasos_48h": 8,
-   "min_dia_90d": 54.7,
-   "min_dia_48h": 55.0
-  },
-  "47693": {
-   "t": "2026-12-31T12:00+00:00",
-   "alt": 956,
-   "pasos_90d": 331,
-   "prom_dia": 3.68,
-   "pasos_48h": 8,
-   "min_dia_90d": 37.6,
-   "min_dia_48h": 40.5
-  },
-  "31490": {
-   "t": "2026-12-31T12:00+00:00",
-   "alt": 644,
-   "pasos_90d": 264,
-   "prom_dia": 2.93,
-   "pasos_48h": 8,
-   "min_dia_90d": 20.7,
-   "min_dia_48h": 24.0
-  },
-  "47691": {
-   "t": "2026-12-31T12:00+00:00",
-   "alt": 956,
-   "pasos_90d": 331,
-   "prom_dia": 3.68,
-   "pasos_48h": 8,
-   "min_dia_90d": 37.6,
-   "min_dia_48h": 41.0
-  },
-  "57890": {
-   "t": "2026-12-31T12:00+00:00",
-   "alt": 518,
-   "pasos_90d": 480,
-   "prom_dia": 5.33,
-   "pasos_48h": 11,
-   "min_dia_90d": 32.5,
-   "min_dia_48h": 33.0
-  },
-  "47695": {
-   "t": "2026-12-31T12:00+00:00",
-   "alt": 957,
-   "pasos_90d": 330,
-   "prom_dia": 3.67,
-   "pasos_48h": 8,
-   "min_dia_90d": 37.6,
-   "min_dia_48h": 40.5
-  },
-  "34661": {
-   "t": "2026-12-31T12:00+00:00",
-   "alt": 19939,
-   "pasos_90d": 91,
-   "prom_dia": 1.01,
-   "pasos_48h": 2,
-   "min_dia_90d": 368.0,
-   "min_dia_48h": 370.0
-  },
-  "40534": {
-   "t": "2026-12-31T12:00+00:00",
-   "alt": 19947,
-   "pasos_90d": 91,
-   "prom_dia": 1.01,
-   "pasos_48h": 2,
-   "min_dia_90d": 409.5,
-   "min_dia_48h": 412.5
-  },
   "40143": {
    "t": "2026-12-31T12:05+00:00",
    "alt": 477,
@@ -17024,6 +16953,33 @@
    "pasos_48h": 5,
    "min_dia_90d": 15.1,
    "min_dia_48h": 13.5
+  },
+  "68687": {
+   "t": "2027-01-01T12:00+00:00",
+   "alt": 1173,
+   "pasos_90d": 330,
+   "prom_dia": 3.67,
+   "pasos_48h": 6,
+   "min_dia_90d": 41.8,
+   "min_dia_48h": 35.5
+  },
+  "34661": {
+   "t": "2027-01-01T12:00+00:00",
+   "alt": 19928,
+   "pasos_90d": 91,
+   "prom_dia": 1.01,
+   "pasos_48h": 2,
+   "min_dia_90d": 367.9,
+   "min_dia_48h": 367.5
+  },
+  "40534": {
+   "t": "2027-01-01T12:00+00:00",
+   "alt": 19940,
+   "pasos_90d": 91,
+   "prom_dia": 1.01,
+   "pasos_48h": 2,
+   "min_dia_90d": 409.4,
+   "min_dia_48h": 410.0
   }
  },
  "diseno": {
@@ -17031,7 +16987,7 @@
   "fecha": "2027-01-01T05:36+00:00"
  },
  "embalses_ult": {
-  "t": "2027-01-01T11:50+00:00",
+  "t": "2027-01-01T12:00+00:00",
   "embalses": {
    "lista": [
     {
