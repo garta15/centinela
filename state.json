@@ -201,9 +201,41 @@
   "1cb6fc944c86": "2027-01-01T13:00:58+00:00",
   "26d1e9387735": "2027-01-01T13:00:58+00:00",
   "ec7ce0b8d4a6": "2027-01-01T14:00:54+00:00",
-  "e2cb52687081": "2027-01-01T14:00:54+00:00"
+  "e2cb52687081": "2027-01-01T14:00:54+00:00",
+  "fe195ac3e209": "2027-01-01T15:00:40+00:00",
+  "61036c78c96f": "2027-01-01T15:00:40+00:00"
  },
  "historial": [
+  {
+   "id": "61036c78c96f",
+   "fuente": "Páginas de estado",
+   "categoria": "Interrupción servicios",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "☁️ Gigantes de la tecnología: índice 67/100 · 8 de 44 con problemas: Palo Alto Networks, Cloudflare, Akamai",
+   "detalle": "Palo Alto Networks: Caída grave; Cloudflare: Problemas menores; Akamai: Problemas menores; Twilio (SMS y llamadas): Problemas menores; Akamai Cloud (Linode): Problemas menores",
+   "lat": null,
+   "lon": null,
+   "url": "https://status.paloaltonetworks.com",
+   "alcance": "global",
+   "seccion": "medidores",
+   "hora_utc": "2027-01-01T15:00:40+00:00"
+  },
+  {
+   "id": "fe195ac3e209",
+   "fuente": "IODA",
+   "categoria": "Internet",
+   "nivel": 3,
+   "nivel_txt": "ALTO",
+   "titulo": "Caída de internet en Us Virgin Islands: -41% (ping-slash24)",
+   "detalle": "Medido por IODA (Georgia Tech) en las últimas 3 h.",
+   "lat": null,
+   "lon": null,
+   "url": "https://ioda.inetintel.cc.gatech.edu/country/VI",
+   "alcance": "familia",
+   "seccion": "pr",
+   "hora_utc": "2027-01-01T15:00:40+00:00"
+  },
   {
    "id": "e2cb52687081",
    "fuente": "Páginas de estado",
@@ -3173,36 +3205,6 @@
    "alcance": "familia",
    "seccion": "pr",
    "hora_utc": "2026-12-25T21:02:57+00:00"
-  },
-  {
-   "id": "4463558ab74a",
-   "fuente": "Energía PR",
-   "categoria": "Energía PR",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "Electricidad en Puerto Rico: Relevos de carga o apagones amplios",
-   "detalle": "Liga Atlética Policiaca visita hospitales y comunidades de Mayagüez",
-   "lat": null,
-   "lon": null,
-   "url": "https://miluma.lumapr.com/outages/outageMap",
-   "alcance": "familia",
-   "seccion": "pr",
-   "hora_utc": "2026-12-25T20:00:55+00:00"
-  },
-  {
-   "id": "41f74182950b",
-   "fuente": "IODA",
-   "categoria": "Internet",
-   "nivel": 4,
-   "nivel_txt": "CRÍTICO",
-   "titulo": "Caída de internet en Puerto Rico: -88% (merit-nt)",
-   "detalle": "Medido por IODA (Georgia Tech) en las últimas 3 h.",
-   "lat": null,
-   "lon": null,
-   "url": "https://ioda.inetintel.cc.gatech.edu/country/PR",
-   "alcance": "familia",
-   "seccion": "pr",
-   "hora_utc": "2026-12-25T20:00:55+00:00"
   }
  ],
  "ultimo_nivel": 3,
@@ -3216,7 +3218,6 @@
   0,
   0,
   0,
-  0,
   1,
   0,
   0,
@@ -3302,7 +3303,8 @@
   3,
   2,
   4,
-  5
+  5,
+  4
  ],
  "medidores_base": {
   "telecom": [
@@ -3388,6 +3390,166 @@
  },
  "log_aviones": [
   {
+   "hex": "ae2689",
+   "callsign": "C6551",
+   "tipo": "AS65",
+   "desc": "",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 25.63,
+   "lon": -80.39,
+   "alt": 300,
+   "visto_utc": "2027-01-01T15:00+00:00",
+   "dist_pr_km": 1643,
+   "primera_vez_utc": "2026-11-20T01:26+00:00",
+   "trazas": [
+    {
+     "lat": 25.91,
+     "lon": -80.13,
+     "t": "2027-01-01T14:20+00:00",
+     "rumbo": 102.75,
+     "nudos": 86.1,
+     "alt": 200
+    },
+    {
+     "lat": 25.75,
+     "lon": -80.19,
+     "t": "2027-01-01T14:30+00:00",
+     "rumbo": 220.36,
+     "nudos": 78.7,
+     "alt": 50
+    },
+    {
+     "lat": 25.52,
+     "lon": -80.32,
+     "t": "2027-01-01T14:40+00:00",
+     "rumbo": 221.19,
+     "nudos": 95.7,
+     "alt": 250
+    },
+    {
+     "lat": 25.56,
+     "lon": -80.43,
+     "t": "2027-01-01T14:50+00:00",
+     "rumbo": 306.14,
+     "nudos": 78.0,
+     "alt": 275
+    },
+    {
+     "lat": 25.63,
+     "lon": -80.39,
+     "t": "2027-01-01T15:00+00:00",
+     "rumbo": 264.41,
+     "nudos": 92.4,
+     "alt": 300
+    }
+   ]
+  },
+  {
+   "hex": "ae26bb",
+   "callsign": "C6604",
+   "tipo": "AS65",
+   "desc": "",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 26.86,
+   "lon": -80.09,
+   "alt": 425,
+   "visto_utc": "2027-01-01T15:00+00:00",
+   "dist_pr_km": 1684,
+   "primera_vez_utc": "2026-12-11T20:30+00:00",
+   "trazas": [
+    {
+     "lat": 26.76,
+     "lon": -80.22,
+     "t": "2027-01-01T14:40+00:00",
+     "rumbo": 269.0,
+     "nudos": 86.0,
+     "alt": 475
+    },
+    {
+     "lat": 26.84,
+     "lon": -80.3,
+     "t": "2027-01-01T14:50+00:00",
+     "rumbo": 84.0,
+     "nudos": 69.0,
+     "alt": 1150
+    },
+    {
+     "lat": 26.86,
+     "lon": -80.09,
+     "t": "2027-01-01T15:00+00:00",
+     "rumbo": 84.0,
+     "nudos": 70.0,
+     "alt": 425
+    }
+   ]
+  },
+  {
+   "hex": "ae023c",
+   "callsign": "63-8888",
+   "tipo": "K35R",
+   "desc": "KC-135 (reabastecimiento)",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 26.85,
+   "lon": -81.23,
+   "alt": 25275,
+   "visto_utc": "2027-01-01T15:00+00:00",
+   "dist_pr_km": 1782,
+   "primera_vez_utc": "2026-12-23T02:00+00:00",
+   "trazas": [
+    {
+     "lat": 27.31,
+     "lon": -82.22,
+     "t": "2027-01-01T14:50+00:00",
+     "rumbo": 174.0,
+     "nudos": 362.0,
+     "alt": 15500
+    },
+    {
+     "lat": 26.85,
+     "lon": -81.23,
+     "t": "2027-01-01T15:00+00:00",
+     "rumbo": 99.0,
+     "nudos": 434.0,
+     "alt": 25275
+    }
+   ]
+  },
+  {
+   "hex": "3b7b7e",
+   "callsign": "DRAG972",
+   "tipo": "EC45",
+   "desc": "",
+   "clase": "militar",
+   "pais": "Francia",
+   "lat": 14.63,
+   "lon": -61.04,
+   "alt": 475,
+   "visto_utc": "2027-01-01T15:00+00:00",
+   "dist_pr_km": 714,
+   "primera_vez_utc": "2026-12-10T19:00+00:00",
+   "trazas": [
+    {
+     "lat": 14.63,
+     "lon": -61.03,
+     "t": "2027-01-01T13:40+00:00",
+     "rumbo": 154.5,
+     "nudos": 72.0,
+     "alt": 725
+    },
+    {
+     "lat": 14.63,
+     "lon": -61.04,
+     "t": "2027-01-01T15:00+00:00",
+     "rumbo": 110.56,
+     "nudos": 8.6,
+     "alt": 475
+    }
+   ]
+  },
+  {
    "hex": "ae0488",
    "callsign": "62-3577",
    "tipo": "K35R",
@@ -3440,54 +3602,6 @@
      "rumbo": 37.0,
      "nudos": 127.0,
      "alt": 0
-    }
-   ]
-  },
-  {
-   "hex": "ae2689",
-   "callsign": "C6551",
-   "tipo": "AS65",
-   "desc": "",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 25.56,
-   "lon": -80.43,
-   "alt": 275,
-   "visto_utc": "2027-01-01T14:50+00:00",
-   "dist_pr_km": 1644,
-   "primera_vez_utc": "2026-11-20T01:26+00:00",
-   "trazas": [
-    {
-     "lat": 25.91,
-     "lon": -80.13,
-     "t": "2027-01-01T14:20+00:00",
-     "rumbo": 102.75,
-     "nudos": 86.1,
-     "alt": 200
-    },
-    {
-     "lat": 25.75,
-     "lon": -80.19,
-     "t": "2027-01-01T14:30+00:00",
-     "rumbo": 220.36,
-     "nudos": 78.7,
-     "alt": 50
-    },
-    {
-     "lat": 25.52,
-     "lon": -80.32,
-     "t": "2027-01-01T14:40+00:00",
-     "rumbo": 221.19,
-     "nudos": 95.7,
-     "alt": 250
-    },
-    {
-     "lat": 25.56,
-     "lon": -80.43,
-     "t": "2027-01-01T14:50+00:00",
-     "rumbo": 306.14,
-     "nudos": 78.0,
-     "alt": 275
     }
    ]
   },
@@ -3552,62 +3666,6 @@
      "rumbo": 148.83,
      "nudos": 94.7,
      "alt": 375
-    }
-   ]
-  },
-  {
-   "hex": "ae26bb",
-   "callsign": "C6604",
-   "tipo": "AS65",
-   "desc": "",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 26.84,
-   "lon": -80.3,
-   "alt": 1150,
-   "visto_utc": "2027-01-01T14:50+00:00",
-   "dist_pr_km": 1702,
-   "primera_vez_utc": "2026-12-11T20:30+00:00",
-   "trazas": [
-    {
-     "lat": 26.76,
-     "lon": -80.22,
-     "t": "2027-01-01T14:40+00:00",
-     "rumbo": 269.0,
-     "nudos": 86.0,
-     "alt": 475
-    },
-    {
-     "lat": 26.84,
-     "lon": -80.3,
-     "t": "2027-01-01T14:50+00:00",
-     "rumbo": 84.0,
-     "nudos": 69.0,
-     "alt": 1150
-    }
-   ]
-  },
-  {
-   "hex": "ae023c",
-   "callsign": "63-8888",
-   "tipo": "K35R",
-   "desc": "KC-135 (reabastecimiento)",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 27.31,
-   "lon": -82.22,
-   "alt": 15500,
-   "visto_utc": "2027-01-01T14:50+00:00",
-   "dist_pr_km": 1891,
-   "primera_vez_utc": "2026-12-23T02:00+00:00",
-   "trazas": [
-    {
-     "lat": 27.31,
-     "lon": -82.22,
-     "t": "2027-01-01T14:50+00:00",
-     "rumbo": 174.0,
-     "nudos": 362.0,
-     "alt": 15500
     }
    ]
   },
@@ -3704,30 +3762,6 @@
      "rumbo": 90.16,
      "nudos": 349.0,
      "alt": 13425
-    }
-   ]
-  },
-  {
-   "hex": "3b7b7e",
-   "callsign": "DRAG972",
-   "tipo": "EC45",
-   "desc": "",
-   "clase": "militar",
-   "pais": "Francia",
-   "lat": 14.63,
-   "lon": -61.03,
-   "alt": 725,
-   "visto_utc": "2027-01-01T13:40+00:00",
-   "dist_pr_km": 714,
-   "primera_vez_utc": "2026-12-10T19:00+00:00",
-   "trazas": [
-    {
-     "lat": 14.63,
-     "lon": -61.03,
-     "t": "2027-01-01T13:40+00:00",
-     "rumbo": 154.5,
-     "nudos": 72.0,
-     "alt": 725
     }
    ]
   },
@@ -7142,7 +7176,6 @@
   4,
   4,
   4,
-  4,
   6,
   6,
   6,
@@ -7166,6 +7199,7 @@
   9,
   9,
   9,
+  6,
   6,
   6,
   6,
@@ -17136,6 +17170,15 @@
    "pasos_48h": 5,
    "min_dia_90d": 14.3,
    "min_dia_48h": 13.5
+  },
+  "44424": {
+   "t": "2027-01-01T15:00+00:00",
+   "alt": 529,
+   "pasos_90d": 237,
+   "prom_dia": 2.63,
+   "pasos_48h": 7,
+   "min_dia_90d": 15.7,
+   "min_dia_48h": 17.5
   }
  },
  "diseno": {
@@ -17143,7 +17186,7 @@
   "fecha": "2027-01-01T05:36+00:00"
  },
  "embalses_ult": {
-  "t": "2027-01-01T14:50+00:00",
+  "t": "2027-01-01T15:00+00:00",
   "embalses": {
    "lista": [
     {
