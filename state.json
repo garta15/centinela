@@ -3200,7 +3200,6 @@
  ],
  "ultimo_nivel": 2,
  "mil_caribe": [
-  1,
   2,
   2,
   2,
@@ -3295,7 +3294,8 @@
   1,
   1,
   2,
-  3
+  3,
+  1
  ],
  "medidores_base": {
   "telecom": [
@@ -3381,6 +3381,46 @@
  },
  "log_aviones": [
   {
+   "hex": "ae04cc",
+   "callsign": "62-3499",
+   "tipo": "K35R",
+   "desc": "KC-135 (reabastecimiento)",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 27.42,
+   "lon": -81.76,
+   "alt": 22400,
+   "visto_utc": "2027-01-01T10:10+00:00",
+   "dist_pr_km": 1859,
+   "primera_vez_utc": "2026-12-28T23:10+00:00",
+   "trazas": [
+    {
+     "lat": 27.85,
+     "lon": -82.5,
+     "t": "2027-01-01T09:50+00:00",
+     "rumbo": null,
+     "nudos": 16.5,
+     "alt": "ground"
+    },
+    {
+     "lat": 27.88,
+     "lon": -82.49,
+     "t": "2027-01-01T10:00+00:00",
+     "rumbo": 67.87,
+     "nudos": 196.5,
+     "alt": 1125
+    },
+    {
+     "lat": 27.42,
+     "lon": -81.76,
+     "t": "2027-01-01T10:10+00:00",
+     "rumbo": 106.76,
+     "nudos": 423.0,
+     "alt": 22400
+    }
+   ]
+  },
+  {
    "hex": "ae0272",
    "callsign": "64-14840",
    "tipo": "K35R",
@@ -3425,38 +3465,6 @@
      "rumbo": 143.44,
      "nudos": 504.0,
      "alt": 32950
-    }
-   ]
-  },
-  {
-   "hex": "ae04cc",
-   "callsign": "62-3499",
-   "tipo": "K35R",
-   "desc": "KC-135 (reabastecimiento)",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 27.88,
-   "lon": -82.49,
-   "alt": 1125,
-   "visto_utc": "2027-01-01T10:00+00:00",
-   "dist_pr_km": 1946,
-   "primera_vez_utc": "2026-12-28T23:10+00:00",
-   "trazas": [
-    {
-     "lat": 27.85,
-     "lon": -82.5,
-     "t": "2027-01-01T09:50+00:00",
-     "rumbo": null,
-     "nudos": 16.5,
-     "alt": "ground"
-    },
-    {
-     "lat": 27.88,
-     "lon": -82.49,
-     "t": "2027-01-01T10:00+00:00",
-     "rumbo": 67.87,
-     "nudos": 196.5,
-     "alt": 1125
     }
    ]
   },
@@ -3627,14 +3635,6 @@
    "primera_vez_utc": "2026-12-28T06:40+00:00",
    "trazas": [
     {
-     "lat": 26.44,
-     "lon": -78.47,
-     "t": "2027-01-01T07:10+00:00",
-     "rumbo": 321.0,
-     "nudos": 387.0,
-     "alt": 36000
-    },
-    {
      "lat": 27.31,
      "lon": -79.26,
      "t": "2027-01-01T07:20+00:00",
@@ -3657,16 +3657,7 @@
    "visto_utc": "2027-01-01T07:10+00:00",
    "dist_pr_km": 1943,
    "primera_vez_utc": "2027-01-01T01:22+00:00",
-   "trazas": [
-    {
-     "lat": 27.64,
-     "lon": -82.6,
-     "t": "2027-01-01T07:10+00:00",
-     "rumbo": 292.0,
-     "nudos": 195.0,
-     "alt": 1350
-    }
-   ]
+   "trazas": []
   },
   {
    "hex": "ae07bb",
@@ -7019,7 +7010,6 @@
   4,
   4,
   4,
-  4,
   6,
   6,
   6,
@@ -7043,6 +7033,7 @@
   9,
   9,
   9,
+  6,
   6,
   6,
   6,
@@ -10994,182 +10985,6 @@
    "texto": "!FDC 6/5131 ZAB NM..AIRSPACE SANTA FE, NM..TEMPORARY FLIGHT RESTRICTIONS. JANUARY 1, 2027 LOCAL. PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. ANY PERSON WHO KNOWINGLY OR WILLFULLY VIOLATES THE RULES CONCERNING OPS IN THIS AIRSPACE MAY BE SUBJECT TO CERTAIN CRIMINAL PENALTIES UNDER 49 USC 40103(B)(3). PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. \nPURSUANT TO 14 CFR 99.7, SPECIAL SECURITY INSTRUCTIONS (SSI), ALL UNMANNED ACFT SYSTEM (UAS) FLT OPS ARE PROHIBITED: WI AN AREA DEFINED AS 1NM RADIUS OF 354115N1055618W (SAF022010.8) SFC-400FT AGL EFFECTIVE 2701011500 UTC (0800 LOCAL 01/01/27) UNTIL 2701020500 UTC (2200 LOCAL 01/01/27). EXC AS SPECIFIED BLW: A. UAS OPS MAY BE AUTH WI THE DEFINED SSI AIRSPACE IF IN COMPLIANCE WITH THE RQMNTS LISTED BLW: 1) UAS OPS IN DCT SUPPORT OF AN ACT NTL DEFENSE, HOMELAND SECURITY, LAW ENFORCEMENT, FIREFIGHTING, SAR, OR DISASTER RESPONSE MISSION; 2) UAS OPS IN SUPPORT OF EVENT OPS; 3) COMMERCIAL UAS OPS WITH A VALID STATEMENT OF WORK; 4) MUST BE IN POSSESSION OF AN APP",
    "altitud": ""
   },
-  "6/5194": {
-   "areas": [
-    {
-     "tipo": "poligono",
-     "puntos": [
-      [
-       29.9801635,
-       -90.06441667
-      ],
-      [
-       29.97983347,
-       -90.06008454
-      ],
-      [
-       29.97885341,
-       -90.05588413
-      ],
-      [
-       29.97725311,
-       -90.05194313
-      ],
-      [
-       29.97508124,
-       -90.04838134
-      ],
-      [
-       29.97240381,
-       -90.04530702
-      ],
-      [
-       29.96930221,
-       -90.04281358
-      ],
-      [
-       29.96587072,
-       -90.04097675
-      ],
-      [
-       29.96221363,
-       -90.03985229
-      ],
-      [
-       29.95844208,
-       -90.03947429
-      ],
-      [
-       29.95467067,
-       -90.03985414
-      ],
-      [
-       29.95101398,
-       -90.04098024
-      ],
-      [
-       29.94758311,
-       -90.04281828
-      ],
-      [
-       29.94448227,
-       -90.04531236
-      ],
-      [
-       29.94180565,
-       -90.04838668
-      ],
-      [
-       29.93963453,
-       -90.05194782
-      ],
-      [
-       29.93803486,
-       -90.05588761
-      ],
-      [
-       29.9370552,
-       -90.0600864
-      ],
-      [
-       29.9367253,
-       -90.06441667
-      ],
-      [
-       29.9370552,
-       -90.06874694
-      ],
-      [
-       29.93803486,
-       -90.07294573
-      ],
-      [
-       29.93963453,
-       -90.07688552
-      ],
-      [
-       29.94180565,
-       -90.08044666
-      ],
-      [
-       29.94448227,
-       -90.08352098
-      ],
-      [
-       29.94758311,
-       -90.08601506
-      ],
-      [
-       29.95101398,
-       -90.0878531
-      ],
-      [
-       29.95467067,
-       -90.0889792
-      ],
-      [
-       29.95844208,
-       -90.08935905
-      ],
-      [
-       29.96221363,
-       -90.08898105
-      ],
-      [
-       29.96587072,
-       -90.08785659
-      ],
-      [
-       29.96930221,
-       -90.08601976
-      ],
-      [
-       29.97240381,
-       -90.08352632
-      ],
-      [
-       29.97508124,
-       -90.080452
-      ],
-      [
-       29.97725311,
-       -90.07689021
-      ],
-      [
-       29.97885341,
-       -90.07294921
-      ],
-      [
-       29.97983347,
-       -90.0687488
-      ],
-      [
-       29.9801635,
-       -90.06441667
-      ],
-      [
-       29.95844444,
-       -90.06441667
-      ],
-      [
-       29.95844444,
-       -90.06441667
-      ],
-      [
-       29.85019472,
-       -90.00298417
-      ],
-      [
-       29.85019472,
-       -90.00298417
-      ]
-     ]
-    }
-   ],
-   "motivo": "The New Orleans New Years Eve",
-   "texto": "!FDC 6/5194 ZHU LA..AIRSPACE NEW ORLEANS, LA..TEMPORARY FLIGHT RESTRICTIONS. PURSUANT TO 49 U.S.C. SECTION 44812 AS AMENDED BY SECTION 935 OF THE FAA REAUTHORIZATION ACT OF 2024 FOR PROTECTION OF LARGE PUBLIC GATHERINGS. UAS FLT OPS ARE PROHIBITED WI AN AREA DEFINED AS 1.3NM RADIUS OF 295730N0900352W (HRV332007.2) SFC-400FT AGL EFFECTIVE 2701010200 UTC UNTIL 2701011000 UTC. DUE TO THE NEW ORLEANS NEW YEARS EVE UAS OPS FOR OPERATIONAL, SAFETY, SECURITY, OR COMPLIANCE OVERSIGHT PURPOSES MUST CTC POINT OF CONTACT. UAS OPR WHO DO NOT COMPLY WITH APPLICABLE AIRSPACE RESTRICTIONS ARE WARNED THAT PURSUANT TO 10 U.S.C.SECTION 130I AND 6 U.S.C.SECTION 124N, THE DEPARTMENT OF DEFENSE (DOD), THE DEPARTMENT OF HOMELAND SECURITY (DHS) OR THE DEPARTMENT OF JUSTICE (DOJ) MAY TAKE SECURITY ACTION THAT RESULTS IN THE INTERFERENCE, DISRUPTION, SEIZURE, DAMAGING, OR DESTRUCTION OF UNMANNED ACFT DEEMED TO POSE A CREDIBLE SAFETY OR SECURITY THREAT TO PROTECTED PERSONNEL, FAC, OR ASSETS. THE NEW ORLEANS POLICE DEPT, CAPT SAMUEL PALUMBO, TEL 504-658-6080, IS THE POINT OF CONTACT. 2701010200-2701011000",
-   "altitud": ""
-  },
   "6/5410": {
    "areas": [
     {
@@ -11344,182 +11159,6 @@
    ],
    "motivo": "Temporary flight restrictions for Special Security Reasons",
    "texto": "!FDC 6/5410 ZOB MI..AIRSPACE LANSING, MI..TEMPORARY FLIGHT RESTRICTIONS. JANUARY 1, 2027 LOCAL. PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. ANY PERSON WHO KNOWINGLY OR WILLFULLY VIOLATES THE RULES CONCERNING OPS IN THIS AIRSPACE MAY BE SUBJECT TO CERTAIN CRIMINAL PENALTIES UNDER 49 USC 40103(B)(3). PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. \nPURSUANT TO 14 CFR 99.7, SPECIAL SECURITY INSTRUCTIONS (SSI), ALL UNMANNED ACFT SYSTEM (UAS) FLT OPS ARE PROHIBITED: WI AN AREA DEFINED AS 1NM RADIUS OF 424401N0843320W (FNT255038.3) SFC-400FT AGL EFFECTIVE 2701011130 UTC (0630 LOCAL 01/01/27) UNTIL 2701012000 UTC (1500 LOCAL 01/01/27). EXC AS SPECIFIED BLW: A. UAS OPS MAY BE AUTH WI THE DEFINED SSI AIRSPACE IF IN COMPLIANCE WITH THE RQMNTS LISTED BLW: 1) UAS OPS IN DCT SUPPORT OF AN ACT NTL DEFENSE, HOMELAND SECURITY, LAW ENFORCEMENT, FIREFIGHTING, SAR, OR DISASTER RESPONSE MISSION; 2) UAS OPS IN SUPPORT OF EVENT OPS; 3) COMMERCIAL UAS OPS WITH A VALID STATEMENT OF WORK; 4) MUST BE IN POSSESSION OF AN APPR",
-   "altitud": ""
-  },
-  "6/5418": {
-   "areas": [
-    {
-     "tipo": "poligono",
-     "puntos": [
-      [
-       36.14836904,
-       -115.17055556
-      ],
-      [
-       36.14798857,
-       -115.16519532
-      ],
-      [
-       36.14685874,
-       -115.1599981
-      ],
-      [
-       36.1450139,
-       -115.15512194
-      ],
-      [
-       36.14251016,
-       -115.15071511
-      ],
-      [
-       36.13942365,
-       -115.14691156
-      ],
-      [
-       36.13584821,
-       -115.14382686
-      ],
-      [
-       36.13189255,
-       -115.14155467
-      ],
-      [
-       36.12767689,
-       -115.14016395
-      ],
-      [
-       36.12332936,
-       -115.13969681
-      ],
-      [
-       36.11898206,
-       -115.1401673
-      ],
-      [
-       36.11476708,
-       -115.14156097
-      ],
-      [
-       36.11081246,
-       -115.14383534
-      ],
-      [
-       36.1072383,
-       -115.14692121
-      ],
-      [
-       36.10415315,
-       -115.15072476
-      ],
-      [
-       36.1016507,
-       -115.15513043
-      ],
-      [
-       36.0998069,
-       -115.16000439
-      ],
-      [
-       36.09867775,
-       -115.16519867
-      ],
-      [
-       36.09829752,
-       -115.17055556
-      ],
-      [
-       36.09867775,
-       -115.17591245
-      ],
-      [
-       36.0998069,
-       -115.18110673
-      ],
-      [
-       36.1016507,
-       -115.18598069
-      ],
-      [
-       36.10415315,
-       -115.19038636
-      ],
-      [
-       36.1072383,
-       -115.19418991
-      ],
-      [
-       36.11081246,
-       -115.19727578
-      ],
-      [
-       36.11476708,
-       -115.19955015
-      ],
-      [
-       36.11898206,
-       -115.20094382
-      ],
-      [
-       36.12332936,
-       -115.20141431
-      ],
-      [
-       36.12767689,
-       -115.20094717
-      ],
-      [
-       36.13189255,
-       -115.19955645
-      ],
-      [
-       36.13584821,
-       -115.19728426
-      ],
-      [
-       36.13942365,
-       -115.19419956
-      ],
-      [
-       36.14251016,
-       -115.19039601
-      ],
-      [
-       36.1450139,
-       -115.18598918
-      ],
-      [
-       36.14685874,
-       -115.18111302
-      ],
-      [
-       36.14798857,
-       -115.1759158
-      ],
-      [
-       36.14836904,
-       -115.17055556
-      ],
-      [
-       36.12333333,
-       -115.17055556
-      ],
-      [
-       36.12333333,
-       -115.17055556
-      ],
-      [
-       36.07970147,
-       -115.15979792
-      ],
-      [
-       36.07970147,
-       -115.15979792
-      ]
-     ]
-    }
-   ],
-   "motivo": "Temporary flight restrictions for Special Security Reasons",
-   "texto": "!FDC 6/5418 ZLA NV..AIRSPACE LAS VEGAS, NV..TEMPORARY FLIGHT RESTRICTIONS. DECEMBER 31 , 2026-JANUARY 1 2027 LOCAL. PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. ANY OF THE FOLLOWING ADDITIONAL ACTIONS MAY ALSO BE TAKEN AGAINST A PILOT WHO DOES NOT COMPLY WITH THE RQMNTS OR ANY SPECIAL INSTRUCTIONS OR PROC ANNOUNCED IN THIS NOTAM:\nA) THE FAA MAY TAKE ADMINISTRATIVE ACTION, INCLUDING IMPOSING CIVIL PENALTIES AND THE SUSPENSION OR REVOCATION OF AIRMEN CERTIFICATES; OR \nB) THE UNITED STATES GOVERNMENT MAY PURSUE CRIMINAL CHARGES, INCLUDING CHARGES UNDER 49 USC SECTION 46307; OR \nC) THE UNITED STATES GOVERNMENT MAY USE DEADLY FORCE AGAINST THE AIRBORNE ACFT, IF IT IS DETERMINED THAT THE ACFT POSES AN IMMINENT SECURITY THREAT. \nPURSUANT TO 14 CFR 99.7, SPECIAL SECURITY INSTRUCTIONS, ALL ACFT FLT OPS ARE PROHIBITED: WI AN AREA DEFINED AS 1.5NM RADIUS OF 360724N1151014W (LAS334002.7) SFC-1000FT AGL EFFECTIVE 2701010500 UTC (2100 LOCAL 12/31/26) UNTIL 2701011000",
    "altitud": ""
   },
   "6/5530": {
@@ -13557,24 +13196,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "20804": {
-   "t": "2026-12-31T10:10+00:00",
-   "alt": 988,
-   "pasos_90d": 309,
-   "prom_dia": 3.43,
-   "pasos_48h": 7,
-   "min_dia_90d": 34.5,
-   "min_dia_48h": 31.5
-  },
-  "42986": {
-   "t": "2026-12-31T10:10+00:00",
-   "alt": 579,
-   "pasos_90d": 244,
-   "prom_dia": 2.71,
-   "pasos_48h": 6,
-   "min_dia_90d": 17.8,
-   "min_dia_48h": 19.5
-  },
   "23791": {
    "t": "2026-12-31T10:20+00:00",
    "alt": 1433,
@@ -17451,7 +17072,7 @@
   "fecha": "2027-01-01T05:36+00:00"
  },
  "embalses_ult": {
-  "t": "2027-01-01T10:00+00:00",
+  "t": "2027-01-01T10:10+00:00",
   "embalses": {
    "lista": [
     {
