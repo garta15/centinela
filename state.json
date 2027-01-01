@@ -3197,7 +3197,6 @@
  ],
  "ultimo_nivel": 4,
  "mil_caribe": [
-  3,
   2,
   3,
   3,
@@ -3292,7 +3291,8 @@
   1,
   1,
   2,
-  1
+  1,
+  2
  ],
  "medidores_base": {
   "telecom": [
@@ -3378,38 +3378,6 @@
  },
  "log_aviones": [
   {
-   "hex": "ae574e",
-   "callsign": "SHELL73",
-   "tipo": "B762",
-   "desc": "",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 27.46,
-   "lon": -79.12,
-   "alt": 34000,
-   "visto_utc": "2027-01-01T05:00+00:00",
-   "dist_pr_km": 1643,
-   "primera_vez_utc": "2026-12-28T09:20+00:00",
-   "trazas": [
-    {
-     "lat": 26.61,
-     "lon": -78.24,
-     "t": "2027-01-01T04:50+00:00",
-     "rumbo": 318.0,
-     "nudos": 414.0,
-     "alt": 34000
-    },
-    {
-     "lat": 27.46,
-     "lon": -79.12,
-     "t": "2027-01-01T05:00+00:00",
-     "rumbo": 317.0,
-     "nudos": 410.0,
-     "alt": 34000
-    }
-   ]
-  },
-  {
    "hex": "ae63c4",
    "callsign": "SHELL75",
    "tipo": "B762",
@@ -3417,20 +3385,12 @@
    "clase": "militar",
    "pais": "EE. UU.",
    "lat": 18.78,
-   "lon": -75.62,
+   "lon": -75.28,
    "alt": 11775,
-   "visto_utc": "2027-01-01T04:50+00:00",
-   "dist_pr_km": 954,
+   "visto_utc": "2027-01-01T05:10+00:00",
+   "dist_pr_km": 918,
    "primera_vez_utc": "2026-12-28T17:10+00:00",
    "trazas": [
-    {
-     "lat": 18.79,
-     "lon": -75.52,
-     "t": "2027-01-01T04:00+00:00",
-     "rumbo": 276.27,
-     "nudos": 348.1,
-     "alt": 27025
-    },
     {
      "lat": 18.55,
      "lon": -75.49,
@@ -3470,6 +3430,110 @@
      "rumbo": 270.18,
      "nudos": 326.0,
      "alt": 11775
+    },
+    {
+     "lat": 18.78,
+     "lon": -75.28,
+     "t": "2027-01-01T05:10+00:00",
+     "rumbo": 290.0,
+     "nudos": 230.9,
+     "alt": 11775
+    }
+   ]
+  },
+  {
+   "hex": "ae2689",
+   "callsign": "C6551",
+   "tipo": "AS65",
+   "desc": "",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 27.05,
+   "lon": -80.18,
+   "alt": 375,
+   "visto_utc": "2027-01-01T05:10+00:00",
+   "dist_pr_km": 1704,
+   "primera_vez_utc": "2026-11-20T01:26+00:00",
+   "trazas": [
+    {
+     "lat": 26.92,
+     "lon": -80.1,
+     "t": "2027-01-01T03:18+00:00",
+     "rumbo": 63.23,
+     "nudos": 122.1,
+     "alt": 325
+    },
+    {
+     "lat": 26.98,
+     "lon": -79.96,
+     "t": "2027-01-01T03:22+00:00",
+     "rumbo": 61.04,
+     "nudos": 117.7,
+     "alt": 325
+    },
+    {
+     "lat": 27.04,
+     "lon": -79.77,
+     "t": "2027-01-01T03:30+00:00",
+     "rumbo": 19.72,
+     "nudos": 56.3,
+     "alt": 125
+    },
+    {
+     "lat": 27.14,
+     "lon": -80.05,
+     "t": "2027-01-01T04:00+00:00",
+     "rumbo": 278.2,
+     "nudos": 112.1,
+     "alt": 325
+    },
+    {
+     "lat": 27.18,
+     "lon": -80.23,
+     "t": "2027-01-01T04:07+00:00",
+     "rumbo": 110.56,
+     "nudos": 17.1,
+     "alt": -100
+    },
+    {
+     "lat": 27.05,
+     "lon": -80.18,
+     "t": "2027-01-01T05:10+00:00",
+     "rumbo": 162.5,
+     "nudos": 136.3,
+     "alt": 375
+    }
+   ]
+  },
+  {
+   "hex": "ae574e",
+   "callsign": "SHELL73",
+   "tipo": "B762",
+   "desc": "",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 27.46,
+   "lon": -79.12,
+   "alt": 34000,
+   "visto_utc": "2027-01-01T05:00+00:00",
+   "dist_pr_km": 1643,
+   "primera_vez_utc": "2026-12-28T09:20+00:00",
+   "trazas": [
+    {
+     "lat": 26.61,
+     "lon": -78.24,
+     "t": "2027-01-01T04:50+00:00",
+     "rumbo": 318.0,
+     "nudos": 414.0,
+     "alt": 34000
+    },
+    {
+     "lat": 27.46,
+     "lon": -79.12,
+     "t": "2027-01-01T05:00+00:00",
+     "rumbo": 317.0,
+     "nudos": 410.0,
+     "alt": 34000
     }
    ]
   },
@@ -3510,70 +3574,6 @@
      "rumbo": 143.0,
      "nudos": 493.0,
      "alt": 27000
-    }
-   ]
-  },
-  {
-   "hex": "ae2689",
-   "callsign": "C6551",
-   "tipo": "AS65",
-   "desc": "",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 27.18,
-   "lon": -80.23,
-   "alt": -100,
-   "visto_utc": "2027-01-01T04:07+00:00",
-   "dist_pr_km": 1715,
-   "primera_vez_utc": "2026-11-20T01:26+00:00",
-   "trazas": [
-    {
-     "lat": 26.74,
-     "lon": -80.31,
-     "t": "2027-01-01T03:10+00:00",
-     "rumbo": 24.84,
-     "nudos": 119.0,
-     "alt": 325
-    },
-    {
-     "lat": 26.92,
-     "lon": -80.1,
-     "t": "2027-01-01T03:18+00:00",
-     "rumbo": 63.23,
-     "nudos": 122.1,
-     "alt": 325
-    },
-    {
-     "lat": 26.98,
-     "lon": -79.96,
-     "t": "2027-01-01T03:22+00:00",
-     "rumbo": 61.04,
-     "nudos": 117.7,
-     "alt": 325
-    },
-    {
-     "lat": 27.04,
-     "lon": -79.77,
-     "t": "2027-01-01T03:30+00:00",
-     "rumbo": 19.72,
-     "nudos": 56.3,
-     "alt": 125
-    },
-    {
-     "lat": 27.14,
-     "lon": -80.05,
-     "t": "2027-01-01T04:00+00:00",
-     "rumbo": 278.2,
-     "nudos": 112.1,
-     "alt": 325
-    },
-    {
-     "lat": 27.18,
-     "lon": -80.23,
-     "t": "2027-01-01T04:07+00:00",
-     "rumbo": 110.56,
-     "nudos": 17.1,
-     "alt": -100
     }
    ]
   },
@@ -3648,14 +3648,6 @@
    "primera_vez_utc": "2026-12-25T23:10+00:00",
    "trazas": [
     {
-     "lat": 26.91,
-     "lon": -81.59,
-     "t": "2027-01-01T02:10+00:00",
-     "rumbo": 309.0,
-     "nudos": 280.0,
-     "alt": 19375
-    },
-    {
      "lat": 27.42,
      "lon": -82.19,
      "t": "2027-01-01T02:20+00:00",
@@ -3718,16 +3710,7 @@
    "visto_utc": "2027-01-01T02:10+00:00",
    "dist_pr_km": 1963,
    "primera_vez_utc": "2027-01-01T02:10+00:00",
-   "trazas": [
-    {
-     "lat": 27.75,
-     "lon": -82.77,
-     "t": "2027-01-01T02:10+00:00",
-     "rumbo": 163.0,
-     "nudos": 198.0,
-     "alt": 1375
-    }
-   ]
+   "trazas": []
   },
   {
    "hex": "ae04e7",
@@ -7097,7 +7080,6 @@
   4,
   4,
   4,
-  4,
   6,
   6,
   6,
@@ -7121,6 +7103,7 @@
   9,
   9,
   9,
+  6,
   6,
   6,
   6,
@@ -10177,182 +10160,6 @@
    "texto": "!FDC 6/9797 ZHU LA..AIRSPACE NEW ORLEANS, LA..TEMPORARY FLIGHT RESTRICTION. PURSUANT TO 14 CFR SECTION 91.137(A)(2), TEMPORARY FLIGHT RESTRICTIONS ARE IN EFFECT WI AN AREA DEFINED AS 0.3NM RADIUS OF 295610N0900337W (HRV328006.0) SFC-1000FT AGL EFFECTIVE 2611252145 UTC UNTIL 2701182000 UTC. US COAST GUARD , PROVIDE SAFE OPERATIONS FOR SAR, TEL 855-485-3727, IS IN CHARGE OF ON SCENE EMERGENCY RESPONSE ACTIVITIES. THE HOUSTON /ZHU/ ARTCC, TEL 281-230-5560, IS THE CDN FAC. 2611252145-2701182000",
    "altitud": ""
   },
-  "6/1123": {
-   "areas": [
-    {
-     "tipo": "poligono",
-     "puntos": [
-      [
-       26.05573015,
-       -97.15583333
-      ],
-      [
-       26.05484085,
-       -97.14458547
-      ],
-      [
-       26.05220001,
-       -97.13367986
-      ],
-      [
-       26.04788798,
-       -97.1234483
-      ],
-      [
-       26.04203595,
-       -97.11420201
-      ],
-      [
-       26.03482194,
-       -97.10622208
-      ],
-      [
-       26.02646537,
-       -97.099751
-      ],
-      [
-       26.01722037,
-       -97.0949852
-      ],
-      [
-       26.007368,
-       -97.09206917
-      ],
-      [
-       25.99720773,
-       -97.09109107
-      ],
-      [
-       25.98704833,
-       -97.09208014
-      ],
-      [
-       25.97719843,
-       -97.09500581
-      ],
-      [
-       25.96795722,
-       -97.09977877
-      ],
-      [
-       25.9596053,
-       -97.10625366
-      ],
-      [
-       25.95239625,
-       -97.11423358
-      ],
-      [
-       25.94654887,
-       -97.12347607
-      ],
-      [
-       25.94224063,
-       -97.13370047
-      ],
-      [
-       25.93960226,
-       -97.14459643
-      ],
-      [
-       25.93871382,
-       -97.15583333
-      ],
-      [
-       25.93960226,
-       -97.16707023
-      ],
-      [
-       25.94224063,
-       -97.1779662
-      ],
-      [
-       25.94654887,
-       -97.18819059
-      ],
-      [
-       25.95239625,
-       -97.19743308
-      ],
-      [
-       25.9596053,
-       -97.20541301
-      ],
-      [
-       25.96795722,
-       -97.2118879
-      ],
-      [
-       25.97719843,
-       -97.21666085
-      ],
-      [
-       25.98704833,
-       -97.21958653
-      ],
-      [
-       25.99720773,
-       -97.22057559
-      ],
-      [
-       26.007368,
-       -97.2195975
-      ],
-      [
-       26.01722037,
-       -97.21668147
-      ],
-      [
-       26.02646537,
-       -97.21191567
-      ],
-      [
-       26.03482194,
-       -97.20544458
-      ],
-      [
-       26.04203595,
-       -97.19746466
-      ],
-      [
-       26.04788798,
-       -97.18821836
-      ],
-      [
-       26.05220001,
-       -97.17798681
-      ],
-      [
-       26.05484085,
-       -97.1670812
-      ],
-      [
-       26.05573015,
-       -97.15583333
-      ],
-      [
-       25.99722222,
-       -97.15583333
-      ],
-      [
-       25.99722222,
-       -97.15583333
-      ],
-      [
-       26.22922547,
-       -97.65226428
-      ],
-      [
-       26.22922547,
-       -97.65226428
-      ]
-     ]
-    }
-   ],
-   "motivo": "Temporary flight restrictions",
-   "texto": "!FDC 6/1123 ZHU TX..AIRSPACE BROWNSVILLE, TX..TEMPORARY FLIGHT RESTRICTION. PURSUANT TO 14 CFR SECTION 91.137(A)(1), TEMPORARY FLIGHT RESTRICTIONS ARE IN EFFECT WI AN AREA DEFINED AS 3.5NM RADIUS OF 255950N0970921W (HRL112030.2) SFC-11000FT AGL EFFECTIVE 2612041300 UTC UNTIL 2701010500 UTC. SPACEX, KYLE HURN, TEL 956-346-8311, IS IN CHARGE OF THE OPS. THE HOUSTON /ZHU/ ARTCC, TEL 281-230-5560, IS THE CDN FAC. 2612041300-2701010500",
-   "altitud": ""
-  },
   "6/1207": {
    "areas": [],
    "motivo": "Temporary flight restrictions for Special Security Reasons",
@@ -11664,182 +11471,6 @@
    ],
    "motivo": "Temporary flight restrictions for Special Security Reasons",
    "texto": "!FDC 6/5132 ZME TN..AIRSPACE NASHVILLE, TN..TEMPORARY FLIGHT RESTRICTIONS. DECEMBER 31 , 2026-JANUARY 1 2027 LOCAL. PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. ANY PERSON WHO KNOWINGLY OR WILLFULLY VIOLATES THE RULES CONCERNING OPS IN THIS AIRSPACE MAY BE SUBJECT TO CERTAIN CRIMINAL PENALTIES UNDER 49 USC 40103(B)(3). PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. \nPURSUANT TO 14 CFR 99.7, SPECIAL SECURITY INSTRUCTIONS (SSI), ALL UNMANNED ACFT SYSTEM (UAS) FLT OPS ARE PROHIBITED: WI AN AREA DEFINED AS 0.3NM RADIUS OF 361013N0864713W (BNA294005.4) SFC-400FT AGL EFFECTIVE 2612312300 UTC (1700 LOCAL 12/31/26) UNTIL 2701010700 UTC (0100 LOCAL 01/01/27). EXC AS SPECIFIED BLW: A. UAS OPS MAY BE AUTH WI THE DEFINED SSI AIRSPACE IF IN COMPLIANCE WITH THE RQMNTS LISTED BLW: 1) UAS OPS IN DCT SUPPORT OF AN ACT NTL DEFENSE, HOMELAND SECURITY, LAW ENFORCEMENT, FIREFIGHTING, SAR, OR DISASTER RESPONSE MISSION; 2) UAS OPS IN SUPPORT OF EVENT OPS; 3) COMMERCIAL UAS OPS WITH A VALID STATEMENT OF WORK; 4) MUST BE IN",
-   "altitud": ""
-  },
-  "6/5133": {
-   "areas": [
-    {
-     "tipo": "poligono",
-     "puntos": [
-      [
-       40.77664948,
-       -111.84886111
-      ],
-      [
-       40.77639605,
-       -111.84505158
-      ],
-      [
-       40.77564347,
-       -111.84135788
-      ],
-      [
-       40.77441463,
-       -111.83789233
-      ],
-      [
-       40.77274688,
-       -111.83476027
-      ],
-      [
-       40.77069094,
-       -111.8320569
-      ],
-      [
-       40.76830929,
-       -111.82986436
-      ],
-      [
-       40.76567434,
-       -111.82824924
-      ],
-      [
-       40.76286618,
-       -111.82726056
-      ],
-      [
-       40.75997014,
-       -111.82692829
-      ],
-      [
-       40.75707422,
-       -111.82726244
-      ],
-      [
-       40.75426641,
-       -111.82825276
-      ],
-      [
-       40.75163201,
-       -111.8298691
-      ],
-      [
-       40.74925104,
-       -111.8320623
-      ],
-      [
-       40.74719581,
-       -111.83476566
-      ],
-      [
-       40.74552873,
-       -111.83789707
-      ],
-      [
-       40.74430044,
-       -111.8413614
-      ],
-      [
-       40.74354822,
-       -111.84505345
-      ],
-      [
-       40.74329492,
-       -111.84886111
-      ],
-      [
-       40.74354822,
-       -111.85266877
-      ],
-      [
-       40.74430044,
-       -111.85636082
-      ],
-      [
-       40.74552873,
-       -111.85982515
-      ],
-      [
-       40.74719581,
-       -111.86295656
-      ],
-      [
-       40.74925104,
-       -111.86565992
-      ],
-      [
-       40.75163201,
-       -111.86785312
-      ],
-      [
-       40.75426641,
-       -111.86946946
-      ],
-      [
-       40.75707422,
-       -111.87045978
-      ],
-      [
-       40.75997014,
-       -111.87079393
-      ],
-      [
-       40.76286618,
-       -111.87046166
-      ],
-      [
-       40.76567434,
-       -111.86947298
-      ],
-      [
-       40.76830929,
-       -111.86785786
-      ],
-      [
-       40.77069094,
-       -111.86566532
-      ],
-      [
-       40.77274688,
-       -111.86296195
-      ],
-      [
-       40.77441463,
-       -111.85982989
-      ],
-      [
-       40.77564347,
-       -111.85636434
-      ],
-      [
-       40.77639605,
-       -111.85267064
-      ],
-      [
-       40.77664948,
-       -111.84886111
-      ],
-      [
-       40.75997222,
-       -111.84886111
-      ],
-      [
-       40.75997222,
-       -111.84886111
-      ],
-      [
-       40.85025914,
-       -111.98190558
-      ],
-      [
-       40.85025914,
-       -111.98190558
-      ]
-     ]
-    }
-   ],
-   "motivo": "Temporary flight restrictions for Special Security Reasons",
-   "texto": "!FDC 6/5133 ZLC UT..AIRSPACE SALT LAKE CITY, UT..TEMPORARY FLIGHT RESTRICTIONS. DECEMBER 31, 2026 LOCAL. PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. ANY PERSON WHO KNOWINGLY OR WILLFULLY VIOLATES THE RULES CONCERNING OPS IN THIS AIRSPACE MAY BE SUBJECT TO CERTAIN CRIMINAL PENALTIES UNDER 49 USC 40103(B)(3). PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. \nPURSUANT TO 14 CFR 99.7, SPECIAL SECURITY INSTRUCTIONS (SSI), ALL UNMANNED ACFT SYSTEM (UAS) FLT OPS ARE PROHIBITED: WI AN AREA DEFINED AS 1NM RADIUS OF 404536N1115056W (TCH116008.1) SFC-400FT AGL EFFECTIVE 2612311530 UTC (0830 LOCAL 12/31/26) UNTIL 2701010500 UTC (2200 LOCAL 12/31/26). EXC AS SPECIFIED BLW: A. UAS OPS MAY BE AUTH WI THE DEFINED SSI AIRSPACE IF IN COMPLIANCE WITH THE RQMNTS LISTED BLW: 1) UAS OPS IN DCT SUPPORT OF AN ACT NTL DEFENSE, HOMELAND SECURITY, LAW ENFORCEMENT, FIREFIGHTING, SAR, OR DISASTER RESPONSE MISSION; 2) UAS OPS IN SUPPORT OF EVENT OPS; 3) COMMERCIAL UAS OPS WITH A VALID STATEMENT OF WORK; 4) MUST BE IN POSSESSION O",
    "altitud": ""
   },
   "6/5134": {
@@ -15065,15 +14696,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "16624": {
-   "t": "2026-12-31T05:10+00:00",
-   "alt": 420,
-   "pasos_90d": 198,
-   "prom_dia": 2.2,
-   "pasos_48h": 5,
-   "min_dia_90d": 12.4,
-   "min_dia_48h": 12.0
-  },
   "20234": {
    "t": "2026-12-31T05:20+00:00",
    "alt": 1423,
@@ -19033,6 +18655,42 @@
    "pasos_48h": 2,
    "min_dia_90d": 363.4,
    "min_dia_48h": 362.5
+  },
+  "54249": {
+   "t": "2027-01-01T05:10+00:00",
+   "alt": 1121,
+   "pasos_90d": 364,
+   "prom_dia": 4.04,
+   "pasos_48h": 8,
+   "min_dia_90d": 45.2,
+   "min_dia_48h": 45.5
+  },
+  "23704": {
+   "t": "2027-01-01T05:10+00:00",
+   "alt": 850,
+   "pasos_90d": 311,
+   "prom_dia": 3.46,
+   "pasos_48h": 5,
+   "min_dia_90d": 30.6,
+   "min_dia_48h": 24.5
+  },
+  "33446": {
+   "t": "2027-01-01T05:10+00:00",
+   "alt": 638,
+   "pasos_90d": 262,
+   "prom_dia": 2.91,
+   "pasos_48h": 5,
+   "min_dia_90d": 20.2,
+   "min_dia_48h": 18.0
+  },
+  "16624": {
+   "t": "2027-01-01T05:10+00:00",
+   "alt": 1170,
+   "pasos_90d": 382,
+   "prom_dia": 4.24,
+   "pasos_48h": 8,
+   "min_dia_90d": 45.2,
+   "min_dia_48h": 44.0
   }
  },
  "diseno": {
@@ -19040,7 +18698,7 @@
   "fecha": "2027-01-01T04:11+00:00"
  },
  "embalses_ult": {
-  "t": "2027-01-01T05:00+00:00",
+  "t": "2027-01-01T05:10+00:00",
   "embalses": {
    "lista": [
     {
