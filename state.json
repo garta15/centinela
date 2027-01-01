@@ -202,9 +202,25 @@
   "8752c741da51": "2027-01-01T20:00:40+00:00",
   "6df76a627f7b": "2027-01-01T21:00:41+00:00",
   "dfffd06312f1": "2027-01-01T22:00:34+00:00",
-  "ca0f09ae8a6f": "2027-01-01T23:00:39+00:00"
+  "ca0f09ae8a6f": "2027-01-01T23:00:39+00:00",
+  "e98a1c302e5c": "2027-01-01T23:50:30+00:00"
  },
  "historial": [
+  {
+   "id": "e98a1c302e5c",
+   "fuente": "NetBlocks",
+   "categoria": "Interrupción internet",
+   "nivel": 3,
+   "nivel_txt": "ALTO",
+   "titulo": "NetBlocks reporta interrupción que afecta a EE. UU./PR",
+   "detalle": "⚠️ Confirmed: Live metrics show # Iran is in the midst of a near-total internet blackout as the U.S. and Israel target Iran in a new joint military campaign; the measure is likely to leave the population largely cut off from the outside world",
+   "lat": null,
+   "lon": null,
+   "url": "https://mastodon.social/@netblocks/117889267005502814",
+   "alcance": "global",
+   "seccion": "eeuu",
+   "hora_utc": "2027-01-01T23:50:30+00:00"
+  },
   {
    "id": "ca0f09ae8a6f",
    "fuente": "Páginas de estado",
@@ -3189,26 +3205,10 @@
    "alcance": "familia",
    "seccion": "pr",
    "hora_utc": "2026-12-26T03:00:42+00:00"
-  },
-  {
-   "id": "b8220065b0f3",
-   "fuente": "IODA",
-   "categoria": "Internet",
-   "nivel": 4,
-   "nivel_txt": "CRÍTICO",
-   "titulo": "Caída de internet en Puerto Rico: -76% (merit-nt)",
-   "detalle": "Medido por IODA (Georgia Tech) en las últimas 3 h.",
-   "lat": null,
-   "lon": null,
-   "url": "https://ioda.inetintel.cc.gatech.edu/country/PR",
-   "alcance": "familia",
-   "seccion": "pr",
-   "hora_utc": "2026-12-26T03:00:42+00:00"
   }
  ],
- "ultimo_nivel": 2,
+ "ultimo_nivel": 3,
  "mil_caribe": [
-  0,
   1,
   1,
   1,
@@ -3303,6 +3303,7 @@
   0,
   0,
   1,
+  1,
   1
  ],
  "medidores_base": {
@@ -3395,11 +3396,11 @@
    "desc": "",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 27.67,
-   "lon": -79.47,
+   "lat": 26.62,
+   "lon": -78.74,
    "alt": 27000,
-   "visto_utc": "2027-01-01T23:40+00:00",
-   "dist_pr_km": 1684,
+   "visto_utc": "2027-01-01T23:50+00:00",
+   "dist_pr_km": 1558,
    "primera_vez_utc": "2026-12-28T17:10+00:00",
    "trazas": [
     {
@@ -3408,6 +3409,14 @@
      "t": "2027-01-01T23:40+00:00",
      "rumbo": 147.98,
      "nudos": 447.0,
+     "alt": 27000
+    },
+    {
+     "lat": 26.62,
+     "lon": -78.74,
+     "t": "2027-01-01T23:50+00:00",
+     "rumbo": 148.24,
+     "nudos": 444.6,
      "alt": 27000
     }
    ]
@@ -3619,14 +3628,6 @@
    "primera_vez_utc": "2026-12-19T19:00+00:00",
    "trazas": [
     {
-     "lat": 25.85,
-     "lon": -79.83,
-     "t": "2027-01-01T20:50+00:00",
-     "rumbo": null,
-     "nudos": null,
-     "alt": 1325
-    },
-    {
      "lat": 25.89,
      "lon": -80.32,
      "t": "2027-01-01T21:00+00:00",
@@ -3673,16 +3674,7 @@
    "visto_utc": "2027-01-01T20:50+00:00",
    "dist_pr_km": 1611,
    "primera_vez_utc": "2027-01-01T02:20+00:00",
-   "trazas": [
-    {
-     "lat": 27.08,
-     "lon": -79.04,
-     "t": "2027-01-01T20:50+00:00",
-     "rumbo": 150.0,
-     "nudos": 519.0,
-     "alt": 31000
-    }
-   ]
+   "trazas": []
   },
   {
    "hex": "ae0805",
@@ -7051,7 +7043,7 @@
   6,
   6,
   6,
-  6,
+  7,
   7,
   7,
   7,
@@ -13251,24 +13243,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "25366": {
-   "t": "2026-12-31T23:50+00:00",
-   "alt": 1720,
-   "pasos_90d": 377,
-   "prom_dia": 4.19,
-   "pasos_48h": 8,
-   "min_dia_90d": 64.7,
-   "min_dia_48h": 61.5
-  },
-  "69321": {
-   "t": "2026-12-31T23:50+00:00",
-   "alt": 501,
-   "pasos_90d": 278,
-   "prom_dia": 3.09,
-   "pasos_48h": 4,
-   "min_dia_90d": 18.7,
-   "min_dia_48h": 15.5
-  },
   "39484": {
    "t": "2027-01-01T00:00+00:00",
    "alt": 1523,
@@ -16436,6 +16410,33 @@
    "pasos_48h": 0,
    "min_dia_90d": 538.6,
    "min_dia_48h": 1440.0
+  },
+  "25365": {
+   "t": "2027-01-01T23:50+00:00",
+   "alt": 1878,
+   "pasos_90d": 395,
+   "prom_dia": 4.39,
+   "pasos_48h": 8,
+   "min_dia_90d": 71.1,
+   "min_dia_48h": 66.0
+  },
+  "23953": {
+   "t": "2027-01-01T23:50+00:00",
+   "alt": 21425,
+   "pasos_90d": 108,
+   "prom_dia": 1.2,
+   "pasos_48h": 3,
+   "min_dia_90d": 423.9,
+   "min_dia_48h": 280.0
+  },
+  "15039": {
+   "t": "2027-01-01T23:50+00:00",
+   "alt": 20839,
+   "pasos_90d": 116,
+   "prom_dia": 1.29,
+   "pasos_48h": 4,
+   "min_dia_90d": 403.9,
+   "min_dia_48h": 355.0
   }
  },
  "diseno": {
@@ -16443,7 +16444,7 @@
   "fecha": "2027-01-01T05:36+00:00"
  },
  "embalses_ult": {
-  "t": "2027-01-01T23:40+00:00",
+  "t": "2027-01-01T23:50+00:00",
   "embalses": {
    "lista": [
     {
