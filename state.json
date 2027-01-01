@@ -3200,7 +3200,6 @@
  ],
  "ultimo_nivel": 2,
  "mil_caribe": [
-  2,
   0,
   0,
   4,
@@ -3293,6 +3292,7 @@
   1,
   2,
   3,
+  1,
   1,
   1,
   1
@@ -3387,11 +3387,11 @@
    "desc": "KC-135 (reabastecimiento)",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 26.59,
-   "lon": -78.81,
+   "lat": 25.59,
+   "lon": -77.91,
    "alt": 25000,
-   "visto_utc": "2027-01-01T10:30+00:00",
-   "dist_pr_km": 1562,
+   "visto_utc": "2027-01-01T10:40+00:00",
+   "dist_pr_km": 1425,
    "primera_vez_utc": "2026-12-28T23:10+00:00",
    "trazas": [
     {
@@ -3432,6 +3432,14 @@
      "t": "2027-01-01T10:30+00:00",
      "rumbo": 108.35,
      "nudos": 435.1,
+     "alt": 25000
+    },
+    {
+     "lat": 25.59,
+     "lon": -77.91,
+     "t": "2027-01-01T10:40+00:00",
+     "rumbo": 143.56,
+     "nudos": 479.8,
      "alt": 25000
     }
    ]
@@ -3602,14 +3610,6 @@
    "dist_pr_km": 1501,
    "primera_vez_utc": "2026-12-26T00:00+00:00",
    "trazas": [
-    {
-     "lat": 27.16,
-     "lon": -81.03,
-     "t": "2027-01-01T07:40+00:00",
-     "rumbo": 105.0,
-     "nudos": 458.0,
-     "alt": 27000
-    },
     {
      "lat": 26.8,
      "lon": -79.64,
@@ -7006,7 +7006,6 @@
   4,
   4,
   4,
-  4,
   6,
   6,
   6,
@@ -7030,6 +7029,7 @@
   9,
   9,
   9,
+  6,
   6,
   6,
   6,
@@ -13195,15 +13195,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "27869": {
-   "t": "2026-12-31T10:40+00:00",
-   "alt": 1502,
-   "pasos_90d": 357,
-   "prom_dia": 3.97,
-   "pasos_48h": 8,
-   "min_dia_90d": 55.2,
-   "min_dia_48h": 57.0
-  },
   "27868": {
    "t": "2026-12-31T10:50+00:00",
    "alt": 1504,
@@ -17064,6 +17055,24 @@
    "pasos_48h": 9,
    "min_dia_90d": 54.5,
    "min_dia_48h": 58.5
+  },
+  "19906": {
+   "t": "2027-01-01T10:40+00:00",
+   "alt": 1471,
+   "pasos_90d": 366,
+   "prom_dia": 4.07,
+   "pasos_48h": 8,
+   "min_dia_90d": 56.6,
+   "min_dia_48h": 58.0
+  },
+  "20692": {
+   "t": "2027-01-01T10:40+00:00",
+   "alt": 1376,
+   "pasos_90d": 420,
+   "prom_dia": 4.67,
+   "pasos_48h": 9,
+   "min_dia_90d": 53.5,
+   "min_dia_48h": 50.5
   }
  },
  "diseno": {
@@ -17071,7 +17080,7 @@
   "fecha": "2027-01-01T05:36+00:00"
  },
  "embalses_ult": {
-  "t": "2027-01-01T10:30+00:00",
+  "t": "2027-01-01T10:40+00:00",
   "embalses": {
    "lista": [
     {
@@ -17080,7 +17089,7 @@
      "principal": true,
      "nivel_m": 44.88,
      "cambio_24h_m": 0.09,
-     "medido_utc": "2027-01-01T06:45+00:00",
+     "medido_utc": "2027-01-01T07:45+00:00",
      "categoria": "ajustes",
      "categoria_txt": "Ajustes operacionales",
      "categoria_aaa": "ajustes",
@@ -17096,7 +17105,7 @@
      "principal": true,
      "nivel_m": 401.42,
      "cambio_24h_m": 0.0,
-     "medido_utc": "2027-01-01T06:45+00:00",
+     "medido_utc": "2027-01-01T08:45+00:00",
      "categoria": "observacion",
      "categoria_txt": "Observación",
      "categoria_aaa": "observacion",
@@ -17111,8 +17120,8 @@
      "municipio": "Utuado",
      "principal": true,
      "nivel_m": 251.53,
-     "cambio_24h_m": 0.03,
-     "medido_utc": "2027-01-01T05:45+00:00",
+     "cambio_24h_m": 0.02,
+     "medido_utc": "2027-01-01T08:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -17128,7 +17137,7 @@
      "principal": true,
      "nivel_m": 40.9,
      "cambio_24h_m": 0.02,
-     "medido_utc": "2027-01-01T06:45+00:00",
+     "medido_utc": "2027-01-01T07:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -17144,7 +17153,7 @@
      "principal": true,
      "nivel_m": 165.03,
      "cambio_24h_m": -0.05,
-     "medido_utc": "2027-01-01T06:45+00:00",
+     "medido_utc": "2027-01-01T08:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -17158,15 +17167,15 @@
      "nombre": "Dos Bocas",
      "municipio": "Arecibo",
      "principal": true,
-     "nivel_m": 89.2,
+     "nivel_m": 89.21,
      "cambio_24h_m": -0.08,
-     "medido_utc": "2027-01-01T06:45+00:00",
+     "medido_utc": "2027-01-01T07:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 1.11
+      "metros": 1.12
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50027100/"
     },
@@ -17176,7 +17185,7 @@
      "principal": true,
      "nivel_m": 195.55,
      "cambio_24h_m": -0.02,
-     "medido_utc": "2027-01-01T06:45+00:00",
+     "medido_utc": "2027-01-01T07:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -17190,9 +17199,9 @@
      "nombre": "Patillas",
      "municipio": "Patillas",
      "principal": true,
-     "nivel_m": 65.67,
+     "nivel_m": 65.68,
      "cambio_24h_m": 0.08,
-     "medido_utc": "2027-01-01T06:45+00:00",
+     "medido_utc": "2027-01-01T08:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -17205,7 +17214,7 @@
      "principal": false,
      "nivel_m": 542.98,
      "cambio_24h_m": -0.02,
-     "medido_utc": "2027-01-01T06:15+00:00",
+     "medido_utc": "2027-01-01T08:15+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -17230,8 +17239,8 @@
      "municipio": "Adjuntas",
      "principal": false,
      "nivel_m": 736.07,
-     "cambio_24h_m": -0.01,
-     "medido_utc": "2027-01-01T06:45+00:00",
+     "cambio_24h_m": -0.0,
+     "medido_utc": "2027-01-01T08:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -17247,7 +17256,7 @@
      "principal": false,
      "nivel_m": 103.33,
      "cambio_24h_m": -0.01,
-     "medido_utc": "2027-01-01T05:45+00:00",
+     "medido_utc": "2027-01-01T07:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -17262,8 +17271,8 @@
      "municipio": "Lares",
      "principal": false,
      "nivel_m": 443.69,
-     "cambio_24h_m": -0.23,
-     "medido_utc": "2027-01-01T06:45+00:00",
+     "cambio_24h_m": -0.22,
+     "medido_utc": "2027-01-01T07:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -17279,7 +17288,7 @@
      "principal": false,
      "nivel_m": 902.42,
      "cambio_24h_m": 0.0,
-     "medido_utc": "2027-01-01T06:45+00:00",
+     "medido_utc": "2027-01-01T07:45+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -17290,15 +17299,15 @@
      "nombre": "Loco",
      "municipio": "Yauco",
      "principal": false,
-     "nivel_m": 69.83,
-     "cambio_24h_m": -0.26,
-     "medido_utc": "2027-01-01T05:45+00:00",
+     "nivel_m": 69.75,
+     "cambio_24h_m": -0.27,
+     "medido_utc": "2027-01-01T08:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 0.34
+      "metros": 0.26
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50128900/"
     },
@@ -17306,15 +17315,15 @@
      "nombre": "Lucchetti",
      "municipio": "Yauco",
      "principal": false,
-     "nivel_m": 171.88,
+     "nivel_m": 171.91,
      "cambio_24h_m": 0.26,
-     "medido_utc": "2027-01-01T06:45+00:00",
+     "medido_utc": "2027-01-01T08:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 1.19
+      "metros": 1.22
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50125780/"
     },
@@ -17323,8 +17332,8 @@
      "municipio": "Orocovis",
      "principal": false,
      "nivel_m": 736.23,
-     "cambio_24h_m": -0.0,
-     "medido_utc": "2027-01-01T05:45+00:00",
+     "cambio_24h_m": 0.0,
+     "medido_utc": "2027-01-01T07:45+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -17337,7 +17346,7 @@
      "principal": false,
      "nivel_m": 28.76,
      "cambio_24h_m": -0.01,
-     "medido_utc": "2027-01-01T06:30+00:00",
+     "medido_utc": "2027-01-01T08:05+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -17350,7 +17359,7 @@
      "principal": false,
      "nivel_m": 148.07,
      "cambio_24h_m": -0.02,
-     "medido_utc": "2027-01-01T06:15+00:00",
+     "medido_utc": "2027-01-01T07:15+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
