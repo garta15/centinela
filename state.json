@@ -196,9 +196,25 @@
   "7d0d705ca540": "2027-01-01T09:00:40+00:00",
   "a37a4956faa7": "2027-01-01T10:00:35+00:00",
   "9486677df4ad": "2027-01-01T11:00:43+00:00",
-  "a036debb229d": "2027-01-01T12:00:38+00:00"
+  "a036debb229d": "2027-01-01T12:00:38+00:00",
+  "1d464c88c1bf": "2027-01-01T12:30:32+00:00"
  },
  "historial": [
+  {
+   "id": "1d464c88c1bf",
+   "fuente": "IODA",
+   "categoria": "Internet",
+   "nivel": 3,
+   "nivel_txt": "ALTO",
+   "titulo": "Caída de internet en Us Virgin Islands: -41% (ping-slash24)",
+   "detalle": "Medido por IODA (Georgia Tech) en las últimas 3 h.",
+   "lat": null,
+   "lon": null,
+   "url": "https://ioda.inetintel.cc.gatech.edu/country/VI",
+   "alcance": "familia",
+   "seccion": "pr",
+   "hora_utc": "2027-01-01T12:30:32+00:00"
+  },
   {
    "id": "a036debb229d",
    "fuente": "Páginas de estado",
@@ -3183,26 +3199,10 @@
    "alcance": "familia",
    "seccion": "pr",
    "hora_utc": "2026-12-25T06:00:43+00:00"
-  },
-  {
-   "id": "7160a753c60d",
-   "fuente": "Energía PR",
-   "categoria": "Energía PR",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "Electricidad en Puerto Rico: Relevos de carga o apagones amplios",
-   "detalle": "PREPA and the Authority for Public-Private Partnerships accuse LUMA Energy of withholding financial information",
-   "lat": null,
-   "lon": null,
-   "url": "https://miluma.lumapr.com/outages/outageMap",
-   "alcance": "familia",
-   "seccion": "pr",
-   "hora_utc": "2026-12-25T05:00:40+00:00"
   }
  ],
- "ultimo_nivel": 2,
+ "ultimo_nivel": 3,
  "mil_caribe": [
-  4,
   3,
   3,
   3,
@@ -3297,7 +3297,8 @@
   0,
   0,
   1,
-  0
+  0,
+  1
  ],
  "medidores_base": {
   "telecom": [
@@ -3382,6 +3383,54 @@
   ]
  },
  "log_aviones": [
+  {
+   "hex": "ae0272",
+   "callsign": "64-14840",
+   "tipo": "K35R",
+   "desc": "KC-135 (reabastecimiento)",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 25.57,
+   "lon": -79.25,
+   "alt": 25950,
+   "visto_utc": "2027-01-01T12:30+00:00",
+   "dist_pr_km": 1540,
+   "primera_vez_utc": "2026-12-31T09:50+00:00",
+   "trazas": [
+    {
+     "lat": 27.13,
+     "lon": -80.93,
+     "t": "2027-01-01T09:40+00:00",
+     "rumbo": 105.0,
+     "nudos": 497.0,
+     "alt": 30275
+    },
+    {
+     "lat": 26.74,
+     "lon": -79.41,
+     "t": "2027-01-01T09:50+00:00",
+     "rumbo": 106.17,
+     "nudos": 504.0,
+     "alt": 32950
+    },
+    {
+     "lat": 25.98,
+     "lon": -78.23,
+     "t": "2027-01-01T10:00+00:00",
+     "rumbo": 143.44,
+     "nudos": 504.0,
+     "alt": 32950
+    },
+    {
+     "lat": 25.57,
+     "lon": -79.25,
+     "t": "2027-01-01T12:30+00:00",
+     "rumbo": 304.28,
+     "nudos": 430.0,
+     "alt": 25950
+    }
+   ]
+  },
   {
    "hex": "ae04c5",
    "callsign": "59-1476",
@@ -3483,54 +3532,6 @@
      "rumbo": 143.56,
      "nudos": 479.8,
      "alt": 25000
-    }
-   ]
-  },
-  {
-   "hex": "ae0272",
-   "callsign": "64-14840",
-   "tipo": "K35R",
-   "desc": "KC-135 (reabastecimiento)",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 25.98,
-   "lon": -78.23,
-   "alt": 32950,
-   "visto_utc": "2027-01-01T10:00+00:00",
-   "dist_pr_km": 1476,
-   "primera_vez_utc": "2026-12-31T09:50+00:00",
-   "trazas": [
-    {
-     "lat": 27.46,
-     "lon": -82.26,
-     "t": "2027-01-01T09:30+00:00",
-     "rumbo": 116.0,
-     "nudos": 375.0,
-     "alt": 14225
-    },
-    {
-     "lat": 27.13,
-     "lon": -80.93,
-     "t": "2027-01-01T09:40+00:00",
-     "rumbo": 105.0,
-     "nudos": 497.0,
-     "alt": 30275
-    },
-    {
-     "lat": 26.74,
-     "lon": -79.41,
-     "t": "2027-01-01T09:50+00:00",
-     "rumbo": 106.17,
-     "nudos": 504.0,
-     "alt": 32950
-    },
-    {
-     "lat": 25.98,
-     "lon": -78.23,
-     "t": "2027-01-01T10:00+00:00",
-     "rumbo": 143.44,
-     "nudos": 504.0,
-     "alt": 32950
     }
    ]
   },
@@ -6955,7 +6956,6 @@
   4,
   4,
   4,
-  4,
   6,
   6,
   6,
@@ -6979,6 +6979,7 @@
   9,
   9,
   9,
+  6,
   6,
   6,
   6,
@@ -13123,7 +13124,7 @@
  },
  "log_buques_ais": {},
  "defcon_cache": {
-  "t": "2027-01-01T11:30+00:00",
+  "t": "2027-01-01T12:30+00:00",
   "d": {
    "defcon": 3,
    "codigo": "Round House",
@@ -13147,41 +13148,14 @@
    "motivo": "U.S.-Iran Conflict, Blockade & Nuclear Standoff",
    "ult_24h": {
     "Militar": 21,
-    "Diplomático": 9
+    "Diplomático": 6
    },
    "cambio": "Jan 1, 2027",
-   "leido_utc": "2027-01-01T11:30+00:00"
+   "leido_utc": "2027-01-01T12:30+00:00"
   }
  },
  "med_ver": 4,
  "sat_pasos": {
-  "33466": {
-   "t": "2026-12-31T12:30+00:00",
-   "alt": 19147,
-   "pasos_90d": 137,
-   "prom_dia": 1.52,
-   "pasos_48h": 5,
-   "min_dia_90d": 400.1,
-   "min_dia_48h": 397.5
-  },
-  "23397": {
-   "t": "2026-12-31T12:30+00:00",
-   "alt": 19149,
-   "pasos_90d": 132,
-   "prom_dia": 1.47,
-   "pasos_48h": 5,
-   "min_dia_90d": 397.3,
-   "min_dia_48h": 395.0
-  },
-  "25030": {
-   "t": "2026-12-31T12:30+00:00",
-   "alt": 21360,
-   "pasos_90d": 107,
-   "prom_dia": 1.19,
-   "pasos_48h": 2,
-   "min_dia_90d": 430.1,
-   "min_dia_48h": 315.0
-  },
   "A1788": {
    "t": "2026-12-31T12:40+00:00",
    "alt": 524,
@@ -17042,6 +17016,24 @@
    "pasos_48h": 2,
    "min_dia_90d": 596.9,
    "min_dia_48h": 705.0
+  },
+  "31490": {
+   "t": "2027-01-01T12:30+00:00",
+   "alt": 644,
+   "pasos_90d": 264,
+   "prom_dia": 2.93,
+   "pasos_48h": 7,
+   "min_dia_90d": 20.3,
+   "min_dia_48h": 21.5
+  },
+  "25590": {
+   "t": "2027-01-01T12:30+00:00",
+   "alt": 992,
+   "pasos_90d": 313,
+   "prom_dia": 3.48,
+   "pasos_48h": 7,
+   "min_dia_90d": 34.7,
+   "min_dia_48h": 33.0
   }
  },
  "diseno": {
@@ -17049,7 +17041,7 @@
   "fecha": "2027-01-01T05:36+00:00"
  },
  "embalses_ult": {
-  "t": "2027-01-01T12:20+00:00",
+  "t": "2027-01-01T12:30+00:00",
   "embalses": {
    "lista": [
     {
