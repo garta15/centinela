@@ -3392,6 +3392,37 @@ def conflicto_cuba():
     print(f"✓ Conflicto EE. UU.–Cuba: nivel {out[0]['nivel']} ({len(medios)} medios con ataques, {len(repres)} de represalia, {len(contra_pr)} nombran a PR)")
     return out
 
+# ---------------- Año Nuevo 2027: las noticias más mencionadas de la madrugada ----------------
+AN_INI = datetime(2027, 1, 1, 4, 0, tzinfo=timezone.utc)     # 12:00 a. m. en Puerto Rico
+AN_FIN = AN_INI + timedelta(hours=2)                         # 2:00 a. m.
+
+def f_ano_nuevo():
+    if not (AN_INI - timedelta(hours=6) <= NOW < AN_FIN): return {}
+    import geo_pr
+    notas = [(a["t"], a["titulo"].rsplit(" - ", 1)[0].strip(), a["medio"], a.get("url", "")) for a in (_pool() or []) if a["t"] >= AN_INI]
+    for n in NOTICIAS_PR + INTERNACIONAL:
+        try: t = datetime.fromisoformat(n["hora_utc"])
+        except Exception: continue
+        if t >= AN_INI: notas.append((t, n["titulo"], n["medio"], n.get("url", "")))
+    grupos = []
+    for t, tit, medio, url in sorted(notas):
+        tk = geo_pr._tokens(tit)
+        if not tk: continue
+        for g in grupos:
+            if len(tk & g["tk"]) / max(1, len(tk | g["tk"])) >= 0.25:
+                g["medios"].add(medio); g["tk"] |= tk; g["tits"].append((t, tit, medio, url)); break
+        else:
+            grupos.append({"tk": tk, "medios": {medio}, "tits": [(t, tit, medio, url)]})
+    grupos.sort(key=lambda g: (-len(g["medios"]), g["tits"][0][0]))
+    top = []
+    for g in grupos[:8]:
+        t0 = min(x[0] for x in g["tits"])
+        mejor = sorted(g["tits"], key=lambda x: (not _es_espanol(x[1]), x[0]))[0]
+        top.append({"t": mejor[1][:180], "u": mejor[3], "medio": mejor[2], "m": len(g["medios"]),
+                    "medios": sorted(g["medios"])[:5], "h": t0.isoformat(timespec="minutes")})
+    print(f"✓ Año Nuevo: {len(notas)} titulares desde la medianoche, {len(top)} historias")
+    return {"inicio": AN_INI.isoformat(), "fin": AN_FIN.isoformat(), "top": top}
+
 # ---------------- Petróleo ----------------
 # Precio oficial diario del barril (EIA, dominio público, vía FRED de la Reserva Federal; llega con unos días de atraso)
 # y el precio de hoy tal como lo publican los medios en sus titulares. Las razones salen de los titulares sobre petróleo.
@@ -3763,7 +3794,7 @@ def escribir_salidas(nivel, resumen, senales, estado_fuentes, historial):
                          "url": a["url"], "medio": a["medio"], "autor": a.get("autor", ""), "areas": a.get("areas", [])} for a in NOTICIAS_PR[:40]],
         "noticieros_pr": _NPR["fuentes"],
         "geo": _geo_seguro(senales) + _seguro(geo_internacional, []),
-        "internacional": sorted([x for x in INTERNACIONAL if x["confirmada"]] + [x for x in INTERNACIONAL if not x["confirmada"]][:max(0, 40 - sum(x["confirmada"] for x in INTERNACIONAL))], key=lambda x: x["hora_utc"], reverse=True), "tambien_en": TAMBIEN_EN, "petroleo": _seguro(f_petroleo, {}), "seguimiento": _seguro(seguimiento, {}), "viaje": _seguro(viaje_mundo, {}), "internacionales_fuentes": _INTL_FUENTES,
+        "internacional": sorted([x for x in INTERNACIONAL if x["confirmada"]] + [x for x in INTERNACIONAL if not x["confirmada"]][:max(0, 40 - sum(x["confirmada"] for x in INTERNACIONAL))], key=lambda x: x["hora_utc"], reverse=True), "tambien_en": TAMBIEN_EN, "petroleo": _seguro(f_petroleo, {}), "seguimiento": _seguro(seguimiento, {}), "ano_nuevo": _seguro(f_ano_nuevo, {}), "viaje": _seguro(viaje_mundo, {}), "internacionales_fuentes": _INTL_FUENTES,
         "aviones_militares": AVIONES[:60],
         "medidores": MEDIDORES,
         "grupos": agrupar_medidores(),

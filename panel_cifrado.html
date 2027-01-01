@@ -311,6 +311,14 @@ body.nivel5 .hero2{background:#000;border:1px solid #F2F2F2}body.nivel5 .pel.on{
 /* termómetro abierto */
 .seg{margin-top:16px}.seg h2{font:700 22px/1.1 "Barlow Condensed",sans-serif;margin:0 0 8px;display:flex;gap:8px;align-items:center;justify-content:flex-start;text-align:left}
 .seg h2 .i{width:20px;height:20px;color:#FF8A3D}
+.anv{position:relative;overflow:hidden;margin-top:12px;border-radius:16px;padding:14px 16px 14px;background:linear-gradient(135deg,#102A4C 0%,#0B1B33 60%,#1B1040 100%);border:1px solid #2A4A7A;color:#EAF2FF}
+.anv .ant{font-size:13px;letter-spacing:.02em;color:#A9C4EE;display:flex;gap:6px;align-items:center}.anv .ant .i{width:15px;height:15px}
+.anv .anr{display:flex;gap:6px;align-items:flex-end;margin:6px 0 2px;font:700 46px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.anv .anr span{display:flex;flex-direction:column;align-items:center;min-width:58px}.anv .anr small{font:500 11px/1.4 system-ui,sans-serif;color:#A9C4EE;margin-top:3px}
+.anv .anr i{font-style:normal;opacity:.5;padding-bottom:16px}.anv .anp{font-size:13px;color:#C9DAF5;margin:4px 0 0}
+.anv .anf{font:700 38px/1 "Barlow Condensed",sans-serif;margin:6px 0 2px;color:#FFD36E}
+.anv ol{list-style:none;padding:0;margin:8px 0 0;counter-reset:an}.anv li{padding:8px 0;border-top:1px solid rgba(169,196,238,.2);font-size:14.5px;line-height:1.35}
+.anv li a{color:inherit}.anv li small{display:block;color:#A9C4EE;font-size:12px;margin-top:2px}.anv .anm{color:#FFD36E;font-weight:600}
 .segc{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-left:3px solid #FF8A3D;border-radius:14px;padding:12px 14px;margin-top:10px;color:inherit;font:inherit;cursor:pointer}
 .segc.agua{border-left-color:#3B9CFF}.segc.urg{border-left-color:#E5484D}.segc.urg .sct .i{color:#E5484D}.segc:focus-visible{outline:2px solid #3EE0C8;outline-offset:2px}
 .segc .sct{display:flex;gap:8px;align-items:center;font-weight:600;font-size:16px}.segc .sct .i{width:18px;height:18px}
@@ -1150,6 +1158,23 @@ function energiaHTML(d){const e=d.energia||{},pr=e.pr||{},us=e.us||{};
    <div class="bloque"><h3>Estados Unidos ${est(us.nivel||0)}</h3>
      <p class="det">Consumo real comparado con lo esperado. Una caída fuerte puede indicar apagones.</p>${rg}
      <p class="det">${enlace(us.url||"https://www.eia.gov/electricity/gridmonitor/",us.fuente||"EIA")}</p></div>`;}
+/* Año Nuevo 2027: conteo regresivo a la hora de Puerto Rico (no depende del reloj o la zona del teléfono para la meta) */
+const AN_META=Date.UTC(2027,0,1,4,0,0),AN_FIN=AN_META+2*3600e3;
+function anFase(){const t=Date.now();return t<AN_META-24*3600e3?"":t<AN_META?"antes":t<AN_FIN?"despues":""}
+function anoNuevoHTML(d){const f=anFase();if(!f)return"";
+  if(f==="antes")return`<section class="anv" id="anv" data-f="antes" aria-label="Conteo regresivo para el Año Nuevo 2027"><div class="ant">${ic("reloj")}Año Nuevo 2027 · hora de Puerto Rico</div>
+    <div class="anr" id="anr" role="timer" aria-live="off">${anDig()}</div><p class="anp">Después de la medianoche, aquí verás por 2 horas las primeras noticias del año más mencionadas por los medios.</p></section>`;
+  const A=(d&&d.ano_nuevo)||{},T=A.top||[];const hp=iso=>{try{return new Date(iso).toLocaleTimeString("es-PR",{timeZone:"America/Puerto_Rico",hour:"numeric",minute:"2-digit"})}catch(e){return""}};
+  return`<section class="anv" id="anv" data-f="despues"><div class="ant">${ic("reloj")}1 de enero de 2027 · hora de Puerto Rico</div><div class="anf">Feliz 2027</div>
+    <p class="anp">Lo más mencionado desde la medianoche (se muestra hasta las 2:00 a. m.)</p>
+    ${T.length?`<ol>${T.slice(0,6).map(x=>`<li><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a><small><span class="anm">${x.m} ${x.m===1?"medio":"medios"}</span> · ${esc(x.medio)} · ${hp(x.h)}</small></li>`).join("")}</ol>`
+      :`<p class="anp">Recogiendo las primeras noticias del año. Se actualiza cada 10 minutos.</p>`}</section>`}
+function anTick(){const el=document.getElementById("anv");const f=anFase();
+  if(el&&el.dataset.f!==f){if(!f){el.remove();return}el.outerHTML=anoNuevoHTML(window.__ESTADO);return}
+  const r=document.getElementById("anr");if(r)r.innerHTML=anDig()}
+function anDig(){let s=Math.max(0,Math.floor((AN_META-Date.now())/1000));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),z=s%60,p=n=>String(n).padStart(2,"0");
+  return`<span>${p(h)}<small>horas</small></span><i>:</i><span>${p(m)}<small>min</small></span><i>:</i><span>${p(z)}<small>seg</small></span>`}
+setInterval(anTick,1000);
 function pintar(d){window.__ESTADO=d;
   const n=d.nivel, sen=d.senales||[];
   const tarjetas=Object.entries(SEC).map(([k,[ico,nom]])=>{
@@ -1286,6 +1311,7 @@ function pintar(d){window.__ESTADO=d;
       <div class="nivel">${FR[n]}</div><div class="nnum">Nivel ${n} de 5</div><ol class="escalera" aria-label="Escala de amenaza">${esc5}</ol>
       <p class="que">${QUE[n]}</p>
       ${n>0?`<details class="porque"><summary>¿Por qué?</summary><p>${emo(d.resumen)}</p></details>`:""}</section>
+    ${anoNuevoHTML(d)}
     ${tsuTarjeta(d)}
     ${seguimientoHTML(d)}
     ${riesgoHTML(d)}
