@@ -188,6 +188,8 @@ def decidir(d, est):
     # 4) Seguimiento prioritario
     seg = d.get("seguimiento") or {}
     noche = pr.hour >= 23 or pr.hour < 6
+    # Vigilancia especial de Cuba esta noche: avisos activos de madrugada hasta el 1 de enero de 2027, 5:00 am (PR)
+    vigilia = ahora < datetime(2027, 1, 1, 9, 0, tzinfo=timezone.utc)
     c = seg.get("cuba") or {}
     ya = set(est.get("seg_cuba", []))
     ult = est.get("seg_cuba_t", 0)
@@ -200,14 +202,15 @@ def decidir(d, est):
         if not re.search(r"[áéíóúñ¿¡]|\b(de|la|el|en|los|las|que)\b", h["t"]): continue      # solo titulares en español
         if _REACCION.search(h["t"]): continue      # reacciones, mercados y análisis: se ven en el panel, no merecen aviso
         fuerte = bool(_ESCALADA.search(h["t"]))
-        if noche and not fuerte: continue
-        if not fuerte and time.time() - ult < 3600: continue                                # máximo uno por hora
+        if noche and not fuerte and not vigilia: continue
+        if not fuerte and time.time() - ult < (1800 if vigilia else 3600): continue          # máximo uno por hora (30 min en vigilancia)
         extra = f" ({hh:%-I:%M %p}".replace("AM", "a. m.").replace("PM", "p. m.") + (f", {h['m']} medios)" if h.get("m", 1) > 1 else ")")
         avisos.append((f"c-{h['id']}", {"titulo": "Seguimiento · Cuba y EE. UU.", "cuerpo": (h["t"] + extra)[:220], "url": "/beta#cuba",
                                          "tag": "seg-cuba", "importante": fuerte, "_seg": ("cuba", h["id"]), "_segtk": sorted(tk)}))
         break
     n_av = len(c.get("aviones") or [])
-    if n_av >= 3 and n_av >= est.get("seg_cuba_av", 0) + 2 and time.time() - est.get("seg_cuba_av_t", 0) > 6 * 3600 and not noche:
+    if (vigilia and n_av >= 2 and n_av >= est.get("seg_cuba_av", 0) + 1 and time.time() - est.get("seg_cuba_av_t", 0) > 3600) or \
+       (n_av >= 3 and n_av >= est.get("seg_cuba_av", 0) + 2 and time.time() - est.get("seg_cuba_av_t", 0) > 6 * 3600 and not noche):
         tipos = ", ".join(sorted({a.get("tipo") or "?" for a in c["aviones"]})[:4])
         avisos.append((f"ca-{ahora:%Y%m%d%H}", {"titulo": "Seguimiento · Cuba y EE. UU.", "url": "/beta#cuba", "tag": "seg-cuba-av", "importante": False,
                        "cuerpo": f"{n_av} aviones militares cerca de Cuba en las últimas horas ({tipos}).", "_seg": ("cuba-av", n_av)}))

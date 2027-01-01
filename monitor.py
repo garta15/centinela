@@ -3986,7 +3986,13 @@ def main():
 
     calcular_riesgos()
     _seguro(f_internacional, None)   # medios internacionales de referencia (no cuentan para los medidores)
-    senales += _seguro(conflicto_cuba, []) or []
+    _cc = _seguro(conflicto_cuba, []) or []
+    senales += _cc
+    for m in MEDIDORES:   # el medidor militar del Caribe refleja el conflicto activo con Cuba
+        if m["clave"] == "caribe" and _cc and _cc[0]["nivel"] > m["nivel"]:
+            n = _cc[0]["nivel"]; m["nivel"] = n
+            m["indice"] = max(m["indice"], [0, 20, 40, 60, 80][n])
+            m["motivo"] = "Conflicto EE. UU.–Cuba en curso: " + _cc[0]["titulo"].split(": ", 1)[-1].split(". ")[0]
     nivel, resumen, senales = evaluar(senales)
     # Si muchas fuentes fallan a la vez, eso también es una señal
     caidas = sum(1 for v in fuentes.values() if not v["ok"])
