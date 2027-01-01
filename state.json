@@ -194,9 +194,25 @@
   "5499219e8300": "2027-01-01T07:00:34+00:00",
   "83866ca84dff": "2027-01-01T08:00:40+00:00",
   "7d0d705ca540": "2027-01-01T09:00:40+00:00",
-  "a37a4956faa7": "2027-01-01T10:00:35+00:00"
+  "a37a4956faa7": "2027-01-01T10:00:35+00:00",
+  "9486677df4ad": "2027-01-01T11:00:43+00:00"
  },
  "historial": [
+  {
+   "id": "9486677df4ad",
+   "fuente": "Páginas de estado",
+   "categoria": "Interrupción servicios",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "☁️ Gigantes de la tecnología: índice 68/100 · 9 de 44 con problemas: Palo Alto Networks, Cloudflare, Akamai",
+   "detalle": "Palo Alto Networks: Caída grave; Cloudflare: Problemas menores; Akamai: Problemas menores; Twilio (SMS y llamadas): Problemas menores; Akamai Cloud (Linode): Problemas menores",
+   "lat": null,
+   "lon": null,
+   "url": "https://status.paloaltonetworks.com",
+   "alcance": "global",
+   "seccion": "medidores",
+   "hora_utc": "2027-01-01T11:00:43+00:00"
+  },
   {
    "id": "a37a4956faa7",
    "fuente": "Páginas de estado",
@@ -3181,26 +3197,10 @@
    "alcance": "familia",
    "seccion": "pr",
    "hora_utc": "2026-12-25T05:00:40+00:00"
-  },
-  {
-   "id": "1bd3f02b7681",
-   "fuente": "Energía PR",
-   "categoria": "Energía PR",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "Electricidad en Puerto Rico: Relevos de carga o apagones amplios",
-   "detalle": "PREPA and the Authority for Public-Private Partnerships accuse LUMA Energy of withholding financial information",
-   "lat": null,
-   "lon": null,
-   "url": "https://miluma.lumapr.com/outages/outageMap",
-   "alcance": "familia",
-   "seccion": "pr",
-   "hora_utc": "2026-12-25T04:00:41+00:00"
   }
  ],
  "ultimo_nivel": 2,
  "mil_caribe": [
-  0,
   4,
   3,
   3,
@@ -3295,6 +3295,7 @@
   1,
   1,
   1,
+  0,
   0
  ],
  "medidores_base": {
@@ -3579,14 +3580,6 @@
    "primera_vez_utc": "2026-12-15T22:10+00:00",
    "trazas": [
     {
-     "lat": 27.82,
-     "lon": -82.55,
-     "t": "2027-01-01T08:00+00:00",
-     "rumbo": 39.0,
-     "nudos": 128.0,
-     "alt": 25
-    },
-    {
      "lat": 27.86,
      "lon": -82.51,
      "t": "2027-01-01T08:05+00:00",
@@ -3609,16 +3602,7 @@
    "visto_utc": "2027-01-01T08:00+00:00",
    "dist_pr_km": 1501,
    "primera_vez_utc": "2026-12-26T00:00+00:00",
-   "trazas": [
-    {
-     "lat": 26.17,
-     "lon": -78.39,
-     "t": "2027-01-01T08:00+00:00",
-     "rumbo": 143.26,
-     "nudos": 482.0,
-     "alt": 25000
-    }
-   ]
+   "trazas": []
   },
   {
    "hex": "ae574d",
@@ -6996,7 +6980,6 @@
   4,
   4,
   4,
-  4,
   6,
   6,
   6,
@@ -7020,6 +7003,7 @@
   9,
   9,
   9,
+  6,
   6,
   6,
   6,
@@ -13187,15 +13171,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "58141": {
-   "t": "2026-12-31T11:00+00:00",
-   "alt": 506,
-   "pasos_90d": 471,
-   "prom_dia": 5.23,
-   "pasos_48h": 10,
-   "min_dia_90d": 31.5,
-   "min_dia_48h": 30.5
-  },
   "37180": {
    "t": "2026-12-31T11:10+00:00",
    "alt": 582,
@@ -17047,6 +17022,33 @@
    "pasos_48h": 6,
    "min_dia_90d": 33.7,
    "min_dia_48h": 27.5
+  },
+  "58141": {
+   "t": "2027-01-01T11:00+00:00",
+   "alt": 501,
+   "pasos_90d": 469,
+   "prom_dia": 5.21,
+   "pasos_48h": 10,
+   "min_dia_90d": 31.0,
+   "min_dia_48h": 29.5
+  },
+  "57889": {
+   "t": "2027-01-01T11:00+00:00",
+   "alt": 525,
+   "pasos_90d": 484,
+   "prom_dia": 5.38,
+   "pasos_48h": 12,
+   "min_dia_90d": 33.3,
+   "min_dia_48h": 33.5
+  },
+  "65578": {
+   "t": "2027-01-01T11:00+00:00",
+   "alt": 958,
+   "pasos_90d": 310,
+   "prom_dia": 3.44,
+   "pasos_48h": 6,
+   "min_dia_90d": 33.4,
+   "min_dia_48h": 29.0
   }
  },
  "diseno": {
@@ -17054,7 +17056,7 @@
   "fecha": "2027-01-01T05:36+00:00"
  },
  "embalses_ult": {
-  "t": "2027-01-01T10:50+00:00",
+  "t": "2027-01-01T11:00+00:00",
   "embalses": {
    "lista": [
     {
