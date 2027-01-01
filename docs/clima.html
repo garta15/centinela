@@ -403,7 +403,7 @@ body.nivel5 .hero2{background:#000;border:1px solid #F2F2F2}body.nivel5 .pel.on{
 /* ---------- intro ---------- */
 #intro .iesp{display:none;width:min(560px,92vw);font:500 12.5px/1.55 "IBM Plex Mono",ui-monospace,monospace;color:#3EE0C8;text-align:left;pointer-events:auto;text-shadow:0 0 6px rgba(62,224,200,.45)}
 #intro.espera .iesp{display:block}#intro .iesp .l{padding:3px 0}#intro .iesp a{color:#E9FBFF;text-decoration:none;border-bottom:1px dotted rgba(233,251,255,.4)}
-#intro .iesp .m{color:#FFD36E}#intro .iesp .pc{color:#FF8A3D;margin-top:6px}#intro .iesp .pc a{color:#FFD9BD}#intro .iesp .hasta{color:#6E8FA8;font-size:11px}
+#intro .iesp .m{color:#FFD36E}#intro .iesp .nm{color:#E9FBFF;font-weight:600}#intro .iesp .pc{color:#FF8A3D;margin-top:6px}#intro .iesp .pc a{color:#FFD9BD}#intro .iesp .hasta{color:#6E8FA8;font-size:11px}
 #intro .iesp .dots::after{content:"";animation:idots 1.4s steps(1) infinite}
 @keyframes idots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
 #intro .iesp .cur{display:inline-block;width:7px;height:12px;background:#FF8A3D;vertical-align:-1px;margin-left:4px;box-shadow:0 0 6px #FF8A3D;animation:icur 1s steps(1) infinite}
@@ -508,13 +508,13 @@ function anEsc(x){return String(x||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&
 function anHora(iso){try{return new Date(iso).toLocaleTimeString("es-PR",{timeZone:"America/Puerto_Rico",hour:"numeric",minute:"2-digit"})}catch(e){return""}}
 function pintarEspera(){const el=document.getElementById("iesp");if(!el)return;const d=window.__ESTADO||{};
   const T=((d.ano_nuevo||{}).top||[]).filter(x=>x.m>=3).slice(0,5),url=u=>/^https?:\/\//i.test(u||"")?anEsc(u):"#";
-  let h=T.length?T.map(x=>`<div class="l">&gt; <span class="m">[${x.m} medios]</span> ${anHora(x.h)} · <a href="${url(x.u)}" target="_blank" rel="noopener">${anEsc(x.t)}</a></div>`).join("")
+  let h=T.length?T.map(x=>`<div class="l">&gt; <span class="m">[${x.m} medios]</span> ${anHora(x.h)} · <b class="nm">${anEsc(x.medio)}:</b> <a href="${url(x.u)}" target="_blank" rel="noopener">${anEsc(x.t)}</a></div>`).join("")
     :`<div class="l">&gt; escaneando medios<span class="dots"></span> en espera de noticias importantes</div>`;
   // solo titulares en español y de hechos: sin citas, testimonios, videos ni opinión
   const esES=t=>/\b(el|la|los|las|del|que|en|por|con|tras|según)\b/i.test(t)&&!/\b(the|and|of|to|we|is|are|after|following)\b/i.test(t),
     serio=t=>!/^[\s'"‘’“”«]|\(video\)|\bvideo\b|opini|an[aá]lisis|lecciones|columna|editorial|pregunta|inc[oó]mod|reacci|condena|rechaz|pide|preocupa|expresa|lamenta|mensaje|dispuesto|wall street|bolsa|mercado/i.test(t);
   const C=(d.seguimiento||{}).cuba,hc=C&&(C.historias||[]).find(x=>x.g===2&&Date.now()-new Date(x.h)<3*3600e3&&esES(x.t)&&serio(x.t));
-  h+=`<div class="l pc">&gt; pendiente cuba<span class="dots"></span>${hc?` <a href="${url(hc.u)}" target="_blank" rel="noopener">${anEsc(hc.t)}</a> <span class="m">${anHora(hc.h)}</span>`:` <span class="hasta">sin hechos nuevos confirmados</span>`}<span class="cur"></span></div>`
+  h+=`<div class="l pc">&gt; pendiente cuba<span class="dots"></span>${hc?` <b class="nm">${anEsc((hc.medios||[])[0]||"")}${hc.m>1?` y ${hc.m-1} más`:""}:</b> <a href="${url(hc.u)}" target="_blank" rel="noopener">${anEsc(hc.t)}</a> <span class="m">${anHora(hc.h)}</span>`:` <span class="hasta">sin hechos nuevos confirmados</span>`}<span class="cur"></span></div>`
     +`<div class="l hasta">&gt; el panel vuelve a las 6:00 a. m.</div>`;
   el.innerHTML=h}
 function modoEspera(){const el=document.getElementById("intro");if(!el||el.classList.contains("espera"))return;INTRO_OP=true;
@@ -539,7 +539,7 @@ function introOpciones(){if(INTRO_OP||INTRO_FIN)return;if(anFase()==="espera"){m
     const n=d.nivel||0,b=document.getElementById("ibPanel");b.style.setProperty("--g",COL[n]);
     document.getElementById("ibNivel").textContent=`Nivel ${n} · ${FR[n]}`};pintar()}
 // abajo: cuándo se actualizó el diseño, escrito como en una terminal
-   let DISENO={"hash": "3af49a8", "fecha": "2027-01-01T04:07+00:00"};
+   let DISENO={"hash": "aa22606", "fecha": "2027-01-01T04:08+00:00"};
    function escribirVersion(){const el=document.getElementById("iver");if(!el||!DISENO.fecha)return;
      const en=window.APR_LANG==="en",f=new Date(DISENO.fecha),p=x=>String(x).padStart(2,"0");
      const pr=new Date(f.toLocaleString("en-US",{timeZone:"America/Puerto_Rico"}));
