@@ -510,8 +510,11 @@ function pintarEspera(){const el=document.getElementById("iesp");if(!el)return;c
   const T=((d.ano_nuevo||{}).top||[]).filter(x=>x.m>=3).slice(0,5),url=u=>/^https?:\/\//i.test(u||"")?anEsc(u):"#";
   let h=T.length?T.map(x=>`<div class="l">&gt; <span class="m">[${x.m} medios]</span> ${anHora(x.h)} · <a href="${url(x.u)}" target="_blank" rel="noopener">${anEsc(x.t)}</a></div>`).join("")
     :`<div class="l">&gt; escaneando medios<span class="dots"></span> en espera de noticias importantes</div>`;
-  const C=(d.seguimiento||{}).cuba,hc=C&&(C.historias||[]).find(x=>x.g===2&&Date.now()-new Date(x.h)<3*3600e3);
-  h+=`<div class="l pc">&gt; pendiente cuba<span class="dots"></span>${hc?` <a href="${url(hc.u)}" target="_blank" rel="noopener">${anEsc(hc.t)}</a> <span class="m">${anHora(hc.h)}</span>`:""}<span class="cur"></span></div>`
+  // solo titulares en español y de hechos: sin citas, testimonios, videos ni opinión
+  const esES=t=>/\b(el|la|los|las|del|que|en|por|con|tras|según)\b/i.test(t)&&!/\b(the|and|of|to|we|is|are|after|following)\b/i.test(t),
+    serio=t=>!/^[\s'"‘’“”«]|\(video\)|\bvideo\b|opini|an[aá]lisis|lecciones|columna|editorial|pregunta|inc[oó]mod|reacci|condena|rechaz|pide|preocupa|expresa|lamenta|mensaje|dispuesto|wall street|bolsa|mercado/i.test(t);
+  const C=(d.seguimiento||{}).cuba,hc=C&&(C.historias||[]).find(x=>x.g===2&&Date.now()-new Date(x.h)<3*3600e3&&esES(x.t)&&serio(x.t));
+  h+=`<div class="l pc">&gt; pendiente cuba<span class="dots"></span>${hc?` <a href="${url(hc.u)}" target="_blank" rel="noopener">${anEsc(hc.t)}</a> <span class="m">${anHora(hc.h)}</span>`:` <span class="hasta">sin hechos nuevos confirmados</span>`}<span class="cur"></span></div>`
     +`<div class="l hasta">&gt; el panel vuelve a las 6:00 a. m.</div>`;
   el.innerHTML=h}
 function modoEspera(){const el=document.getElementById("intro");if(!el||el.classList.contains("espera"))return;INTRO_OP=true;
@@ -536,7 +539,7 @@ function introOpciones(){if(INTRO_OP||INTRO_FIN)return;if(anFase()==="espera"){m
     const n=d.nivel||0,b=document.getElementById("ibPanel");b.style.setProperty("--g",COL[n]);
     document.getElementById("ibNivel").textContent=`Nivel ${n} · ${FR[n]}`};pintar()}
 // abajo: cuándo se actualizó el diseño, escrito como en una terminal
-   let DISENO={"hash": "44f9a64", "fecha": "2027-01-01T03:18+00:00"};
+   let DISENO={"hash": "3af49a8", "fecha": "2027-01-01T04:07+00:00"};
    function escribirVersion(){const el=document.getElementById("iver");if(!el||!DISENO.fecha)return;
      const en=window.APR_LANG==="en",f=new Date(DISENO.fecha),p=x=>String(x).padStart(2,"0");
      const pr=new Date(f.toLocaleString("en-US",{timeZone:"America/Puerto_Rico"}));
