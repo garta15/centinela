@@ -190,9 +190,25 @@
   "64bdee2c1017": "2027-01-01T03:00:41+00:00",
   "0b308cbf248f": "2027-01-01T04:00:37+00:00",
   "b3ed121b5824": "2027-01-01T05:00:58+00:00",
-  "88c06085a22f": "2027-01-01T06:00:55+00:00"
+  "88c06085a22f": "2027-01-01T06:00:55+00:00",
+  "5499219e8300": "2027-01-01T07:00:34+00:00"
  },
  "historial": [
+  {
+   "id": "5499219e8300",
+   "fuente": "Páginas de estado",
+   "categoria": "Interrupción servicios",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "☁️ Gigantes de la tecnología: índice 85/100 · 9 de 44 con problemas: Palo Alto Networks, Elastic Cloud, Cloudflare",
+   "detalle": "Palo Alto Networks: Caída grave; Elastic Cloud: Caída grave; Cloudflare: Problemas menores; Akamai: Problemas menores; Twilio (SMS y llamadas): Problemas menores",
+   "lat": null,
+   "lon": null,
+   "url": "https://status.paloaltonetworks.com",
+   "alcance": "global",
+   "seccion": "medidores",
+   "hora_utc": "2027-01-01T07:00:34+00:00"
+  },
   {
    "id": "88c06085a22f",
    "fuente": "Páginas de estado",
@@ -3177,26 +3193,10 @@
    "alcance": "familia",
    "seccion": "pr",
    "hora_utc": "2026-12-25T03:13:11+00:00"
-  },
-  {
-   "id": "89fca200f217",
-   "fuente": "IODA",
-   "categoria": "Internet",
-   "nivel": 4,
-   "nivel_txt": "CRÍTICO",
-   "titulo": "Caída de internet en Puerto Rico: -84% (merit-nt)",
-   "detalle": "Medido por IODA (Georgia Tech) en las últimas 3 h.",
-   "lat": null,
-   "lon": null,
-   "url": "https://ioda.inetintel.cc.gatech.edu/country/PR",
-   "alcance": "familia",
-   "seccion": "pr",
-   "hora_utc": "2026-12-25T03:13:11+00:00"
   }
  ],
  "ultimo_nivel": 4,
  "mil_caribe": [
-  9,
   11,
   9,
   7,
@@ -3291,7 +3291,8 @@
   3,
   1,
   1,
-  0
+  0,
+  1
  ],
  "medidores_base": {
   "telecom": [
@@ -3376,6 +3377,30 @@
   ]
  },
  "log_aviones": [
+  {
+   "hex": "ae04e7",
+   "callsign": "60-0343",
+   "tipo": "K35R",
+   "desc": "KC-135 (reabastecimiento)",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 27.34,
+   "lon": -81.98,
+   "alt": 11800,
+   "visto_utc": "2027-01-01T07:00+00:00",
+   "dist_pr_km": 1873,
+   "primera_vez_utc": "2027-01-01T01:22+00:00",
+   "trazas": [
+    {
+     "lat": 27.34,
+     "lon": -81.98,
+     "t": "2027-01-01T07:00+00:00",
+     "rumbo": 303.0,
+     "nudos": 287.0,
+     "alt": 11800
+    }
+   ]
+  },
   {
    "hex": "ae07bb",
    "callsign": "62-3561",
@@ -3494,14 +3519,6 @@
    "dist_pr_km": 1659,
    "primera_vez_utc": "2026-11-20T01:26+00:00",
    "trazas": [
-    {
-     "lat": 27.14,
-     "lon": -80.05,
-     "t": "2027-01-01T04:00+00:00",
-     "rumbo": 278.2,
-     "nudos": 112.1,
-     "alt": 325
-    },
     {
      "lat": 27.18,
      "lon": -80.23,
@@ -3655,14 +3672,6 @@
    "primera_vez_utc": "2026-12-28T06:40+00:00",
    "trazas": [
     {
-     "lat": 27.58,
-     "lon": -78.65,
-     "t": "2027-01-01T04:00+00:00",
-     "rumbo": 182.0,
-     "nudos": 489.0,
-     "alt": 26025
-    },
-    {
      "lat": 26.66,
      "lon": -78.69,
      "t": "2027-01-01T04:07+00:00",
@@ -3747,21 +3756,6 @@
    "visto_utc": "2027-01-01T02:10+00:00",
    "dist_pr_km": 1963,
    "primera_vez_utc": "2027-01-01T02:10+00:00",
-   "trazas": []
-  },
-  {
-   "hex": "ae04e7",
-   "callsign": "60-0343",
-   "tipo": "K35R",
-   "desc": "KC-135 (reabastecimiento)",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 27.89,
-   "lon": -82.29,
-   "alt": 4800,
-   "visto_utc": "2027-01-01T01:22+00:00",
-   "dist_pr_km": 1930,
-   "primera_vez_utc": "2027-01-01T01:22+00:00",
    "trazas": []
   },
   {
@@ -7090,7 +7084,6 @@
   4,
   4,
   4,
-  4,
   6,
   6,
   6,
@@ -7114,6 +7107,7 @@
   9,
   9,
   9,
+  6,
   6,
   6,
   6,
@@ -14268,33 +14262,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "68763": {
-   "t": "2026-12-31T07:00+00:00",
-   "alt": 561,
-   "pasos_90d": 243,
-   "prom_dia": 2.7,
-   "pasos_48h": 5,
-   "min_dia_90d": 16.9,
-   "min_dia_48h": 15.5
-  },
-  "22675": {
-   "t": "2026-12-31T07:00+00:00",
-   "alt": 776,
-   "pasos_90d": 290,
-   "prom_dia": 3.22,
-   "pasos_48h": 8,
-   "min_dia_90d": 26.8,
-   "min_dia_48h": 30.5
-  },
-  "23189": {
-   "t": "2026-12-31T07:00+00:00",
-   "alt": 997,
-   "pasos_90d": 323,
-   "prom_dia": 3.59,
-   "pasos_48h": 7,
-   "min_dia_90d": 36.3,
-   "min_dia_48h": 38.5
-  },
   "21730": {
    "t": "2026-12-31T07:10+00:00",
    "alt": 1398,
@@ -18270,7 +18237,7 @@
   "fecha": "2027-01-01T05:36+00:00"
  },
  "embalses_ult": {
-  "t": "2027-01-01T06:50+00:00",
+  "t": "2027-01-01T07:00+00:00",
   "embalses": {
    "lista": [
     {
