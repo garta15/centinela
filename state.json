@@ -203,9 +203,25 @@
   "c82928922175": "2027-01-01T19:00:40+00:00",
   "8752c741da51": "2027-01-01T20:00:40+00:00",
   "6df76a627f7b": "2027-01-01T21:00:41+00:00",
-  "dfffd06312f1": "2027-01-01T22:00:34+00:00"
+  "dfffd06312f1": "2027-01-01T22:00:34+00:00",
+  "ca0f09ae8a6f": "2027-01-01T23:00:39+00:00"
  },
  "historial": [
+  {
+   "id": "ca0f09ae8a6f",
+   "fuente": "Páginas de estado",
+   "categoria": "Interrupción servicios",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "☁️ Gigantes de la tecnología: índice 67/100 · 8 de 44 con problemas: Palo Alto Networks, Cloudflare, Akamai",
+   "detalle": "Palo Alto Networks: Caída grave; Cloudflare: Problemas menores; Akamai: Problemas menores; Twilio (SMS y llamadas): Problemas menores; Akamai Cloud (Linode): Problemas menores",
+   "lat": null,
+   "lon": null,
+   "url": "https://status.paloaltonetworks.com",
+   "alcance": "global",
+   "seccion": "medidores",
+   "hora_utc": "2027-01-01T23:00:39+00:00"
+  },
   {
    "id": "dfffd06312f1",
    "fuente": "Páginas de estado",
@@ -3190,26 +3206,10 @@
    "alcance": "familia",
    "seccion": "pr",
    "hora_utc": "2026-12-26T03:00:42+00:00"
-  },
-  {
-   "id": "4d049c31687d",
-   "fuente": "Energía PR",
-   "categoria": "Energía PR",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "Electricidad en Puerto Rico: Relevos de carga o apagones amplios",
-   "detalle": "Sin luz en Manatí en plena Navidad",
-   "lat": null,
-   "lon": null,
-   "url": "https://miluma.lumapr.com/outages/outageMap",
-   "alcance": "familia",
-   "seccion": "pr",
-   "hora_utc": "2026-12-26T02:08:04+00:00"
   }
  ],
  "ultimo_nivel": 2,
  "mil_caribe": [
-  1,
   1,
   1,
   1,
@@ -3301,6 +3301,7 @@
   0,
   0,
   2,
+  1,
   1,
   1,
   1,
@@ -3396,11 +3397,11 @@
    "desc": "KC-135 (reabastecimiento)",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 27.46,
-   "lon": -82.05,
-   "alt": 8900,
-   "visto_utc": "2027-01-01T22:50+00:00",
-   "dist_pr_km": 1885,
+   "lat": 27.74,
+   "lon": -82.62,
+   "alt": 1325,
+   "visto_utc": "2027-01-01T23:00+00:00",
+   "dist_pr_km": 1949,
    "primera_vez_utc": "2026-12-26T06:50+00:00",
    "trazas": [
     {
@@ -3442,6 +3443,14 @@
      "rumbo": 260.0,
      "nudos": 308.0,
      "alt": 8900
+    },
+    {
+     "lat": 27.74,
+     "lon": -82.62,
+     "t": "2027-01-01T23:00+00:00",
+     "rumbo": 37.0,
+     "nudos": 162.0,
+     "alt": 1325
     }
    ]
   },
@@ -3483,14 +3492,6 @@
    "dist_pr_km": 718,
    "primera_vez_utc": "2026-11-24T17:20+00:00",
    "trazas": [
-    {
-     "lat": 16.76,
-     "lon": -62.12,
-     "t": "2027-01-01T20:00+00:00",
-     "rumbo": 311.67,
-     "nudos": 365.5,
-     "alt": 14600
-    },
     {
      "lat": 16.86,
      "lon": -62.39,
@@ -3682,16 +3683,7 @@
    "visto_utc": "2027-01-01T20:00+00:00",
    "dist_pr_km": 1623,
    "primera_vez_utc": "2026-12-28T09:20+00:00",
-   "trazas": [
-    {
-     "lat": 27.84,
-     "lon": -78.54,
-     "t": "2027-01-01T20:00+00:00",
-     "rumbo": 186.0,
-     "nudos": 451.0,
-     "alt": 24025
-    }
-   ]
+   "trazas": []
   },
   {
    "hex": "ae0805",
@@ -3706,16 +3698,7 @@
    "visto_utc": "2027-01-01T20:00+00:00",
    "dist_pr_km": 2091,
    "primera_vez_utc": "2026-12-22T22:33+00:00",
-   "trazas": [
-    {
-     "lat": 27.38,
-     "lon": -84.44,
-     "t": "2027-01-01T20:00+00:00",
-     "rumbo": 32.0,
-     "nudos": 418.0,
-     "alt": 35000
-    }
-   ]
+   "trazas": []
   },
   {
    "hex": "ae023c",
@@ -7089,7 +7072,7 @@
   6,
   6,
   6,
-  6,
+  7,
   7,
   7,
   7,
@@ -13284,24 +13267,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "51102": {
-   "t": "2026-12-31T23:00+00:00",
-   "alt": 1029,
-   "pasos_90d": 344,
-   "prom_dia": 3.82,
-   "pasos_48h": 8,
-   "min_dia_90d": 36.0,
-   "min_dia_48h": 42.0
-  },
-  "22446": {
-   "t": "2026-12-31T23:00+00:00",
-   "alt": 21314,
-   "pasos_90d": 102,
-   "prom_dia": 1.13,
-   "pasos_48h": 2,
-   "min_dia_90d": 436.7,
-   "min_dia_48h": 347.5
-  },
   "22999": {
    "t": "2026-12-31T23:10+00:00",
    "alt": 1422,
@@ -16505,6 +16470,15 @@
    "pasos_48h": 7,
    "min_dia_90d": 52.2,
    "min_dia_48h": 50.5
+  },
+  "29092": {
+   "t": "2027-01-01T23:00+00:00",
+   "alt": 616,
+   "pasos_90d": 259,
+   "prom_dia": 2.88,
+   "pasos_48h": 5,
+   "min_dia_90d": 19.4,
+   "min_dia_48h": 16.5
   }
  },
  "diseno": {
@@ -16512,7 +16486,7 @@
   "fecha": "2027-01-01T05:36+00:00"
  },
  "embalses_ult": {
-  "t": "2027-01-01T22:50+00:00",
+  "t": "2027-01-01T23:00+00:00",
   "embalses": {
    "lista": [
     {
