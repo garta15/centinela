@@ -3211,7 +3211,6 @@
  ],
  "ultimo_nivel": 3,
  "mil_caribe": [
-  2,
   3,
   1,
   1,
@@ -3306,7 +3305,8 @@
   0,
   0,
   0,
-  0
+  0,
+  1
  ],
  "medidores_base": {
   "telecom": [
@@ -3393,16 +3393,16 @@
  "log_aviones": [
   {
    "hex": "3b7b6a",
-   "callsign": "DRAG971",
+   "callsign": "DRAG972",
    "tipo": "EC45",
    "desc": "",
    "clase": "militar",
    "pais": "Francia",
-   "lat": 16.28,
-   "lon": -61.2,
-   "alt": 825,
-   "visto_utc": "2027-01-02T00:50+00:00",
-   "dist_pr_km": 612,
+   "lat": 16.25,
+   "lon": -61.27,
+   "alt": 875,
+   "visto_utc": "2027-01-02T01:40+00:00",
+   "dist_pr_km": 606,
    "primera_vez_utc": "2026-12-18T20:40+00:00",
    "trazas": [
     {
@@ -3420,6 +3420,14 @@
      "rumbo": null,
      "nudos": null,
      "alt": 825
+    },
+    {
+     "lat": 16.25,
+     "lon": -61.27,
+     "t": "2027-01-02T01:40+00:00",
+     "rumbo": 254.05,
+     "nudos": 116.5,
+     "alt": 875
     }
    ]
   },
@@ -3549,22 +3557,6 @@
    "dist_pr_km": 1949,
    "primera_vez_utc": "2026-12-26T06:50+00:00",
    "trazas": [
-    {
-     "lat": 27.75,
-     "lon": -80.25,
-     "t": "2027-01-01T22:32+00:00",
-     "rumbo": 260.0,
-     "nudos": 362.0,
-     "alt": 22000
-    },
-    {
-     "lat": 27.62,
-     "lon": -81.04,
-     "t": "2027-01-01T22:40+00:00",
-     "rumbo": 260.0,
-     "nudos": 349.0,
-     "alt": 22000
-    },
     {
      "lat": 27.46,
      "lon": -82.05,
@@ -7000,7 +6992,6 @@
   6,
   6,
   6,
-  6,
   7,
   7,
   7,
@@ -7052,6 +7043,7 @@
   7,
   7,
   7,
+  1,
   1,
   1,
   1,
@@ -13099,7 +13091,7 @@
  },
  "log_buques_ais": {},
  "defcon_cache": {
-  "t": "2027-01-02T00:40+00:00",
+  "t": "2027-01-02T01:40+00:00",
   "d": {
    "defcon": 3,
    "codigo": "Round House",
@@ -13122,11 +13114,11 @@
    },
    "motivo": "U.S.-Iran Conflict, Blockade & Nuclear Standoff",
    "ult_24h": {
-    "Militar": 11,
-    "Diplomático": 1
+    "Militar": 12,
+    "Diplomático": 3
    },
    "cambio": "Jan 2, 2027",
-   "leido_utc": "2027-01-02T00:40+00:00"
+   "leido_utc": "2027-01-02T01:40+00:00"
   }
  },
  "med_ver": 4,
@@ -16370,6 +16362,15 @@
    "pasos_48h": 10,
    "min_dia_90d": 27.3,
    "min_dia_48h": 27.5
+  },
+  "40420": {
+   "t": "2027-01-02T01:40+00:00",
+   "alt": 550,
+   "pasos_90d": 241,
+   "prom_dia": 2.68,
+   "pasos_48h": 4,
+   "min_dia_90d": 16.6,
+   "min_dia_48h": 15.0
   }
  },
  "diseno": {
@@ -16377,7 +16378,7 @@
   "fecha": "2027-01-01T05:36+00:00"
  },
  "embalses_ult": {
-  "t": "2027-01-02T01:30+00:00",
+  "t": "2027-01-02T01:40+00:00",
   "embalses": {
    "lista": [
     {
