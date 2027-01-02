@@ -473,7 +473,7 @@ path.polvo{filter:blur(12px)}
 #intro .icarga{transition:opacity .5s}#intro .icarga.fuera{opacity:0;height:0;overflow:hidden}
 #intro .iop{display:flex;flex-direction:column;align-items:stretch;gap:12px;width:min(320px,80vw);pointer-events:auto;opacity:0;transform:translateY(12px);transition:opacity .7s,transform .7s}
 #intro .iop.on{opacity:1;transform:none}
-#intro .ilang{--g:#3EE0C8;position:absolute;top:max(16px,env(safe-area-inset-top));right:16px;z-index:2;display:flex;gap:2px;padding:3px;border-radius:999px;
+#intro .ilang{--g:#3EE0C8;position:absolute;top:max(14px,env(safe-area-inset-top));left:max(14px,env(safe-area-inset-left));right:auto;z-index:2;display:flex;gap:2px;padding:3px;border-radius:999px;
   background:rgba(9,22,40,.72);border:1px solid color-mix(in srgb,var(--g) 60%,transparent);backdrop-filter:blur(6px);
   box-shadow:0 0 12px color-mix(in srgb,var(--g) 40%,transparent);opacity:0;transition:opacity .7s;pointer-events:none;animation:ilate 2.6s ease-in-out infinite}
 #intro .ilang.on{opacity:1;pointer-events:auto}
@@ -573,7 +573,7 @@ function introOpciones(){if(INTRO_OP||INTRO_FIN)return;if(anFase()==="espera"){m
     const n=d.nivel||0,b=document.getElementById("ibPanel");b.style.setProperty("--g",COL[n]);
     document.getElementById("ibNivel").textContent=`Nivel ${n} · ${FR[n]}`};pintar()}
 // abajo: cuándo se actualizó el diseño, escrito como en una terminal
-   let DISENO={"hash": "7e521eb", "fecha": "2027-01-02T14:39+00:00"};
+   let DISENO={"hash": "fc1a0b5", "fecha": "2027-01-02T14:58+00:00"};
    function escribirVersion(){const el=document.getElementById("iver");if(!el||!DISENO.fecha)return;
      const en=window.APR_LANG==="en",f=new Date(DISENO.fecha),p=x=>String(x).padStart(2,"0");
      const pr=new Date(f.toLocaleString("en-US",{timeZone:"America/Puerto_Rico"}));
