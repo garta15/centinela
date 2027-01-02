@@ -3208,7 +3208,6 @@
  ],
  "ultimo_nivel": 1,
  "mil_caribe": [
-  5,
   4,
   6,
   4,
@@ -3303,6 +3302,7 @@
   1,
   1,
   2,
+  1,
   1
  ],
  "medidores_base": {
@@ -3398,18 +3398,10 @@
    "lat": 27.86,
    "lon": -82.49,
    "alt": "ground",
-   "visto_utc": "2027-01-02T06:20+00:00",
+   "visto_utc": "2027-01-02T06:30+00:00",
    "dist_pr_km": 1945,
    "primera_vez_utc": "2026-12-21T17:00+00:00",
    "trazas": [
-    {
-     "lat": 27.86,
-     "lon": -82.49,
-     "t": "2027-01-02T05:30+00:00",
-     "rumbo": null,
-     "nudos": 0.0,
-     "alt": "ground"
-    },
     {
      "lat": 27.86,
      "lon": -82.49,
@@ -3448,6 +3440,14 @@
      "t": "2027-01-02T06:20+00:00",
      "rumbo": null,
      "nudos": 0.0,
+     "alt": "ground"
+    },
+    {
+     "lat": 27.86,
+     "lon": -82.49,
+     "t": "2027-01-02T06:30+00:00",
+     "rumbo": null,
+     "nudos": 0.5,
      "alt": "ground"
     }
    ]
@@ -3490,22 +3490,6 @@
    "dist_pr_km": 1635,
    "primera_vez_utc": "2026-12-28T17:10+00:00",
    "trazas": [
-    {
-     "lat": 26.62,
-     "lon": -78.86,
-     "t": "2027-01-02T03:25+00:00",
-     "rumbo": 267.94,
-     "nudos": 390.3,
-     "alt": 27000
-    },
-    {
-     "lat": 26.16,
-     "lon": -78.79,
-     "t": "2027-01-02T03:30+00:00",
-     "rumbo": 105.47,
-     "nudos": 513.6,
-     "alt": 27000
-    },
     {
      "lat": 26.0,
      "lon": -78.43,
@@ -6996,7 +6980,6 @@
   6,
   6,
   6,
-  6,
   7,
   7,
   7,
@@ -7048,6 +7031,7 @@
   7,
   7,
   7,
+  1,
   1,
   1,
   1,
@@ -12983,33 +12967,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "35498": {
-   "t": "2027-01-01T06:30+00:00",
-   "alt": 1520,
-   "pasos_90d": 359,
-   "prom_dia": 3.99,
-   "pasos_48h": 8,
-   "min_dia_90d": 56.1,
-   "min_dia_48h": 57.5
-  },
-  "63288": {
-   "t": "2027-01-01T06:30+00:00",
-   "alt": 1512,
-   "pasos_90d": 359,
-   "prom_dia": 3.99,
-   "pasos_48h": 8,
-   "min_dia_90d": 55.6,
-   "min_dia_48h": 54.0
-  },
-  "55138": {
-   "t": "2027-01-01T06:30+00:00",
-   "alt": 36356,
-   "pasos_90d": 2,
-   "prom_dia": 0.02,
-   "pasos_48h": 0,
-   "min_dia_90d": 442.9,
-   "min_dia_48h": 1440.0
-  },
   "21304": {
    "t": "2027-01-01T06:40+00:00",
    "alt": 1396,
@@ -16186,6 +16143,51 @@
    "pasos_48h": 6,
    "min_dia_90d": 22.3,
    "min_dia_48h": 22.5
+  },
+  "40310": {
+   "t": "2027-01-02T06:30+00:00",
+   "alt": 663,
+   "pasos_90d": 269,
+   "prom_dia": 2.99,
+   "pasos_48h": 6,
+   "min_dia_90d": 21.1,
+   "min_dia_48h": 23.0
+  },
+  "49961": {
+   "t": "2027-01-02T06:30+00:00",
+   "alt": 580,
+   "pasos_90d": 250,
+   "prom_dia": 2.78,
+   "pasos_48h": 4,
+   "min_dia_90d": 17.9,
+   "min_dia_48h": 16.0
+  },
+  "65547": {
+   "t": "2027-01-02T06:30+00:00",
+   "alt": 851,
+   "pasos_90d": 292,
+   "prom_dia": 3.24,
+   "pasos_48h": 6,
+   "min_dia_90d": 28.7,
+   "min_dia_48h": 27.0
+  },
+  "66545": {
+   "t": "2027-01-02T06:30+00:00",
+   "alt": 521,
+   "pasos_90d": 294,
+   "prom_dia": 3.27,
+   "pasos_48h": 5,
+   "min_dia_90d": 20.3,
+   "min_dia_48h": 16.5
+  },
+  "55138": {
+   "t": "2027-01-02T06:30+00:00",
+   "alt": 36350,
+   "pasos_90d": 2,
+   "prom_dia": 0.02,
+   "pasos_48h": 0,
+   "min_dia_90d": 458.9,
+   "min_dia_48h": 1440.0
   }
  },
  "diseno": {
@@ -16193,7 +16195,7 @@
   "fecha": "2027-01-02T03:25+00:00"
  },
  "embalses_ult": {
-  "t": "2027-01-02T06:20+00:00",
+  "t": "2027-01-02T06:30+00:00",
   "embalses": {
    "lista": [
     {
@@ -16202,7 +16204,7 @@
      "principal": true,
      "nivel_m": 44.91,
      "cambio_24h_m": 0.04,
-     "medido_utc": "2027-01-02T03:45+00:00",
+     "medido_utc": "2027-01-02T04:45+00:00",
      "categoria": "ajustes",
      "categoria_txt": "Ajustes operacionales",
      "categoria_aaa": "ajustes",
@@ -16218,7 +16220,7 @@
      "principal": true,
      "nivel_m": 401.42,
      "cambio_24h_m": 0.0,
-     "medido_utc": "2027-01-02T03:45+00:00",
+     "medido_utc": "2027-01-02T04:45+00:00",
      "categoria": "observacion",
      "categoria_txt": "Observación",
      "categoria_aaa": "observacion",
@@ -16232,15 +16234,15 @@
      "nombre": "Loco",
      "municipio": "Yauco",
      "principal": false,
-     "nivel_m": 69.28,
+     "nivel_m": 69.25,
      "cambio_24h_m": -0.6,
-     "medido_utc": "2027-01-02T03:45+00:00",
+     "medido_utc": "2027-01-02T04:45+00:00",
      "categoria": "observacion",
      "categoria_txt": "Observación",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Ajustes operacionales",
-      "metros": 0.4
+      "metros": 0.37
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50128900/"
     },
@@ -16250,7 +16252,7 @@
      "principal": true,
      "nivel_m": 251.54,
      "cambio_24h_m": 0.02,
-     "medido_utc": "2027-01-02T03:45+00:00",
+     "medido_utc": "2027-01-02T04:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -16266,7 +16268,7 @@
      "principal": true,
      "nivel_m": 40.9,
      "cambio_24h_m": 0.0,
-     "medido_utc": "2027-01-02T02:45+00:00",
+     "medido_utc": "2027-01-02T04:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -16280,15 +16282,15 @@
      "nombre": "Cerrillos",
      "municipio": "Ponce",
      "principal": true,
-     "nivel_m": 164.99,
+     "nivel_m": 164.98,
      "cambio_24h_m": -0.05,
-     "medido_utc": "2027-01-02T03:45+00:00",
+     "medido_utc": "2027-01-02T04:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 4.09
+      "metros": 4.08
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50113950/"
     },
@@ -16298,7 +16300,7 @@
      "principal": true,
      "nivel_m": 89.28,
      "cambio_24h_m": 0.09,
-     "medido_utc": "2027-01-02T02:45+00:00",
+     "medido_utc": "2027-01-02T04:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -16312,15 +16314,15 @@
      "nombre": "Guajataca",
      "municipio": "Quebradillas",
      "principal": true,
-     "nivel_m": 195.57,
+     "nivel_m": 195.56,
      "cambio_24h_m": 0.01,
-     "medido_utc": "2027-01-02T02:45+00:00",
+     "medido_utc": "2027-01-02T04:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 1.57
+      "metros": 1.56
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50010800/"
     },
@@ -16330,7 +16332,7 @@
      "principal": true,
      "nivel_m": 65.73,
      "cambio_24h_m": 0.06,
-     "medido_utc": "2027-01-02T03:45+00:00",
+     "medido_utc": "2027-01-02T04:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -16343,7 +16345,7 @@
      "principal": false,
      "nivel_m": 542.97,
      "cambio_24h_m": -0.01,
-     "medido_utc": "2027-01-02T03:15+00:00",
+     "medido_utc": "2027-01-02T04:15+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -16356,7 +16358,7 @@
      "principal": false,
      "nivel_m": 736.07,
      "cambio_24h_m": 0.0,
-     "medido_utc": "2027-01-02T03:45+00:00",
+     "medido_utc": "2027-01-02T04:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -16372,7 +16374,7 @@
      "principal": false,
      "nivel_m": 103.32,
      "cambio_24h_m": -0.01,
-     "medido_utc": "2027-01-02T03:45+00:00",
+     "medido_utc": "2027-01-02T04:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -16386,15 +16388,15 @@
      "nombre": "Guayo",
      "municipio": "Lares",
      "principal": false,
-     "nivel_m": 443.5,
+     "nivel_m": 443.48,
      "cambio_24h_m": -0.23,
-     "medido_utc": "2027-01-02T02:45+00:00",
+     "medido_utc": "2027-01-02T04:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 1.54
+      "metros": 1.52
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50141500/"
     },
@@ -16404,7 +16406,7 @@
      "principal": false,
      "nivel_m": 902.42,
      "cambio_24h_m": 0.0,
-     "medido_utc": "2027-01-02T03:45+00:00",
+     "medido_utc": "2027-01-02T04:45+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -16415,15 +16417,15 @@
      "nombre": "Lucchetti",
      "municipio": "Yauco",
      "principal": false,
-     "nivel_m": 172.15,
+     "nivel_m": 172.17,
      "cambio_24h_m": 0.31,
-     "medido_utc": "2027-01-02T03:45+00:00",
+     "medido_utc": "2027-01-02T04:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 1.46
+      "metros": 1.48
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50125780/"
     },
@@ -16433,7 +16435,7 @@
      "principal": false,
      "nivel_m": 736.23,
      "cambio_24h_m": 0.0,
-     "medido_utc": "2027-01-02T03:45+00:00",
+     "medido_utc": "2027-01-02T04:45+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -16444,9 +16446,9 @@
      "nombre": "Río Blanco",
      "municipio": "Naguabo",
      "principal": false,
-     "nivel_m": 28.75,
+     "nivel_m": 28.76,
      "cambio_24h_m": -0.01,
-     "medido_utc": "2027-01-02T03:30+00:00",
+     "medido_utc": "2027-01-02T04:30+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -16459,7 +16461,7 @@
      "principal": false,
      "nivel_m": 148.05,
      "cambio_24h_m": -0.02,
-     "medido_utc": "2027-01-02T03:15+00:00",
+     "medido_utc": "2027-01-02T04:15+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
