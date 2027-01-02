@@ -203,9 +203,25 @@
   "dfffd06312f1": "2027-01-01T22:00:34+00:00",
   "ca0f09ae8a6f": "2027-01-01T23:00:39+00:00",
   "e98a1c302e5c": "2027-01-01T23:50:30+00:00",
-  "cd67dc8e615b": "2027-01-02T00:00:40+00:00"
+  "cd67dc8e615b": "2027-01-02T00:00:40+00:00",
+  "1601b3bbff76": "2027-01-02T01:00:37+00:00"
  },
  "historial": [
+  {
+   "id": "1601b3bbff76",
+   "fuente": "Páginas de estado",
+   "categoria": "Interrupción servicios",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "☁️ Gigantes de la tecnología: índice 67/100 · 8 de 44 con problemas: Palo Alto Networks, Cloudflare, Akamai",
+   "detalle": "Palo Alto Networks: Caída grave; Cloudflare: Problemas menores; Akamai: Problemas menores; Twilio (SMS y llamadas): Problemas menores; Akamai Cloud (Linode): Problemas menores",
+   "lat": null,
+   "lon": null,
+   "url": "https://status.paloaltonetworks.com",
+   "alcance": "global",
+   "seccion": "medidores",
+   "hora_utc": "2027-01-02T01:00:37+00:00"
+  },
   {
    "id": "cd67dc8e615b",
    "fuente": "Páginas de estado",
@@ -3190,26 +3206,10 @@
    "alcance": "familia",
    "seccion": "pr",
    "hora_utc": "2026-12-26T04:00:42+00:00"
-  },
-  {
-   "id": "e5152f158e1e",
-   "fuente": "IODA",
-   "categoria": "Internet",
-   "nivel": 4,
-   "nivel_txt": "CRÍTICO",
-   "titulo": "Caída de internet en Puerto Rico: -76% (merit-nt)",
-   "detalle": "Medido por IODA (Georgia Tech) en las últimas 3 h.",
-   "lat": null,
-   "lon": null,
-   "url": "https://ioda.inetintel.cc.gatech.edu/country/PR",
-   "alcance": "familia",
-   "seccion": "pr",
-   "hora_utc": "2026-12-26T04:00:42+00:00"
   }
  ],
  "ultimo_nivel": 3,
  "mil_caribe": [
-  0,
   0,
   1,
   1,
@@ -3304,7 +3304,8 @@
   1,
   1,
   1,
-  1
+  1,
+  0
  ],
  "medidores_base": {
   "telecom": [
@@ -7027,7 +7028,6 @@
   6,
   6,
   6,
-  6,
   7,
   7,
   7,
@@ -7079,6 +7079,7 @@
   7,
   7,
   7,
+  1,
   1,
   1,
   1,
@@ -16402,6 +16403,15 @@
    "pasos_48h": 10,
    "min_dia_90d": 68.9,
    "min_dia_48h": 69.5
+  },
+  "24677": {
+   "t": "2027-01-02T01:00+00:00",
+   "alt": 1014,
+   "pasos_90d": 314,
+   "prom_dia": 3.49,
+   "pasos_48h": 6,
+   "min_dia_90d": 35.5,
+   "min_dia_48h": 33.5
   }
  },
  "diseno": {
@@ -16409,7 +16419,7 @@
   "fecha": "2027-01-01T05:36+00:00"
  },
  "embalses_ult": {
-  "t": "2027-01-02T00:50+00:00",
+  "t": "2027-01-02T01:00+00:00",
   "embalses": {
    "lista": [
     {
