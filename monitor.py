@@ -3117,19 +3117,26 @@ def calcular_riesgos():
                         "miembros": [m["clave"] for m in ms]})
     return RIESGOS
 
+# El nivel grande solo sube por lo que la gente en Puerto Rico siente: luz, agua, internet, clima, temblores y avisos oficiales.
+# Tecnología, satélites, medidores de noticias del mundo y militares fuera de PR quedan en sus propios medidores.
+_CAT_PR = {"Energía PR", "Agua", "Sismo", "Tsunami", "Huracán", "Alerta oficial", "Polvo del Sahara"}
+_CAT_SI_NOMBRA_PR = {"Internet", "Interrupción internet", "Interrupción comunicaciones", "Restricción aérea", "Espacio aéreo",
+                     "Alerta extrema EE. UU.", "Alerta civil EE. UU.", "Militar"}
+_RX_NOMBRA_PR = re.compile(r"puerto rico|\bPR\b|san juan|\bSJU\b|borinquen|aguadilla|ceiba|vieques|culebra", re.I)
+
+def afecta_pr(s):
+    if s["categoria"] in _CAT_PR: return True
+    return s["categoria"] in _CAT_SI_NOMBRA_PR and bool(_RX_NOMBRA_PR.search(s["titulo"] + " " + (s.get("detalle") or "")))
+
 def evaluar(senales):
-    nivel = max([s["nivel"] for s in senales], default=0)
-    # Convergencia: señales elevadas de CATEGORÍAS distintas (no 3 noticias iguales)
-    # La prensa cuenta como UNA sola categoría y nunca basta por sí sola.
-    ofic = {s["categoria"] for s in senales if s["nivel"] >= 2 and not s["fuente"].startswith(("Prensa", "Medidor", "Puertos", "Buques", "Downdetector"))}
-    prensa = any(s["nivel"] >= 2 and s["fuente"].startswith("Prensa") for s in senales)
-    cats = ofic | ({"Prensa"} if prensa else set())
+    pr = [s for s in senales if afecta_pr(s)]
+    for s in senales: s["afecta_pr"] = s in pr
+    nivel = max([s["nivel"] for s in pr], default=0)
+    # Convergencia: señales elevadas de CATEGORÍAS distintas, solo entre las que afectan a PR
+    ofic = {s["categoria"] for s in pr if s["nivel"] >= 2}
+    cats = ofic
     conv = CFG.get("convergencia_senales", 3)
     motivo = ""
-    med2 = [m for m in senales if m["fuente"] in ("Medidor de prensa", "Medidor de riesgo") and m["nivel"] >= 2]
-    if len(med2) >= 3 and nivel < 3:
-        nivel = 3
-        motivo = f"Convergencia: {len(med2)} medidores de seguridad en ELEVADO a la vez."
     if len(cats) >= conv and len(ofic) >= 2 and nivel < 3:
         nivel = 3
         motivo = f"Convergencia: señales elevadas en {len(cats)} categorías ({', '.join(sorted(cats))})."
@@ -3142,11 +3149,13 @@ def evaluar(senales):
     if medn.get("guerra", 0) >= 4 and (medn.get("ataque", 0) >= 4 or dfc <= 2) and rmund >= 3:
         nivel = 5
         motivo = "Riesgo global: guerra entre países sin vía diplomática, confirmada por varias fuentes a la vez."
-    top = sorted(senales, key=lambda s: (-s["nivel"], s["fuente"]))
+    top = sorted(senales, key=lambda s: (-s["afecta_pr"], -s["nivel"], s["fuente"]))
     if nivel == 0:
-        resumen = "Sin riesgos relevantes para Puerto Rico y EE. UU. en este momento."
+        resumen = "Sin riesgos relevantes para Puerto Rico en este momento."
+    elif nivel == 5:
+        resumen = "; ".join(s["titulo"] for s in top if s["nivel"] >= 3)[:500]
     else:
-        resumen = "; ".join(s["titulo"] for s in top if s["nivel"] >= max(1, nivel - 1))[:500]
+        resumen = "; ".join(s["titulo"] for s in top if s["afecta_pr"] and s["nivel"] >= max(1, nivel - 1))[:500]
         if motivo:
             resumen = motivo + " " + resumen
     return nivel, resumen, top
@@ -3442,6 +3451,10 @@ _PETRO_LUGAR = [(r"ormuz|hormuz", "Ormuz"), (r"\bir[aá]n", "Irán"), (r"\bopep\
                 (r"ucrania|ukrain", "Ucrania"), (r"china", "China"), (r"irak|iraq", "Irak"), (r"libia|libya", "Libia"), (r"nigeria", "Nigeria"),
                 (r"m[eé]xico|pemex", "México"), (r"inventario|reservas? de ee|eia|fed\b|reserva federal|estados unidos|ee\.? ?uu|\bu\.?s\.?\b", "EE. UU.")]
 
+_RX_RAZON_PETRO = re.compile(r"precio|barril|barrel|\bopep\b|\bopec\b|\bbrent\b|\bwti\b|\bcrudo\b|cotiza|\bprices?\b|"
+                             r"petr[oó]leo\W+(?:\w+\W+){0,3}?(?:sube|subi[oó]|baja|baj[oó]|cae|cay[oó]|se dispara|dispara|repunta|gana|pierde|escala|se desploma|impacto)|"
+                             r"petr[oó]leo.{0,50}?\d{2,3} d[oó]lares|\$\s?\d{2,3}", re.I)
+
 def _fred(serie, desde):
     txt = requests.get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={serie}&cosd={desde}",
                        headers={"User-Agent": "AlertaPR/1.0 (+https://www.alertapr.com)"}, timeout=15).text.splitlines()[1:]
@@ -3493,10 +3506,14 @@ def f_petroleo():
         b["serie"] = [v for _, v in serie[-29:]] + ([b["precio"]] if not b["oficial"] else [])
         return b
     brent, wti = bloque("brent"), bloque("wti")
-    ini_b = next((v for f, v in c.get("brent", []) if f.startswith(str(NOW.year))), None)
+    # "en el año": contra el último precio del año anterior; si el precio mostrado todavía es del año anterior, no hay dato
+    antes = [v for f, v in c.get("brent", []) if f < f"{NOW.year}-01-01"]
+    ini_b = antes[-1] if antes else next((v for f, v in c.get("brent", []) if f.startswith(str(NOW.year))), None)
+    if brent and brent.get("oficial") and not str(brent.get("fecha", "")).startswith(str(NOW.year)): ini_b = None
     razones, vistos = [], []
     for a in sorted(notas, key=lambda a: (not es(a["titulo"]), -a["t"].timestamp())):
         t = a["titulo"].rsplit(" - ", 1)[0]
+        if not _RX_RAZON_PETRO.search(t): continue     # tiene que hablar del precio, el barril o la OPEP
         if not es(t) and len(razones) >= 3: continue
         tk = set(re.findall(r"[a-záéíóúñ]{4,}", t.lower()))
         if any(len(tk & v) / max(1, min(len(tk), len(v))) >= 0.5 for v in vistos): continue
@@ -4041,20 +4058,39 @@ def main():
             n = _cc[0]["nivel"]; m["nivel"] = n
             m["indice"] = max(m["indice"], [0, 20, 40, 60, 80][n])
             m["motivo"] = "Conflicto EE. UU.–Cuba en curso: " + _cc[0]["titulo"].split(": ", 1)[-1].split(". ")[0]
+    # tecnología y satélites no suben el nivel grande, pero sí su propio medidor
+    _propio = {"Interrupción servicios": "nube", "Canal familiar": "nube", "Satélites": "espacio", "GPS/GNSS": "espacio", "Clima espacial": "espacio"}
+    for sx in senales:
+        cl = _propio.get(sx["categoria"])
+        for m in MEDIDORES:
+            if cl and m["clave"] == cl and sx["nivel"] > m["nivel"]:
+                m["nivel"] = sx["nivel"]; m["indice"] = max(m["indice"], [0, 20, 40, 60, 80][min(4, sx["nivel"])])
+                m["motivo"] = re.sub(r"^\W+\s*", "", sx["titulo"])[:160]
     nivel, resumen, senales = evaluar(senales)
     # Si muchas fuentes fallan a la vez, eso también es una señal
     caidas = sum(1 for v in fuentes.values() if not v["ok"])
     if caidas >= max(4, len(FUENTES) // 2):
         s = senal("Centinela", "Sistema", 2, f"{caidas} fuentes de datos sin respuesta",
                   "Puede ser un problema de red amplio o del propio servidor.", clave=f"self-{NOW:%Y%m%d%H}")
-        senales.insert(0, s); nivel = max(nivel, 2)
+        s["afecta_pr"] = False; senales.insert(0, s)   # problema del sistema: se informa, pero no sube el nivel
 
     umbral = CFG.get("nivel_minimo_alerta", 3)
     nuevas = [s for s in senales if s["nivel"] >= 2 and s["id"] not in estado["enviadas"]]
     for s in nuevas:
         estado["enviadas"][s["id"]] = s["hora_utc"]
         estado["historial"].insert(0, s)
-    estado["historial"] = estado["historial"][:200]
+    # historial sin repeticiones: el mismo aviso (misma fuente y tipo) aparece una sola vez cada 12 h, con su nivel más alto
+    lim12, vistos, limpio = timedelta(hours=12), {}, []
+    for h in estado["historial"]:
+        k = (h.get("fuente"), h.get("categoria"))
+        try: t = datetime.fromisoformat(h["hora_utc"])
+        except Exception: limpio.append(h); continue
+        if k in vistos and vistos[k][0] - t < lim12:
+            j = vistos[k][1]
+            if h.get("nivel", 0) > limpio[j].get("nivel", 0): limpio[j] = {**limpio[j], "nivel": h["nivel"], "nivel_txt": h.get("nivel_txt")}
+            continue
+        vistos[k] = (t, len(limpio)); limpio.append(h)
+    estado["historial"] = limpio[:200]
     # limpiar ids viejos (7 días)
     lim = (NOW - timedelta(days=7)).isoformat()
     estado["enviadas"] = {k: v for k, v in estado["enviadas"].items() if v >= lim}

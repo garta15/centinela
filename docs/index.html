@@ -573,7 +573,7 @@ function introOpciones(){if(INTRO_OP||INTRO_FIN)return;if(anFase()==="espera"){m
     const n=d.nivel||0,b=document.getElementById("ibPanel");b.style.setProperty("--g",COL[n]);
     document.getElementById("ibNivel").textContent=`Nivel ${n} · ${FR[n]}`};pintar()}
 // abajo: cuándo se actualizó el diseño, escrito como en una terminal
-   let DISENO={"hash": "8522ba9", "fecha": "2027-01-02T03:25+00:00"};
+   let DISENO={"hash": "df61327", "fecha": "2027-01-02T14:09+00:00"};
    function escribirVersion(){const el=document.getElementById("iver");if(!el||!DISENO.fecha)return;
      const en=window.APR_LANG==="en",f=new Date(DISENO.fecha),p=x=>String(x).padStart(2,"0");
      const pr=new Date(f.toLocaleString("en-US",{timeZone:"America/Puerto_Rico"}));
@@ -994,11 +994,11 @@ function franjaPetroleo(d){const P=d.petroleo;if(!P||!P.brent)return"";
   const ser=(P.brent.serie||[]).map(Number),mn=Math.min(...ser),mx=Math.max(...ser),W=200,H=46;
   const pts=ser.map((v,i)=>`${(i/(ser.length-1)*W).toFixed(1)},${(H-4-(v-mn)/((mx-mn)||1)*(H-10)).toFixed(1)}`).join(" ");
   return`<button type="button" class="fpet" onclick="verPetroleo()" aria-label="Precio del petróleo"><div class="ph">${ic("gota")} Petróleo · precio del barril<span>${esc(P.fuente_hoy||"")}</span></div>
-    <div class="pp">${pv("Brent (referencia mundial)",P.brent)}${pv("WTI (EE. UU.)",P.wti)}<div class="pg"><svg class="sp" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="#E9A825" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><div class="ano">Brent, últimos 30 días · ${P.anual_pct>0?"+":""}${P.anual_pct}% en el año</div></div></div>
+    <div class="pp">${pv("Brent (referencia mundial)",P.brent)}${pv("WTI (EE. UU.)",P.wti)}<div class="pg"><svg class="sp" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="#E9A825" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><div class="ano">Brent, últimos 30 días${P.anual_pct!=null&&isFinite(P.anual_pct)?` · ${P.anual_pct>0?"+":""}${P.anual_pct}% en el año`:""}</div></div></div>
     ${(P.razones||[]).length?`<div class="pq">Por qué se mueve</div><ul>${P.razones.slice(0,3).map(r=>`<li><span class="pa">${esc(r.pais)}</span><span>${esc(r.t)}<small>${esc(r.medio)} · ${hace(r.h)}</small></span></li>`).join("")}</ul>`:""}</button>`}
 function verPetroleo(){const P=(window.__ESTADO||{}).petroleo;if(!P)return;const f=x=>x?`$${Number(x.precio).toFixed(2)} ${x.oficial?`(precio oficial del ${esc(new Date(x.fecha+"T12:00:00").toLocaleDateString("es-PR",{day:"numeric",month:"long"}))})`:`(hoy, según ${esc(x.medio||"los medios")})`}`:"sin dato";
   abrirHoja(`<h3 id="hojaTit">${ic("gota")} Petróleo · precio del barril</h3>
-    <dl><dt>Brent</dt><dd>${f(P.brent)}</dd><dt>WTI</dt><dd>${f(P.wti)}</dd>${P.anual_pct!=null?`<dt>En el año</dt><dd>${P.anual_pct>0?"+":""}${P.anual_pct}% (Brent)</dd>`:""}</dl>
+    <dl><dt>Brent</dt><dd>${f(P.brent)}</dd><dt>WTI</dt><dd>${f(P.wti)}</dd>${P.anual_pct!=null&&isFinite(P.anual_pct)?`<dt>En el año</dt><dd>${P.anual_pct>0?"+":""}${P.anual_pct}% (Brent)</dd>`:""}</dl>
     <h4>Noticias sobre el petróleo (48 h)</h4>${(P.razones||[]).length?`<ul class="segl">${P.razones.map(r=>`<li><b style="color:#F2C14E">${esc(r.pais)}</b> · ${r.u?`<a href="${esc(safeUrl(r.u))}" target="_blank" rel="noopener">${esc(r.t)}</a>`:esc(r.t)}<small>${esc(r.medio)} · ${hace(r.h)}</small></li>`).join("")}</ul>`:`<p class="det">No hay noticias del petróleo en las últimas 48 horas.</p>`}
     <p class="det" style="margin-top:12px">Información solo para estar al tanto, no es consejo financiero ni de inversión. El precio oficial diario viene de la Administración de Información Energética de EE. UU. (EIA), por medio de FRED de la Reserva Federal de St. Louis, y llega con unos días de atraso. El precio de "hoy" es el que publican los medios en sus titulares, y puede no ser el último del mercado. La etiqueta de país indica de qué lugar habla la noticia, no quién la publicó. Los titulares son de cada medio; aquí solo se enlazan. <a href="/fuentes#petroleo">Más sobre las fuentes</a>.</p>`)}
 /* al lado del termómetro militar: franja horizontal que corre con las noticias militares del mundo en desarrollo */
@@ -1402,7 +1402,7 @@ function pintar(d){window.__ESTADO=d;
     ${climaBoton(d)}
     <section class="termo" id="termometro"><h2>${ic("medidor")} Termómetro de riesgos</h2>
       <p class="det">Toca un medidor para ver sus detalles. Los medidores no cuentan cuántas noticias hay: miden el riesgo de cada <b>evento</b>. La misma noticia repetida por muchos medios cuenta una sola vez. Cada evento se califica por lo que pasó (daño grave, falla real, solo advertencia o informativa), dónde pasó (PR, Caribe, EE. UU. u otro país), si lo confirman varios medios o una agencia oficial, y qué tan nuevo es. Lo que es solo noticia no sube el medidor.</p>
-      <p class="det">Solo se cuentan noticieros conocidos de Puerto Rico y EE. UU. y fuentes oficiales de gobierno (.gov, .mil, pr.gov).</p>
+      <p class="det">Los medidores cuentan solo noticieros conocidos de Puerto Rico y EE. UU. y fuentes oficiales de gobierno (.gov, .mil, pr.gov). Los medios internacionales (como Infobae, El País o la BBC) se muestran como referencia, pero no suben los medidores.</p>
       ${riesgos3(d)}<h3 class="medsub">Por tema</h3><div class="medall">${grp||med}</div></section>
     ${grupo("En Puerto Rico",
       fila("energia","rayo","Electricidad",esc(prE.estado||"Sin datos"),prE.nivel||0,energiaHTML(d))+

@@ -135,6 +135,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--az);outline-offset:
 .dlav{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:10px 0;font-size:14px}.dlav dt{color:var(--mut)}.dlav dd{margin:0}
 .tag{display:inline-block;background:rgba(77,163,255,.16);color:#BFD8FF;border-radius:6px;padding:0 6px;font-size:12px;margin-right:4px}
 #cargando{position:fixed;inset:0;display:grid;place-items:center;z-index:20;color:var(--mut);background:var(--bg);transition:opacity .6s}
+#cargando .sin3d{display:grid;gap:10px;max-width:320px;text-align:center;padding:20px;line-height:1.4}#cargando .sin3d b{color:var(--tx);font-size:17px}
+#cargando .sin3d a{justify-self:center;margin-top:6px;background:#3B8CF6;color:#fff;text-decoration:none;font-weight:600;border-radius:10px;padding:11px 18px}
 .lnota{font-size:11px;color:var(--mut);margin-top:8px}
 .abrir{display:none}
 .lista .cerrar{display:none;position:absolute;right:10px;top:10px;width:40px;height:40px;border:0;background:none;color:var(--mut);font-size:24px;cursor:pointer}
@@ -295,8 +297,8 @@ function reducirIr(){try{return matchMedia("(prefers-reduced-motion: reduce)").m
     <button class="fx" id="fcerrar" aria-label="Volver al globo">×</button></header>
   <div class="fl" id="flist"></div></section>
 
-<div class="ui num" aria-label="Resumen"><div><b id="cNot">0</b><span>Noticias de PR</span></div><div><b id="cPre">0</b><span>Preocupantes</span></div>
-  <div><b id="cAv">0</b><span>Aviones<span class="largo"> militares</span></span></div><div><b id="cSat">0</b><span>Satélites</span></div></div>
+<div class="ui num" aria-label="Resumen"><div><b id="cNot">—</b><span>Noticias de PR</span></div><div><b id="cPre">—</b><span>Preocupantes</span></div>
+  <div><b id="cAv">—</b><span>Aviones<span class="largo"> militares</span></span></div><div><b id="cSat">—</b><span>Satélites</span></div></div>
 
 <section class="ui rank" id="rank" aria-label="Ranking de noticieros"><button class="rk-h" id="rkH"><span>Noticieros más al día</span><small>validación con otras fuentes</small></button><ol id="rkL"></ol></section>
 <section class="ui tsu" id="tsu" data-noi18n hidden aria-live="assertive"></section>
@@ -356,7 +358,14 @@ const ARPT_TODOS={SJU:[18.4394,-66.0018],BQN:[18.4949,-67.1294],PSE:[18.0083,-66
 const LOC=window.APR_LANG==="en"?"en-US":"es-PR";
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const MOVIL=matchMedia("(max-width:760px)").matches||/iPhone|iPad|Android/i.test(navigator.userAgent);
-function quitarCarga(){const cg=document.getElementById("cargando");if(!cg)return;cg.style.opacity=0;setTimeout(()=>cg.remove(),650)}
+function quitarCarga(){if(window.SIN3D)return;const cg=document.getElementById("cargando");if(!cg)return;cg.style.opacity=0;setTimeout(()=>cg.remove(),650)}
+/* Si el globo 3D no puede abrir (el navegador no tiene gráficos 3D), se pasa solo al mapa clásico y se recuerda para la próxima vez */
+function aClasico(){if(window.SIN3D)return;window.SIN3D=true;try{localStorage.setItem("apr_mapa","clasica")}catch(e){}
+  const cg=document.getElementById("cargando")||document.body.appendChild(Object.assign(document.createElement("div"),{id:"cargando"}));
+  cg.style.opacity=1;cg.innerHTML='<div class="sin3d"><b>Este navegador no pudo abrir el globo 3D.</b><span>Te llevamos al mapa clásico, que tiene la misma información.</span><a href="mapa.html">Abrir el mapa clásico</a></div>';
+  setTimeout(()=>location.replace("mapa.html"),3500)}
+function hay3D(){try{const c=document.createElement("canvas");return !!(window.WebGLRenderingContext&&(c.getContext("webgl2")||c.getContext("webgl")))}catch(e){return false}}
+if(!hay3D())aClasico();
 setTimeout(quitarCarga,7000);   /* nunca se queda en "Cargando" */
 window.addEventListener("error",()=>quitarCarga());
 
@@ -411,8 +420,11 @@ function elemMedio(p){const d=document.createElement("div");d.className="md"+(p.
    ${p.dest?`<em>Primicia · la repitieron ${p.top._eco} medios</em>`:""}</button>`;
   d.querySelector(".et").onclick=e=>{e.stopPropagation();clic(p)};return d}
 if(G.htmlElementVisibilityModifier)G.htmlElementVisibilityModifier((el,v)=>{el.style.visibility=v?"visible":"hidden"});
-}catch(e){document.getElementById("cargando").innerHTML='Este teléfono no pudo abrir el globo 3D. <a href="index.html">Volver al panel</a>';throw e}
+}catch(e){aClasico();throw e}
 window._G=G;
+setTimeout(()=>{const cg=document.getElementById("cargando");if(!cg||window.SIN3D)return;
+  let ok=false;try{const gl=G.renderer().getContext();ok=gl&&!gl.isContextLost()}catch(e){}
+  if(!ok)aClasico();else cg.innerHTML='Cargando el globo… está tardando más de lo normal. <a href="mapa.html" style="color:inherit;text-decoration:underline">Abrir el mapa clásico</a>'},25000);
 /* los íconos no bloquean el dedo: arrastrar y pellizcar siempre mueven el globo; un toque corto abre el ícono más cercano */
 (function(){const el=document.getElementById("globo");let x0=0,y0=0,t0=0,multi=false;
   el.addEventListener("pointerdown",e=>{if(!e.isPrimary){multi=true;return}multi=false;x0=e.clientX;y0=e.clientY;t0=Date.now()});
