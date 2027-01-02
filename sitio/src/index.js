@@ -77,6 +77,25 @@ async function atender(req, env, ctx) {
       ctx.waitUntil(cache.put(llave, resp.clone()));
       return resp;
     }
+    // Portada: el resumen en texto de "Puerto Rico ahora" (para buscadores y sin JavaScript) se pone al día en cada visita
+    if (url.pathname === "/" || url.pathname === "/index.html") {
+      const r = await env.ASSETS.fetch(req);
+      if (r.status !== 200 || !(r.headers.get("content-type") || "").includes("text/html")) return r;
+      let pre = "";
+      try {
+        const cache = caches.default, llave = new Request(url.origin + "/__pre.html");
+        let g = await cache.match(llave);
+        if (!g) {
+          const x = await fetch(GITHUB + "pre.html", { cf: { cacheTtl: 60, cacheEverything: true } });
+          if (x.ok) { g = new Response(await x.text(), { headers: { "cache-control": "public, max-age=60" } }); ctx.waitUntil(cache.put(llave, g.clone())); }
+        }
+        if (g) pre = await g.text();
+      } catch (e) {}
+      if (!pre.startsWith('<section id="pre"')) return r;
+      const cuerpo = (await r.text()).replace(/<section id="pre"[\s\S]*?<\/section>/, () => pre);
+      const h = new Headers(r.headers); h.delete("etag"); h.delete("content-length");
+      return new Response(cuerpo, { status: 200, headers: h });
+    }
     return env.ASSETS.fetch(req);
   }
 }

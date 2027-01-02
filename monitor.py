@@ -3946,6 +3946,8 @@ def escribir_salidas(nivel, resumen, senales, estado_fuentes, historial):
                 tpl.replace("{{META}}", meta_vista(vista)).replace("{{H1}}", META_VISTA[vista][2])
                    .replace("{{NOMBRE}}", html.escape(CFG["nombre_sistema"])).replace("{{VISTA}}", vista).replace("{{REDIR}}", "" if vista == "panel" else REDIR_INICIO)
                 .replace("{{DISENO}}", diseno).replace("{{PRE}}", pre_html(status) if vista == "panel" else ""))
+        # el resumen en texto también va aparte: el servidor del sitio lo pone al día en la portada en cada visita
+        open(os.path.join(DOCS, "pre.html"), "w", encoding="utf-8").write(pre_html(status))
         try: indexnow()
         except Exception as e: print("  ! IndexNow", str(e)[:80])
         return
