@@ -250,15 +250,20 @@ def f_ioda():
     fam = set(CFG.get("paises_familia") or ["PR", "US"]) | {"PR", "US", "VI"}
     d = get("https://api.ioda.inetintel.cc.gatech.edu/v2/outages/alerts",
             params={"from": frm, "until": until, "entityType": "country", "limit": 500}).json()
-    peor = {}
+    # BGP y ping son las mediciones firmes; el telescopio merit-nt da muchas falsas caídas y solo cuenta si otra lo confirma
+    peor, tele = {}, {}
     for a in d.get("data") or []:
         e = a["entity"]
         if e["code"] not in fam or a.get("level") not in ("critical", "warning"): continue
         hv = a.get("historyValue") or 0; v = a.get("value") or 0
         caida = (1 - v / hv) * 100 if hv else 0
-        if caida > peor.get(e["code"], (0,))[0]:
-            peor[e["code"]] = (caida, e["name"], a.get("datasource"))
-    if "PR" in peor: ESTADO_REF["_ioda_pr_caida"] = peor["PR"][0]
+        dst = tele if a.get("datasource") == "merit-nt" else peor
+        if caida > dst.get(e["code"], (0,))[0]:
+            dst[e["code"]] = (caida, e["name"], a.get("datasource"))
+    ESTADO_REF["_ioda_pr_caida"] = peor.get("PR", (0,))[0]
+    for code, (caida, nombre) in {c: (v[0], v[1]) for c, v in tele.items() if c not in peor}.items():
+        if caida >= 20:
+            print(f"  IODA {code}: merit-nt marca -{caida:.0f}% pero BGP y ping no lo confirman; no cuenta")
     for code, (caida, nombre, src) in peor.items():
         if caida < 3: continue
         n = 1 if caida < 8 else 2 if caida < 20 else 3 if caida < 50 else 4
@@ -1471,7 +1476,9 @@ def f_netblocks():
             continue
         txt = html.unescape(re.sub(r"\s+", " ", re.sub("<[^>]+>", " ", it.findtext("description", "")))).strip()
         NETBLOCKS.append({"hora_utc": t.isoformat(timespec="minutes"), "texto": txt[:400], "url": it.findtext("link", "")})
-        nuestro = re.search(r"United States|\bUS\b|U\.S\.|Puerto Rico|nationwide in the US|AT&T|Verizon|T-Mobile|Comcast|Starlink", txt)
+        # Solo si el corte es EN EE. UU. o PR (no cuando EE. UU. solo se menciona, p. ej. "as the U.S. targets Iran")
+        nuestro = re.search(r"(?:show|shows|in|across|affecting|hits?|disrupt\w*)\s+(?:#\s*)?(?:the\s+)?(?:United States|USA?\b|U\.S\.)|"
+                            r"Puerto ?Rico|nationwide in the US|\b(?:AT&T|Verizon|T-Mobile|Comcast|Spectrum|Liberty)\b", txt)
         reciente = (NOW - t).total_seconds() <= 24 * 3600
         if reciente:
             _int(txt[:90], "País (NetBlocks)", "NetBlocks", t.isoformat(timespec="minutes"), txt[:200],

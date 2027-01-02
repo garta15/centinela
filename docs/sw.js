@@ -1,7 +1,7 @@
 // Alerta PR: permite instalar la página como app y abrirla aunque falle la señal.
 // Siempre busca primero la versión nueva en la red; la copia guardada solo se usa sin conexión.
 importScripts("/viaje-comun.js?v=6");
-const CACHE = "alertapr-v9";
+const CACHE = "alertapr-v10";
 const BASE = ["/", "/index.html", "/beta.html", "/mapa.html", "/clima.html", "/radar.svg",
   "/favicon-v3.svg", "/icono-192.png", "/manifest.webmanifest", "/viaje.html", "/viaje-comun.js"];
 self.addEventListener("install", e => {
@@ -14,8 +14,8 @@ self.addEventListener("activate", e => {
 self.addEventListener("fetch", e => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== "GET" || u.origin !== location.origin) return;
-  // Librerías del mapa: casi nunca cambian, sirve la guardada y actualiza en segundo plano
-  if (u.pathname.startsWith("/vendor/")) {
+  // Librerías del mapa y letras: casi nunca cambian, sirve la guardada y actualiza en segundo plano
+  if (u.pathname.startsWith("/vendor/") || u.pathname.startsWith("/fonts/")) {
     e.respondWith(caches.open(CACHE).then(async c => {
       const g = await c.match(r);
       const red = fetch(r).then(x => { if (x.ok) c.put(r, x.clone()); return x; }).catch(() => g);
