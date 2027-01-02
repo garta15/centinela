@@ -1,7 +1,5 @@
 {
  "enviadas": {
-  "a19b4ef224ea": "2026-12-26T02:08:04+00:00",
-  "4d049c31687d": "2026-12-26T02:08:04+00:00",
   "b8220065b0f3": "2026-12-26T03:00:42+00:00",
   "7dab2f057ab8": "2026-12-26T03:00:42+00:00",
   "e5152f158e1e": "2026-12-26T04:00:42+00:00",
@@ -207,9 +205,41 @@
   "1601b3bbff76": "2027-01-02T01:00:37+00:00",
   "2b356e3b5fe8": "2027-01-02T01:30:36+00:00",
   "cc6a36d0f7ce": "2027-01-02T02:00:37+00:00",
-  "10c3b91ad605": "2027-01-02T02:00:37+00:00"
+  "10c3b91ad605": "2027-01-02T02:00:37+00:00",
+  "3eed542ef171": "2027-01-02T02:10:27+00:00",
+  "d07bf313b461": "2027-01-02T02:10:27+00:00"
  },
  "historial": [
+  {
+   "id": "d07bf313b461",
+   "fuente": "Energía PR",
+   "categoria": "Energía PR",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "Electricidad en Puerto Rico: Relevos de carga o apagones amplios",
+   "detalle": "Internet en PR 88% bajo lo normal (posible apagón)",
+   "lat": null,
+   "lon": null,
+   "url": "https://miluma.lumapr.com/outages/outageMap",
+   "alcance": "familia",
+   "seccion": "pr",
+   "hora_utc": "2027-01-02T02:10:27+00:00"
+  },
+  {
+   "id": "3eed542ef171",
+   "fuente": "IODA",
+   "categoria": "Internet",
+   "nivel": 4,
+   "nivel_txt": "CRÍTICO",
+   "titulo": "Caída de internet en Puerto Rico: -88% (merit-nt)",
+   "detalle": "Medido por IODA (Georgia Tech) en las últimas 3 h.",
+   "lat": null,
+   "lon": null,
+   "url": "https://ioda.inetintel.cc.gatech.edu/country/PR",
+   "alcance": "familia",
+   "seccion": "pr",
+   "hora_utc": "2027-01-02T02:10:27+00:00"
+  },
   {
    "id": "10c3b91ad605",
    "fuente": "Páginas de estado",
@@ -3179,41 +3209,10 @@
    "alcance": "familia",
    "seccion": "pr",
    "hora_utc": "2026-12-26T07:00:41+00:00"
-  },
-  {
-   "id": "8429d922dc1f",
-   "fuente": "Energía PR",
-   "categoria": "Energía PR",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "Electricidad en Puerto Rico: Relevos de carga o apagones amplios",
-   "detalle": "Sin generación temporal hasta 2028: LUMA Energy detalla obstáculos para las interconexiones a corto plazo",
-   "lat": null,
-   "lon": null,
-   "url": "https://miluma.lumapr.com/outages/outageMap",
-   "alcance": "familia",
-   "seccion": "pr",
-   "hora_utc": "2026-12-26T06:00:57+00:00"
-  },
-  {
-   "id": "eff3aece1837",
-   "fuente": "IODA",
-   "categoria": "Internet",
-   "nivel": 4,
-   "nivel_txt": "CRÍTICO",
-   "titulo": "Caída de internet en Puerto Rico: -80% (merit-nt)",
-   "detalle": "Medido por IODA (Georgia Tech) en las últimas 3 h.",
-   "lat": null,
-   "lon": null,
-   "url": "https://ioda.inetintel.cc.gatech.edu/country/PR",
-   "alcance": "familia",
-   "seccion": "pr",
-   "hora_utc": "2026-12-26T06:00:57+00:00"
   }
  ],
- "ultimo_nivel": 3,
+ "ultimo_nivel": 4,
  "mil_caribe": [
-  1,
   1,
   1,
   0,
@@ -3308,7 +3307,8 @@
   0,
   1,
   2,
-  4
+  4,
+  1
  ],
  "medidores_base": {
   "telecom": [
@@ -3394,6 +3394,46 @@
  },
  "log_aviones": [
   {
+   "hex": "ae0384",
+   "callsign": "59-1458",
+   "tipo": "K35R",
+   "desc": "KC-135 (reabastecimiento)",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 26.03,
+   "lon": -81.16,
+   "alt": 19000,
+   "visto_utc": "2027-01-02T02:10+00:00",
+   "dist_pr_km": 1732,
+   "primera_vez_utc": "2026-12-26T18:00+00:00",
+   "trazas": [
+    {
+     "lat": 27.68,
+     "lon": -82.3,
+     "t": "2027-01-02T01:50+00:00",
+     "rumbo": 171.0,
+     "nudos": 293.0,
+     "alt": 9400
+    },
+    {
+     "lat": 26.8,
+     "lon": -81.87,
+     "t": "2027-01-02T02:00+00:00",
+     "rumbo": 152.0,
+     "nudos": 396.0,
+     "alt": 18725
+    },
+    {
+     "lat": 26.03,
+     "lon": -81.16,
+     "t": "2027-01-02T02:10+00:00",
+     "rumbo": 106.0,
+     "nudos": 393.0,
+     "alt": 19000
+    }
+   ]
+  },
+  {
    "hex": "ae63ce",
    "callsign": "SHELL21",
    "tipo": "B762",
@@ -3422,38 +3462,6 @@
      "rumbo": 154.0,
      "nudos": 524.0,
      "alt": 29000
-    }
-   ]
-  },
-  {
-   "hex": "ae0384",
-   "callsign": "59-1458",
-   "tipo": "K35R",
-   "desc": "KC-135 (reabastecimiento)",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 26.8,
-   "lon": -81.87,
-   "alt": 18725,
-   "visto_utc": "2027-01-02T02:00+00:00",
-   "dist_pr_km": 1834,
-   "primera_vez_utc": "2026-12-26T18:00+00:00",
-   "trazas": [
-    {
-     "lat": 27.68,
-     "lon": -82.3,
-     "t": "2027-01-02T01:50+00:00",
-     "rumbo": 171.0,
-     "nudos": 293.0,
-     "alt": 9400
-    },
-    {
-     "lat": 26.8,
-     "lon": -81.87,
-     "t": "2027-01-02T02:00+00:00",
-     "rumbo": 152.0,
-     "nudos": 396.0,
-     "alt": 18725
     }
    ]
   },
@@ -7025,7 +7033,6 @@
   6,
   6,
   6,
-  6,
   7,
   7,
   7,
@@ -7077,6 +7084,7 @@
   7,
   7,
   7,
+  1,
   1,
   1,
   1,
@@ -13159,33 +13167,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "A1715": {
-   "t": "2027-01-01T02:10+00:00",
-   "alt": 958,
-   "pasos_90d": 712,
-   "prom_dia": 7.91,
-   "pasos_48h": 16,
-   "min_dia_90d": 69.5,
-   "min_dia_48h": 69.0
-  },
-  "61619": {
-   "t": "2027-01-01T02:10+00:00",
-   "alt": 498,
-   "pasos_90d": 462,
-   "prom_dia": 5.13,
-   "pasos_48h": 11,
-   "min_dia_90d": 30.7,
-   "min_dia_48h": 31.5
-  },
-  "23907": {
-   "t": "2027-01-01T02:10+00:00",
-   "alt": 891,
-   "pasos_90d": 319,
-   "prom_dia": 3.54,
-   "pasos_48h": 7,
-   "min_dia_90d": 33.0,
-   "min_dia_48h": 33.0
-  },
   "53318": {
    "t": "2027-01-01T02:20+00:00",
    "alt": 489,
@@ -16416,6 +16397,24 @@
    "pasos_48h": 4,
    "min_dia_90d": 20.4,
    "min_dia_48h": 14.5
+  },
+  "67433": {
+   "t": "2027-01-02T02:10+00:00",
+   "alt": 961,
+   "pasos_90d": 712,
+   "prom_dia": 7.91,
+   "pasos_48h": 15,
+   "min_dia_90d": 69.9,
+   "min_dia_48h": 64.0
+  },
+  "60946": {
+   "t": "2027-01-02T02:10+00:00",
+   "alt": 497,
+   "pasos_90d": 462,
+   "prom_dia": 5.13,
+   "pasos_48h": 11,
+   "min_dia_90d": 30.6,
+   "min_dia_48h": 34.0
   }
  },
  "diseno": {
@@ -16423,7 +16422,7 @@
   "fecha": "2027-01-01T05:36+00:00"
  },
  "embalses_ult": {
-  "t": "2027-01-02T02:00+00:00",
+  "t": "2027-01-02T02:10+00:00",
   "embalses": {
    "lista": [
     {
