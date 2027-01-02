@@ -32,6 +32,7 @@
 @font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-display: swap; font-weight: 600; src: url(/fonts/ibm-plex-sans-latin-600-normal.woff2) format('woff2'); unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+1FA-1FB, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2002, U+2009, U+200B, U+2010-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+202F, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }</style>
 <script>
 // Los datos se piden una sola vez, lo antes posible, y los usan el intro y el panel.
+document.documentElement.classList.add("js");   // con JavaScript se ve el panel; sin él, el resumen en texto
 window.APR_LANG=(()=>{try{return localStorage.getItem("apr_lang")||"es"}catch(e){return"es"}})();
 // El panel usa la versión ligera (sin trazados del mapa); si todavía no existe, la completa.
 window.APR_DATOS="mapa"==="panel"?"estado-panel.json":"estado.json";
@@ -47,6 +48,7 @@ if("mapa"!=="panel")conLeaflet().catch(()=>{});
 </script>
 <meta name="theme-color" content="#0A1626">
 <style>
+.js .pre{display:none}.pre{max-width:720px;margin:16px auto;padding:0 16px;color:#C9D6E6;line-height:1.5}.pre h2{font-size:20px;margin:0 0 4px}.pre h3{font-size:16px;margin:18px 0 4px}.pre a{color:#8EC5FF}.pre small,.pre-h{color:#8B9BB0}.pre ul{padding-left:18px}
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 :root{color-scheme:light dark;--bg:#0f1115;--fg:#e8e8ea;--mut:#9aa0a6;--card:#181b22;--line:#2a2f3a}
 @media (prefers-color-scheme:light){:root{--bg:#f6f7f9;--fg:#15171c;--mut:#5f6368;--card:#fff;--line:#e3e5e8}}
@@ -573,7 +575,7 @@ function introOpciones(){if(INTRO_OP||INTRO_FIN)return;if(anFase()==="espera"){m
     const n=d.nivel||0,b=document.getElementById("ibPanel");b.style.setProperty("--g",COL[n]);
     document.getElementById("ibNivel").textContent=`Nivel ${n} · ${FR[n]}`};pintar()}
 // abajo: cuándo se actualizó el diseño, escrito como en una terminal
-   let DISENO={"hash": "fc1a0b5", "fecha": "2027-01-02T14:59+00:00"};
+   let DISENO={"hash": "f079069", "fecha": "2027-01-02T15:19+00:00"};
    function escribirVersion(){const el=document.getElementById("iver");if(!el||!DISENO.fecha)return;
      const en=window.APR_LANG==="en",f=new Date(DISENO.fecha),p=x=>String(x).padStart(2,"0");
      const pr=new Date(f.toLocaleString("en-US",{timeZone:"America/Puerto_Rico"}));
@@ -733,6 +735,7 @@ function cuadro(ahora){if(INTRO_FIN||!document.getElementById("ic"))return;
 })();
 </script>
 <main>
+
 <div id="login" class="card login"><div id="err" role="status">Cargando…</div></div>
 <div id="app" hidden></div>
 <div id="hoja" role="dialog" aria-modal="false" aria-labelledby="hojaTit"><div class="asa"></div><button class="cerrar" aria-label="Cerrar" onclick="cerrarHoja()">✕</button><div id="hojaCont"></div></div>
@@ -1264,7 +1267,7 @@ function energiaHTML(d){const e=d.energia||{},pr=e.pr||{},us=e.us||{};
    <div class="bloque"><h3>Estados Unidos ${est(us.nivel||0)}</h3>
      <p class="det">Consumo real comparado con lo esperado. Una caída fuerte puede indicar apagones.</p>${rg}
      <p class="det">${enlace(us.url||"https://www.eia.gov/electricity/gridmonitor/",us.fuente||"EIA")}</p></div>`;}
-function pintar(d){window.__ESTADO=d;
+function pintar(d){window.__ESTADO=d;const pre=document.getElementById("pre");if(pre)pre.remove();
   const n=d.nivel, sen=d.senales||[];
   const tarjetas=Object.entries(SEC).map(([k,[ico,nom]])=>{
     const ss=sen.filter(s=>(s.seccion||"infra")===k && s.seccion!=="medidores");

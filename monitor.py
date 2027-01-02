@@ -3221,9 +3221,9 @@ def archivar_dia(status):
 
 SITIO = "https://www.alertapr.com"
 META_VISTA = {   # título, descripción, h1, ruta
-    "panel": ("Clima y riesgos en Puerto Rico | Alerta PR",
-              "Alerta PR vigila en tiempo real el clima, temblores, apagones, agua, espacio aéreo y noticias que afectan a Puerto Rico, con un nivel de riesgo claro y qué hacer.",
-              "Alerta PR: clima y riesgos en Puerto Rico en tiempo real", "/"),
+    "panel": ("Alerta PR: noticias y alertas de Puerto Rico en tiempo real, sin anuncios",
+              "Noticias de Puerto Rico en tiempo real y sin anuncios: alertas de hoy, apagones y luz (LUMA), temblores, embalses y racionamiento de agua, huracanes, clima y tsunami.",
+              "Alerta PR: noticias y alertas de Puerto Rico en tiempo real, sin anuncios", "/"),
     "mapa": ("Mapa en vivo de riesgos en Puerto Rico | Alerta PR",
              "Mapa en vivo de Puerto Rico con temblores, aviones, barcos, satélites, zonas restringidas, aeropuertos y alertas oficiales.",
              "Mapa en vivo de riesgos en Puerto Rico", "/mapa"),
@@ -3233,7 +3233,8 @@ META_VISTA = {   # título, descripción, h1, ruta
 }
 JSON_LD = ('\n<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": [
     {"@type": "WebSite", "@id": SITIO + "/#sitio", "url": SITIO + "/", "name": "Alerta PR", "inLanguage": ["es", "en"],
-     "description": "Clima y riesgos en Puerto Rico en tiempo real.", "publisher": {"@id": SITIO + "/#org"}},
+     "description": "Noticias y alertas de Puerto Rico en tiempo real, sin anuncios: apagones, temblores, embalses, huracanes, clima y tsunami.",
+     "publisher": {"@id": SITIO + "/#org"}},
     {"@type": "Organization", "@id": SITIO + "/#org", "name": "Alerta PR", "url": SITIO + "/", "logo": SITIO + "/icono-512.png",
      "email": "issues@alertapr.com", "areaServed": "Puerto Rico"}]}, ensure_ascii=False) + "</script>")
 def meta_vista(v):
@@ -3244,6 +3245,58 @@ def meta_vista(v):
             f'<meta property="og:image" content="{SITIO}/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
             f'<meta property="og:image:alt" content="Alerta PR: clima y riesgos en Puerto Rico en tiempo real">\n'
             f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{t}"><meta name="twitter:description" content="{d}"><meta name="twitter:image" content="{SITIO}/og.jpg">' + (JSON_LD if v == "panel" else ""))
+
+INDEXNOW_CLAVE = "c4e1a7f09b2d4e6fa83b5d7c91e02f46"   # clave pública de IndexNow (el archivo docs/<clave>.txt prueba que el sitio es nuestro)
+
+def indexnow():
+    """Avisa a Bing (y a los demás buscadores de IndexNow) que la portada cambió. Máximo una vez por hora."""
+    ult = ESTADO_REF.get("indexnow_t")
+    if ult and NOW - datetime.fromisoformat(ult) < timedelta(minutes=60): return
+    r = requests.post("https://api.indexnow.org/indexnow", timeout=15, json={
+        "host": "www.alertapr.com", "key": INDEXNOW_CLAVE, "keyLocation": f"{SITIO}/{INDEXNOW_CLAVE}.txt",
+        "urlList": [SITIO + "/", SITIO + "/beta", SITIO + "/mapa"]})
+    ESTADO_REF["indexnow_t"] = NOW.isoformat()
+    print(f"✓ IndexNow: {r.status_code}")
+
+def pre_html(st):
+    """Resumen en texto normal de cómo está Puerto Rico ahora. Lo leen los buscadores y quien no tenga JavaScript;
+    al abrir el panel se reemplaza por el panel completo. Todo sale de los mismos datos del panel."""
+    from zoneinfo import ZoneInfo
+    e = lambda x: html.escape(str(x or ""))
+    try: hora = datetime.fromisoformat(st["actualizado_utc"]).astimezone(ZoneInfo("America/Puerto_Rico")).strftime("%-d/%-m/%Y, %-I:%M %p").replace("AM", "a. m.").replace("PM", "p. m.")
+    except Exception: hora = ""
+    rf = st.get("riesgo_familiar") or {}
+    luz = ((st.get("energia") or {}).get("pr") or {}).get("estado") or "Sin datos"
+    emb = st.get("embalses") or {}
+    crit = [x for x in emb.get("lista") or [] if x.get("categoria") in ("ajustes", "control", "fuera")]
+    agua = (f"{len(crit)} embalses en ajustes o racionamiento: " + ", ".join(f"{x['nombre']} ({x.get('categoria_txt','')})" for x in crit[:6])) if crit else (emb.get("motivo") or "Sin datos").capitalize()
+    tem = st.get("temblores") or []
+    t24 = [t for t in tem if t.get("hora_utc", "") >= (NOW - timedelta(hours=24)).isoformat()]
+    mx = max(t24, key=lambda t: t.get("mag") or 0) if t24 else None
+    temb = f"{len(t24)} temblores en las últimas 24 horas" + (f"; el mayor, magnitud {mx['mag']} ({e(mx.get('lugar'))})" if mx else "")
+    hur = [x for x in st.get("senales") or [] if x.get("categoria") == "Huracán"]
+    cl = ((st.get("clima") or {}).get("resumen") or {})
+    clima = (f"{round(cl['temp_prom_c'] * 9 / 5 + 32)}°F de promedio en la isla, {e((cl.get('condicion') or {}).get('texto','')).lower()}" if cl.get("temp_prom_c") is not None else "Sin datos")
+    tsu = "Sin amenaza de tsunami" if not (st.get("tsunami") or {}).get("nivel") else "Hay un aviso de tsunami: sigue las instrucciones oficiales"
+    nots = "".join(f'<li><a href="{e(n.get("url"))}" rel="noopener">{e(n.get("titulo"))}</a> <small>({e(n.get("medio"))})</small></li>' for n in (st.get("noticias_pr") or [])[:10])
+    return f"""<section id="pre" class="pre" aria-label="Resumen de Puerto Rico ahora">
+<h2>Puerto Rico ahora</h2>
+<p class="pre-h">Actualizado el {e(hora)} (hora de Puerto Rico). Se actualiza cada 10 minutos.</p>
+<ul>
+<li><b>Alertas en Puerto Rico hoy:</b> nivel {st.get("nivel", 0)} de 5, {e(str(st.get("nivel_txt","")).capitalize())}. {e(st.get("resumen"))}</li>
+<li><b>Índice de riesgo:</b> {e(rf.get("indice"))} de 100 ({e(str(rf.get("etiqueta","")).lower())}).</li>
+<li><b>Apagones y luz en Puerto Rico (LUMA):</b> {e(luz)}.</li>
+<li><b>Niveles de los embalses y racionamiento de agua:</b> {e(agua)}.</li>
+<li><b>Temblores en Puerto Rico hoy:</b> {temb}.</li>
+<li><b>Huracanes y clima en Puerto Rico:</b> {"; ".join(e(x["titulo"]) for x in hur) or "Sin huracanes que amenacen a Puerto Rico"}. Clima: {clima}.</li>
+<li><b>Tsunami Puerto Rico:</b> {tsu}.</li>
+</ul>
+<h3>Noticias de Puerto Rico en tiempo real</h3>
+<ul>{nots}</ul>
+<p>Alerta PR reúne noticias de Puerto Rico en tiempo real y sin anuncios, con alertas de hoy sobre apagones y luz (LUMA), temblores,
+niveles de los embalses y racionamiento de agua, huracanes, clima y tsunami, y un <a href="/beta">mapa de riesgos de Puerto Rico</a>.
+Los datos vienen de fuentes oficiales y noticieros conocidos; mira <a href="/fuentes">las fuentes</a>.</p>
+</section>"""
 
 def fecha_diseno(tpl):
     """Cuándo cambió el diseño por última vez: si la huella de los archivos de diseño cambia, se guarda la hora."""
@@ -3892,7 +3945,9 @@ def escribir_salidas(nivel, resumen, senales, estado_fuentes, historial):
             open(os.path.join(DOCS, archivo), "w", encoding="utf-8").write(
                 tpl.replace("{{META}}", meta_vista(vista)).replace("{{H1}}", META_VISTA[vista][2])
                    .replace("{{NOMBRE}}", html.escape(CFG["nombre_sistema"])).replace("{{VISTA}}", vista).replace("{{REDIR}}", "" if vista == "panel" else REDIR_INICIO)
-                .replace("{{DISENO}}", diseno))
+                .replace("{{DISENO}}", diseno).replace("{{PRE}}", pre_html(status) if vista == "panel" else ""))
+        try: indexnow()
+        except Exception as e: print("  ! IndexNow", str(e)[:80])
         return
 
     json.dump(status, open(os.path.join(DOCS, "status.json"), "w", encoding="utf-8"),
