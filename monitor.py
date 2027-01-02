@@ -3514,7 +3514,7 @@ def f_petroleo():
     for a in sorted(notas, key=lambda a: (not es(a["titulo"]), -a["t"].timestamp())):
         t = a["titulo"].rsplit(" - ", 1)[0]
         if not _RX_RAZON_PETRO.search(t): continue     # tiene que hablar del precio, el barril o la OPEP
-        if not es(t) and len(razones) >= 3: continue
+        if not es(t): continue                          # solo titulares en español
         tk = set(re.findall(r"[a-záéíóúñ]{4,}", t.lower()))
         if any(len(tk & v) / max(1, min(len(tk), len(v))) >= 0.5 for v in vistos): continue
         lugar = next((n for rx, n in _PETRO_LUGAR if re.search(rx, t, re.I)), "Mercado")
