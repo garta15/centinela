@@ -523,10 +523,10 @@ path.polvo{filter:blur(12px)}
 function reducirIr(){try{return matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return false}}</script>
 </head><body><script>try{if((performance.getEntriesByType("navigation")[0]||{}).type==="reload"&&!/[?&]quedar/.test(location.search))location.replace("./?intro=1")}catch(e){}</script>
 
-<h1 class="sr-only">Mapa en vivo de riesgos en Puerto Rico</h1>
+<header class="sr-only"><h1>Mapa en vivo de riesgos en Puerto Rico</h1></header>
 <noscript><p style="padding:20px;max-width:640px">Alerta PR vigila en tiempo real el clima, los temblores, la luz, el agua, el espacio aéreo y las noticias que afectan a Puerto Rico. Activa JavaScript para ver el panel y el mapa.</p></noscript>
-<div id="intro" hidden role="img" aria-label="Introducción: radar sobre Puerto Rico">
-  <canvas id="ic"></canvas><button class="isaltar" type="button" onclick="introOpciones()">Saltar</button><div class="ilang" id="ilang" role="group" aria-label="Idioma / Language" data-noi18n><button type="button" data-l="es" onclick="aprIdioma('es')">ES</button><button type="button" data-l="en" onclick="aprIdioma('en')">EN</button></div>
+<div id="intro" hidden role="dialog" aria-modal="true" aria-label="Introducción de Alerta PR">
+  <canvas id="ic" role="img" aria-label="Radar animado sobre Puerto Rico"></canvas><button class="isaltar" type="button" onclick="introOpciones()">Saltar</button><div class="ilang" id="ilang" role="group" aria-label="Idioma / Language" data-noi18n><button type="button" data-l="es" onclick="aprIdioma('es')">ES</button><button type="button" data-l="en" onclick="aprIdioma('en')">EN</button></div>
   <div class="iui"><div class="imarca" id="imarca"><span class="iwm"><span class="iwm-a">ALERTA</span><span class="iwm-o">OSINT</span><span class="iwm-pr">PR</span></span></div>
     <div class="iesp" id="iesp" aria-live="polite"></div><div class="icarga" id="icarga"><div class="iest" id="iest" data-noi18n>Encendiendo el radar…</div><div class="ibarra"><i id="ifill"></i><b id="ipunta"></b></div></div>
     <div class="iop" id="iop" hidden><button type="button" class="ibt prim" id="ibPanel" onclick="entrarPanel()"><span>Panel de noticias</span><small id="ibNivel">Nivel de alerta</small></button>
@@ -573,7 +573,7 @@ function introOpciones(){if(INTRO_OP||INTRO_FIN)return;if(anFase()==="espera"){m
     const n=d.nivel||0,b=document.getElementById("ibPanel");b.style.setProperty("--g",COL[n]);
     document.getElementById("ibNivel").textContent=`Nivel ${n} · ${FR[n]}`};pintar()}
 // abajo: cuándo se actualizó el diseño, escrito como en una terminal
-   let DISENO={"hash": "df61327", "fecha": "2027-01-02T14:09+00:00"};
+   let DISENO={"hash": "7e521eb", "fecha": "2027-01-02T14:33+00:00"};
    function escribirVersion(){const el=document.getElementById("iver");if(!el||!DISENO.fecha)return;
      const en=window.APR_LANG==="en",f=new Date(DISENO.fecha),p=x=>String(x).padStart(2,"0");
      const pr=new Date(f.toLocaleString("en-US",{timeZone:"America/Puerto_Rico"}));
@@ -829,6 +829,11 @@ function pintarMapa(d){
   if(!(window.L&&L.map)){conLeaflet().then(()=>pintarMapa(d),()=>{document.getElementById("mapa").innerHTML='<p class="det" style="padding:16px">No se pudo cargar el mapa (sin conexión a internet).</p>'});return;}
   const m=d.mapa||{};
   if(!MAPA){MAPA=L.map("mapa",{zoomControl:false,worldCopyJump:true,attributionControl:true}).setView([19.2,-67.5],window.innerWidth<600?6:5);
+    // cada ícono del mapa con nombre para lectores de pantalla (el de su etiqueta)
+    MAPA.on("layeradd",e=>{const el=e.layer.getElement&&e.layer.getElement();if(!el||el.getAttribute("aria-label"))return;
+      let t=e.layer.options.title||"";if(!t&&e.layer.getTooltip&&e.layer.getTooltip()){const c=e.layer.getTooltip().getContent();t=typeof c==="string"?c:(c&&c.textContent)||""}
+      t=String(t).replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim();const vis=(el.textContent||"").replace(/\s+/g," ").trim();
+      if(vis&&!(" "+t+" ").includes(" "+vis+" "))t=vis+(t?" · "+t:"");if(el.getAttribute("role")==="button"||el.tabIndex>=0)el.setAttribute("aria-label",t||"Elemento del mapa")});
     L.control.zoom({position:"bottomright"}).addTo(MAPA);
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:12,className:"oscuro",referrerPolicy:"strict-origin-when-cross-origin",
       attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Design by <a href="https://www.wd3.dev" target="_blank" rel="noopener">WD3 LLC</a>'}).addTo(MAPA);
@@ -993,7 +998,7 @@ function franjaPetroleo(d){const P=d.petroleo;if(!P||!P.brent)return"";
   const pv=(n,x)=>x?`<div class="pv"><small>${n}</small><b>$${num(x.precio)}</b><em class="${dir(x.cambio_pct)}">${x.cambio_pct!=null?`${fl(x.cambio_pct)} ${Math.abs(x.cambio_pct).toFixed(2)}% `:""}${cuando(x)}</em></div>`:"";
   const ser=(P.brent.serie||[]).map(Number),mn=Math.min(...ser),mx=Math.max(...ser),W=200,H=46;
   const pts=ser.map((v,i)=>`${(i/(ser.length-1)*W).toFixed(1)},${(H-4-(v-mn)/((mx-mn)||1)*(H-10)).toFixed(1)}`).join(" ");
-  return`<button type="button" class="fpet" onclick="verPetroleo()" aria-label="Precio del petróleo"><div class="ph">${ic("gota")} Petróleo · precio del barril<span>${esc(P.fuente_hoy||"")}</span></div>
+  return`<button type="button" class="fpet" onclick="verPetroleo()"><div class="ph">${ic("gota")} Petróleo · precio del barril<span>${esc(P.fuente_hoy||"")}</span></div>
     <div class="pp">${pv("Brent (referencia mundial)",P.brent)}${pv("WTI (EE. UU.)",P.wti)}<div class="pg"><svg class="sp" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="#E9A825" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><div class="ano">Brent, últimos 30 días${P.anual_pct!=null&&isFinite(P.anual_pct)?` · ${P.anual_pct>0?"+":""}${P.anual_pct}% en el año`:""}</div></div></div>
     ${(P.razones||[]).length?`<div class="pq">Por qué se mueve</div><ul>${P.razones.slice(0,3).map(r=>`<li><span class="pa">${esc(r.pais)}</span><span>${esc(r.t)}<small>${esc(r.medio)} · ${hace(r.h)}</small></span></li>`).join("")}</ul>`:""}</button>`}
 function verPetroleo(){const P=(window.__ESTADO||{}).petroleo;if(!P)return;const f=x=>x?`$${Number(x.precio).toFixed(2)} ${x.oficial?`(precio oficial del ${esc(new Date(x.fecha+"T12:00:00").toLocaleDateString("es-PR",{day:"numeric",month:"long"}))})`:`(hoy, según ${esc(x.medio||"los medios")})`}`:"sin dato";
