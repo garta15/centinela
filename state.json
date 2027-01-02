@@ -205,9 +205,25 @@
   "3eed542ef171": "2027-01-02T02:10:27+00:00",
   "d07bf313b461": "2027-01-02T02:10:27+00:00",
   "289c8c83ae59": "2027-01-02T03:04:22+00:00",
-  "99b92988a28b": "2027-01-02T04:00:42+00:00"
+  "99b92988a28b": "2027-01-02T04:00:42+00:00",
+  "fbab4f563734": "2027-01-02T04:10:29+00:00"
  },
  "historial": [
+  {
+   "id": "fbab4f563734",
+   "fuente": "Medidor de riesgo",
+   "categoria": "Medidor: Ataque o amenaza militar",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "🚀 Ataque o amenaza militar: riesgo 47/100 (3 evento(s) de riesgo)",
+   "detalle": "3 medios publicando sobre lo mismo durante 2.2 h · Kuwait says it is intercepting missile attacks from Iran.",
+   "lat": null,
+   "lon": null,
+   "url": "https://www.nytimes.com/live/2027/01/01/world/iran-war-trump-strikes/kuwait-says-it-is-intercepting-missile-attacks-from-iran",
+   "alcance": "global",
+   "seccion": "medidores",
+   "hora_utc": "2027-01-02T04:10:29+00:00"
+  },
   {
    "id": "99b92988a28b",
    "fuente": "Páginas de estado",
@@ -3192,26 +3208,10 @@
    "alcance": "familia",
    "seccion": "pr",
    "hora_utc": "2026-12-26T08:00:42+00:00"
-  },
-  {
-   "id": "7e0652087048",
-   "fuente": "IODA",
-   "categoria": "Internet",
-   "nivel": 4,
-   "nivel_txt": "CRÍTICO",
-   "titulo": "Caída de internet en Puerto Rico: -80% (merit-nt)",
-   "detalle": "Medido por IODA (Georgia Tech) en las últimas 3 h.",
-   "lat": null,
-   "lon": null,
-   "url": "https://ioda.inetintel.cc.gatech.edu/country/PR",
-   "alcance": "familia",
-   "seccion": "pr",
-   "hora_utc": "2026-12-26T08:00:42+00:00"
   }
  ],
  "ultimo_nivel": 2,
  "mil_caribe": [
-  2,
   3,
   3,
   1,
@@ -3306,7 +3306,8 @@
   1,
   1,
   0,
-  2
+  2,
+  1
  ],
  "medidores_base": {
   "telecom": [
@@ -3392,6 +3393,38 @@
  },
  "log_aviones": [
   {
+   "hex": "ae04c5",
+   "callsign": "59-1476",
+   "tipo": "K35R",
+   "desc": "KC-135 (reabastecimiento)",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 27.85,
+   "lon": -82.5,
+   "alt": "ground",
+   "visto_utc": "2027-01-02T04:10+00:00",
+   "dist_pr_km": 1945,
+   "primera_vez_utc": "2026-12-26T04:10+00:00",
+   "trazas": [
+    {
+     "lat": 27.85,
+     "lon": -82.5,
+     "t": "2027-01-02T04:00+00:00",
+     "rumbo": null,
+     "nudos": 0.0,
+     "alt": "ground"
+    },
+    {
+     "lat": 27.85,
+     "lon": -82.5,
+     "t": "2027-01-02T04:10+00:00",
+     "rumbo": null,
+     "nudos": 0.0,
+     "alt": "ground"
+    }
+   ]
+  },
+  {
    "hex": "af6130",
    "callsign": "SHELL23",
    "tipo": "B762",
@@ -3412,30 +3445,6 @@
      "rumbo": 313.0,
      "nudos": 378.0,
      "alt": 28000
-    }
-   ]
-  },
-  {
-   "hex": "ae04c5",
-   "callsign": "59-1476",
-   "tipo": "K35R",
-   "desc": "KC-135 (reabastecimiento)",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 27.85,
-   "lon": -82.5,
-   "alt": "ground",
-   "visto_utc": "2027-01-02T04:00+00:00",
-   "dist_pr_km": 1945,
-   "primera_vez_utc": "2026-12-26T04:10+00:00",
-   "trazas": [
-    {
-     "lat": 27.85,
-     "lon": -82.5,
-     "t": "2027-01-02T04:00+00:00",
-     "rumbo": null,
-     "nudos": 0.0,
-     "alt": "ground"
     }
    ]
   },
@@ -7015,7 +7024,6 @@
   6,
   6,
   6,
-  6,
   7,
   7,
   7,
@@ -7067,6 +7075,7 @@
   7,
   7,
   7,
+  1,
   1,
   1,
   1,
@@ -13164,15 +13173,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "22037": {
-   "t": "2027-01-01T04:07+00:00",
-   "alt": 1415,
-   "pasos_90d": 350,
-   "prom_dia": 3.89,
-   "pasos_48h": 7,
-   "min_dia_90d": 51.7,
-   "min_dia_48h": 50.0
-  },
   "25327": {
    "t": "2027-01-01T04:11+00:00",
    "alt": 34745,
@@ -16403,6 +16403,24 @@
    "pasos_48h": 2,
    "min_dia_90d": 425.8,
    "min_dia_48h": 425.0
+  },
+  "52907": {
+   "t": "2027-01-02T04:10+00:00",
+   "alt": 494,
+   "pasos_90d": 463,
+   "prom_dia": 5.14,
+   "pasos_48h": 10,
+   "min_dia_90d": 30.4,
+   "min_dia_48h": 30.0
+  },
+  "43276": {
+   "t": "2027-01-02T04:10+00:00",
+   "alt": 903,
+   "pasos_90d": 321,
+   "prom_dia": 3.57,
+   "pasos_48h": 7,
+   "min_dia_90d": 35.1,
+   "min_dia_48h": 36.5
   }
  },
  "diseno": {
@@ -16410,7 +16428,7 @@
   "fecha": "2027-01-02T03:25+00:00"
  },
  "embalses_ult": {
-  "t": "2027-01-02T04:00+00:00",
+  "t": "2027-01-02T04:10+00:00",
   "embalses": {
    "lista": [
     {
