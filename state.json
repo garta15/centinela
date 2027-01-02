@@ -3208,7 +3208,6 @@
   2,
   2,
   2,
-  2,
   1,
   1,
   0,
@@ -3299,7 +3298,8 @@
   2,
   0,
   0,
-  1
+  1,
+  3
  ],
  "medidores_base": {
   "telecom": [
@@ -3391,11 +3391,11 @@
    "desc": "KC-135 (reabastecimiento)",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 25.17,
-   "lon": -78.83,
+   "lat": 25.72,
+   "lon": -79.6,
    "alt": 36000,
-   "visto_utc": "2027-01-02T09:00+00:00",
-   "dist_pr_km": 1481,
+   "visto_utc": "2027-01-02T09:10+00:00",
+   "dist_pr_km": 1578,
    "primera_vez_utc": "2026-12-26T18:00+00:00",
    "trazas": [
     {
@@ -3405,6 +3405,70 @@
      "rumbo": 308.67,
      "nudos": 328.0,
      "alt": 36000
+    },
+    {
+     "lat": 25.72,
+     "lon": -79.6,
+     "t": "2027-01-02T09:10+00:00",
+     "rumbo": 308.32,
+     "nudos": 314.0,
+     "alt": 36000
+    }
+   ]
+  },
+  {
+   "hex": "3b7b6a",
+   "callsign": "DRAG972",
+   "tipo": "EC45",
+   "desc": "",
+   "clase": "militar",
+   "pais": "Francia",
+   "lat": 15.99,
+   "lon": -61.69,
+   "alt": 1500,
+   "visto_utc": "2027-01-02T09:10+00:00",
+   "dist_pr_km": 577,
+   "primera_vez_utc": "2026-12-18T20:40+00:00",
+   "trazas": [
+    {
+     "lat": 16.04,
+     "lon": -61.58,
+     "t": "2027-01-02T08:10+00:00",
+     "rumbo": 193.24,
+     "nudos": 122.3,
+     "alt": 925
+    },
+    {
+     "lat": 15.99,
+     "lon": -61.69,
+     "t": "2027-01-02T09:10+00:00",
+     "rumbo": 111.5,
+     "nudos": 106.4,
+     "alt": 1500
+    }
+   ]
+  },
+  {
+   "hex": "ae023c",
+   "callsign": "63-8888",
+   "tipo": "K35R",
+   "desc": "KC-135 (reabastecimiento)",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 27.39,
+   "lon": -82.05,
+   "alt": 18350,
+   "visto_utc": "2027-01-02T09:10+00:00",
+   "dist_pr_km": 1882,
+   "primera_vez_utc": "2026-12-23T02:00+00:00",
+   "trazas": [
+    {
+     "lat": 27.39,
+     "lon": -82.05,
+     "t": "2027-01-02T09:10+00:00",
+     "rumbo": 122.0,
+     "nudos": 416.0,
+     "alt": 18350
     }
    ]
   },
@@ -3521,30 +3585,6 @@
    ]
   },
   {
-   "hex": "3b7b6a",
-   "callsign": "DRAG971",
-   "tipo": "EC45",
-   "desc": "",
-   "clase": "militar",
-   "pais": "Francia",
-   "lat": 16.04,
-   "lon": -61.58,
-   "alt": 925,
-   "visto_utc": "2027-01-02T08:10+00:00",
-   "dist_pr_km": 585,
-   "primera_vez_utc": "2026-12-18T20:40+00:00",
-   "trazas": [
-    {
-     "lat": 16.04,
-     "lon": -61.58,
-     "t": "2027-01-02T08:10+00:00",
-     "rumbo": 193.24,
-     "nudos": 122.3,
-     "alt": 925
-    }
-   ]
-  },
-  {
    "hex": "ae7817",
    "callsign": "BLKCAT6",
    "tipo": "Q4",
@@ -3613,16 +3653,7 @@
    "visto_utc": "2027-01-02T06:10+00:00",
    "dist_pr_km": 1665,
    "primera_vez_utc": "2026-12-28T06:40+00:00",
-   "trazas": [
-    {
-     "lat": 27.94,
-     "lon": -79.0,
-     "t": "2027-01-02T06:10+00:00",
-     "rumbo": 313.0,
-     "nudos": 391.0,
-     "alt": 25025
-    }
-   ]
+   "trazas": []
   },
   {
    "hex": "ae63c4",
@@ -3772,21 +3803,6 @@
    "visto_utc": "2027-01-01T20:00+00:00",
    "dist_pr_km": 2091,
    "primera_vez_utc": "2026-12-22T22:33+00:00",
-   "trazas": []
-  },
-  {
-   "hex": "ae023c",
-   "callsign": "63-8888",
-   "tipo": "K35R",
-   "desc": "KC-135 (reabastecimiento)",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 27.53,
-   "lon": -82.39,
-   "alt": 3300,
-   "visto_utc": "2027-01-01T19:50+00:00",
-   "dist_pr_km": 1918,
-   "primera_vez_utc": "2026-12-23T02:00+00:00",
    "trazas": []
   },
   {
@@ -6977,7 +6993,6 @@
   6,
   6,
   6,
-  6,
   7,
   7,
   7,
@@ -7029,6 +7044,7 @@
   7,
   7,
   7,
+  1,
   1,
   1,
   1,
@@ -11895,464 +11911,6 @@
    "texto": "!FDC 6/5588 ZHU TX..AIRSPACE BROWNSVILLE, TX..TEMPORARY FLIGHT RESTRICTIONS. JANUARY 1 , 2027-JANUARY 1 2028 LOCAL. PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. ANY OF THE FOLLOWING ADDITIONAL ACTIONS MAY ALSO BE TAKEN AGAINST A PILOT WHO DOES NOT COMPLY WITH THE RQMNTS OR ANY SPECIAL INSTRUCTIONS OR PROC ANNOUNCED IN THIS NOTAM:\nA) THE FAA MAY TAKE ADMINISTRATIVE ACTION, INCLUDING IMPOSING CIVIL PENALTIES AND THE SUSPENSION OR REVOCATION OF AIRMEN CERTIFICATES; OR \nB) THE UNITED STATES GOVERNMENT MAY PURSUE CRIMINAL CHARGES, INCLUDING CHARGES UNDER 49 USC SECTION 46307; OR \nC) THE UNITED STATES GOVERNMENT MAY USE DEADLY FORCE AGAINST THE AIRBORNE ACFT, IF IT IS DETERMINED THAT THE ACFT POSES AN IMMINENT SECURITY THREAT. \nPURSUANT TO 14 CFR 99.7, SPECIAL SECURITY INSTRUCTIONS, ALL ACFT FLT OPS ARE PROHIBITED: WI AN AREA DEFINED AS 255720N0970928W TO 255728N0971011W TO 255746N0971051W TO 255815N0971128W TO 255843N0971149W TO 255923N0971147W TO 255923N097",
    "altitud": "From the surface  up to and including 2000 feet AGL"
   },
-  "6/5590": {
-   "areas": [
-    {
-     "tipo": "circulo",
-     "centro": [
-      30.39138889,
-      -81.42444444
-     ],
-     "radio_m": 7778.400000000001
-    },
-    {
-     "tipo": "poligono",
-     "puntos": [
-      [
-       30.31472222,
-       -81.425
-      ],
-      [
-       30.37555556,
-       -81.47722222
-      ],
-      [
-       30.5725,
-       -81.28527778
-      ],
-      [
-       30.52472222,
-       -81.21888889
-      ],
-      [
-       30.52444444,
-       -81.18972222
-      ],
-      [
-       30.5,
-       -81.1825
-      ],
-      [
-       30.45583333,
-       -81.16055556
-      ],
-      [
-       30.42166667,
-       -81.15027778
-      ],
-      [
-       30.41916667,
-       -81.29888889
-      ],
-      [
-       30.31472222,
-       -81.425
-      ],
-      [
-       30.31472222,
-       -81.425
-      ],
-      [
-       30.31472222,
-       -81.425
-      ],
-      [
-       30.31472222,
-       -81.425
-      ],
-      [
-       30.31472222,
-       -81.425
-      ],
-      [
-       30.37555556,
-       -81.47722222
-      ],
-      [
-       30.37555556,
-       -81.47722222
-      ],
-      [
-       30.37555556,
-       -81.47722222
-      ],
-      [
-       30.37555556,
-       -81.47722222
-      ],
-      [
-       30.5725,
-       -81.28527778
-      ],
-      [
-       30.5725,
-       -81.28527778
-      ],
-      [
-       30.5725,
-       -81.28527778
-      ],
-      [
-       30.5725,
-       -81.28527778
-      ],
-      [
-       30.52472222,
-       -81.21888889
-      ],
-      [
-       30.52472222,
-       -81.21888889
-      ],
-      [
-       30.52472222,
-       -81.21888889
-      ],
-      [
-       30.52472222,
-       -81.21888889
-      ],
-      [
-       30.52444444,
-       -81.18972222
-      ],
-      [
-       30.52444444,
-       -81.18972222
-      ],
-      [
-       30.52444444,
-       -81.18972222
-      ],
-      [
-       30.52444444,
-       -81.18972222
-      ],
-      [
-       30.5,
-       -81.1825
-      ],
-      [
-       30.5,
-       -81.1825
-      ],
-      [
-       30.5,
-       -81.1825
-      ],
-      [
-       30.5,
-       -81.1825
-      ],
-      [
-       30.45583333,
-       -81.16055556
-      ],
-      [
-       30.45583333,
-       -81.16055556
-      ],
-      [
-       30.45583333,
-       -81.16055556
-      ],
-      [
-       30.45583333,
-       -81.16055556
-      ],
-      [
-       30.42166667,
-       -81.15027778
-      ],
-      [
-       30.42166667,
-       -81.15027778
-      ],
-      [
-       30.42166667,
-       -81.15027778
-      ],
-      [
-       30.42166667,
-       -81.15027778
-      ],
-      [
-       30.41916667,
-       -81.29888889
-      ],
-      [
-       30.41916667,
-       -81.29888889
-      ],
-      [
-       30.41916667,
-       -81.29888889
-      ],
-      [
-       30.41916667,
-       -81.29888889
-      ],
-      [
-       30.31472222,
-       -81.425
-      ],
-      [
-       30.31472222,
-       -81.425
-      ],
-      [
-       30.31472222,
-       -81.425
-      ],
-      [
-       30.31472222,
-       -81.425
-      ]
-     ]
-    },
-    {
-     "tipo": "poligono",
-     "puntos": [
-      [
-       30.31472222,
-       -81.425
-      ],
-      [
-       30.22555556,
-       -81.53527778
-      ],
-      [
-       30.27055556,
-       -81.57833333
-      ],
-      [
-       30.33805556,
-       -81.51138889
-      ],
-      [
-       30.32333333,
-       -81.49416667
-      ],
-      [
-       30.35138889,
-       -81.45638889
-      ],
-      [
-       30.31472222,
-       -81.425
-      ],
-      [
-       30.31472222,
-       -81.425
-      ],
-      [
-       30.31472222,
-       -81.425
-      ],
-      [
-       30.31472222,
-       -81.425
-      ],
-      [
-       30.31472222,
-       -81.425
-      ],
-      [
-       30.22555556,
-       -81.53527778
-      ],
-      [
-       30.22555556,
-       -81.53527778
-      ],
-      [
-       30.22555556,
-       -81.53527778
-      ],
-      [
-       30.22555556,
-       -81.53527778
-      ],
-      [
-       30.27055556,
-       -81.57833333
-      ],
-      [
-       30.27055556,
-       -81.57833333
-      ],
-      [
-       30.27055556,
-       -81.57833333
-      ],
-      [
-       30.27055556,
-       -81.57833333
-      ],
-      [
-       30.33805556,
-       -81.51138889
-      ],
-      [
-       30.32333333,
-       -81.49416667
-      ],
-      [
-       30.32333333,
-       -81.49416667
-      ],
-      [
-       30.32333333,
-       -81.49416667
-      ],
-      [
-       30.32333333,
-       -81.49416667
-      ],
-      [
-       30.35138889,
-       -81.45638889
-      ],
-      [
-       30.35138889,
-       -81.45638889
-      ],
-      [
-       30.35138889,
-       -81.45638889
-      ],
-      [
-       30.35138889,
-       -81.45638889
-      ],
-      [
-       30.31472222,
-       -81.425
-      ],
-      [
-       30.31472222,
-       -81.425
-      ],
-      [
-       30.31472222,
-       -81.425
-      ],
-      [
-       30.31472222,
-       -81.425
-      ]
-     ]
-    },
-    {
-     "tipo": "poligono",
-     "puntos": [
-      [
-       30.32333333,
-       -81.49416667
-      ],
-      [
-       30.33805556,
-       -81.51138889
-      ],
-      [
-       30.37555556,
-       -81.47722222
-      ],
-      [
-       30.35138889,
-       -81.45638889
-      ],
-      [
-       30.32333333,
-       -81.49416667
-      ],
-      [
-       30.32333333,
-       -81.49416667
-      ],
-      [
-       30.32333333,
-       -81.49416667
-      ],
-      [
-       30.32333333,
-       -81.49416667
-      ],
-      [
-       30.32333333,
-       -81.49416667
-      ],
-      [
-       30.33805556,
-       -81.51138889
-      ],
-      [
-       30.33805556,
-       -81.51138889
-      ],
-      [
-       30.33805556,
-       -81.51138889
-      ],
-      [
-       30.33805556,
-       -81.51138889
-      ],
-      [
-       30.37555556,
-       -81.47722222
-      ],
-      [
-       30.37555556,
-       -81.47722222
-      ],
-      [
-       30.37555556,
-       -81.47722222
-      ],
-      [
-       30.37555556,
-       -81.47722222
-      ],
-      [
-       30.35138889,
-       -81.45638889
-      ],
-      [
-       30.35138889,
-       -81.45638889
-      ],
-      [
-       30.35138889,
-       -81.45638889
-      ],
-      [
-       30.35138889,
-       -81.45638889
-      ],
-      [
-       30.32333333,
-       -81.49416667
-      ],
-      [
-       30.32333333,
-       -81.49416667
-      ],
-      [
-       30.32333333,
-       -81.49416667
-      ],
-      [
-       30.32333333,
-       -81.49416667
-      ]
-     ]
-    }
-   ],
-   "motivo": "Temporary flight restrictions for Special Security Reasons",
-   "texto": "!FDC 6/5590 ZJX FL..AIRSPACE MAYPORT, FL..TEMPORARY FLIGHT RESTRICTIONS. JANUARY 1-2, 2027 LOCAL. PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. ANY OF THE FOLLOWING ADDITIONAL ACTIONS MAY ALSO BE TAKEN AGAINST A PILOT WHO DOES NOT COMPLY WITH THE RQMNTS OR ANY SPECIAL INSTRUCTIONS OR PROC ANNOUNCED IN THIS NOTAM:\nA) THE FAA MAY TAKE ADMINISTRATIVE ACTION, INCLUDING IMPOSING CIVIL PENALTIES AND THE SUSPENSION OR REVOCATION OF AIRMEN CERTIFICATES; OR \nB) THE UNITED STATES GOVERNMENT MAY PURSUE CRIMINAL CHARGES, INCLUDING CHARGES UNDER 49 USC SECTION 46307; OR \nC) THE UNITED STATES GOVERNMENT MAY USE DEADLY FORCE AGAINST THE AIRBORNE ACFT, IF IT IS DETERMINED THAT THE ACFT POSES AN IMMINENT SECURITY THREAT. \nPURSUANT TO 14 CFR 99.7, SPECIAL SECURITY INSTRUCTIONS, ALL ACFT FLT OPS ARE PROHIBITED: WI AN AREA DEFINED AS 301918N0812606W (CRG108004) THEN COUNTERCLOCKWISE ON A 4.2 NM ARC CENTERED ON 302329N0812528W (CRG058005.4) TO 302421N0813013W (CRG008004) TO ",
-   "altitud": "From the surface  up to and including 2500 feet MSL"
-  },
   "6/5591": {
    "areas": [
     {
@@ -12980,42 +12538,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "43030": {
-   "t": "2027-01-01T09:10+00:00",
-   "alt": 562,
-   "pasos_90d": 512,
-   "prom_dia": 5.69,
-   "pasos_48h": 11,
-   "min_dia_90d": 36.8,
-   "min_dia_48h": 37.5
-  },
-  "43170": {
-   "t": "2027-01-01T09:10+00:00",
-   "alt": 561,
-   "pasos_90d": 510,
-   "prom_dia": 5.67,
-   "pasos_48h": 11,
-   "min_dia_90d": 36.5,
-   "min_dia_48h": 37.0
-  },
-  "65573": {
-   "t": "2027-01-01T09:10+00:00",
-   "alt": 964,
-   "pasos_90d": 311,
-   "prom_dia": 3.46,
-   "pasos_48h": 7,
-   "min_dia_90d": 33.8,
-   "min_dia_48h": 35.5
-  },
-  "65584": {
-   "t": "2027-01-01T09:10+00:00",
-   "alt": 967,
-   "pasos_90d": 308,
-   "prom_dia": 3.42,
-   "pasos_48h": 7,
-   "min_dia_90d": 33.8,
-   "min_dia_48h": 35.5
-  },
   "49026": {
    "t": "2027-01-01T09:20+00:00",
    "alt": 565,
@@ -16246,6 +15768,33 @@
    "pasos_48h": 9,
    "min_dia_90d": 52.0,
    "min_dia_48h": 52.0
+  },
+  "68196": {
+   "t": "2027-01-02T09:10+00:00",
+   "alt": 960,
+   "pasos_90d": 713,
+   "prom_dia": 7.92,
+   "pasos_48h": 16,
+   "min_dia_90d": 69.8,
+   "min_dia_48h": 70.0
+  },
+  "22236": {
+   "t": "2027-01-02T09:10+00:00",
+   "alt": 585,
+   "pasos_90d": 247,
+   "prom_dia": 2.74,
+   "pasos_48h": 3,
+   "min_dia_90d": 18.1,
+   "min_dia_48h": 16.0
+  },
+  "65565": {
+   "t": "2027-01-02T09:10+00:00",
+   "alt": 960,
+   "pasos_90d": 309,
+   "prom_dia": 3.43,
+   "pasos_48h": 8,
+   "min_dia_90d": 33.6,
+   "min_dia_48h": 38.0
   }
  },
  "diseno": {
@@ -16253,7 +15802,7 @@
   "fecha": "2027-01-02T03:25+00:00"
  },
  "embalses_ult": {
-  "t": "2027-01-02T09:00+00:00",
+  "t": "2027-01-02T09:10+00:00",
   "embalses": {
    "lista": [
     {
