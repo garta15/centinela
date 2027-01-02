@@ -83,13 +83,9 @@ async function atender(req, env, ctx) {
       if (r.status !== 200 || !(r.headers.get("content-type") || "").includes("text/html")) return r;
       let pre = "";
       try {
-        const cache = caches.default, llave = new Request(url.origin + "/__pre.html");
-        let g = await cache.match(llave);
-        if (!g) {
-          const x = await fetch(GITHUB + "pre.html", { cf: { cacheTtl: 60, cacheEverything: true } });
-          if (x.ok) { g = new Response(await x.text(), { headers: { "cache-control": "public, max-age=60" } }); ctx.waitUntil(cache.put(llave, g.clone())); }
-        }
-        if (g) pre = await g.text();
+        // una dirección distinta cada 2 minutos: así nunca se queda pegada una copia vieja en ninguna caché
+        const x = await fetch(GITHUB + "pre.html?m=" + Math.floor(Date.now() / 120000), { cf: { cacheTtl: 120, cacheEverything: true } });
+        if (x.ok) pre = await x.text();
       } catch (e) {}
       if (!pre.startsWith('<section id="pre"')) return r;
       const cuerpo = (await r.text()).replace(/<section id="pre"[\s\S]*?<\/section>/, () => pre);
