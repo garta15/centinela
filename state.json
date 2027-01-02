@@ -713,7 +713,6 @@
   1,
   1,
   1,
-  1,
   2,
   1,
   1,
@@ -803,6 +802,7 @@
   2,
   4,
   3,
+  2,
   2,
   2,
   2
@@ -897,11 +897,11 @@
    "desc": "KC-135 (reabastecimiento)",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 26.65,
-   "lon": -81.23,
-   "alt": 23800,
-   "visto_utc": "2027-01-02T14:23+00:00",
-   "dist_pr_km": 1771,
+   "lat": 27.06,
+   "lon": -81.81,
+   "alt": 13100,
+   "visto_utc": "2027-01-02T14:30+00:00",
+   "dist_pr_km": 1843,
    "primera_vez_utc": "2026-12-23T02:00+00:00",
    "trazas": [
     {
@@ -943,6 +943,14 @@
      "rumbo": 306.0,
      "nudos": 354.0,
      "alt": 23800
+    },
+    {
+     "lat": 27.06,
+     "lon": -81.81,
+     "t": "2027-01-02T14:30+00:00",
+     "rumbo": 308.0,
+     "nudos": 319.0,
+     "alt": 13100
     }
    ]
   },
@@ -953,11 +961,11 @@
    "desc": "",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 25.7,
-   "lon": -80.19,
-   "alt": 150,
-   "visto_utc": "2027-01-02T14:23+00:00",
-   "dist_pr_km": 1629,
+   "lat": 25.54,
+   "lon": -80.26,
+   "alt": 1325,
+   "visto_utc": "2027-01-02T14:30+00:00",
+   "dist_pr_km": 1627,
    "primera_vez_utc": "2026-11-20T01:26+00:00",
    "trazas": [
     {
@@ -991,6 +999,14 @@
      "rumbo": 213.18,
      "nudos": 93.2,
      "alt": 150
+    },
+    {
+     "lat": 25.54,
+     "lon": -80.26,
+     "t": "2027-01-02T14:30+00:00",
+     "rumbo": 217.87,
+     "nudos": 91.2,
+     "alt": 1325
     }
    ]
   },
@@ -4564,7 +4580,7 @@
   7,
   7,
   7,
-  7,
+  1,
   1,
   1,
   1,
@@ -10093,24 +10109,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "53761": {
-   "t": "2027-01-01T14:30+00:00",
-   "alt": 431,
-   "pasos_90d": 419,
-   "prom_dia": 4.66,
-   "pasos_48h": 9,
-   "min_dia_90d": 25.0,
-   "min_dia_48h": 25.5
-  },
-  "21029": {
-   "t": "2027-01-01T14:30+00:00",
-   "alt": 1405,
-   "pasos_90d": 341,
-   "prom_dia": 3.79,
-   "pasos_48h": 7,
-   "min_dia_90d": 51.1,
-   "min_dia_48h": 50.0
-  },
   "68405": {
    "t": "2027-01-01T14:40+00:00",
    "alt": 484,
@@ -13447,7 +13445,7 @@
   "fecha": "2027-01-02T14:09+00:00"
  },
  "embalses_ult": {
-  "t": "2027-01-02T14:23+00:00",
+  "t": "2027-01-02T14:30+00:00",
   "embalses": {
    "lista": [
     {
@@ -13486,15 +13484,15 @@
      "nombre": "Loco",
      "municipio": "Yauco",
      "principal": false,
-     "nivel_m": 69.09,
-     "cambio_24h_m": -0.59,
-     "medido_utc": "2027-01-02T11:45+00:00",
+     "nivel_m": 69.14,
+     "cambio_24h_m": -0.52,
+     "medido_utc": "2027-01-02T12:45+00:00",
      "categoria": "observacion",
      "categoria_txt": "Observación",
      "categoria_aaa": "observacion",
      "hasta_siguiente": {
       "nivel": "Ajustes operacionales",
-      "metros": 0.21
+      "metros": 0.26
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50128900/"
     },
@@ -13534,15 +13532,15 @@
      "nombre": "Cerrillos",
      "municipio": "Ponce",
      "principal": true,
-     "nivel_m": 164.97,
+     "nivel_m": 164.96,
      "cambio_24h_m": -0.05,
-     "medido_utc": "2027-01-02T11:45+00:00",
+     "medido_utc": "2027-01-02T12:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 4.07
+      "metros": 4.06
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50113950/"
     },
@@ -13641,8 +13639,8 @@
      "municipio": "Lares",
      "principal": false,
      "nivel_m": 443.41,
-     "cambio_24h_m": -0.23,
-     "medido_utc": "2027-01-02T11:45+00:00",
+     "cambio_24h_m": -0.22,
+     "medido_utc": "2027-01-02T12:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -13670,8 +13668,8 @@
      "municipio": "Yauco",
      "principal": false,
      "nivel_m": 172.25,
-     "cambio_24h_m": 0.3,
-     "medido_utc": "2027-01-02T11:45+00:00",
+     "cambio_24h_m": 0.29,
+     "medido_utc": "2027-01-02T12:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
