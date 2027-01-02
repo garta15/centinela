@@ -197,9 +197,25 @@
   "738c085fc428": "2027-01-02T11:20:44+00:00",
   "9814e42f902c": "2027-01-02T12:00:40+00:00",
   "92de0cdffd99": "2027-01-02T12:00:40+00:00",
-  "da091c5c3430": "2027-01-02T13:40:28+00:00"
+  "da091c5c3430": "2027-01-02T13:40:28+00:00",
+  "2def11a4819e": "2027-01-02T14:00:39+00:00"
  },
  "historial": [
+  {
+   "id": "2def11a4819e",
+   "fuente": "Medidor de riesgo",
+   "categoria": "Medidor: Ataque o amenaza militar",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "🚀 Ataque o amenaza militar: riesgo 50/100 (4 evento(s) de riesgo)",
+   "detalle": "5 medios publicando sobre lo mismo durante 1.3 h · Iran’s deeply buried nuclear site poses a challenge for biggest U.S. bombs",
+   "lat": null,
+   "lon": null,
+   "url": "https://www.washingtonpost.com/national-security/2026/12/31/why-biggest-us-bombs-might-not-destroy-irans-pickaxe-mountain-nuclear-site/",
+   "alcance": "global",
+   "seccion": "medidores",
+   "hora_utc": "2027-01-02T14:00:39+00:00"
+  },
   {
    "id": "da091c5c3430",
    "fuente": "Medidor de riesgo",
@@ -3184,26 +3200,10 @@
    "alcance": "familia",
    "seccion": "pr",
    "hora_utc": "2026-12-26T13:00:46+00:00"
-  },
-  {
-   "id": "7600a0d7a6f8",
-   "fuente": "IODA",
-   "categoria": "Internet",
-   "nivel": 4,
-   "nivel_txt": "CRÍTICO",
-   "titulo": "Caída de internet en Puerto Rico: -80% (merit-nt)",
-   "detalle": "Medido por IODA (Georgia Tech) en las últimas 3 h.",
-   "lat": null,
-   "lon": null,
-   "url": "https://ioda.inetintel.cc.gatech.edu/country/PR",
-   "alcance": "familia",
-   "seccion": "pr",
-   "hora_utc": "2026-12-26T13:00:46+00:00"
   }
  ],
  "ultimo_nivel": 2,
  "mil_caribe": [
-  1,
   1,
   1,
   0,
@@ -3298,7 +3298,8 @@
   0,
   1,
   3,
-  2
+  2,
+  4
  ],
  "medidores_base": {
   "telecom": [
@@ -3390,11 +3391,11 @@
    "desc": "KC-135 (reabastecimiento)",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 27.43,
-   "lon": -80.35,
-   "alt": 25025,
-   "visto_utc": "2027-01-02T13:50+00:00",
-   "dist_pr_km": 1741,
+   "lat": 26.89,
+   "lon": -79.15,
+   "alt": 25000,
+   "visto_utc": "2027-01-02T14:00+00:00",
+   "dist_pr_km": 1609,
    "primera_vez_utc": "2026-12-26T07:40+00:00",
    "trazas": [
     {
@@ -3420,6 +3421,94 @@
      "rumbo": 88.0,
      "nudos": 436.0,
      "alt": 25025
+    },
+    {
+     "lat": 26.89,
+     "lon": -79.15,
+     "t": "2027-01-02T14:00+00:00",
+     "rumbo": 129.38,
+     "nudos": 454.0,
+     "alt": 25000
+    }
+   ]
+  },
+  {
+   "hex": "ae26a8",
+   "callsign": "C6582",
+   "tipo": "AS65",
+   "desc": "",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 25.86,
+   "lon": -80.91,
+   "alt": -100,
+   "visto_utc": "2027-01-02T14:00+00:00",
+   "dist_pr_km": 1702,
+   "primera_vez_utc": "2026-11-19T02:49+00:00",
+   "trazas": [
+    {
+     "lat": 25.91,
+     "lon": -80.29,
+     "t": "2027-01-02T13:40+00:00",
+     "rumbo": 258.69,
+     "nudos": 86.7,
+     "alt": 75
+    },
+    {
+     "lat": 25.86,
+     "lon": -80.91,
+     "t": "2027-01-02T14:00+00:00",
+     "rumbo": 87.61,
+     "nudos": 24.0,
+     "alt": -100
+    }
+   ]
+  },
+  {
+   "hex": "ae023c",
+   "callsign": "63-8888",
+   "tipo": "K35R",
+   "desc": "KC-135 (reabastecimiento)",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 25.38,
+   "lon": -78.99,
+   "alt": 35975,
+   "visto_utc": "2027-01-02T14:00+00:00",
+   "dist_pr_km": 1506,
+   "primera_vez_utc": "2026-12-23T02:00+00:00",
+   "trazas": [
+    {
+     "lat": 25.38,
+     "lon": -78.99,
+     "t": "2027-01-02T14:00+00:00",
+     "rumbo": 305.33,
+     "nudos": 382.0,
+     "alt": 35975
+    }
+   ]
+  },
+  {
+   "hex": "e40090",
+   "callsign": "IWY751",
+   "tipo": "E170",
+   "desc": "",
+   "clase": "militar",
+   "pais": "Brasil",
+   "lat": 10.6,
+   "lon": -61.25,
+   "alt": 2850,
+   "visto_utc": "2027-01-02T14:00+00:00",
+   "dist_pr_km": 1024,
+   "primera_vez_utc": "2026-11-24T17:20+00:00",
+   "trazas": [
+    {
+     "lat": 10.6,
+     "lon": -61.25,
+     "t": "2027-01-02T14:00+00:00",
+     "rumbo": 87.59,
+     "nudos": 214.2,
+     "alt": 2850
     }
    ]
   },
@@ -3452,30 +3541,6 @@
      "rumbo": 53.0,
      "nudos": 432.0,
      "alt": 23000
-    }
-   ]
-  },
-  {
-   "hex": "ae26a8",
-   "callsign": "C6582",
-   "tipo": "AS65",
-   "desc": "",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 25.91,
-   "lon": -80.29,
-   "alt": 75,
-   "visto_utc": "2027-01-02T13:40+00:00",
-   "dist_pr_km": 1648,
-   "primera_vez_utc": "2026-11-19T02:49+00:00",
-   "trazas": [
-    {
-     "lat": 25.91,
-     "lon": -80.29,
-     "t": "2027-01-02T13:40+00:00",
-     "rumbo": 258.69,
-     "nudos": 86.7,
-     "alt": 75
     }
    ]
   },
@@ -3606,14 +3671,6 @@
    "primera_vez_utc": "2026-12-26T04:10+00:00",
    "trazas": [
     {
-     "lat": 27.24,
-     "lon": -81.98,
-     "t": "2027-01-02T11:00+00:00",
-     "rumbo": 323.0,
-     "nudos": 315.0,
-     "alt": 16100
-    },
-    {
      "lat": 27.63,
      "lon": -82.69,
      "t": "2027-01-02T11:10+00:00",
@@ -3651,21 +3708,6 @@
    "visto_utc": "2027-01-02T09:50+00:00",
    "dist_pr_km": 1922,
    "primera_vez_utc": "2026-12-26T18:00+00:00",
-   "trazas": []
-  },
-  {
-   "hex": "ae023c",
-   "callsign": "63-8888",
-   "tipo": "K35R",
-   "desc": "KC-135 (reabastecimiento)",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 25.81,
-   "lon": -79.54,
-   "alt": 32975,
-   "visto_utc": "2027-01-02T09:30+00:00",
-   "dist_pr_km": 1578,
-   "primera_vez_utc": "2026-12-23T02:00+00:00",
    "trazas": []
   },
   {
@@ -3756,21 +3798,6 @@
    "visto_utc": "2027-01-02T02:00+00:00",
    "dist_pr_km": 1713,
    "primera_vez_utc": "2026-12-25T11:13+00:00",
-   "trazas": []
-  },
-  {
-   "hex": "e40090",
-   "callsign": "IWY752",
-   "tipo": "E170",
-   "desc": "",
-   "clase": "militar",
-   "pais": "Brasil",
-   "lat": 10.6,
-   "lon": -61.34,
-   "alt": "ground",
-   "visto_utc": "2027-01-02T00:30+00:00",
-   "dist_pr_km": 1018,
-   "primera_vez_utc": "2026-11-24T17:20+00:00",
    "trazas": []
   },
   {
@@ -6929,7 +6956,6 @@
   6,
   6,
   6,
-  6,
   7,
   7,
   7,
@@ -6981,6 +7007,7 @@
   7,
   7,
   7,
+  1,
   1,
   1,
   1,
@@ -12504,51 +12531,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "A1781": {
-   "t": "2027-01-01T14:00+00:00",
-   "alt": 529,
-   "pasos_90d": 336,
-   "prom_dia": 3.73,
-   "pasos_48h": 8,
-   "min_dia_90d": 23.8,
-   "min_dia_48h": 25.0
-  },
-  "A1782": {
-   "t": "2027-01-01T14:00+00:00",
-   "alt": 529,
-   "pasos_90d": 338,
-   "prom_dia": 3.76,
-   "pasos_48h": 8,
-   "min_dia_90d": 23.9,
-   "min_dia_48h": 25.5
-  },
-  "A1780": {
-   "t": "2027-01-01T14:00+00:00",
-   "alt": 528,
-   "pasos_90d": 344,
-   "prom_dia": 3.82,
-   "pasos_48h": 8,
-   "min_dia_90d": 23.9,
-   "min_dia_48h": 25.5
-  },
-  "49393": {
-   "t": "2027-01-01T14:00+00:00",
-   "alt": 488,
-   "pasos_90d": 458,
-   "prom_dia": 5.09,
-   "pasos_48h": 10,
-   "min_dia_90d": 29.9,
-   "min_dia_48h": 28.0
-  },
-  "32956": {
-   "t": "2027-01-01T14:00+00:00",
-   "alt": 1509,
-   "pasos_90d": 358,
-   "prom_dia": 3.98,
-   "pasos_48h": 9,
-   "min_dia_90d": 55.8,
-   "min_dia_48h": 59.5
-  },
   "27663": {
    "t": "2027-01-01T14:10+00:00",
    "alt": 19811,
@@ -15851,6 +15833,60 @@
    "pasos_48h": 6,
    "min_dia_90d": 29.3,
    "min_dia_48h": 26.5
+  },
+  "A1781": {
+   "t": "2027-01-02T14:00+00:00",
+   "alt": 527,
+   "pasos_90d": 341,
+   "prom_dia": 3.79,
+   "pasos_48h": 8,
+   "min_dia_90d": 23.9,
+   "min_dia_48h": 27.0
+  },
+  "A1780": {
+   "t": "2027-01-02T14:00+00:00",
+   "alt": 528,
+   "pasos_90d": 342,
+   "prom_dia": 3.8,
+   "pasos_48h": 8,
+   "min_dia_90d": 24.1,
+   "min_dia_48h": 26.0
+  },
+  "A1782": {
+   "t": "2027-01-02T14:00+00:00",
+   "alt": 528,
+   "pasos_90d": 338,
+   "prom_dia": 3.76,
+   "pasos_48h": 8,
+   "min_dia_90d": 23.9,
+   "min_dia_48h": 26.0
+  },
+  "49393": {
+   "t": "2027-01-02T14:00+00:00",
+   "alt": 497,
+   "pasos_90d": 465,
+   "prom_dia": 5.17,
+   "pasos_48h": 11,
+   "min_dia_90d": 30.6,
+   "min_dia_48h": 33.0
+  },
+  "21782": {
+   "t": "2027-01-02T14:00+00:00",
+   "alt": 1406,
+   "pasos_90d": 350,
+   "prom_dia": 3.89,
+   "pasos_48h": 7,
+   "min_dia_90d": 51.5,
+   "min_dia_48h": 51.0
+  },
+  "55244": {
+   "t": "2027-01-02T14:00+00:00",
+   "alt": 527,
+   "pasos_90d": 353,
+   "prom_dia": 3.92,
+   "pasos_48h": 7,
+   "min_dia_90d": 24.8,
+   "min_dia_48h": 22.5
   }
  },
  "diseno": {
@@ -15858,7 +15894,7 @@
   "fecha": "2027-01-02T03:25+00:00"
  },
  "embalses_ult": {
-  "t": "2027-01-02T13:50+00:00",
+  "t": "2027-01-02T14:00+00:00",
   "embalses": {
    "lista": [
     {
