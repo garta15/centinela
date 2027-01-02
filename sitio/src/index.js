@@ -38,7 +38,7 @@ async function atender(req, env, ctx) {
   {
     const url = new URL(req.url);
     const clave = url.pathname.replace(/^\/+/, "");
-    const esDato = /^(estado\.json|pulso\.json|feed\.xml|archivo\/\d{4}-\d{2}-\d{2}\.json)$/.test(clave);
+    const esDato = /^(estado\.json|estado-panel\.json|pulso\.json|feed\.xml|archivo\/\d{4}-\d{2}-\d{2}\.json)$/.test(clave);
     // Las páginas siempre en https://www.alertapr.com (alertapr.com y http:// se cambian solos)
     const enDominio = url.hostname === "alertapr.com" || url.hostname === "www.alertapr.com";
     if (enDominio && !esDato && (url.hostname !== CANON || url.protocol !== "https:")) {

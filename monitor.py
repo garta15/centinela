@@ -3841,6 +3841,15 @@ def escribir_salidas(nivel, resumen, senales, estado_fuentes, historial):
         status["consulta_manual"] = CFG.get("consulta_manual", [])
         status["diseno"] = fecha_diseno(open(os.path.join(BASE, "panel_cifrado.html"), encoding="utf-8").read())
         json.dump(status, open(os.path.join(DOCS, "estado.json"), "w"), ensure_ascii=False)   # público: solo datos públicos
+        # versión ligera para el panel: sin los trazados que solo dibuja el mapa (la mitad del peso)
+        try:
+            lig = dict(status); lig.pop("geo", None)
+            m = dict(lig.get("mapa") or {})
+            m["tfr"] = [{k: v for k, v in t.items() if k not in ("areas", "texto")} for t in m.get("tfr") or []]
+            m["satelites"] = [{k: v for k, v in x.items() if k not in ("traza", "pasos")} for x in m.get("satelites") or []]
+            lig["mapa"] = m
+            json.dump(lig, open(os.path.join(DOCS, "estado-panel.json"), "w"), ensure_ascii=False, separators=(",", ":"))
+        except Exception as e: print("  ! estado-panel", e)
         try: archivar_dia(status)
         except Exception as e: print("  ! archivo diario", e)
         if os.path.exists(os.path.join(DOCS, "estado.enc")): os.remove(os.path.join(DOCS, "estado.enc"))

@@ -27,7 +27,11 @@
 <script>
 // Los datos se piden una sola vez, lo antes posible, y los usan el intro y el panel.
 window.APR_LANG=(()=>{try{return localStorage.getItem("apr_lang")||"es"}catch(e){return"es"}})();
-window.__EP=fetch("estado.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject(new Error("código "+r.status)));window.__EP.catch(()=>{});
+// El panel usa la versión ligera (sin trazados del mapa); si todavía no existe, la completa.
+window.APR_DATOS="{{VISTA}}"==="panel"?"estado-panel.json":"estado.json";
+window.aprDatos=()=>fetch(APR_DATOS+"?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r:APR_DATOS!=="estado.json"?fetch("estado.json?t="+Date.now(),{cache:"no-store"}):r)
+  .then(r=>r.ok?r.json():Promise.reject(new Error("código "+r.status)));
+window.__EP=aprDatos();window.__EP.catch(()=>{});
 // La librería del mapa solo se baja cuando hace falta (vista de mapa clásico o clima).
 function conLeaflet(){if(window.L&&L.map)return Promise.resolve();return window.__LF||(window.__LF=new Promise((ok,no)=>{
   const c=document.createElement("link");c.rel="stylesheet";c.href="/vendor/leaflet/leaflet.css";c.integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=";c.crossOrigin="anonymous";document.head.appendChild(c);
@@ -543,7 +547,7 @@ function pintarEspera(){const el=document.getElementById("iesp");if(!el)return;c
 function modoEspera(){const el=document.getElementById("intro");if(!el||el.classList.contains("espera"))return;INTRO_OP=true;
   el.classList.add("espera");el.setAttribute("aria-label","Alerta PR en modo espera hasta las 6:00 a. m.");
   const m=document.getElementById("imarca");if(m)m.style.opacity=1;pintarEspera();
-  setInterval(async()=>{try{const r=await fetch("estado.json?t="+Date.now(),{cache:"no-store"});if(r.ok)window.__ESTADO=await r.json()}catch(e){}pintarEspera()},60000)}
+  setInterval(async()=>{try{window.__ESTADO=await aprDatos()}catch(e){}pintarEspera()},60000)}
 let AN_F0=anFase();
 setInterval(()=>{const f=anFase();if(f===AN_F0)return;const antes=AN_F0;AN_F0=f;
   if("{{VISTA}}"!=="panel")return;
@@ -651,7 +655,11 @@ function dibujarAN(t){const f=anFase();if(!f)return;const a=Math.min(1,Math.max(
   ctx.fillStyle="rgba(3,10,20,.75)";ctx.fillRect(cx-w2/2-6,ys,w2+12,fs2+8);
   ctx.fillStyle="#9FD9CF";ctx.fillText(sub,cx,ys+fs2/2+4);
   ctx.restore()}
-function cuadro(ahora){if(INTRO_FIN||!document.getElementById("ic"))return;const t=ahora-t0,k=Math.min(1,t/DUR);
+let ULT_CUADRO=0;
+function cuadro(ahora){if(INTRO_FIN||!document.getElementById("ic"))return;
+  // menos trabajo para el teléfono: ~45 cuadros por segundo al aparecer y ~30 después, sin que se note
+  if(ahora-ULT_CUADRO<(ahora-t0<DUR?21:32)){requestAnimationFrame(cuadro);return}ULT_CUADRO=ahora;
+  const t=ahora-t0,k=Math.min(1,t/DUR);
   ctx.clearRect(0,0,W,H);
   const g=ctx.createRadialGradient(W/2,H*.44,0,W/2,H*.44,Math.max(W,H)*.75);g.addColorStop(0,"#0D2240");g.addColorStop(1,"#040912");ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
   const cx=W/2,cy=H*.44,Rmax=Math.hypot(W,H)*.62;
@@ -779,11 +787,7 @@ let EP_USADO=false;
 async function cargarEstado(){
   let ultimo="";
   if(!EP_USADO&&window.__EP){EP_USADO=true;try{return await window.__EP}catch(e){ultimo=e.message}}
-  const fuentes=[DATOS+"estado.json"];
-  for(const u of fuentes){
-    try{const r=await fetch(u+"?t="+Date.now(),{cache:"no-store"});if(r.ok)return await r.json();ultimo="código "+r.status}
-    catch(e){ultimo=e.message}
-  }
+  try{return await aprDatos()}catch(e){ultimo=e.message}
   const err=new Error("No se pudieron cargar los datos. Revisa tu conexión a internet; lo volvemos a intentar en 20 segundos.");
   err.detalle=ultimo;err.reintento=true;throw err;
 }
