@@ -198,9 +198,25 @@
   "99b92988a28b": "2027-01-02T04:00:42+00:00",
   "fbab4f563734": "2027-01-02T04:10:29+00:00",
   "cb568acb3066": "2027-01-02T10:10:35+00:00",
-  "85e7e2c07272": "2027-01-02T10:50:27+00:00"
+  "85e7e2c07272": "2027-01-02T10:50:27+00:00",
+  "ea4a6de3a9e9": "2027-01-02T11:00:36+00:00"
  },
  "historial": [
+  {
+   "id": "ea4a6de3a9e9",
+   "fuente": "IODA",
+   "categoria": "Internet",
+   "nivel": 3,
+   "nivel_txt": "ALTO",
+   "titulo": "Caída de internet en Us Virgin Islands: -46% (ping-slash24)",
+   "detalle": "Medido por IODA (Georgia Tech) en las últimas 3 h.",
+   "lat": null,
+   "lon": null,
+   "url": "https://ioda.inetintel.cc.gatech.edu/country/VI",
+   "alcance": "familia",
+   "seccion": "pr",
+   "hora_utc": "2027-01-02T11:00:36+00:00"
+  },
   {
    "id": "85e7e2c07272",
    "fuente": "Medidor de riesgo",
@@ -3185,26 +3201,10 @@
    "alcance": "familia",
    "seccion": "pr",
    "hora_utc": "2026-12-26T11:00:46+00:00"
-  },
-  {
-   "id": "35a441f4485c",
-   "fuente": "Energía PR",
-   "categoria": "Energía PR",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "Electricidad en Puerto Rico: Relevos de carga o apagones amplios",
-   "detalle": "Sin generación temporal hasta 2028: LUMA Energy detalla obstáculos para las interconexiones a corto plazo",
-   "lat": null,
-   "lon": null,
-   "url": "https://miluma.lumapr.com/outages/outageMap",
-   "alcance": "familia",
-   "seccion": "pr",
-   "hora_utc": "2026-12-26T10:10:31+00:00"
   }
  ],
  "ultimo_nivel": 3,
  "mil_caribe": [
-  2,
   4,
   1,
   1,
@@ -3299,7 +3299,8 @@
   1,
   2,
   2,
-  2
+  2,
+  1
  ],
  "medidores_base": {
   "telecom": [
@@ -3385,6 +3386,70 @@
  },
  "log_aviones": [
   {
+   "hex": "ae04c5",
+   "callsign": "59-1476",
+   "tipo": "K35R",
+   "desc": "KC-135 (reabastecimiento)",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 27.24,
+   "lon": -81.98,
+   "alt": 16100,
+   "visto_utc": "2027-01-02T11:00+00:00",
+   "dist_pr_km": 1867,
+   "primera_vez_utc": "2026-12-26T04:10+00:00",
+   "trazas": [
+    {
+     "lat": 26.68,
+     "lon": -79.93,
+     "t": "2027-01-02T08:20+00:00",
+     "rumbo": 90.0,
+     "nudos": 536.0,
+     "alt": 29050
+    },
+    {
+     "lat": 26.24,
+     "lon": -78.44,
+     "t": "2027-01-02T08:30+00:00",
+     "rumbo": 143.0,
+     "nudos": 581.0,
+     "alt": 28975
+    },
+    {
+     "lat": 25.41,
+     "lon": -78.98,
+     "t": "2027-01-02T10:30+00:00",
+     "rumbo": 304.0,
+     "nudos": 441.0,
+     "alt": 28000
+    },
+    {
+     "lat": 26.07,
+     "lon": -80.08,
+     "t": "2027-01-02T10:40+00:00",
+     "rumbo": 304.0,
+     "nudos": 431.0,
+     "alt": 28000
+    },
+    {
+     "lat": 26.61,
+     "lon": -81.15,
+     "t": "2027-01-02T10:50+00:00",
+     "rumbo": 298.0,
+     "nudos": 342.0,
+     "alt": 22000
+    },
+    {
+     "lat": 27.24,
+     "lon": -81.98,
+     "t": "2027-01-02T11:00+00:00",
+     "rumbo": 323.0,
+     "nudos": 315.0,
+     "alt": 16100
+    }
+   ]
+  },
+  {
    "hex": "ae0359",
    "callsign": "57-1439",
    "tipo": "K35R",
@@ -3429,70 +3494,6 @@
      "rumbo": 148.71,
      "nudos": 414.0,
      "alt": 19000
-    }
-   ]
-  },
-  {
-   "hex": "ae04c5",
-   "callsign": "59-1476",
-   "tipo": "K35R",
-   "desc": "KC-135 (reabastecimiento)",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 26.61,
-   "lon": -81.15,
-   "alt": 22000,
-   "visto_utc": "2027-01-02T10:50+00:00",
-   "dist_pr_km": 1761,
-   "primera_vez_utc": "2026-12-26T04:10+00:00",
-   "trazas": [
-    {
-     "lat": 27.06,
-     "lon": -81.5,
-     "t": "2027-01-02T08:10+00:00",
-     "rumbo": 123.0,
-     "nudos": 474.0,
-     "alt": 27075
-    },
-    {
-     "lat": 26.68,
-     "lon": -79.93,
-     "t": "2027-01-02T08:20+00:00",
-     "rumbo": 90.0,
-     "nudos": 536.0,
-     "alt": 29050
-    },
-    {
-     "lat": 26.24,
-     "lon": -78.44,
-     "t": "2027-01-02T08:30+00:00",
-     "rumbo": 143.0,
-     "nudos": 581.0,
-     "alt": 28975
-    },
-    {
-     "lat": 25.41,
-     "lon": -78.98,
-     "t": "2027-01-02T10:30+00:00",
-     "rumbo": 304.0,
-     "nudos": 441.0,
-     "alt": 28000
-    },
-    {
-     "lat": 26.07,
-     "lon": -80.08,
-     "t": "2027-01-02T10:40+00:00",
-     "rumbo": 304.0,
-     "nudos": 431.0,
-     "alt": 28000
-    },
-    {
-     "lat": 26.61,
-     "lon": -81.15,
-     "t": "2027-01-02T10:50+00:00",
-     "rumbo": 298.0,
-     "nudos": 342.0,
-     "alt": 22000
     }
    ]
   },
@@ -7013,7 +7014,6 @@
   6,
   6,
   6,
-  6,
   7,
   7,
   7,
@@ -7065,6 +7065,7 @@
   7,
   7,
   7,
+  1,
   1,
   1,
   1,
@@ -12570,33 +12571,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "58141": {
-   "t": "2027-01-01T11:00+00:00",
-   "alt": 501,
-   "pasos_90d": 469,
-   "prom_dia": 5.21,
-   "pasos_48h": 10,
-   "min_dia_90d": 31.0,
-   "min_dia_48h": 29.5
-  },
-  "57889": {
-   "t": "2027-01-01T11:00+00:00",
-   "alt": 525,
-   "pasos_90d": 484,
-   "prom_dia": 5.38,
-   "pasos_48h": 12,
-   "min_dia_90d": 33.3,
-   "min_dia_48h": 33.5
-  },
-  "65578": {
-   "t": "2027-01-01T11:00+00:00",
-   "alt": 958,
-   "pasos_90d": 310,
-   "prom_dia": 3.44,
-   "pasos_48h": 6,
-   "min_dia_90d": 33.4,
-   "min_dia_48h": 29.0
-  },
   "19921": {
    "t": "2027-01-01T11:10+00:00",
    "alt": 970,
@@ -15845,6 +15819,24 @@
    "pasos_48h": 10,
    "min_dia_90d": 63.5,
    "min_dia_48h": 67.5
+  },
+  "57889": {
+   "t": "2027-01-02T11:00+00:00",
+   "alt": 516,
+   "pasos_90d": 476,
+   "prom_dia": 5.29,
+   "pasos_48h": 10,
+   "min_dia_90d": 32.4,
+   "min_dia_48h": 32.5
+  },
+  "65577": {
+   "t": "2027-01-02T11:00+00:00",
+   "alt": 947,
+   "pasos_90d": 308,
+   "prom_dia": 3.42,
+   "pasos_48h": 7,
+   "min_dia_90d": 33.0,
+   "min_dia_48h": 30.5
   }
  },
  "diseno": {
@@ -15852,7 +15844,7 @@
   "fecha": "2027-01-02T03:25+00:00"
  },
  "embalses_ult": {
-  "t": "2027-01-02T10:50+00:00",
+  "t": "2027-01-02T11:00+00:00",
   "embalses": {
    "lista": [
     {
