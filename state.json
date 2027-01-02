@@ -188,23 +188,25 @@
   "9814e42f902c": "2027-01-02T12:00:40+00:00",
   "92de0cdffd99": "2027-01-02T12:00:40+00:00",
   "da091c5c3430": "2027-01-02T13:40:28+00:00",
-  "2def11a4819e": "2027-01-02T14:00:39+00:00"
+  "2def11a4819e": "2027-01-02T14:00:39+00:00",
+  "930bd4384088": "2027-01-02T15:40:27+00:00"
  },
  "historial": [
   {
-   "id": "2def11a4819e",
+   "id": "930bd4384088",
    "fuente": "Medidor de riesgo",
    "categoria": "Medidor: Ataque o amenaza militar",
    "nivel": 2,
    "nivel_txt": "ELEVADO",
-   "titulo": "🚀 Ataque o amenaza militar: riesgo 50/100 (4 evento(s) de riesgo)",
+   "titulo": "🚀 Ataque o amenaza militar: riesgo 50/100 (3 evento(s) de riesgo)",
    "detalle": "5 medios publicando sobre lo mismo durante 1.3 h · Iran’s deeply buried nuclear site poses a challenge for biggest U.S. bombs",
    "lat": null,
    "lon": null,
    "url": "https://www.washingtonpost.com/national-security/2026/12/31/why-biggest-us-bombs-might-not-destroy-irans-pickaxe-mountain-nuclear-site/",
    "alcance": "global",
    "seccion": "medidores",
-   "hora_utc": "2027-01-02T14:00:39+00:00"
+   "hora_utc": "2027-01-02T15:40:27+00:00",
+   "afecta_pr": false
   },
   {
    "id": "9814e42f902c",
@@ -705,7 +707,6 @@
  "ultimo_nivel": 0,
  "mil_caribe": [
   0,
-  0,
   1,
   2,
   4,
@@ -799,7 +800,8 @@
   2,
   3,
   1,
-  2
+  2,
+  3
  ],
  "medidores_base": {
   "telecom": [
@@ -891,21 +893,13 @@
    "desc": "",
    "clase": "militar",
    "pais": "EE. UU.",
-   "lat": 25.83,
-   "lon": -80.06,
-   "alt": 100,
-   "visto_utc": "2027-01-02T15:36+00:00",
-   "dist_pr_km": 1625,
+   "lat": 25.91,
+   "lon": -80.15,
+   "alt": 275,
+   "visto_utc": "2027-01-02T15:40+00:00",
+   "dist_pr_km": 1636,
    "primera_vez_utc": "2026-11-20T01:26+00:00",
    "trazas": [
-    {
-     "lat": 25.58,
-     "lon": -80.08,
-     "t": "2027-01-02T15:04+00:00",
-     "rumbo": 158.68,
-     "nudos": 88.0,
-     "alt": 150
-    },
     {
      "lat": 25.56,
      "lon": -80.1,
@@ -945,31 +939,31 @@
      "rumbo": 6.4,
      "nudos": 98.6,
      "alt": 100
+    },
+    {
+     "lat": 25.91,
+     "lon": -80.15,
+     "t": "2027-01-02T15:40+00:00",
+     "rumbo": 265.45,
+     "nudos": 88.3,
+     "alt": 275
     }
    ]
   },
   {
    "hex": "ae26a8",
-   "callsign": "6582",
+   "callsign": "C6582",
    "tipo": "AS65",
    "desc": "",
    "clase": "militar",
    "pais": "EE. UU.",
    "lat": 25.91,
-   "lon": -80.11,
+   "lon": -80.24,
    "alt": 225,
-   "visto_utc": "2027-01-02T15:36+00:00",
-   "dist_pr_km": 1633,
+   "visto_utc": "2027-01-02T15:40+00:00",
+   "dist_pr_km": 1644,
    "primera_vez_utc": "2026-11-19T02:49+00:00",
    "trazas": [
-    {
-     "lat": 26.06,
-     "lon": -80.44,
-     "t": "2027-01-02T14:59+00:00",
-     "rumbo": 62.24,
-     "nudos": 128.8,
-     "alt": 325
-    },
     {
      "lat": 26.12,
      "lon": -80.3,
@@ -1009,6 +1003,38 @@
      "rumbo": 221.59,
      "nudos": 107.0,
      "alt": 225
+    },
+    {
+     "lat": 25.91,
+     "lon": -80.24,
+     "t": "2027-01-02T15:40+00:00",
+     "rumbo": 267.11,
+     "nudos": 99.1,
+     "alt": 225
+    }
+   ]
+  },
+  {
+   "hex": "af3b45",
+   "callsign": "SHELL30",
+   "tipo": "B762",
+   "desc": "",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 27.85,
+   "lon": -79.7,
+   "alt": 25000,
+   "visto_utc": "2027-01-02T15:40+00:00",
+   "dist_pr_km": 1714,
+   "primera_vez_utc": "2026-12-28T12:50+00:00",
+   "trazas": [
+    {
+     "lat": 27.85,
+     "lon": -79.7,
+     "t": "2027-01-02T15:40+00:00",
+     "rumbo": 145.0,
+     "nudos": 485.0,
+     "alt": 25000
     }
    ]
   },
@@ -2521,21 +2547,6 @@
    "visto_utc": "2026-12-30T12:20+00:00",
    "dist_pr_km": 482,
    "primera_vez_utc": "2026-12-30T12:20+00:00",
-   "trazas": []
-  },
-  {
-   "hex": "af3b45",
-   "callsign": "SHELL61",
-   "tipo": "B762",
-   "desc": "",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 27.64,
-   "lon": -78.74,
-   "alt": 28000,
-   "visto_utc": "2026-12-30T12:00+00:00",
-   "dist_pr_km": 1624,
-   "primera_vez_utc": "2026-12-28T12:50+00:00",
    "trazas": []
   },
   {
@@ -4604,7 +4615,7 @@
   7,
   7,
   7,
-  7,
+  1,
   1,
   1,
   1,
@@ -10145,87 +10156,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "A1644": {
-   "t": "2027-01-01T15:40+00:00",
-   "alt": 516,
-   "pasos_90d": 240,
-   "prom_dia": 2.67,
-   "pasos_48h": 7,
-   "min_dia_90d": 15.4,
-   "min_dia_48h": 19.5
-  },
-  "28220": {
-   "t": "2027-01-01T15:40+00:00",
-   "alt": 461,
-   "pasos_90d": 218,
-   "prom_dia": 2.42,
-   "pasos_48h": 6,
-   "min_dia_90d": 13.1,
-   "min_dia_48h": 13.5
-  },
-  "63920": {
-   "t": "2027-01-01T15:40+00:00",
-   "alt": 850,
-   "pasos_90d": 293,
-   "prom_dia": 3.26,
-   "pasos_48h": 6,
-   "min_dia_90d": 28.6,
-   "min_dia_48h": 29.5
-  },
-  "39166": {
-   "t": "2027-01-01T15:40+00:00",
-   "alt": 19832,
-   "pasos_90d": 91,
-   "prom_dia": 1.01,
-   "pasos_48h": 2,
-   "min_dia_90d": 346.6,
-   "min_dia_48h": 350.0
-  },
-  "20562": {
-   "t": "2027-01-01T15:40+00:00",
-   "alt": 611,
-   "pasos_90d": 252,
-   "prom_dia": 2.8,
-   "pasos_48h": 5,
-   "min_dia_90d": 19.0,
-   "min_dia_48h": 17.0
-  },
-  "20561": {
-   "t": "2027-01-01T15:40+00:00",
-   "alt": 694,
-   "pasos_90d": 271,
-   "prom_dia": 3.01,
-   "pasos_48h": 5,
-   "min_dia_90d": 22.3,
-   "min_dia_48h": 18.0
-  },
-  "43873": {
-   "t": "2027-01-01T15:40+00:00",
-   "alt": 20117,
-   "pasos_90d": 181,
-   "prom_dia": 2.01,
-   "pasos_48h": 4,
-   "min_dia_90d": 364.7,
-   "min_dia_48h": 360.0
-  },
-  "20560": {
-   "t": "2027-01-01T15:40+00:00",
-   "alt": 647,
-   "pasos_90d": 259,
-   "prom_dia": 2.88,
-   "pasos_48h": 6,
-   "min_dia_90d": 20.4,
-   "min_dia_48h": 22.5
-  },
-  "20547": {
-   "t": "2027-01-01T15:40+00:00",
-   "alt": 472,
-   "pasos_90d": 225,
-   "prom_dia": 2.5,
-   "pasos_48h": 6,
-   "min_dia_90d": 13.7,
-   "min_dia_48h": 15.0
-  },
   "61730": {
    "t": "2027-01-01T16:00+00:00",
    "alt": 497,
@@ -13465,6 +13395,78 @@
    "pasos_48h": 7,
    "min_dia_90d": 51.8,
    "min_dia_48h": 49.5
+  },
+  "A1644": {
+   "t": "2027-01-02T15:40+00:00",
+   "alt": 512,
+   "pasos_90d": 235,
+   "prom_dia": 2.61,
+   "pasos_48h": 5,
+   "min_dia_90d": 15.1,
+   "min_dia_48h": 14.5
+  },
+  "43028": {
+   "t": "2027-01-02T15:40+00:00",
+   "alt": 563,
+   "pasos_90d": 514,
+   "prom_dia": 5.71,
+   "pasos_48h": 12,
+   "min_dia_90d": 36.7,
+   "min_dia_48h": 38.5
+  },
+  "39166": {
+   "t": "2027-01-02T15:40+00:00",
+   "alt": 19825,
+   "pasos_90d": 91,
+   "prom_dia": 1.01,
+   "pasos_48h": 2,
+   "min_dia_90d": 346.7,
+   "min_dia_48h": 350.0
+  },
+  "20560": {
+   "t": "2027-01-02T15:40+00:00",
+   "alt": 676,
+   "pasos_90d": 266,
+   "prom_dia": 2.96,
+   "pasos_48h": 5,
+   "min_dia_90d": 21.6,
+   "min_dia_48h": 19.5
+  },
+  "20547": {
+   "t": "2027-01-02T15:40+00:00",
+   "alt": 412,
+   "pasos_90d": 206,
+   "prom_dia": 2.29,
+   "pasos_48h": 4,
+   "min_dia_90d": 11.3,
+   "min_dia_48h": 11.0
+  },
+  "20562": {
+   "t": "2027-01-02T15:40+00:00",
+   "alt": 649,
+   "pasos_90d": 259,
+   "prom_dia": 2.88,
+   "pasos_48h": 7,
+   "min_dia_90d": 20.5,
+   "min_dia_48h": 22.5
+  },
+  "20561": {
+   "t": "2027-01-02T15:40+00:00",
+   "alt": 698,
+   "pasos_90d": 273,
+   "prom_dia": 3.03,
+   "pasos_48h": 7,
+   "min_dia_90d": 22.7,
+   "min_dia_48h": 24.0
+  },
+  "43873": {
+   "t": "2027-01-02T15:40+00:00",
+   "alt": 20114,
+   "pasos_90d": 181,
+   "prom_dia": 2.01,
+   "pasos_48h": 4,
+   "min_dia_90d": 364.7,
+   "min_dia_48h": 357.5
   }
  },
  "diseno": {
@@ -13472,7 +13474,7 @@
   "fecha": "2027-01-02T15:20+00:00"
  },
  "embalses_ult": {
-  "t": "2027-01-02T15:36+00:00",
+  "t": "2027-01-02T15:40+00:00",
   "embalses": {
    "lista": [
     {
