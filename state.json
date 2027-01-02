@@ -1,7 +1,5 @@
 {
  "enviadas": {
-  "e5152f158e1e": "2026-12-26T04:00:42+00:00",
-  "6e35a5fce8f0": "2026-12-26T04:00:42+00:00",
   "55e86c2bc9fb": "2026-12-26T05:00:41+00:00",
   "37d3a157c5b3": "2026-12-26T05:00:41+00:00",
   "eff3aece1837": "2026-12-26T06:00:57+00:00",
@@ -206,9 +204,25 @@
   "10c3b91ad605": "2027-01-02T02:00:37+00:00",
   "3eed542ef171": "2027-01-02T02:10:27+00:00",
   "d07bf313b461": "2027-01-02T02:10:27+00:00",
-  "289c8c83ae59": "2027-01-02T03:04:22+00:00"
+  "289c8c83ae59": "2027-01-02T03:04:22+00:00",
+  "99b92988a28b": "2027-01-02T04:00:42+00:00"
  },
  "historial": [
+  {
+   "id": "99b92988a28b",
+   "fuente": "Páginas de estado",
+   "categoria": "Interrupción servicios",
+   "nivel": 2,
+   "nivel_txt": "ELEVADO",
+   "titulo": "☁️ Gigantes de la tecnología: índice 67/100 · 8 de 44 con problemas: Palo Alto Networks, Cloudflare, Akamai",
+   "detalle": "Palo Alto Networks: Caída grave; Cloudflare: Problemas menores; Akamai: Problemas menores; Twilio (SMS y llamadas): Problemas menores; Akamai Cloud (Linode): Problemas menores",
+   "lat": null,
+   "lon": null,
+   "url": "https://status.paloaltonetworks.com",
+   "alcance": "global",
+   "seccion": "medidores",
+   "hora_utc": "2027-01-02T04:00:42+00:00"
+  },
   {
    "id": "289c8c83ae59",
    "fuente": "Páginas de estado",
@@ -3193,26 +3207,10 @@
    "alcance": "familia",
    "seccion": "pr",
    "hora_utc": "2026-12-26T08:00:42+00:00"
-  },
-  {
-   "id": "a91ba4313b8c",
-   "fuente": "Energía PR",
-   "categoria": "Energía PR",
-   "nivel": 2,
-   "nivel_txt": "ELEVADO",
-   "titulo": "Electricidad en Puerto Rico: Relevos de carga o apagones amplios",
-   "detalle": "Sin generación temporal hasta 2028: LUMA Energy detalla obstáculos para las interconexiones a corto plazo",
-   "lat": null,
-   "lon": null,
-   "url": "https://miluma.lumapr.com/outages/outageMap",
-   "alcance": "familia",
-   "seccion": "pr",
-   "hora_utc": "2026-12-26T07:00:41+00:00"
   }
  ],
  "ultimo_nivel": 2,
  "mil_caribe": [
-  2,
   2,
   3,
   3,
@@ -3307,7 +3305,8 @@
   1,
   1,
   1,
-  0
+  0,
+  2
  ],
  "medidores_base": {
   "telecom": [
@@ -3392,6 +3391,54 @@
   ]
  },
  "log_aviones": [
+  {
+   "hex": "af6130",
+   "callsign": "SHELL23",
+   "tipo": "B762",
+   "desc": "",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 27.81,
+   "lon": -78.84,
+   "alt": 28000,
+   "visto_utc": "2027-01-02T04:00+00:00",
+   "dist_pr_km": 1644,
+   "primera_vez_utc": "2027-01-01T02:20+00:00",
+   "trazas": [
+    {
+     "lat": 27.81,
+     "lon": -78.84,
+     "t": "2027-01-02T04:00+00:00",
+     "rumbo": 313.0,
+     "nudos": 378.0,
+     "alt": 28000
+    }
+   ]
+  },
+  {
+   "hex": "ae04c5",
+   "callsign": "59-1476",
+   "tipo": "K35R",
+   "desc": "KC-135 (reabastecimiento)",
+   "clase": "militar",
+   "pais": "EE. UU.",
+   "lat": 27.85,
+   "lon": -82.5,
+   "alt": "ground",
+   "visto_utc": "2027-01-02T04:00+00:00",
+   "dist_pr_km": 1945,
+   "primera_vez_utc": "2026-12-26T04:10+00:00",
+   "trazas": [
+    {
+     "lat": 27.85,
+     "lon": -82.5,
+     "t": "2027-01-02T04:00+00:00",
+     "rumbo": null,
+     "nudos": 0.0,
+     "alt": "ground"
+    }
+   ]
+  },
   {
    "hex": "ae63c4",
    "callsign": "SHELL20",
@@ -3706,21 +3753,6 @@
    "trazas": []
   },
   {
-   "hex": "af6130",
-   "callsign": "SHELL23",
-   "tipo": "B762",
-   "desc": "",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 27.08,
-   "lon": -79.04,
-   "alt": 31000,
-   "visto_utc": "2027-01-01T20:50+00:00",
-   "dist_pr_km": 1611,
-   "primera_vez_utc": "2027-01-01T02:20+00:00",
-   "trazas": []
-  },
-  {
    "hex": "ae0805",
    "callsign": "RCH808",
    "tipo": "C17",
@@ -3793,21 +3825,6 @@
    "visto_utc": "2027-01-01T17:50+00:00",
    "dist_pr_km": 1653,
    "primera_vez_utc": "2026-12-26T17:40+00:00",
-   "trazas": []
-  },
-  {
-   "hex": "ae04c5",
-   "callsign": "59-1476",
-   "tipo": "K35R",
-   "desc": "KC-135 (reabastecimiento)",
-   "clase": "militar",
-   "pais": "EE. UU.",
-   "lat": 27.56,
-   "lon": -82.57,
-   "alt": 3100,
-   "visto_utc": "2027-01-01T17:10+00:00",
-   "dist_pr_km": 1935,
-   "primera_vez_utc": "2026-12-26T04:10+00:00",
    "trazas": []
   },
   {
@@ -6999,7 +7016,6 @@
   6,
   6,
   6,
-  6,
   7,
   7,
   7,
@@ -7051,6 +7067,7 @@
   7,
   7,
   7,
+  1,
   1,
   1,
   1,
@@ -13147,33 +13164,6 @@
  },
  "med_ver": 4,
  "sat_pasos": {
-  "62216": {
-   "t": "2027-01-01T04:00+00:00",
-   "alt": 913,
-   "pasos_90d": 332,
-   "prom_dia": 3.69,
-   "pasos_48h": 7,
-   "min_dia_90d": 34.6,
-   "min_dia_48h": 30.0
-  },
-  "21230": {
-   "t": "2027-01-01T04:00+00:00",
-   "alt": 998,
-   "pasos_90d": 316,
-   "prom_dia": 3.51,
-   "pasos_48h": 8,
-   "min_dia_90d": 34.9,
-   "min_dia_48h": 35.0
-  },
-  "32260": {
-   "t": "2027-01-01T04:00+00:00",
-   "alt": 20153,
-   "pasos_90d": 91,
-   "prom_dia": 1.01,
-   "pasos_48h": 2,
-   "min_dia_90d": 426.0,
-   "min_dia_48h": 427.5
-  },
   "22037": {
    "t": "2027-01-01T04:07+00:00",
    "alt": 1415,
@@ -16377,6 +16367,42 @@
    "pasos_48h": 0,
    "min_dia_90d": 1440.0,
    "min_dia_48h": 1440.0
+  },
+  "43275": {
+   "t": "2027-01-02T04:00+00:00",
+   "alt": 962,
+   "pasos_90d": 333,
+   "prom_dia": 3.7,
+   "pasos_48h": 8,
+   "min_dia_90d": 37.8,
+   "min_dia_48h": 40.5
+  },
+  "59395": {
+   "t": "2027-01-02T04:00+00:00",
+   "alt": 502,
+   "pasos_90d": 469,
+   "prom_dia": 5.21,
+   "pasos_48h": 10,
+   "min_dia_90d": 31.2,
+   "min_dia_48h": 31.0
+  },
+  "28380": {
+   "t": "2027-01-02T04:00+00:00",
+   "alt": 985,
+   "pasos_90d": 314,
+   "prom_dia": 3.49,
+   "pasos_48h": 7,
+   "min_dia_90d": 34.3,
+   "min_dia_48h": 34.0
+  },
+  "32260": {
+   "t": "2027-01-02T04:00+00:00",
+   "alt": 20136,
+   "pasos_90d": 91,
+   "prom_dia": 1.01,
+   "pasos_48h": 2,
+   "min_dia_90d": 425.8,
+   "min_dia_48h": 425.0
   }
  },
  "diseno": {
@@ -16384,7 +16410,7 @@
   "fecha": "2027-01-02T03:25+00:00"
  },
  "embalses_ult": {
-  "t": "2027-01-02T03:50+00:00",
+  "t": "2027-01-02T04:00+00:00",
   "embalses": {
    "lista": [
     {
@@ -16423,15 +16449,15 @@
      "nombre": "Loco",
      "municipio": "Yauco",
      "principal": false,
-     "nivel_m": 69.33,
-     "cambio_24h_m": -0.59,
-     "medido_utc": "2027-01-02T01:45+00:00",
+     "nivel_m": 69.3,
+     "cambio_24h_m": -0.6,
+     "medido_utc": "2027-01-02T02:45+00:00",
      "categoria": "observacion",
      "categoria_txt": "Observación",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Ajustes operacionales",
-      "metros": 0.45
+      "metros": 0.42
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50128900/"
     },
@@ -16441,7 +16467,7 @@
      "principal": true,
      "nivel_m": 251.54,
      "cambio_24h_m": 0.02,
-     "medido_utc": "2027-01-02T01:45+00:00",
+     "medido_utc": "2027-01-02T02:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -16489,7 +16515,7 @@
      "principal": true,
      "nivel_m": 89.27,
      "cambio_24h_m": 0.09,
-     "medido_utc": "2027-01-02T01:45+00:00",
+     "medido_utc": "2027-01-02T02:20+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -16534,7 +16560,7 @@
      "principal": false,
      "nivel_m": 542.97,
      "cambio_24h_m": -0.01,
-     "medido_utc": "2027-01-02T01:15+00:00",
+     "medido_utc": "2027-01-02T02:15+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -16563,7 +16589,7 @@
      "principal": false,
      "nivel_m": 103.32,
      "cambio_24h_m": -0.01,
-     "medido_utc": "2027-01-02T01:45+00:00",
+     "medido_utc": "2027-01-02T02:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
@@ -16606,15 +16632,15 @@
      "nombre": "Lucchetti",
      "municipio": "Yauco",
      "principal": false,
-     "nivel_m": 172.13,
+     "nivel_m": 172.14,
      "cambio_24h_m": 0.31,
-     "medido_utc": "2027-01-02T01:45+00:00",
+     "medido_utc": "2027-01-02T02:45+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
      "hasta_siguiente": {
       "nivel": "Observación",
-      "metros": 1.44
+      "metros": 1.45
      },
      "usgs": "https://waterdata.usgs.gov/monitoring-location/50125780/"
     },
@@ -16637,7 +16663,7 @@
      "principal": false,
      "nivel_m": 28.75,
      "cambio_24h_m": -0.01,
-     "medido_utc": "2027-01-02T01:30+00:00",
+     "medido_utc": "2027-01-02T02:30+00:00",
      "categoria": "desborde",
      "categoria_txt": "Desborde",
      "categoria_aaa": "desborde",
@@ -16648,9 +16674,9 @@
      "nombre": "Toa Vaca",
      "municipio": "Villalba",
      "principal": false,
-     "nivel_m": 148.06,
+     "nivel_m": 148.05,
      "cambio_24h_m": -0.02,
-     "medido_utc": "2027-01-02T01:15+00:00",
+     "medido_utc": "2027-01-02T02:15+00:00",
      "categoria": "seguridad",
      "categoria_txt": "Seguridad",
      "categoria_aaa": "seguridad",
